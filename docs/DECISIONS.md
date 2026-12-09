@@ -162,3 +162,14 @@ Short record of project-level decisions. Each entry states the decision, the rea
   (Markdown: `rows_per_rule.md`) and points to the JSON report for the rest. All text comes from
   `triadbom/i18n/{en,ms}.json`; `--lang ms` gives a Malay report.
 - Undo: `git revert`; settings live in `data/report.json`.
+
+## D14. Locations for algorithm components
+- A scan result keeps, for each algorithm, up to `locations_per_algorithm` (data/algorithms.json) places where it
+  was seen (`evidence.crypto.algorithm_locations`: method, file, offset). The unified BOM lists them as
+  `evidence.occurrences`, so an algorithm component points at files just as a certificate or package does.
+  Exported symbols have no byte offset; their occurrence carries the path only.
+- Scan results written before this field existed fall back to the evidence of findings about the algorithm, then
+  to the image root, so that no component is left without a location.
+- Findings attach to every component they are about: the named component, the algorithm in `params.algorithm`,
+  and for an SSH algorithm name (`params.name`, for example `ssh-rsa`) both the algorithm it maps to and the SSH
+  server's protocol component. This refines D13.

@@ -22,7 +22,7 @@ def _run(image: Evidence, found: crypto.CryptoEvidence, cert_list: list, keys: l
     inp = cbom.CbomInput(image, found, cert_list, keys, docs, cfg, policy, catalogue, when)
     findings: list[Finding] = cbom.check(inp)
     findings += cross.crypto_libraries(found.libraries, docs, catalogue, cfg)
-    evidence = dict(found.summary(), scanned_at=when.isoformat(timespec="seconds"),
+    evidence = dict(found.summary(catalogue["locations_per_algorithm"]), scanned_at=when.isoformat(timespec="seconds"),
                     certificates=[c.to_dict() for c, _ in inp.unique_certs], private_keys=[k.to_dict() for k in keys])
     return {"evidence": evidence, "findings": findings}
 

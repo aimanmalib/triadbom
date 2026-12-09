@@ -40,10 +40,13 @@ class CryptoEvidence:
     def library_names(self) -> list[str]:
         return sorted({ev.subject for ev in self.libraries})
 
-    def summary(self) -> dict:
+    def summary(self, max_locations: int) -> dict:
+        """Evidence block of a scan result; ``algorithm_locations`` keeps where each algorithm was seen (capped)."""
         found = self.by_algorithm()
         return {"libraries": [ev.__dict__ for ev in self.libraries],
                 "algorithms": {alg: sorted({ev.method for ev in evs}) for alg, evs in sorted(found.items())},
+                "algorithm_locations": {alg: [{"method": ev.method, "file": ev.artifact_path, "offset": ev.offset}
+                                              for ev in evs[:max_locations]] for alg, evs in sorted(found.items())},
                 "protocol": [{"name": ev.subject, "file": ev.artifact_path, "offset": ev.offset} for ev in self.protocol]}
 
 

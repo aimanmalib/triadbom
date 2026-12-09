@@ -25,6 +25,7 @@
     "string_technique": "binary-analysis",
     "model_technique": "binary-analysis",
     "crypto_primitive_fallback": "other",
+    "algorithm_evidence_kinds": ["crypto-symbol", "crypto-constant", "protocol"],
     "serial_namespace": "6f1d0c56-3d0a-4b1e-9b8e-7a2f3c4d5e6f"
   }
 }

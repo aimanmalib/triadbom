@@ -120,6 +120,7 @@ class _Builder:
                 "type": "cryptographic-asset", "name": alg,
                 "cryptoProperties": {"assetType": "algorithm", "algorithmProperties": {
                     "primitive": primitive if primitive in primitives else self.cfg["crypto_primitive_fallback"]}},
+                "evidence": {"occurrences": self._algorithm_occurrences(ev, alg)},
                 "properties": [_prop("detected-by", ",".join(methods))]})
         by_file: dict[str, list[dict]] = {}
         for item in ev.get("protocol") or []:
@@ -152,6 +153,23 @@ class _Builder:
                                      "relatedCryptoMaterialProperties": material},
                 "evidence": {"occurrences": [_occurrence(key["path"], key.get("offset"))]}})
 
+    def _algorithm_occurrences(self, ev: dict[str, Any], alg: str) -> list[dict[str, Any]]:
+        """Where an algorithm was seen: the scan's own locations, else the evidence of findings about it.
+
+        The fallback keeps scan results written before ``algorithm_locations`` existed usable; the image root is the
+        last resort so that no component is left without a location.
+        """
+        seen: list[tuple[str, Any]] = []
+        for loc in (ev.get("algorithm_locations") or {}).get(alg) or []:
+            seen.append((loc.get("file"), loc.get("offset")))
+        if not seen:
+            for f in self.scan["findings"]:
+                for item in f.get("evidence") or []:
+                    if item.get("subject") == alg and item.get("kind") in self.cfg["algorithm_evidence_kinds"]:
+                        seen.append((item.get("artifact_path"), item.get("offset")))
+        unique = list(dict.fromkeys((p, o) for p, o in seen if p))
+        return [_occurrence(p, o) for p, o in unique] or [_occurrence(None, None)]
+
     @staticmethod
     def _primitives() -> set[str]:
         definitions = schemas.cyclonedx_validator().schema["definitions"]
@@ -177,15 +195,30 @@ class _Builder:
                                _prop("tflite-schema-version", model.get("schema_version"))]})
 
     # -- findings -----------------------------------------------------------------------------------------------
+    def _finding_refs(self, f: dict[str, Any]) -> list[str]:
+        """Components a finding is about: named software/model, a crypto algorithm, or an SSH name and its server."""
+        claim = f.get("claim") or {}
+        params = f.get("params") or {}
+        refs: list[str] = []
+        for name in (params.get("component"), params.get("package"), params.get("model"), claim.get("subject")):
+            ref = self.names.get(name) if isinstance(name, str) else None
+            if ref:
+                refs.append(ref)
+                break
+        ssh = config.load("algorithms")["ssh_names"]
+        algorithm = params.get("algorithm")
+        if not isinstance(algorithm, str) and params.get("name") in ssh:
+            algorithm = ssh[params["name"]]["algorithm"]
+            if isinstance(params.get("file"), str):
+                refs.append(f"crypto:protocol:ssh:{params['file']}")
+        if isinstance(algorithm, str):
+            refs.append(f"crypto:algorithm:{algorithm}")
+        return [r for r in dict.fromkeys(refs) if r in self.refs]
+
     def attach_findings(self) -> None:
         for f in self.scan["findings"]:
-            claim = f.get("claim") or {}
-            params = f.get("params") or {}
-            for name in (params.get("component"), params.get("package"), params.get("model"), claim.get("subject")):
-                ref = self.names.get(name) if isinstance(name, str) else None
-                if ref:
-                    self.refs[ref].setdefault("properties", []).append(_prop("finding", f"{f['rule_id']}:{f['verdict']}"))
-                    break
+            for ref in self._finding_refs(f):
+                self.refs[ref].setdefault("properties", []).append(_prop("finding", f"{f['rule_id']}:{f['verdict']}"))
 
 
 def _timestamp(scan: dict[str, Any], now: datetime | None) -> str:

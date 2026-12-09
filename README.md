@@ -29,8 +29,8 @@ TriadBOM looked for something, such as an AI model, and found no evidence of it)
 Formats: canonical JSON, Markdown, SARIF 2.1.0 (for code-scanning tools), a single-file HTML report without
 scripts or external assets, and one evidence-backed CycloneDX 1.6 BOM that merges software components,
 cryptographic assets and machine-learning models. Every component in that BOM is something the image itself
-shows, with the path and offset where it was found; declared items missing from the image are findings, not
-components. The SARIF output and the unified BOM are checked against the official schemas before they are
+shows, with the path where it was found and the byte offset when the evidence has one (an exported symbol has
+none); declared items missing from the image are findings, not components. The SARIF output and the unified BOM are checked against the official schemas before they are
 written.
 
 ## Install

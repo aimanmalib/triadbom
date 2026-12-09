@@ -48,6 +48,16 @@ def synthetic_scan(extra_s1: int = 0) -> dict:
         finding("U0", "UNVERIFIABLE", "finding.U0.unverifiable", {"reason": "encrypted"}, evidence=[ev("/", 0, "unpack")]),
         finding("A1", "NONE-FOUND", "finding.A1.none_found", {}, evidence=[ev("/", None, "tflite-scan")]),
     ]
+    findings += [
+        finding("C1", "NEEDS-REVIEW", "finding.C1.code_only", {"algorithm": "md5", "files": 1, "methods": "export-symbol",
+                                                    "status": "deprecated", "note": "n", "source": "s"},
+                evidence=[{**ev("/usr/lib/libmd.so", None, "export-symbol", "md5"), "kind": "crypto-symbol"}]),
+        finding("C1", "NEEDS-REVIEW", "finding.C1.protocol_ambiguous", {"name": "ssh-rsa", "file": "/usr/sbin/dropbear",
+                                                           "status": "deprecated", "note": "n", "source": "s"},
+                evidence=[{**ev("/usr/sbin/dropbear", 21, "protocol-list", "ssh-rsa"), "kind": "protocol"}]),
+        finding("C4", "NEEDS-REVIEW", "finding.C4.undeclared", {"algorithm": "aes", "methods": "constant", "document": "bom.json"},
+                evidence=[{**ev("/usr/sbin/dropbear", 99, "constant", "aes"), "kind": "crypto-constant"}]),
+    ]
     findings += [finding("S1", "CONFIRMED", params={"package": f"p{i}"}) for i in range(extra_s1)]
     return {
         "schema": "triadbom.scan/1", "tool": {"name": "triadbom", "version": "0.1.0"},
@@ -61,8 +71,15 @@ def synthetic_scan(extra_s1: int = 0) -> dict:
                          {"subject": "linux", "value": "6.12", "artifact_path": "/lib/modules/6.12", "offset": None,
                           "method": "path"}],
             "crypto": {"libraries": [ev("/usr/lib/libmbedcrypto.so", None, "elf-dynamic", "mbedtls")],
-                       "algorithms": {"aes": ["constant"], "unknown-alg": ["export-symbol"]},
-                       "protocol": [{"name": "aes128-ctr", "file": "/usr/sbin/dropbear", "offset": 7}],
+                       "algorithms": {"aes": ["constant"], "md5": ["export-symbol"], "rsa": ["protocol-list"],
+                                      "unknown-alg": ["export-symbol"]},
+                       "algorithm_locations": {
+                           "aes": [{"method": "constant", "file": "/usr/sbin/dropbear", "offset": 99}],
+                           "rsa": [{"method": "protocol-list", "file": "/usr/sbin/dropbear", "offset": 21}],
+                           "unknown-alg": [{"method": "export-symbol", "file": "/usr/lib/libmbedcrypto.so",
+                                            "offset": None}]},  # md5 left out: located through its C1 finding
+                       "protocol": [{"name": "aes128-ctr", "file": "/usr/sbin/dropbear", "offset": 7},
+                                    {"name": "ssh-rsa", "file": "/usr/sbin/dropbear", "offset": 21}],
                        "scanned_at": "2026-12-09T08:00:00+00:00",
                        "certificates": [{"path": "/etc/ssl/a.pem", "offset": 0, "file_sha256": SHA, "subject": "CN=a",
                                          "issuer": "CN=a", "serial": "1", "not_before": "2020-01-01T00:00:00+00:00",
@@ -97,15 +114,33 @@ class UnifiedBomTests(unittest.TestCase):
         unknown = next(c for c in bom["components"] if c["name"] == "unknown-alg")
         self.assertEqual(unknown["cryptoProperties"]["algorithmProperties"]["primitive"], "other")
 
-    def test_every_component_carries_evidence_or_hash(self):
+    def test_every_component_carries_a_located_occurrence(self):
         for comp in unified.build(synthetic_scan())["components"]:
             with self.subTest(ref=comp["bom-ref"]):
-                self.assertTrue(comp.get("evidence") or comp.get("hashes") or comp["type"] == "cryptographic-asset")
+                occurrences = (comp.get("evidence") or {}).get("occurrences") or []
+                self.assertTrue(occurrences)
+                self.assertTrue(all(isinstance(o.get("location"), str) and o["location"].startswith("/")
+                                    for o in occurrences))
+
+    def test_algorithm_occurrences_come_from_the_scan_or_its_findings(self):
+        refs = {c["bom-ref"]: c for c in unified.build(synthetic_scan())["components"]}
+        self.assertEqual(refs["crypto:algorithm:aes"]["evidence"]["occurrences"],
+                         [{"location": "/usr/sbin/dropbear", "offset": 99}])
+        self.assertEqual(refs["crypto:algorithm:md5"]["evidence"]["occurrences"], [{"location": "/usr/lib/libmd.so"}])
+        self.assertEqual(refs["crypto:certificate:" + "cd" * 32]["evidence"]["occurrences"],
+                         [{"location": "/etc/ssl/a.pem", "offset": 0}])
 
     def test_findings_are_attached_to_their_component(self):
-        busybox = next(c for c in unified.build(synthetic_scan())["components"] if c["bom-ref"] == "pkg:busybox")
-        values = {p["value"] for p in busybox["properties"] if p["name"] == "triadbom:finding"}
-        self.assertIn("S3a:CONFIRMED", values)
+        refs = {c["bom-ref"]: c for c in unified.build(synthetic_scan())["components"]}
+
+        def attached(ref):
+            return {p["value"] for p in refs[ref].get("properties", []) if p["name"] == "triadbom:finding"}
+        self.assertIn("S3a:CONFIRMED", attached("pkg:busybox"))
+        self.assertIn("C1:NEEDS-REVIEW", attached("crypto:algorithm:md5"))
+        self.assertIn("C4:NEEDS-REVIEW", attached("crypto:algorithm:aes"))
+        self.assertIn("C1:NEEDS-REVIEW", attached("crypto:algorithm:rsa"))  # via the SSH name ssh-rsa
+        self.assertIn("C1:NEEDS-REVIEW", attached("crypto:protocol:ssh:/usr/sbin/dropbear"))
+        self.assertNotIn("C1:NEEDS-REVIEW", attached("crypto:algorithm:aes"))
 
     def test_deterministic_serial_and_timestamp(self):
         a, b = unified.build(synthetic_scan()), unified.build(synthetic_scan())
@@ -218,10 +253,19 @@ class EndToEndTests(unittest.TestCase):
 
     def test_esp32_scan_unifies(self):
         image = self.tmp / "fw.ota.bin"
-        image.write_bytes(make_esp32())
+        md5 = next(c for c in config.load("algorithms")["constants"] if c["algorithm"] == "md5")
+        table = b"".join(bytes.fromhex(w)[::-1] for w in md5["words"])  # little-endian, as an Xtensa build stores it
+        image.write_bytes(make_esp32(payload=b"\x00" * 40 + table + b"\x00" * 40))
         bom = unified.build(json.loads(json.dumps(scan(image, []), default=str)))
         self.assertEqual(schemas.cyclonedx_errors(bom), [])
         self.assertEqual(bom["metadata"]["component"]["type"], "firmware")
+        alg = next(c for c in bom["components"] if c["bom-ref"] == "crypto:algorithm:md5")
+        [occ] = alg["evidence"]["occurrences"]
+        self.assertEqual(occ["location"], "/fw.ota.bin")
+        self.assertIsInstance(occ.get("offset"), int)
+        for comp in bom["components"]:
+            with self.subTest(ref=comp["bom-ref"]):
+                self.assertTrue(comp["evidence"]["occurrences"])
 
     def test_not_a_scan_result_exits_2(self):
         src = self.tmp / "x.json"
