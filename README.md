@@ -7,16 +7,18 @@ It unpacks a firmware image, extracts what is really inside (packages and ELF li
 libraries, certificates and keys, embedded AI models), and checks every claim in the vendor's declared
 SBOM, CBOM and AI-BOM against that evidence and against each other.
 
-> Status: early development. The unpackers (OpenWrt squashfs/UBI, ESP32 app images) and three layers of
-> `triadbom scan` work: SBOM (rules S1-S4, S6, S7 against CycloneDX SBOMs and OpenWrt `profiles.json`),
-> CBOM (C1-C5: deprecated primitives, weak keys, certificate status, declared CBOM against evidence,
-> embedded private keys) and AI-BOM (A1-A3, DOC1), with the cross-BOM checks X1-X3. Compliance checks,
-> the unified BOM and the reports land in the next commits. Results and figures will be generated from
-> `results/*.json` only.
+> Status: early development. The unpackers (OpenWrt squashfs/UBI, ESP32 app images) and all three layers of
+> `triadbom scan` work: SBOM (rules S1-S7 against CycloneDX SBOMs and OpenWrt `profiles.json`), CBOM (C1-C5:
+> deprecated primitives, weak keys, certificate status, declared CBOM against evidence, embedded private keys),
+> AI-BOM (A1-A3, DOC1), the cross-BOM checks X1-X3 and minimum-element compliance (P1-P3: NTIA 2021, CISA 2025
+> draft, BSI TR-03183-2). `triadbom unify` and `triadbom report` turn a scan into a unified CycloneDX 1.6 BOM and
+> JSON, Markdown, SARIF 2.1.0 or HTML reports. The benchmark and experiments land in the next commits. Results
+> and figures will be generated from `results/*.json` only.
 
-## Planned output
+## Output
 
-Every finding carries at least one piece of evidence and one of three labels:
+Every finding carries at least one piece of evidence and one of three labels (plus `NONE-FOUND` when
+TriadBOM looked for something, such as an AI model, and found no evidence of it):
 
 | Label | Meaning |
 |---|---|
@@ -24,8 +26,12 @@ Every finding carries at least one piece of evidence and one of three labels:
 | `NEEDS-REVIEW` | heuristic evidence that a person should check (for example a symbol name or a string) |
 | `UNVERIFIABLE` | the evidence cannot be obtained from the image (for example an unknown or encrypted format) |
 
-Formats: canonical JSON, Markdown, SARIF 2.1.0, a single-file HTML report, and one evidence-backed
-CycloneDX 1.6 BOM that merges components, cryptographic assets and machine-learning models.
+Formats: canonical JSON, Markdown, SARIF 2.1.0 (for code-scanning tools), a single-file HTML report without
+scripts or external assets, and one evidence-backed CycloneDX 1.6 BOM that merges software components,
+cryptographic assets and machine-learning models. Every component in that BOM is something the image itself
+shows, with the path and offset where it was found; declared items missing from the image are findings, not
+components. The SARIF output and the unified BOM are checked against the official schemas before they are
+written.
 
 ## Install
 
@@ -70,6 +76,12 @@ Tests use small synthetic fixtures generated at test time and never touch the ne
 | `docs/` | design decisions and technical notes |
 
 Firmware images are downloaded at run time and verified by SHA-256; they are never stored in this repository.
+
+## Third-party material
+
+`data/schemas/` holds unmodified copies of the official JSON schemas used for validation: CycloneDX 1.6
+(`bom-1.6`, `spdx`, `jsf-0.82`; Apache-2.0, from the CycloneDX specification repository) and SARIF 2.1.0
+(OASIS, from the OASIS SARIF specification repository).
 
 ## License
 

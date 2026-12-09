@@ -33,8 +33,12 @@ class Messages:
         self._own = catalogue(lang)
         self._fallback = catalogue(DEFAULT_LANG)
 
-    def __call__(self, key: str, **params: object) -> str:
+    def template(self, key: str) -> str:
+        """The raw message template for ``key`` (own language first, then the default language)."""
         template = self._own.get(key, self._fallback.get(key))
         if template is None:
             raise KeyError(key)
-        return template.format(**params)
+        return template
+
+    def __call__(self, key: str, **params: object) -> str:
+        return self.template(key).format(**params)

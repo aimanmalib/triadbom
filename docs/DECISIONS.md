@@ -141,3 +141,24 @@ Short record of project-level decisions. Each entry states the decision, the rea
   lookup date, and a refused lookup is UNVERIFIABLE. Requests are 6.5 s apart (the public limit without a key is
   five per rolling 30 s).
 - Undo: `git revert`; values live in `data/policy.json` (minimum_elements) and `data/rules.json` (nvd).
+
+## D13. Unified BOM and reports
+- `triadbom unify` and `triadbom report` read the full JSON written by `triadbom scan` (schema
+  `triadbom.scan/1`). The compact corpus records in `evidence/openwrt/` drop per-finding detail and are refused.
+- The unified CycloneDX 1.6 BOM is evidence-based: a component exists only when the image shows it (package
+  database entry, version string, crypto library, algorithm, SSH algorithm list, certificate, private key,
+  embedded model). Each carries `evidence.identity` and/or `evidence.occurrences` (path and byte offset) and,
+  for certificates and exactly delimited models, a SHA-256 hash. Declared-but-absent items stay findings.
+  Findings are attached to their component as `triadbom:finding` properties. The serial number is a UUIDv5 of
+  the image hash and tool version, and the timestamp is the scan time, so the same scan gives the same BOM.
+- Algorithm primitives come from `data/algorithms.json`; a value outside the CycloneDX enum becomes `other`.
+- Both machine formats are validated with `jsonschema` against unmodified official schemas shipped in
+  `data/schemas/` (no network at run time); an invalid document is not written (exit code 1).
+- SARIF levels map from labels in `data/report.json`: CONFIRMED = error, NEEDS-REVIEW = warning, UNVERIFIABLE
+  and NONE-FOUND = note; the label itself is kept in `properties.verdict`. Artifact URIs are relative to the
+  unpacked file system (`IMAGEROOT`); a byte region is given only when the offset is known.
+- The HTML report is one file with no scripts and no external assets, so it opens offline and can be attached
+  to a ticket. Colours are CSS tokens (light and dark). It shows at most `rows_per_rule.html` findings per rule
+  (Markdown: `rows_per_rule.md`) and points to the JSON report for the rest. All text comes from
+  `triadbom/i18n/{en,ms}.json`; `--lang ms` gives a Malay report.
+- Undo: `git revert`; settings live in `data/report.json`.

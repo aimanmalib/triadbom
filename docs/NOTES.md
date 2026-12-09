@@ -100,3 +100,14 @@ Working notes that support the paper and the decisions in [DECISIONS.md](DECISIO
 - `python experiments/s5_openwrt.py` looks up every distinct declared CPE in NVD (`results/s5_openwrt.json`).
   The kernel CPEs match thousands of CVEs; many of them concern code a router build does not enable, and
   OpenWrt backports fixes, which is why S5 never confirms.
+
+## Unified BOM and reports on real scans (2026-12-09)
+
+- TP-Link Archer C7 v5, OpenWrt 25.12.6 (target SBOM + `profiles.json`): the scan takes about 5 s; the unified
+  BOM has 297 components (158 libraries, 137 cryptographic assets of which 121 are CA certificates, 2
+  version-string applications) and passes the CycloneDX 1.6 schema. The SARIF log (606 results) passes the
+  SARIF 2.1.0 schema. The HTML report is about 105 KB.
+- Home Assistant Voice PE 26.11.0: 12 components (5 machine-learning models, 3 frameworks, 2 cryptographic
+  assets, the application and its crypto library); valid.
+- HTML checked in WebKit (iPhone 13 profile, 320 px and 1440 px wide), with every rule expanded and the page
+  scrolled: the document is never wider than the viewport.

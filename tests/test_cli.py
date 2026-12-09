@@ -47,11 +47,11 @@ class CliSkeleton(unittest.TestCase):
 
     def test_unimplemented_subcommand_exits_distinctly(self):
         with tempfile.TemporaryDirectory() as tmp:
-            src = Path(tmp) / "scan.json"
+            src = Path(tmp) / "bench.json"
             src.write_text("{}", encoding="utf-8")
-            code, _, err = run("--lang", "ms", "report", str(src), "--format", "sarif")
+            code, _, err = run("--lang", "ms", "bench", "--config", str(src))
         self.assertEqual(code, cli.EXIT_NOT_READY)
-        self.assertIn(i18n.Messages("ms")("cli.not_ready", command="report"), err)
+        self.assertIn(i18n.Messages("ms")("cli.not_ready", command="bench"), err)
 
     def test_requires_subcommand(self):
         code, _, _ = run()

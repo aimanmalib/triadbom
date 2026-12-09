@@ -74,12 +74,24 @@ def _scan(args: argparse.Namespace, msg: Messages) -> int:
     return run(args, msg)
 
 
+def _unify(args: argparse.Namespace, msg: Messages) -> int:
+    from triadbom.unified import run
+
+    return run(args, msg)
+
+
+def _report(args: argparse.Namespace, msg: Messages) -> int:
+    from triadbom.report import run
+
+    return run(args, msg)
+
+
 # Sub-command handlers; each later module replaces its entry when it lands.
 HANDLERS: dict[str, Callable[[argparse.Namespace, Messages], int]] = {
     "scan": _scan,
     "bench": _not_ready,
-    "unify": _not_ready,
-    "report": _not_ready,
+    "unify": _unify,
+    "report": _report,
 }
 
 

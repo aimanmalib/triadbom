@@ -1,0 +1,30 @@
+{
+  "_comment": "Report and unified-BOM settings. Values live here so that they can be changed without touching code.",
+  "verdict_order": ["CONFIRMED", "NEEDS-REVIEW", "UNVERIFIABLE", "NONE-FOUND"],
+  "layer_order": ["sbom", "cbom", "aibom", "cross", "doc", "compliance"],
+  "rule_layer": {"P1": "compliance", "P2": "compliance", "P3": "compliance"},
+  "sarif_level": {"CONFIRMED": "error", "NEEDS-REVIEW": "warning", "UNVERIFIABLE": "note", "NONE-FOUND": "note"},
+  "sarif_uri_base": "IMAGEROOT",
+  "information_uri": "https://github.com/aimanmalib/triadbom",
+  "rows_per_rule": {"md": 25, "html": 40},
+  "hash_display_chars": 16,
+  "schemas": {
+    "cyclonedx": "schemas/bom-1.6.schema.json",
+    "cyclonedx_refs": ["schemas/spdx.schema.json", "schemas/jsf-0.82.schema.json"],
+    "sarif": "schemas/sarif-schema-2.1.0.json"
+  },
+  "schema_sources": {
+    "cyclonedx": "https://github.com/CycloneDX/specification/tree/1.6/schema (Apache-2.0)",
+    "sarif": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/ (OASIS)"
+  },
+  "unified": {
+    "property_prefix": "triadbom",
+    "package_type": "library",
+    "package_db_technique": "manifest-analysis",
+    "elf_technique": "binary-analysis",
+    "string_technique": "binary-analysis",
+    "model_technique": "binary-analysis",
+    "crypto_primitive_fallback": "other",
+    "serial_namespace": "6f1d0c56-3d0a-4b1e-9b8e-7a2f3c4d5e6f"
+  }
+}
