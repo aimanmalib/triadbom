@@ -72,9 +72,11 @@ def synthetic_scan(extra_s1: int = 0) -> dict:
                           "method": "path"}],
             "crypto": {"libraries": [ev("/usr/lib/libmbedcrypto.so", None, "elf-dynamic", "mbedtls")],
                        "algorithms": {"aes": ["constant"], "md5": ["export-symbol"], "rsa": ["protocol-list"],
-                                      "unknown-alg": ["export-symbol"]},
+                                      "sha256": ["constant"], "unknown-alg": ["export-symbol"]},
                        "algorithm_locations": {
-                           "aes": [{"method": "constant", "file": "/usr/sbin/dropbear", "offset": 99}],
+                           # aes is placed apart from its C4 evidence (dropbear@99): the scan's own location must win
+                           "aes": [{"method": "constant", "file": "/usr/lib/libmbedcrypto.so", "offset": 4096}],
+                           "sha256": [{"method": "constant", "file": "/usr/lib/libx.so", "offset": 123}],  # no finding
                            "rsa": [{"method": "protocol-list", "file": "/usr/sbin/dropbear", "offset": 21}],
                            "unknown-alg": [{"method": "export-symbol", "file": "/usr/lib/libmbedcrypto.so",
                                             "offset": None}]},  # md5 left out: located through its C1 finding
@@ -125,10 +127,34 @@ class UnifiedBomTests(unittest.TestCase):
     def test_algorithm_occurrences_come_from_the_scan_or_its_findings(self):
         refs = {c["bom-ref"]: c for c in unified.build(synthetic_scan())["components"]}
         self.assertEqual(refs["crypto:algorithm:aes"]["evidence"]["occurrences"],
-                         [{"location": "/usr/sbin/dropbear", "offset": 99}])
+                         [{"location": "/usr/lib/libmbedcrypto.so", "offset": 4096}])
+        self.assertEqual(refs["crypto:algorithm:sha256"]["evidence"]["occurrences"],
+                         [{"location": "/usr/lib/libx.so", "offset": 123}])
         self.assertEqual(refs["crypto:algorithm:md5"]["evidence"]["occurrences"], [{"location": "/usr/lib/libmd.so"}])
         self.assertEqual(refs["crypto:certificate:" + "cd" * 32]["evidence"]["occurrences"],
                          [{"location": "/etc/ssl/a.pem", "offset": 0}])
+
+    def test_located_algorithms_never_fall_back_to_the_image_root(self):
+        scanned = synthetic_scan()
+        located = scanned["evidence"]["crypto"]["algorithm_locations"]
+        for comp in unified.build(scanned)["components"]:
+            name = comp["bom-ref"].removeprefix("crypto:algorithm:")
+            if name in located:
+                with self.subTest(alg=name):
+                    self.assertNotIn("/", [o["location"] for o in comp["evidence"]["occurrences"]])
+
+    def test_crypto_evidence_summary_keeps_capped_locations(self):
+        from triadbom.evidence.crypto import CryptoEvidence
+        from triadbom.model import Evidence
+        found = CryptoEvidence(algorithms=[
+            Evidence("crypto-constant", "sha256", "present", None, f"/usr/lib/lib{i}.so", 10 * i, None, "constant")
+            for i in range(5)] + [Evidence("crypto-symbol", "md5", "present", None, "/bin/x", None, None, "export-symbol")])
+        locs = found.summary(3)["algorithm_locations"]
+        self.assertEqual(locs["sha256"], [{"method": "constant", "file": f"/usr/lib/lib{i}.so", "offset": 10 * i}
+                                          for i in range(3)])
+        self.assertEqual(locs["md5"], [{"method": "export-symbol", "file": "/bin/x", "offset": None}])
+        self.assertEqual(found.summary(config.load("algorithms")["locations_per_algorithm"])["algorithm_locations"]
+                         ["sha256"][4]["offset"], 40)
 
     def test_findings_are_attached_to_their_component(self):
         refs = {c["bom-ref"]: c for c in unified.build(synthetic_scan())["components"]}
@@ -254,8 +280,10 @@ class EndToEndTests(unittest.TestCase):
     def test_esp32_scan_unifies(self):
         image = self.tmp / "fw.ota.bin"
         md5 = next(c for c in config.load("algorithms")["constants"] if c["algorithm"] == "md5")
+        sha = next(c for c in config.load("algorithms")["constants"] if c["name"] == "SHA-256 initial hash")
         table = b"".join(bytes.fromhex(w)[::-1] for w in md5["words"])  # little-endian, as an Xtensa build stores it
-        image.write_bytes(make_esp32(payload=b"\x00" * 40 + table + b"\x00" * 40))
+        sha_table = b"".join(bytes.fromhex(w)[::-1] for w in sha["words"])
+        image.write_bytes(make_esp32(payload=b"\x00" * 40 + table + b"\x00" * 40 + sha_table + b"\x00" * 40))
         bom = unified.build(json.loads(json.dumps(scan(image, []), default=str)))
         self.assertEqual(schemas.cyclonedx_errors(bom), [])
         self.assertEqual(bom["metadata"]["component"]["type"], "firmware")
@@ -263,6 +291,16 @@ class EndToEndTests(unittest.TestCase):
         [occ] = alg["evidence"]["occurrences"]
         self.assertEqual(occ["location"], "/fw.ota.bin")
         self.assertIsInstance(occ.get("offset"), int)
+        # every algorithm the scan located keeps exactly those offsets in the unified BOM, never the image root
+        located = scan(image, [])["evidence"]["crypto"]["algorithm_locations"]
+        self.assertEqual(set(located), {"md5", "sha256"})
+        for name, locs in located.items():
+            with self.subTest(alg=name):
+                comp = next(c for c in bom["components"] if c["bom-ref"] == f"crypto:algorithm:{name}")
+                self.assertEqual(comp["evidence"]["occurrences"],
+                                 [{"location": "/fw.ota.bin", "offset": loc["offset"]} for loc in locs])
+        sha_occ = next(c for c in bom["components"] if c["bom-ref"] == "crypto:algorithm:sha256")["evidence"]
+        self.assertGreater(sha_occ["occurrences"][0]["offset"], occ["offset"])
         for comp in bom["components"]:
             with self.subTest(ref=comp["bom-ref"]):
                 self.assertTrue(comp["evidence"]["occurrences"])
