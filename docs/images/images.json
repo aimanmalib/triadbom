@@ -1,13 +1,13 @@
 {
  "report-desktop.png": {
   "report": "safeiot/4_analysis_output/triadbom/example/openwrt-25.12.6-archer-c7-v5/report.html",
-  "from_commit": "8c0bb32872ff9e4b9779efc10710caa7fb6c5c24",
+  "from_commit": "e56aa86f7bdf4ca73a7d8e5bb4c217780442e95e",
   "browser": "chromium",
   "horizontal_overflow_px": 0
  },
  "report-mobile.png": {
   "report": "safeiot/4_analysis_output/triadbom/example/voice-pe-26.11.0/report.html",
-  "from_commit": "8c0bb32872ff9e4b9779efc10710caa7fb6c5c24",
+  "from_commit": "e56aa86f7bdf4ca73a7d8e5bb4c217780442e95e",
   "browser": "webkit",
   "horizontal_overflow_px": 0
  }
