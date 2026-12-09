@@ -309,3 +309,14 @@ Short record of project-level decisions. Each entry states the decision, the rea
   sentences quoted, and the paper prose names both parts of that scope.
 - `gen_related.load` now extracts case counts ("12-case set", "24 ground-truth cases", "900 distinct seeded errors")
   from the quotes: `--` is rejected when a quote states a count, and a stated count must appear in the quotes.
+
+## D22. Slides and the narration script come from one source (P13)
+
+- `slides/content.json` holds every slide text, chart choice and narration line; `slides/build_slides.py` fills the
+  official SafeIoT template (its five own layouts; the template's sample slides are removed) and writes
+  `video/skrip.md` from the same file, with a timeline estimated at a fixed speaking rate.
+- Numbers are `{nMacro}` tokens that resolve to the paper's generated macros, so slides, script and paper read the
+  same `results/` values; a test rejects digits typed outside tokens (rule IDs and format versions excepted).
+- The paper figures are too small for a 1080p frame, so `slides/charts.py` draws slide-sized bar charts (text at
+  least 24 px tall at 1920 px) from `results/rq1.json` and `results/rq3_baselines.json`.
+- PDF and PNG renders come from LibreOffice in a disposable container (`slides/render.sh`); the PNGs stay out of git.

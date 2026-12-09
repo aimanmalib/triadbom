@@ -1,0 +1,201 @@
+{
+  "schema": "triadbom.slides/1",
+  "template": "template.pptx",
+  "output": "triadbom.pptx",
+  "script": "../video/skrip.md",
+  "words_per_minute": 150,
+  "pause_s": 1.0,
+  "max_seconds": 285,
+  "segments": [
+    {
+      "id": "title",
+      "layout": "SAFE-IoT — Cover",
+      "text": {
+        "0": "TriadBOM",
+        "1": "Checks the SBOM, CBOM and AI-BOM a vendor publishes against the firmware it actually ships",
+        "2": "{presenter} · Track 2"
+      },
+      "say": "This is TriadBOM, our entry for Track 2 of the SafeIoT Hackathon. It takes an IoT firmware image and the bills of materials published for it, and checks every claim against evidence pulled from the image itself."
+    },
+    {
+      "id": "problem",
+      "layout": "SAFE-IoT — Light Content",
+      "text": {
+        "0": "A bill of materials is a claim, not evidence",
+        "1": [
+          "OpenWrt {nOwRelease}: {nOwImages} device images, {nOwSubtargets} subtargets, each against its official SBOM",
+          "Share of images with a confirmed contradiction, by rule:"
+        ]
+      },
+      "say": "SBOMs are now asked for by regulators and buyers, but nobody checks them against the binary. We took the official SBOMs of OpenWrt {nOwRelease} and {nOwImages} real device images. In {nSOneImagesPct} percent of the images, the image ships packages its SBOM does not list. That is a granularity gap of one document per target, not a mistake by the project, but a consumer cannot see it. Versions drop the packaging release, nothing carries a hash, and no image comes with a cryptography or AI bill of materials at all.",
+      "chart": {
+        "kind": "rq1_rules",
+        "left_in": 0.75,
+        "top_in": 3.0,
+        "width_in": 11.6,
+        "height_in": 3.55,
+        "labels": {
+          "S3a": "S3a version without packaging release",
+          "S4": "S4 linked library not declared",
+          "S7": "S7 no hash or purl to bind a file",
+          "C4": "C4 cryptography not declared (no CBOM)",
+          "S1": "S1 shipped package not in SBOM",
+          "S6": "S6 licence disagrees",
+          "S3b": "S3b upstream version differs",
+          "S2": "S2 declared package absent"
+        },
+        "highlight": [
+          "S1"
+        ]
+      }
+    },
+    {
+      "id": "how",
+      "layout": "SAFE-IoT — Section Divider",
+      "text": {
+        "1": "HOW IT WORKS",
+        "0": "Evidence first, then the claims",
+        "2": "Five stages, every finding tied to bytes in the image"
+      },
+      "say": "TriadBOM works evidence first."
+    },
+    {
+      "id": "pipeline",
+      "layout": "SAFE-IoT — Two Column",
+      "text": {
+        "0": "Five stages from image to verdict",
+        "1": "1 Unpack · 2 Extract · 3 Normalise",
+        "2": [
+          "SquashFS root file systems and ESP32 application images; unknown formats are labelled unverifiable",
+          "Packages, ELF links, strings, crypto libraries and constants, certificates and keys, embedded TFLite models",
+          "Package origin names and ABI suffixes mapped before any comparison"
+        ],
+        "3": "4 Verify · 5 Report",
+        "4": [
+          "SBOM S1–S7, CBOM C1–C5, AI-BOM A1–A3, cross-BOM X1–X3, NTIA, CISA and BSI elements",
+          "CONFIRMED, NEEDS-REVIEW or UNVERIFIABLE, each with its evidence",
+          "JSON, Markdown, SARIF, a one-file HTML report and a unified CycloneDX 1.6 BOM"
+        ]
+      },
+      "say": "First it unpacks the image: SquashFS root file systems for Linux devices, application images for ESP32. Formats it cannot open are labelled unverifiable, never guessed. Then it extracts evidence: installed packages, ELF dependencies, cryptographic libraries and constants, certificates and keys, and embedded TensorFlow Lite models. Names are normalised so that packaging conventions do not create false alarms. The verify stage runs software, crypto, AI and cross-BOM rules, plus the NTIA, CISA and BSI minimum elements. Every finding is confirmed, needs review, or unverifiable, and it always points to its evidence. The output is JSON, SARIF for CI, an HTML report, and one unified CycloneDX 1.6 BOM built from evidence."
+    },
+    {
+      "id": "live",
+      "layout": "SAFE-IoT — Section Divider",
+      "text": {
+        "1": "LIVE RUN",
+        "0": "Two public images, one command",
+        "2": "run.sh quick: a TP-Link Archer C7 v5 on OpenWrt and Home Assistant Voice PE"
+      },
+      "say": "Here it is running for real."
+    },
+    {
+      "id": "demo-run",
+      "screen": "Terminal: pipeline_harness/triadbom/run.sh quick from a fresh clone (downloads, SHA-256 checks, scans, exit code {nHarnessRc})",
+      "say": "From a fresh clone, the SafeIoT harness script downloads two public images, checks their published hashes and scans both. The quick run finishes in about {nHarnessS} seconds and exits with code {nHarnessRc}."
+    },
+    {
+      "id": "demo-archer",
+      "screen": "HTML report, Archer C7 v5: summary by label, SBOM findings with evidence, CBOM section",
+      "say": "This is the HTML report for the Archer C7 router, with {nHarnessArcherFindings} findings. Each one names the claim, the rule and the label. Here an undeclared package: the SBOM is silent, the package database in the image is the evidence. Here, a version that is truncated. In the crypto section, the algorithms, certificates and SSH names found in the image, none of them declared, because there is no CBOM."
+    },
+    {
+      "id": "demo-vpe",
+      "screen": "HTML report, Voice PE {nVpeLatest}: AI-BOM section with embedded models and cross-BOM findings",
+      "say": "Now the Voice PE smart speaker. TriadBOM finds {nVpeModels} TensorFlow Lite models inside the application image and matches {nVpeMatched} of {nVpeDeclared} byte for byte to the declared model files, so the identity claims hold. But the model cards carry no licence, training data or hash, and the firmware embeds TensorFlow Lite Micro and mbedTLS with no SBOM declaring them. Those are cross-BOM findings, and the same report is also written as SARIF."
+    },
+    {
+      "id": "bench",
+      "layout": "SAFE-IoT — Light Content",
+      "text": {
+        "0": "Labelled benchmark against existing tools",
+        "1": [
+          "{nRqTwoCases} labelled cases, {nRqTwoOperators} mutation operators, {nRqTwoBases} real images",
+          "TriadBOM macro F1 {nRqTwoMacroF}; false positives on clean controls {nRqTwoControlFpr}",
+          "Macro recall per tool, right; {nRqThreeAnyMissedCount} classes no baseline detects: {nRqThreeAnyMissed}"
+        ]
+      },
+      "say": "To measure it, we injected {nRqTwoOperators} kinds of contradiction into copies of {nRqTwoBases} real images, giving {nRqTwoCases} labelled cases. TriadBOM detects them with a macro F1 of {nRqTwoMacroF}, with a false-positive rate of {nRqTwoControlFpr} on clean controls. The benchmark is built on our own extractors, so read that as each check working on real data. The comparison is the point: the best existing tool reaches a recall of {nRqThreeBestSingle}, and all {nRqThreeBaselines} baselines together reach {nRqThreeAnyRecall}.",
+      "chart": {
+        "kind": "rq3_recall",
+        "left_in": 6.9,
+        "top_in": 1.6,
+        "width_in": 6.1,
+        "height_in": 4.6,
+        "shrink_body": true,
+        "labels": {
+          "triadbom": "TriadBOM",
+          "syft_diff": "Syft diff",
+          "trivy_diff": "Trivy diff",
+          "sbomqs": "sbomqs",
+          "openssl_certs": "OpenSSL certs",
+          "cbomkit": "cbomkit-theia",
+          "ntia": "NTIA checker",
+          "ext_search": "Extension search",
+          "any": "All baselines combined"
+        },
+        "highlight": [
+          "triadbom"
+        ]
+      }
+    },
+    {
+      "id": "audit",
+      "layout": "SAFE-IoT — Dark Content",
+      "text": {
+        "0": "Real-world audit",
+        "1": [
+          "{nImagesTotal} public images: {nOwImages} OpenWrt plus {nVpeReleases} Voice PE releases",
+          "{nValAgree} of {nValChecked} image-side checks re-derived by Syft and OpenSSL",
+          "Release to release: {nRcOldCThree} expired-certificate findings on {nRcOld}, {nRcNewCThree} on {nRcNew}",
+          "Median {nRqFourMedianS} s per image, {nRqFourMemMedian} MB memory"
+        ]
+      },
+      "say": "On real firmware, the findings come from documents we did not write. Across {nImagesTotal} public images, every confirmed package and certificate finding was re-derived by a second tool, and {nValAgree} of {nValChecked} checks agreed. Release to release, {nRcOldCThree} expired certificate findings on {nRcOld} drop to {nRcNewCThree} on {nRcNew}. And a scan takes a median of {nRqFourMedianS} seconds per image, so it can run on every build."
+    },
+    {
+      "id": "impact",
+      "layout": "SAFE-IoT — Two Column",
+      "text": {
+        "0": "Where it fits",
+        "1": "Who uses it",
+        "2": [
+          "Manufacturers, before they publish a BOM",
+          "Auditors and labs, as evidence for a conformance report",
+          "Regulators and buyers, to check the claims they receive"
+        ],
+        "3": "SafeIoT pipeline",
+        "4": [
+          "Ready-to-merge safeiot/ folder with a five-stage harness",
+          "SARIF output for a CI gate on every firmware release",
+          "Unified CycloneDX 1.6 BOM for the next stage"
+        ]
+      },
+      "say": "Manufacturers can run it before publishing a BOM. Auditors and labs can attach its evidence to a report. Regulators and buyers can check the claims they are handed. For SafeIoT, the repository already contains the pipeline folder and harness, so TriadBOM can sit in CI as a gate on every firmware release and hand a verified BOM to the next stage."
+    },
+    {
+      "id": "limits",
+      "layout": "SAFE-IoT — Dark Content",
+      "text": {
+        "0": "Limits and code",
+        "1": [
+          "Encrypted or vendor-packed images are reported as unverifiable; we bypass nothing",
+          "Stripped and static binaries leave weaker evidence, labelled for review",
+          "Evaluated on OpenWrt and one ESP32 product; other formats need an unpacker",
+          "MIT licence: {repo}"
+        ]
+      },
+      "say": "The limits are honest ones. Encrypted images stay unverifiable, stripped or static binaries give weaker evidence that is labelled for review, and we evaluated OpenWrt and one ESP32 product. TriadBOM is open source under the MIT licence. The code, data and the paper are in the repository on screen."
+    }
+  ],
+  "values": {
+    "repo": "github.com/aimanmalib/triadbom"
+  },
+  "charts": "../work/slide-charts",
+  "chart_colors": {
+    "bar": "#2E6F7E",
+    "highlight": "#E06C55",
+    "text": "#1E2B3C",
+    "axis": "#9AA5B1"
+  }
+}
