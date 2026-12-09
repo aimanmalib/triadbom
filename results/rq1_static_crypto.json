@@ -1,0 +1,7223 @@
+{
+ "distinct_host_binaries": 10,
+ "dropbear_versions": {
+  "2024.86-r1": 15,
+  "2025.89-r3": 152
+ },
+ "generated_at": "2026-12-09T22:46:40Z",
+ "host_files": {
+  "/usr/sbin/dropbear": 167
+ },
+ "images_declaring": {
+  "libtomcrypt": 0,
+  "libtommath": 0
+ },
+ "images_planned": 167,
+ "images_scanned": 167,
+ "images_with_dropbear": 167,
+ "images_with_libtomcrypt": 167,
+ "images_with_libtommath": 167,
+ "labels": {
+  "libtomcrypt": {
+   "marker": 167
+  },
+  "libtommath": {
+   "marker": 167
+  }
+ },
+ "rows": [
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "d2b29a7a9cd4cfdfd6a41464b9a3c193489f6da6e1efedb08597c90c1832bb7b",
+   "key": [
+    "25.12.6",
+    "ath79/generic",
+    "8dev_carambola2"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "1b08142bb7b4d88190494cc31dfe103382d0358938ca08b92119214df7a6a0d2",
+   "key": [
+    "25.12.6",
+    "ath79/generic",
+    "asus_rp-ac66"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "b5b9c457e9814c8cf08777e23b8d38ffc4d00a64fd6cab4cdb51c2711c40c25f",
+   "key": [
+    "25.12.6",
+    "ath79/generic",
+    "comfast_cf-e313ac"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "a4544b95cbce4d6f4967c448f1cea6e87da286b5c47daab225d3d62f0010b172",
+   "key": [
+    "25.12.6",
+    "ath79/generic",
+    "devolo_magic-2-wifi"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "8586a4ce7b29e098b9a437156bcdfc495ccf147c78e06a25c779e2bb1eeccd75",
+   "key": [
+    "25.12.6",
+    "ath79/generic",
+    "embeddedwireless_balin"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "0880d1b8561907969dbc4fb4101618c057943257ae815980edabb0b40a3b415b",
+   "key": [
+    "25.12.6",
+    "ath79/generic",
+    "glinet_6416"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "11b354e1afba66ddc4bafe3ea27cdb9f0a7cd8ef6a51bb37d6b3f72512311cbf",
+   "key": [
+    "25.12.6",
+    "ath79/generic",
+    "letv_lba-047-ch"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "d614abecdc6971d59cb4fc441ca236cb7f663ac21c77568fad2d135eb5df78c5",
+   "key": [
+    "25.12.6",
+    "ath79/generic",
+    "ocedo_koala"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "f659d59f1caac9d0ca5174012e52632571616978e8bb9744ea88cdb5484f4b2d",
+   "key": [
+    "25.12.6",
+    "ath79/generic",
+    "pcs_cr3000"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "1cbf5552bc7af705af5a7a01c485f0844785ac935607ba1ecdf4fc51fa409af8",
+   "key": [
+    "25.12.6",
+    "ath79/generic",
+    "ruckus_zf7025"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "d9c2a1386170a5abc61634ada49ce0a0c2600f68905383730e35e6c32eeb0e22",
+   "key": [
+    "25.12.6",
+    "ath79/generic",
+    "tplink_archer-c58-v1"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "8c030221e903fc667009846495dc3d154fe606ac9721222d2b2b184143dd2e7f",
+   "key": [
+    "25.12.6",
+    "ath79/generic",
+    "tplink_cpe610-v2"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "be5019ed2b98624ed57d7f6fdb3317c286f0c41bb827a251c61687aeefe5fd6f",
+   "key": [
+    "25.12.6",
+    "ath79/generic",
+    "tplink_tl-wdr7500-v3"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "85dc059578e8c10a177b1e6f3a2a9cd71a50bb49a7e52504059801308fa6b802",
+   "key": [
+    "25.12.6",
+    "ath79/generic",
+    "ubnt_edgeswitch-8xp"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "c94b78cb3472b809f257dee1a01613b903326bf19aba1c817421a6369b4923c8",
+   "key": [
+    "25.12.6",
+    "ath79/generic",
+    "ubnt_unifiac-lite"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "20ca7c872e1c20d12077398e618edf8e8c1222abdc2ad54db4db08d727e4bb33"
+    ]
+   ],
+   "image_sha256": "6286f7e97f73ede5af13a27266aa3cc365fd7f52d1c40900ddbbe35602930cf5",
+   "key": [
+    "25.12.6",
+    "ramips/mt7621",
+    "adslr_g7"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "20ca7c872e1c20d12077398e618edf8e8c1222abdc2ad54db4db08d727e4bb33"
+    ]
+   ],
+   "image_sha256": "7e292a8b9b9dba7fb03d3dc3cb8ca75cd64e1b82b4ba1b5236bd9efe1ac1aa93",
+   "key": [
+    "25.12.6",
+    "ramips/mt7621",
+    "asus_rt-ax54"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "20ca7c872e1c20d12077398e618edf8e8c1222abdc2ad54db4db08d727e4bb33"
+    ]
+   ],
+   "image_sha256": "1f4886e9608c6c8ec54da5ca2228c93c0e0380da330a9c3d00146bf4cd28f422",
+   "key": [
+    "25.12.6",
+    "ramips/mt7621",
+    "cudy_m1300-v2"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "20ca7c872e1c20d12077398e618edf8e8c1222abdc2ad54db4db08d727e4bb33"
+    ]
+   ],
+   "image_sha256": "4711c829b576d7c207df22da9fe31c5d91b8ecfef717db2f01a181e6f7c7678e",
+   "key": [
+    "25.12.6",
+    "ramips/mt7621",
+    "dlink_dir-2150-r1"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "20ca7c872e1c20d12077398e618edf8e8c1222abdc2ad54db4db08d727e4bb33"
+    ]
+   ],
+   "image_sha256": "df6583b27fa62b32910455ea33ccd1484eafea308a24589f96bdf340d4155a4e",
+   "key": [
+    "25.12.6",
+    "ramips/mt7621",
+    "edimax_re23s"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "20ca7c872e1c20d12077398e618edf8e8c1222abdc2ad54db4db08d727e4bb33"
+    ]
+   ],
+   "image_sha256": "f7015ef4b50c85ea8d86d5f96871a0fa1b1cc33aa619260d8e969c3e996fc9fc",
+   "key": [
+    "25.12.6",
+    "ramips/mt7621",
+    "elecom_wsc-x1800gs"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "20ca7c872e1c20d12077398e618edf8e8c1222abdc2ad54db4db08d727e4bb33"
+    ]
+   ],
+   "image_sha256": "fb600aab66a7449c578bd9ecda03d2bd4e23ed5568d4b8d50b89e317bdba1ac4",
+   "key": [
+    "25.12.6",
+    "ramips/mt7621",
+    "iodata_wn-ax1167gr"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "20ca7c872e1c20d12077398e618edf8e8c1222abdc2ad54db4db08d727e4bb33"
+    ]
+   ],
+   "image_sha256": "08ee323912c4f71bb51c32046abc7666b0742d8f75c0038322c468d2b997b03d",
+   "key": [
+    "25.12.6",
+    "ramips/mt7621",
+    "jcg_jhr-ac876m"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "20ca7c872e1c20d12077398e618edf8e8c1222abdc2ad54db4db08d727e4bb33"
+    ]
+   ],
+   "image_sha256": "689bb5b1b0ddd3d00e3da89906d8c256991c01a80ae32d27baf1fe146bf1bdc4",
+   "key": [
+    "25.12.6",
+    "ramips/mt7621",
+    "linksys_re7000"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "20ca7c872e1c20d12077398e618edf8e8c1222abdc2ad54db4db08d727e4bb33"
+    ]
+   ],
+   "image_sha256": "9548e189104fdb45564e76f20ac7ccddece7314233df9944e4e2d507bda5e6d8",
+   "key": [
+    "25.12.6",
+    "ramips/mt7621",
+    "netgear_r6350"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "20ca7c872e1c20d12077398e618edf8e8c1222abdc2ad54db4db08d727e4bb33"
+    ]
+   ],
+   "image_sha256": "d0a312a53aef6e2228ea6a032ca5787d73c6a3a114c663128c4a42570c51919b",
+   "key": [
+    "25.12.6",
+    "ramips/mt7621",
+    "raisecom_msg1500-x-00"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "20ca7c872e1c20d12077398e618edf8e8c1222abdc2ad54db4db08d727e4bb33"
+    ]
+   ],
+   "image_sha256": "fe34317f984556751f404c694cb940b60db2434242a89c9586ec4437b15ac447",
+   "key": [
+    "25.12.6",
+    "ramips/mt7621",
+    "tozed_zlt-s12-pro"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "20ca7c872e1c20d12077398e618edf8e8c1222abdc2ad54db4db08d727e4bb33"
+    ]
+   ],
+   "image_sha256": "73b5bf1dc74b33c36d490828489cf55add281a3febc4c99bbb722c1dffbdc55a",
+   "key": [
+    "25.12.6",
+    "ramips/mt7621",
+    "ubnt_unifi-6-lite"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "20ca7c872e1c20d12077398e618edf8e8c1222abdc2ad54db4db08d727e4bb33"
+    ]
+   ],
+   "image_sha256": "ccb3768dbcddaf92c3f97c6cc6ee4586ea9d611d7d726e48a68d205658c5779e",
+   "key": [
+    "25.12.6",
+    "ramips/mt7621",
+    "xiaomi_mi-router-3g-v2"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "20ca7c872e1c20d12077398e618edf8e8c1222abdc2ad54db4db08d727e4bb33"
+    ]
+   ],
+   "image_sha256": "32758b31f1f9d02c29a864a4c2c06bf7f8cd38eb423174506cc5e6053d1c48e6",
+   "key": [
+    "25.12.6",
+    "ramips/mt7621",
+    "zbtlink_zbt-we3526"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "587108539c3c1dff9206cce7fae9ae73f6df0062a96196ac3120fc75d31d05a7"
+    ]
+   ],
+   "image_sha256": "2fe61b67f05fb65141400defb5ec603524798e55c9ae8e9ddcff5c43c55749f1",
+   "key": [
+    "25.12.6",
+    "ramips/mt76x8",
+    "7links_wlr-1230"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "587108539c3c1dff9206cce7fae9ae73f6df0062a96196ac3120fc75d31d05a7"
+    ]
+   ],
+   "image_sha256": "beb8348fca4ce195726369af372c2a953d50e09be520b4292f7e9ed04c60672c",
+   "key": [
+    "25.12.6",
+    "ramips/mt76x8",
+    "comfast_cf-wr758ac-v1"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "587108539c3c1dff9206cce7fae9ae73f6df0062a96196ac3120fc75d31d05a7"
+    ]
+   ],
+   "image_sha256": "91b5167bde5275e58ba388bcec277521e6a758bfd32bc979da75ff05494fb356",
+   "key": [
+    "25.12.6",
+    "ramips/mt76x8",
+    "cudy_wr300-v1"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "587108539c3c1dff9206cce7fae9ae73f6df0062a96196ac3120fc75d31d05a7"
+    ]
+   ],
+   "image_sha256": "84fc23e087b0f4a8d4d82412b5c17f0fb1e131231d44dc05627ccc39a57d9044",
+   "key": [
+    "25.12.6",
+    "ramips/mt76x8",
+    "hak5_wifi-pineapple-mk7"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "587108539c3c1dff9206cce7fae9ae73f6df0062a96196ac3120fc75d31d05a7"
+    ]
+   ],
+   "image_sha256": "50fd1b1d11b385307c65ee4685fe81b02dd45cfc5191b4454307c04e27ef5c15",
+   "key": [
+    "25.12.6",
+    "ramips/mt76x8",
+    "iptime_a3"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "587108539c3c1dff9206cce7fae9ae73f6df0062a96196ac3120fc75d31d05a7"
+    ]
+   ],
+   "image_sha256": "191389e776ea08caf9f3ed010f8212a7007603f313eb71fb0a08d43f9eda401f",
+   "key": [
+    "25.12.6",
+    "ramips/mt76x8",
+    "keenetic_kn-1711"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "587108539c3c1dff9206cce7fae9ae73f6df0062a96196ac3120fc75d31d05a7"
+    ]
+   ],
+   "image_sha256": "3f5d3b7e6877ac2a138aa9bb8eb3c4fbe48dafc35faf56b9b85d9889ff17425d",
+   "key": [
+    "25.12.6",
+    "ramips/mt76x8",
+    "mercury_mac1200r-v2"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "587108539c3c1dff9206cce7fae9ae73f6df0062a96196ac3120fc75d31d05a7"
+    ]
+   ],
+   "image_sha256": "1c4fc8b684027cfb476bfe34c1ef6a28451769a9b97bc3c24134aa7443d4393d",
+   "key": [
+    "25.12.6",
+    "ramips/mt76x8",
+    "oraybox_x1"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "587108539c3c1dff9206cce7fae9ae73f6df0062a96196ac3120fc75d31d05a7"
+    ]
+   ],
+   "image_sha256": "47d3c48ac43baf05fcf1ed4d52f9be877290656faf234317a57a12ca90f3e57a",
+   "key": [
+    "25.12.6",
+    "ramips/mt76x8",
+    "teltonika_rut976"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "587108539c3c1dff9206cce7fae9ae73f6df0062a96196ac3120fc75d31d05a7"
+    ]
+   ],
+   "image_sha256": "1cb88ec9dfca5ba9a188be0f431e0ef7c42e3fa41172bff8cf7e90db3d5ea2b3",
+   "key": [
+    "25.12.6",
+    "ramips/mt76x8",
+    "tplink_archer-c50-v6"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "587108539c3c1dff9206cce7fae9ae73f6df0062a96196ac3120fc75d31d05a7"
+    ]
+   ],
+   "image_sha256": "a56c9debdd58751ac925c406f5f0782cb280e4d154a7d21aba8b99b0b4f28951",
+   "key": [
+    "25.12.6",
+    "ramips/mt76x8",
+    "tplink_re305-v3"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "587108539c3c1dff9206cce7fae9ae73f6df0062a96196ac3120fc75d31d05a7"
+    ]
+   ],
+   "image_sha256": "239fb47a85edf902ecf8ae71b4dad826afc4bace97382059a93ddfa825b15383",
+   "key": [
+    "25.12.6",
+    "ramips/mt76x8",
+    "tplink_tl-wr840n-v4"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "587108539c3c1dff9206cce7fae9ae73f6df0062a96196ac3120fc75d31d05a7"
+    ]
+   ],
+   "image_sha256": "79be50d659d5ecd61b3a06af53f521eba4d1a11b6ac2342576c31cb144ee819c",
+   "key": [
+    "25.12.6",
+    "ramips/mt76x8",
+    "wavlink_wl-wn531a3"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "587108539c3c1dff9206cce7fae9ae73f6df0062a96196ac3120fc75d31d05a7"
+    ]
+   ],
+   "image_sha256": "46a3fec52edf4e526439c76854582465008824e417a3d141edd29ddc62367a9e",
+   "key": [
+    "25.12.6",
+    "ramips/mt76x8",
+    "widora_neo-32m"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "587108539c3c1dff9206cce7fae9ae73f6df0062a96196ac3120fc75d31d05a7"
+    ]
+   ],
+   "image_sha256": "941553bf701b7fb7344586414be8012b8f8ec6913e2d3a7f247581884b78436e",
+   "key": [
+    "25.12.6",
+    "ramips/mt76x8",
+    "xiaomi_mi-router-4c"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "e79ad53a0f3a698ff53a2def8992703dd9a5c00e539e0d62c92b7790ab36e6b6",
+   "key": [
+    "25.12.6",
+    "mediatek/filogic",
+    "abt_asr3000"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "9d7de6152e0a6358acba3168a46da8a32eef8f1bf119c7d9f0e86577d6bdbc7f",
+   "key": [
+    "25.12.6",
+    "mediatek/filogic",
+    "asus_rt-ax57m"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "5c0d412011488f6c26b2ec60e83c2e6cf8594044fc267a3827c5d98c7fbe430a",
+   "key": [
+    "25.12.6",
+    "mediatek/filogic",
+    "bazis_ax3000wm"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "efc0b132dcb8288b38205e0c6b7bc725f9c03709bd6400ae0c652e6001849ebb",
+   "key": [
+    "25.12.6",
+    "mediatek/filogic",
+    "creatlentem_clt-r30b1-ubi"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "b877f6b9ab22e1ee9e51b5645cda52d4d8661225e4da3df70da8cb6e6b8dff32",
+   "key": [
+    "25.12.6",
+    "mediatek/filogic",
+    "cudy_wbr3000uax-v1"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "65407a1536bb6898a36fa45166d008e08d7cc238d87bcdc1eedea77347808748",
+   "key": [
+    "25.12.6",
+    "mediatek/filogic",
+    "dlink_aquila-pro-ai-e30-a1"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "0139f9599697f4e8c9942959699dccf625f9240c09bd96bc43cdab5a6ee7f7d2",
+   "key": [
+    "25.12.6",
+    "mediatek/filogic",
+    "glinet_gl-xe3000"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "642e8c733a464a8d5a9104056de9264b5a3d144007141af6c7635a573928883a",
+   "key": [
+    "25.12.6",
+    "mediatek/filogic",
+    "iptime_ax3000sm"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "6d9e6315fc65caf12a8c517b2a7a51336bdce8d4b7f855bd88a718943cb5a9f5",
+   "key": [
+    "25.12.6",
+    "mediatek/filogic",
+    "konka_komi-a31"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "862967fb3fdc2c6b070ff27f8b86040e80a0f7da52044aacad6e137cb76edf65",
+   "key": [
+    "25.12.6",
+    "mediatek/filogic",
+    "netcore_n60-pro"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "a3da68e2abbe4414b35869ebb1e90b65f1e49400420729d62829e0a735e3738e",
+   "key": [
+    "25.12.6",
+    "mediatek/filogic",
+    "openembed_som7981"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "e7eb788ad418ecaf4d45b422ab51b0ad2f8967dc78c70d7eed035fa316771835",
+   "key": [
+    "25.12.6",
+    "mediatek/filogic",
+    "smartrg_sdg-8622"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "67ed97beb8a2f028a49fb0cf612d9ea48435a6f89a5f31950e7ae7751639df94",
+   "key": [
+    "25.12.6",
+    "mediatek/filogic",
+    "tplink_be450"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "3cc9e4ab6db8fecbf1d968c15beb43ea3885bd05290e5edb8027322cf528f075",
+   "key": [
+    "25.12.6",
+    "mediatek/filogic",
+    "wavlink_wl-wn536ax6-a"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "ade63eb2b2539c5488acd604991ba27c834951f5822638b605d852d10b2ad191",
+   "key": [
+    "25.12.6",
+    "mediatek/filogic",
+    "xiaomi_redmi-router-ax6000-ubootmod"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "b65060a9cf37e42956507c8e29d70b23812a2ea96afd5d4832a70e22baa00924"
+    ]
+   ],
+   "image_sha256": "eebca034259dce5f10338d7b0f4aa734e041471de01ba00492c16897854874e8",
+   "key": [
+    "25.12.6",
+    "ipq40xx/generic",
+    "8dev_habanero-dvk"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "b65060a9cf37e42956507c8e29d70b23812a2ea96afd5d4832a70e22baa00924"
+    ]
+   ],
+   "image_sha256": "c7b1af2ddaf902dbfaa6315cd4ddd9eeaccb4f50609f52ddeb220eb46c9294c5",
+   "key": [
+    "25.12.6",
+    "ipq40xx/generic",
+    "aruba_ap-365"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "b65060a9cf37e42956507c8e29d70b23812a2ea96afd5d4832a70e22baa00924"
+    ]
+   ],
+   "image_sha256": "6705e1bb44956c42b26cfa2fac03c3bc62d7dc1bf45a12e55fb8f62d91c0920b",
+   "key": [
+    "25.12.6",
+    "ipq40xx/generic",
+    "avm_fritzbox-4040"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "b65060a9cf37e42956507c8e29d70b23812a2ea96afd5d4832a70e22baa00924"
+    ]
+   ],
+   "image_sha256": "f4eb9b1830050e878e665392064e7a9000613e63202e14bcba826315246660e4",
+   "key": [
+    "25.12.6",
+    "ipq40xx/generic",
+    "cellc_rtl30vw"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "b65060a9cf37e42956507c8e29d70b23812a2ea96afd5d4832a70e22baa00924"
+    ]
+   ],
+   "image_sha256": "b3585119b9e010ce8fecc3bb69299f3cb4aee3ccc30ad7ae5904338d54c2bad4",
+   "key": [
+    "25.12.6",
+    "ipq40xx/generic",
+    "extreme-networks_ws-ap3915i"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "b65060a9cf37e42956507c8e29d70b23812a2ea96afd5d4832a70e22baa00924"
+    ]
+   ],
+   "image_sha256": "4ddcd5327fb8c828a6a9d204c2a06ba0027313788681e65025e2b8c829295dc1",
+   "key": [
+    "25.12.6",
+    "ipq40xx/generic",
+    "glinet_gl-b1300"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "b65060a9cf37e42956507c8e29d70b23812a2ea96afd5d4832a70e22baa00924"
+    ]
+   ],
+   "image_sha256": "7059212b8a467d6365a7af04d0f1ff89555f67eaefc91959fd2bdb1b393106f5",
+   "key": [
+    "25.12.6",
+    "ipq40xx/generic",
+    "linksys_mr6350"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "b65060a9cf37e42956507c8e29d70b23812a2ea96afd5d4832a70e22baa00924"
+    ]
+   ],
+   "image_sha256": "8034e88a636b90fa14749f9682176fa9229aa4aa30ebb491383301f2bcd33347",
+   "key": [
+    "25.12.6",
+    "ipq40xx/generic",
+    "linksys_whw03v2"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "b65060a9cf37e42956507c8e29d70b23812a2ea96afd5d4832a70e22baa00924"
+    ]
+   ],
+   "image_sha256": "13f686a332685e283817bddb8d0f8311d75b51b1c8a42cfc4599c1101798ec05",
+   "key": [
+    "25.12.6",
+    "ipq40xx/generic",
+    "meraki_z3"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "b65060a9cf37e42956507c8e29d70b23812a2ea96afd5d4832a70e22baa00924"
+    ]
+   ],
+   "image_sha256": "1283137176b8cd6fbb74e50faa5e3806847192129ea7279062e93db23f38bf51",
+   "key": [
+    "25.12.6",
+    "ipq40xx/generic",
+    "netgear_rbr20"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "b65060a9cf37e42956507c8e29d70b23812a2ea96afd5d4832a70e22baa00924"
+    ]
+   ],
+   "image_sha256": "4770c69414176f60e8fa2d4c49ce2b4fca9c3defda430fa92a9d3743f431fc47",
+   "key": [
+    "25.12.6",
+    "ipq40xx/generic",
+    "netgear_rbs50"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "b65060a9cf37e42956507c8e29d70b23812a2ea96afd5d4832a70e22baa00924"
+    ]
+   ],
+   "image_sha256": "7aebe594aa15c73bbf723a925552bb301f6a027407f736759d26ef165c6bcfa8",
+   "key": [
+    "25.12.6",
+    "ipq40xx/generic",
+    "openmesh_a62"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "b65060a9cf37e42956507c8e29d70b23812a2ea96afd5d4832a70e22baa00924"
+    ]
+   ],
+   "image_sha256": "efcd04bd68d662c2b8af6731b86b2b7be9072fe80901e199c2afd5052ec44281",
+   "key": [
+    "25.12.6",
+    "ipq40xx/generic",
+    "plasmacloud_pa2200"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "b65060a9cf37e42956507c8e29d70b23812a2ea96afd5d4832a70e22baa00924"
+    ]
+   ],
+   "image_sha256": "fe42c536da4db17bc6878d5f2b8b2bb1b69b59051757200ee30dc05101d805df",
+   "key": [
+    "25.12.6",
+    "ipq40xx/generic",
+    "teltonika_rutx50"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "b65060a9cf37e42956507c8e29d70b23812a2ea96afd5d4832a70e22baa00924"
+    ]
+   ],
+   "image_sha256": "20f41c151a0d255baa3d3ba0f0eea295567376b04e34d6ddeeb5a4cfe565c641",
+   "key": [
+    "25.12.6",
+    "ipq40xx/generic",
+    "zte_mf286d"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "1b8bb196437849bc78372c2c87fe0f134dfe7640fe8dc545c8c376bd52bc8dd8",
+   "key": [
+    "25.12.6",
+    "qualcommax/ipq807x",
+    "aliyun_ap8220"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "7b32b83c9fcbd3d31f4ea269fa3e064dab08eee92663ba3392c974fd4ea152ab",
+   "key": [
+    "25.12.6",
+    "qualcommax/ipq807x",
+    "asus_rt-ax89x"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "f090d4dbe3f1c1b8efd5ddb2774ce49acd6e7d1ba3cadd689d7c3ae678d6772f",
+   "key": [
+    "25.12.6",
+    "qualcommax/ipq807x",
+    "cmcc_rm2-6"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "44e066ece3d1b8cba7b590b34a5b888cc760b11937f4c87c6fbe97251fd338fc",
+   "key": [
+    "25.12.6",
+    "qualcommax/ipq807x",
+    "edgecore_eap102"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "6dcb1b81927ad4fb0887d1f1e08aa2cfecdefc39e41f8e7e2d27d4b6428d00cc",
+   "key": [
+    "25.12.6",
+    "qualcommax/ipq807x",
+    "linksys_homewrk"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "8417001c97b8eb0afc4013017fac02631b4a410a2328ff9014ac64a279f08e35",
+   "key": [
+    "25.12.6",
+    "qualcommax/ipq807x",
+    "linksys_mx4200v2"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "9de41bae4fd882fcfdd3e35cc4923aab6c91eee7fdb53fc47c6dd3484c8e1e97",
+   "key": [
+    "25.12.6",
+    "qualcommax/ipq807x",
+    "linksys_mx8500"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "b5b138728890f2f3a90d1a9ad97949473475a744dc380a061c9753baba707eb2",
+   "key": [
+    "25.12.6",
+    "qualcommax/ipq807x",
+    "netgear_sxr80"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "c213867ea587785b17635694e33857d6b58dc48dfd8647da100c1d79071305ff",
+   "key": [
+    "25.12.6",
+    "qualcommax/ipq807x",
+    "netgear_wax218"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "5b4b6d6b7fbc53afd2166c49cb2e95f61b5b922392026f82120fc9745ef65a6c",
+   "key": [
+    "25.12.6",
+    "qualcommax/ipq807x",
+    "prpl_haze"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "69843f98f592397b6b887a17ead7977e18bd416fb2a02823a060441946051e66",
+   "key": [
+    "25.12.6",
+    "qualcommax/ipq807x",
+    "redmi_ax6"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "772f4a641d65476e5a703eac29588287247b67db3f34add66f84871c80fb9d28",
+   "key": [
+    "25.12.6",
+    "qualcommax/ipq807x",
+    "tplink_deco-x80-5g"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "b4d26d71e913a12e9f35a362cc360d8de9e513563b8bbe1e7c8dc43796726729",
+   "key": [
+    "25.12.6",
+    "qualcommax/ipq807x",
+    "xiaomi_ax3600"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "009865be05019c0ef2d69050a36d118885a0da51e455334e159a9e19efb42d77",
+   "key": [
+    "25.12.6",
+    "qualcommax/ipq807x",
+    "yuncore_ax880"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "f6934a4dbdb6408d1ce5509e8e8a5b3046ac20d799b60536d7702dc0dbb54d6e"
+    ]
+   ],
+   "image_sha256": "92afcd111961b29b443040b00c6047ff0a1ce1f625ad8b160ee46c86b561085a",
+   "key": [
+    "25.12.6",
+    "qualcommax/ipq807x",
+    "zte_mf269"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "38aaec34b3330106337a4aa275ef34c29d778a2d00f73ce87fb6ebe372f709b5"
+    ]
+   ],
+   "image_sha256": "098df2988ee8de60828e168e840c6e90116f0f8918734aa09012e166c31f8b19",
+   "key": [
+    "25.12.6",
+    "mvebu/cortexa9",
+    "buffalo_ls220de"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "38aaec34b3330106337a4aa275ef34c29d778a2d00f73ce87fb6ebe372f709b5"
+    ]
+   ],
+   "image_sha256": "a5073959e6fb61c9302f03661118e31117ffa360063316a0882c38110c5ad0a8",
+   "key": [
+    "25.12.6",
+    "mvebu/cortexa9",
+    "buffalo_ls421de"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "38aaec34b3330106337a4aa275ef34c29d778a2d00f73ce87fb6ebe372f709b5"
+    ]
+   ],
+   "image_sha256": "1b220e95371832eaa6e485ac4434e487c3bacd26018c7e12429c3f19fd08882a",
+   "key": [
+    "25.12.6",
+    "mvebu/cortexa9",
+    "cznic_turris-omnia"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ],
+    [
+     "undeclared",
+     "CONFIRMED",
+     "openssl"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "38aaec34b3330106337a4aa275ef34c29d778a2d00f73ce87fb6ebe372f709b5"
+    ]
+   ],
+   "image_sha256": "13d78a078d83239e61dcdb48433cd9b12cdbbe73889a71d129e1116b741ecf7c",
+   "key": [
+    "25.12.6",
+    "mvebu/cortexa9",
+    "fortinet_fg-50e"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "38aaec34b3330106337a4aa275ef34c29d778a2d00f73ce87fb6ebe372f709b5"
+    ]
+   ],
+   "image_sha256": "a5b1cb13907297d52cbad0478ee074a1c254f7f6a51d64266c9d8e280faab84d",
+   "key": [
+    "25.12.6",
+    "mvebu/cortexa9",
+    "fortinet_fg-52e"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "38aaec34b3330106337a4aa275ef34c29d778a2d00f73ce87fb6ebe372f709b5"
+    ]
+   ],
+   "image_sha256": "bba76e9564513dcaef967e338269f7ae277cfe1aa9a9eeee3f7e728d72878b7e",
+   "key": [
+    "25.12.6",
+    "mvebu/cortexa9",
+    "fortinet_fwf-50e-2r"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "38aaec34b3330106337a4aa275ef34c29d778a2d00f73ce87fb6ebe372f709b5"
+    ]
+   ],
+   "image_sha256": "b3640ad2bbf6ebc61aba63b7400c09ab5d40f2766d97d706e628da1926497469",
+   "key": [
+    "25.12.6",
+    "mvebu/cortexa9",
+    "globalscale_mirabox"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "38aaec34b3330106337a4aa275ef34c29d778a2d00f73ce87fb6ebe372f709b5"
+    ]
+   ],
+   "image_sha256": "b4e4f2549a105f1fcd7a6c76900c77fba9cfa63e6639ca006f3c76dd843c49f2",
+   "key": [
+    "25.12.6",
+    "mvebu/cortexa9",
+    "iptime_nas1dual"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "38aaec34b3330106337a4aa275ef34c29d778a2d00f73ce87fb6ebe372f709b5"
+    ]
+   ],
+   "image_sha256": "5395e3a6a156271c97d13337b01f45b28be0e6b6dbcb80edf3745aa2b35a99d5",
+   "key": [
+    "25.12.6",
+    "mvebu/cortexa9",
+    "linksys_wrt1900ac-v1"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "38aaec34b3330106337a4aa275ef34c29d778a2d00f73ce87fb6ebe372f709b5"
+    ]
+   ],
+   "image_sha256": "99129934be07e2ebff1f2ee1c62a18116ec41819b8f70b72ddcd8c87198bc96a",
+   "key": [
+    "25.12.6",
+    "mvebu/cortexa9",
+    "linksys_wrt1900acs"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "38aaec34b3330106337a4aa275ef34c29d778a2d00f73ce87fb6ebe372f709b5"
+    ]
+   ],
+   "image_sha256": "303b6f2336196e5e15b4c6ecf41ca8ebcd9bb4296ba622e342ee421410e753e0",
+   "key": [
+    "25.12.6",
+    "mvebu/cortexa9",
+    "linksys_wrt32x"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "38aaec34b3330106337a4aa275ef34c29d778a2d00f73ce87fb6ebe372f709b5"
+    ]
+   ],
+   "image_sha256": "a6c50586db8d6f24f55dda607d7a6a29ab2269b6e1419bda1c5ce19ed33286f3",
+   "key": [
+    "25.12.6",
+    "mvebu/cortexa9",
+    "marvell_a370-rd"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "38aaec34b3330106337a4aa275ef34c29d778a2d00f73ce87fb6ebe372f709b5"
+    ]
+   ],
+   "image_sha256": "e425753b80a9305a7b5371afb4310eb422dbbc577c0c472b358118d988a8885f",
+   "key": [
+    "25.12.6",
+    "mvebu/cortexa9",
+    "marvell_axp-db"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "38aaec34b3330106337a4aa275ef34c29d778a2d00f73ce87fb6ebe372f709b5"
+    ]
+   ],
+   "image_sha256": "04d9dbf5cbddff243f791e734cbb848142dea2bfa0d4396d7191862417ae7fb3",
+   "key": [
+    "25.12.6",
+    "mvebu/cortexa9",
+    "plathome_openblocks-ax3-4"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "38aaec34b3330106337a4aa275ef34c29d778a2d00f73ce87fb6ebe372f709b5"
+    ]
+   ],
+   "image_sha256": "9fcaaa610f3c09fe2152804a3c10ec950745d3ab1ad8c56a7a184cb8dec52e5d",
+   "key": [
+    "25.12.6",
+    "mvebu/cortexa9",
+    "wd_cloud-mirror-gen2"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "68325fbec3abb1152e7d16332067b441abf6583b5545681cca952fc68b8ad02d"
+    ]
+   ],
+   "image_sha256": "bf9fe0b1284e0819c752d680eeeedfa2003bbe4eb4a1c53106afa37558470b90",
+   "key": [
+    "25.12.6",
+    "bcm53xx/generic",
+    "asus_rt-ac3100"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "68325fbec3abb1152e7d16332067b441abf6583b5545681cca952fc68b8ad02d"
+    ]
+   ],
+   "image_sha256": "79a536d7d81a638e7bbde5e57f398b26be09064d7e15617600a6a67d8864a5e7",
+   "key": [
+    "25.12.6",
+    "bcm53xx/generic",
+    "asus_rt-ac3200"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "68325fbec3abb1152e7d16332067b441abf6583b5545681cca952fc68b8ad02d"
+    ]
+   ],
+   "image_sha256": "74d85db2783610835f835675d0ab89eee064feb008a121e434842f7a4e544034",
+   "key": [
+    "25.12.6",
+    "bcm53xx/generic",
+    "asus_rt-ac56u"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "68325fbec3abb1152e7d16332067b441abf6583b5545681cca952fc68b8ad02d"
+    ]
+   ],
+   "image_sha256": "94db3a3af364f1305c55360e4c790ddb7348516f27e7590c15855abefe94c889",
+   "key": [
+    "25.12.6",
+    "bcm53xx/generic",
+    "asus_rt-ac87u"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "68325fbec3abb1152e7d16332067b441abf6583b5545681cca952fc68b8ad02d"
+    ]
+   ],
+   "image_sha256": "d0ce187f5488df9e0c01a45e44fcbc19930946be4b0eca0aefeaf8057283ef93",
+   "key": [
+    "25.12.6",
+    "bcm53xx/generic",
+    "asus_rt-ac88u"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "68325fbec3abb1152e7d16332067b441abf6583b5545681cca952fc68b8ad02d"
+    ]
+   ],
+   "image_sha256": "6c026612a1c79817eacbc3495e08295690ba4e836c02ea9ab049f6fdda7e39ee",
+   "key": [
+    "25.12.6",
+    "bcm53xx/generic",
+    "buffalo_wxr-1900dhp"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "68325fbec3abb1152e7d16332067b441abf6583b5545681cca952fc68b8ad02d"
+    ]
+   ],
+   "image_sha256": "d492ec3578b3472bc722e8b09fa3273ee1f535d46c4b74917be0f1bca1de2d32",
+   "key": [
+    "25.12.6",
+    "bcm53xx/generic",
+    "buffalo_wzr-600dhp2"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "68325fbec3abb1152e7d16332067b441abf6583b5545681cca952fc68b8ad02d"
+    ]
+   ],
+   "image_sha256": "6927c033d04872fead100d2af1fa056ec60bace2f3688931ea2b903d91b1187a",
+   "key": [
+    "25.12.6",
+    "bcm53xx/generic",
+    "buffalo_wzr-900dhp"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "68325fbec3abb1152e7d16332067b441abf6583b5545681cca952fc68b8ad02d"
+    ]
+   ],
+   "image_sha256": "7f52220720ceee2bcbed6a01bef6e4458ff1858522da78526490f5e38571c9e5",
+   "key": [
+    "25.12.6",
+    "bcm53xx/generic",
+    "linksys_ea6300-v1"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "68325fbec3abb1152e7d16332067b441abf6583b5545681cca952fc68b8ad02d"
+    ]
+   ],
+   "image_sha256": "817e59fa791dc84fd4f3d52ccc3c8214934e7506ebca6e8cf71b07083bfdb099",
+   "key": [
+    "25.12.6",
+    "bcm53xx/generic",
+    "linksys_ea9200"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "68325fbec3abb1152e7d16332067b441abf6583b5545681cca952fc68b8ad02d"
+    ]
+   ],
+   "image_sha256": "bb1c4a3371b4f1474a0d12cac78f00e8f2dc6647c777fcbc79e960a0f6a72a1b",
+   "key": [
+    "25.12.6",
+    "bcm53xx/generic",
+    "linksys_ea9500"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "68325fbec3abb1152e7d16332067b441abf6583b5545681cca952fc68b8ad02d"
+    ]
+   ],
+   "image_sha256": "be97ddb71ffc7cf17d5e7a614043f47717b5591f2413d9913a6ff2e70883758a",
+   "key": [
+    "25.12.6",
+    "bcm53xx/generic",
+    "meraki_mr32"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "68325fbec3abb1152e7d16332067b441abf6583b5545681cca952fc68b8ad02d"
+    ]
+   ],
+   "image_sha256": "b7619db63b3aceda065debcdc02f94e3faf65905a1f0bc4bcfb18cdac3a016cb",
+   "key": [
+    "25.12.6",
+    "bcm53xx/generic",
+    "meraki_mx64-a0"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "68325fbec3abb1152e7d16332067b441abf6583b5545681cca952fc68b8ad02d"
+    ]
+   ],
+   "image_sha256": "f897da20740ab150bda2900b6a5eccefa14432416a7d3e4d470d2afcb05158c2",
+   "key": [
+    "25.12.6",
+    "bcm53xx/generic",
+    "meraki_mx65"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "68325fbec3abb1152e7d16332067b441abf6583b5545681cca952fc68b8ad02d"
+    ]
+   ],
+   "image_sha256": "a7f24c8a383f06b2fa7cbe6e620bb8d491efef1e14cff460f0f90b8991c68623",
+   "key": [
+    "25.12.6",
+    "bcm53xx/generic",
+    "smartrg_sr400ac"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "43d37c240213789540f8c09da3c4243a5429723c920e8101536594cde7e5360b",
+   "key": [
+    "25.12.6",
+    "lantiq/xrx200",
+    "arcadyan_vgv7510kw22-nor"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "d3f70ceedcb53e5e3b27599c0f3d8f217f6ad9b9edd3f1b2e6b0ddbd4a914682",
+   "key": [
+    "25.12.6",
+    "lantiq/xrx200",
+    "arcadyan_vgv7519-nor"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "7a09273c1584621daa34c2373258bfc9e94510f65bac31c0cf34604ad8bd1dc2",
+   "key": [
+    "25.12.6",
+    "lantiq/xrx200",
+    "avm_fritz3370-rev2-hynix"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "98e655f22461f4baef7e21a27ef87fcf7d396cabae13576ed95d1f42607cbd99",
+   "key": [
+    "25.12.6",
+    "lantiq/xrx200",
+    "avm_fritz3370-rev2-micron"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "7af72d96f6b426a74e28f32830e3ccf9a84eb49bd015a5d317276e11aa6984f1",
+   "key": [
+    "25.12.6",
+    "lantiq/xrx200",
+    "avm_fritz3490"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "beb32f1f00778ea3337923424d3275df0bde3a36a9842bc7f66273fbfade7fd9",
+   "key": [
+    "25.12.6",
+    "lantiq/xrx200",
+    "avm_fritz3490-micron"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "27371560b4cf029797c34c37b85e151041a13c90a4cedbf9f5022f8e5eece5e9",
+   "key": [
+    "25.12.6",
+    "lantiq/xrx200",
+    "avm_fritz5490-micron"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "79b2390c907c3bffa3f51d86c56f4aa23c641bd207e76d0032d52acfafe2f03c",
+   "key": [
+    "25.12.6",
+    "lantiq/xrx200",
+    "avm_fritz7360-v2"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "f4e7d7e28966e9790652dfc0e500ed527e7afaba77036a46f0c24b3b6247f1bf",
+   "key": [
+    "25.12.6",
+    "lantiq/xrx200",
+    "avm_fritz7362sl"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "b69d1b49a9599e264b26daf448987fe749ffbb004f8355a01a18647df5d9b28c",
+   "key": [
+    "25.12.6",
+    "lantiq/xrx200",
+    "avm_fritz7412"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "ca545fb0aea23cc9e34088917b4e204069277b082a0b9e7648593465b515f375",
+   "key": [
+    "25.12.6",
+    "lantiq/xrx200",
+    "avm_fritz7490"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "47a4739522a9c7e6f1b13425a8c5562f05459a9b5458e1fcf7e4210749118087",
+   "key": [
+    "25.12.6",
+    "lantiq/xrx200",
+    "avm_fritz7490-micron"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "d4e5981cc34d6fef37e71ddf8bc4917b25cd9b5fb95626a0ec420890dc43937b",
+   "key": [
+    "25.12.6",
+    "lantiq/xrx200",
+    "buffalo_wbmr-300hpd"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "41aa9932875d2e2aa61cf09a21d01a34a56d61f94529f995ad45b95dde09d9f8",
+   "key": [
+    "25.12.6",
+    "lantiq/xrx200",
+    "lantiq_easy80920-nand"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "8684d9954ddbc3ad085092077fb00397871b5ab813b9c222337544a0c1aa9d84",
+   "key": [
+    "25.12.6",
+    "lantiq/xrx200",
+    "tplink_vr200v"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "ac895a54263652c9872d35c1add79cfa04cd07645ca7caffcf8c40a8b643efd5",
+   "key": [
+    "25.12.6",
+    "realtek/rtl838x",
+    "allnet_all-sg8208m"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "fa585c4da4f075e3249d758818c41ec54b7647de1710f76406160b6fb9f0c79b",
+   "key": [
+    "25.12.6",
+    "realtek/rtl838x",
+    "d-link_dgs-1210-10mp-f"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "f24cf6a1d8a386e943642954d3675e9bc531fb5bdc7b5daccc58a8aac045ef12",
+   "key": [
+    "25.12.6",
+    "realtek/rtl838x",
+    "d-link_dgs-1210-20"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "0c6516bfd1b329b8945ddc349105e405119b13c7404c50b0fcebfa10f540ae44",
+   "key": [
+    "25.12.6",
+    "realtek/rtl838x",
+    "d-link_dgs-1210-28mp-f"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "ce7f7091a1e73d83b4bd2b9c8324404f3cc893f8ca9a7bad5a311af60c5d0f6f",
+   "key": [
+    "25.12.6",
+    "realtek/rtl838x",
+    "engenius_ews2910p-v3"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "bc23d591d7f75fa848df58adb8128623354149b70728580f52aa255eebc88882",
+   "key": [
+    "25.12.6",
+    "realtek/rtl838x",
+    "hpe_1920-24g-poe-180w"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "26d53e8abe84e5145d88a4de9c7657ef026d0c8f2fb2c272d58579830bb925d5",
+   "key": [
+    "25.12.6",
+    "realtek/rtl838x",
+    "hpe_1920-8g-poe-180w"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "c84bb588c94124e077bd6083d3cd62c6f3cae83869c405a75953689d8ba71aec",
+   "key": [
+    "25.12.6",
+    "realtek/rtl838x",
+    "iodata_bsh-g24mb"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "4a13ba4d9e5c3f5ccb05c831383d1a891adec4423d09904f9b04a56bafc8fe33",
+   "key": [
+    "25.12.6",
+    "realtek/rtl838x",
+    "netgear_gs110tpp-v1"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "4a00b5e0b364789c9f43da2eb0af3bc743b09ce48e45ebe487ca61adc74406d7",
+   "key": [
+    "25.12.6",
+    "realtek/rtl838x",
+    "netgear_gs310tp-v1"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "d1fed241c8c896c3da4a10eeeef8256cf35c378ce09c3441fca751ba3a93f9ca",
+   "key": [
+    "25.12.6",
+    "realtek/rtl838x",
+    "panasonic_m8eg-pn28080k"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "d24addad828cd6f950e1968486b285b410e3bf19f7afda444bcd65db62cb2e7f",
+   "key": [
+    "25.12.6",
+    "realtek/rtl838x",
+    "tplink_t1600g-28ts-v3"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "672025d9b1a488a676682a241bc7d37f0f5117b693bbea489d9c62e367fec25a",
+   "key": [
+    "25.12.6",
+    "realtek/rtl838x",
+    "zyxel_gs1900-24-a1"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "c03339db6d5526f4f55b71c40df814bb45ffd0b381593d67e82352ceabe75fd8",
+   "key": [
+    "25.12.6",
+    "realtek/rtl838x",
+    "zyxel_gs1900-24hp-a1"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+    ]
+   ],
+   "image_sha256": "79a60c43f5f590832564c5b780ecee11d41eb52f18c113460b687f7f60a06afd",
+   "key": [
+    "25.12.6",
+    "realtek/rtl838x",
+    "zyxel_gs1900-8-b1"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "b85b97f595b5ea40688fe571f5d58b7ce0d51c118e726ba7329e075106ff9448"
+    ]
+   ],
+   "image_sha256": "56cf27d6f76aa582eea4c5ea18bc5f76065df48e87bf3d84e1dec82ab7f7ead4",
+   "key": [
+    "25.12.6",
+    "x86/64",
+    "generic"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2025.89-r3",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "72fc4eba9c20156ba4b77f951bcb6fd69b97b053503b4040fa1b03bac0f3295a"
+    ]
+   ],
+   "image_sha256": "8a4089d465aecbc796437b3603c49b484cff0ab4c6c5937622bf83f05d82ee81",
+   "key": [
+    "25.12.6",
+    "bcm27xx/bcm2711",
+    "rpi-4"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2024.86-r1",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "7512316d87ff5c6c3e3f9ccc4f0c4384a52adcdc9d57289fb56c31bae9ebb90b"
+    ]
+   ],
+   "image_sha256": "52b5065197066a2a72c19e87908ebc156c364a822a2a56043fa3e64a6a3695eb",
+   "key": [
+    "24.10.4",
+    "ath79/generic",
+    "8dev_carambola2"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2024.86-r1",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "7512316d87ff5c6c3e3f9ccc4f0c4384a52adcdc9d57289fb56c31bae9ebb90b"
+    ]
+   ],
+   "image_sha256": "31a32400cf196bf0f198482f051ccb2246800b000fd7a21f46f1b51cf396fe41",
+   "key": [
+    "24.10.4",
+    "ath79/generic",
+    "asus_rp-ac66"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2024.86-r1",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "7512316d87ff5c6c3e3f9ccc4f0c4384a52adcdc9d57289fb56c31bae9ebb90b"
+    ]
+   ],
+   "image_sha256": "10a4074a2e67d145b0806c35a0a18f5933684bd6b575df4654666812e6ded491",
+   "key": [
+    "24.10.4",
+    "ath79/generic",
+    "comfast_cf-e313ac"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2024.86-r1",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "7512316d87ff5c6c3e3f9ccc4f0c4384a52adcdc9d57289fb56c31bae9ebb90b"
+    ]
+   ],
+   "image_sha256": "ebbb51de25d2cd327ba31b13a3c0b5d1b046d47dd2fc583c254a268cd016fc0e",
+   "key": [
+    "24.10.4",
+    "ath79/generic",
+    "devolo_magic-2-wifi"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2024.86-r1",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "7512316d87ff5c6c3e3f9ccc4f0c4384a52adcdc9d57289fb56c31bae9ebb90b"
+    ]
+   ],
+   "image_sha256": "9ce4b06b7848c28d29f0bc22f9dbc9f32dd4d72bceb897d787fc18351ceb14ca",
+   "key": [
+    "24.10.4",
+    "ath79/generic",
+    "embeddedwireless_balin"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2024.86-r1",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "7512316d87ff5c6c3e3f9ccc4f0c4384a52adcdc9d57289fb56c31bae9ebb90b"
+    ]
+   ],
+   "image_sha256": "ab78ca9b998803a305de6e8397f8b5cec6549afd21b90b295194b66a009b8ca4",
+   "key": [
+    "24.10.4",
+    "ath79/generic",
+    "glinet_6416"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2024.86-r1",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "7512316d87ff5c6c3e3f9ccc4f0c4384a52adcdc9d57289fb56c31bae9ebb90b"
+    ]
+   ],
+   "image_sha256": "3f01c85e470e983c0f92e85465218d7894fd8afe6282bce4adb99ab3ca138e62",
+   "key": [
+    "24.10.4",
+    "ath79/generic",
+    "letv_lba-047-ch"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2024.86-r1",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "7512316d87ff5c6c3e3f9ccc4f0c4384a52adcdc9d57289fb56c31bae9ebb90b"
+    ]
+   ],
+   "image_sha256": "f63e3aead02a27c817437a0ada6686988822c7a47bb7040c524848260be6e31d",
+   "key": [
+    "24.10.4",
+    "ath79/generic",
+    "ocedo_koala"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2024.86-r1",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "7512316d87ff5c6c3e3f9ccc4f0c4384a52adcdc9d57289fb56c31bae9ebb90b"
+    ]
+   ],
+   "image_sha256": "056d969d7baf8175afc58011bc1986a94d49db998d792ffb73f8958108db8951",
+   "key": [
+    "24.10.4",
+    "ath79/generic",
+    "pcs_cr3000"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2024.86-r1",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "7512316d87ff5c6c3e3f9ccc4f0c4384a52adcdc9d57289fb56c31bae9ebb90b"
+    ]
+   ],
+   "image_sha256": "84022f2fd680714c5d8f4406e4146d52ef89910c45cb0eedbdd9543d3003e068",
+   "key": [
+    "24.10.4",
+    "ath79/generic",
+    "ruckus_zf7025"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2024.86-r1",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "7512316d87ff5c6c3e3f9ccc4f0c4384a52adcdc9d57289fb56c31bae9ebb90b"
+    ]
+   ],
+   "image_sha256": "16e5245ab276e974d6dabeec735dce37f074808057c06e92a475fb157ede4e50",
+   "key": [
+    "24.10.4",
+    "ath79/generic",
+    "tplink_archer-c58-v1"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2024.86-r1",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "7512316d87ff5c6c3e3f9ccc4f0c4384a52adcdc9d57289fb56c31bae9ebb90b"
+    ]
+   ],
+   "image_sha256": "144fd0d1d483ea8ef3b9cd97af8dbe60431f35f813d0e3bafae71e0fdeaf2f97",
+   "key": [
+    "24.10.4",
+    "ath79/generic",
+    "tplink_cpe610-v2"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2024.86-r1",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "7512316d87ff5c6c3e3f9ccc4f0c4384a52adcdc9d57289fb56c31bae9ebb90b"
+    ]
+   ],
+   "image_sha256": "d7c412341b796bf30e576cc8011c0c5e4a44cc3df381bbf9cdf8f3039567bdbf",
+   "key": [
+    "24.10.4",
+    "ath79/generic",
+    "tplink_tl-wdr7500-v3"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2024.86-r1",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "7512316d87ff5c6c3e3f9ccc4f0c4384a52adcdc9d57289fb56c31bae9ebb90b"
+    ]
+   ],
+   "image_sha256": "dab96bef6dcb8bf6f1739cc9273cf88fffcb7caf5e652f29d482ce40ec3515ed",
+   "key": [
+    "24.10.4",
+    "ath79/generic",
+    "ubnt_edgeswitch-8xp"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  },
+  {
+   "declared": {
+    "libtomcrypt": false,
+    "libtommath": false
+   },
+   "dropbear_package": "2024.86-r1",
+   "hosts": [
+    [
+     "/usr/sbin/dropbear",
+     "7512316d87ff5c6c3e3f9ccc4f0c4384a52adcdc9d57289fb56c31bae9ebb90b"
+    ]
+   ],
+   "image_sha256": "b9de86a46ee2b7697845b123f56aa853b7ed48b466773ce86c92e6f1b204aedb",
+   "key": [
+    "24.10.4",
+    "ath79/generic",
+    "ubnt_unifiac-lite"
+   ],
+   "libraries": {
+    "libtomcrypt": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomCrypt hash descriptor OID (SHA-256)"
+    },
+    "libtommath": {
+     "host": "/usr/sbin/dropbear",
+     "label": "marker",
+     "value": "LibTomMath small-prime table"
+    }
+   },
+   "x1": [
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtomcrypt"
+    ],
+    [
+     "static_bundle",
+     "NEEDS-REVIEW",
+     "libtommath"
+    ]
+   ]
+  }
+ ],
+ "schema": "triadbom.rq1-static-crypto/1",
+ "unverifiable": [],
+ "v1_x1_confirmed_corpus": 1,
+ "x1_findings": {
+  "static_bundle/NEEDS-REVIEW": 334,
+  "undeclared/CONFIRMED": 1
+ }
+}

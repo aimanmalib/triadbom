@@ -237,6 +237,20 @@ def collect(results: Path, root: Path | None = None) -> dict[str, str]:
     n["runtime deps"] = _int(len(project["dependencies"]))
     n["python min"] = re.search(r"(\d+(?:\.\d+)+)", project["requires-python"]).group(1)
 
+    static = _load(results, "rq1_static_crypto.json")
+    n["sc images"] = _int(static["images_scanned"])
+    n["sc dropbear"] = _int(static["images_with_dropbear"])
+    n["sc tomcrypt"] = _int(static["images_with_libtomcrypt"])
+    n["sc tommath"] = _int(static["images_with_libtommath"])
+    declaring = max(static["images_declaring"].values())
+    n["sc declared"] = _int(declaring)
+    n["sc declared phrase"] = ("no published SBOM declares either library" if declaring == 0 else
+                               f"the SBOMs of {_int(declaring)} images declare one of them")
+    n["sc binaries"] = _int(static["distinct_host_binaries"])
+    n["sc review"] = _int(static["x1_findings"].get("static_bundle/NEEDS-REVIEW", 0))
+    n["sc v1 x1"] = _int(static["v1_x1_confirmed_corpus"])
+    n["sc v1 x1 word"] = _word(n["sc v1 x1"])
+
     n["harness s"] = _num(harness["quick_seconds"])
     n["harness rc"] = str(harness["rc"])
     n["harness devices"] = _int(len(harness["devices"]))

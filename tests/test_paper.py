@@ -126,6 +126,11 @@ class CheckTests(unittest.TestCase):
         texts = ["a", "b", "REFERENCES\n[1] x", "c"]
         self.assertEqual(self.check.body_pages(texts), 2)
 
+    def test_running_head_above_references_does_not_count_as_body(self):
+        texts = ["Title\nabstract", "Author\nb", "Title\nc", "Author\nREFERENCES\n[1] x"]
+        self.assertEqual(self.check.body_pages(texts), 3)
+        self.assertEqual(self.check.body_pages(["Title\na", "Author\nb", "Author\nc\nREFERENCES"]), 3)
+
     def test_no_reference_heading_counts_whole_document(self):
         self.assertEqual(self.check.body_pages(["a", "b"]), 2)
 

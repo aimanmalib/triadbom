@@ -23,17 +23,24 @@ REFERENCES = re.compile(r"^\s*REFERENCES\s*$", re.MULTILINE)
 TBD = re.compile(r"\bTBD\b|\?\?")
 
 
+def running_heads(texts: list[str]) -> set[str]:
+    """First lines repeated at the top of two or more pages (the author / title running head)."""
+    firsts = [t.strip().splitlines()[0].strip() for t in texts if t.strip()]
+    return {line for line in firsts if firsts.count(line) >= 2}
+
+
 def body_pages(texts: list[str]) -> int:
     """Pages up to and including the one where the reference list starts.
 
-    If the heading opens a page, the body ended on the previous page.
+    If the heading opens a page (only the running head above it), the body ended on the previous page.
     Without a reference heading the whole document counts as body.
     """
+    heads = running_heads(texts)
     for i, text in enumerate(texts):
         m = REFERENCES.search(text)
         if m:
-            before = text[: m.start()].strip()
-            return i + 1 if before else i
+            before = [line for line in text[: m.start()].strip().splitlines() if line.strip() not in heads]
+            return i + 1 if "".join(before).strip() else i
     return len(texts)
 
 
