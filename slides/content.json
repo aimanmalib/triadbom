@@ -145,13 +145,13 @@
       "text": {
         "0": "Real-world audit",
         "1": [
-          "{nImagesTotal} public images: {nOwImages} OpenWrt plus {nVpeReleases} Voice PE releases",
+          "{nImagesTotal} public OpenWrt images: {nOwImages} on {nOwRelease} plus {nRcDevices} on {nRcOld}",
           "{nValAgree} of {nValChecked} image-side checks re-derived by Syft and OpenSSL",
           "Release to release: {nRcOldCThree} expired-certificate findings on {nRcOld}, {nRcNewCThree} on {nRcNew}",
           "Median {nRqFourMedianS} s per image, {nRqFourMemMedian} MB memory"
         ]
       },
-      "say": "On real firmware, the findings come from documents we did not write. Across {nImagesTotal} public images, every confirmed package and certificate finding was re-derived by a second tool, and {nValAgree} of {nValChecked} checks agreed. Release to release, {nRcOldCThree} expired certificate findings on {nRcOld} drop to {nRcNewCThree} on {nRcNew}. And a scan takes a median of {nRqFourMedianS} seconds per image, so it can run on every build."
+      "say": "On real firmware, the findings come from documents we did not write. Across {nImagesTotal} public OpenWrt images, every confirmed package and certificate finding was re-derived by a second tool, and {nValAgree} of {nValChecked} checks agreed. Release to release, {nRcOldCThree} expired certificate findings on {nRcOld} drop to {nRcNewCThree} on {nRcNew}. And a scan takes a median of {nRqFourMedianS} seconds per image, so it can run on every build."
     },
     {
       "id": "impact",

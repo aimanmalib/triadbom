@@ -66,6 +66,16 @@ class SlideContentTests(unittest.TestCase):
         self.assertEqual(self.values["nRqTwoCases"], f"{json.loads((ROOT / 'results' / 'rq2_bench.json').read_text())['cases']:,}")
         self.assertNotIn("{,}", "".join(self.values.values()))
 
+    def test_audit_image_breakdown_adds_up(self):
+        def n(key):
+            return int(self.values[key].replace(",", ""))
+        self.assertEqual(n("nOwImages") + n("nRcDevices"), n("nImagesTotal"))
+        audit = next(seg for seg in self.content["segments"] if seg["id"] == "audit")
+        line = next(t for t in audit["text"]["1"] if "{nImagesTotal}" in t)
+        for token in ("{nOwImages}", "{nOwRelease}", "{nRcDevices}", "{nRcOld}"):
+            self.assertIn(token, line)
+        self.assertNotIn("Voice PE", line)
+
     def test_presenter_comes_from_the_paper(self):
         self.assertEqual(self.values["presenter"], self.mod.presenter(ROOT / "paper" / "authors.tex"))
         with tempfile.TemporaryDirectory() as tmp:
