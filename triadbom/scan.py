@@ -189,12 +189,13 @@ def model_licenses(values: list[str]) -> dict[str, str]:
 def run(args, msg) -> int:
     """CLI handler for ``triadbom scan``."""
     try:
-        nvd = nvd_lookup(config.load("rules")) if getattr(args, "nvd", False) else None
         licenses = model_licenses(getattr(args, "model_license", None) or [])
-        report = scan(args.image, args.bom, elf_path=getattr(args, "elf", None), licenses=licenses, nvd=nvd)
     except ValueError as exc:
         print(msg("scan.bad_model_license", value=str(exc)), file=sys.stderr)
-        return 2
+        return 2  # same code as cli.EXIT_INPUT
+    try:
+        nvd = nvd_lookup(config.load("rules")) if getattr(args, "nvd", False) else None
+        report = scan(args.image, args.bom, elf_path=getattr(args, "elf", None), licenses=licenses, nvd=nvd)
     except claims.UnsupportedDocument as exc:
         print(msg("scan.unsupported_document", detail=str(exc)), file=sys.stderr)
         return 2  # same code as cli.EXIT_INPUT
