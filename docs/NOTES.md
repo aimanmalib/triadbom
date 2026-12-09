@@ -30,3 +30,16 @@ Working notes that support the paper and the decisions in [DECISIONS.md](DECISIO
 - `unsquashfs` cannot create device nodes without root privileges and exits with status 2 on the
   standard OpenWrt `/dev/console` entry; the rest of the tree is extracted, so the exit status is
   recorded in the unpack details rather than treated as a failure.
+
+## SBOM layer check on a real image (2026-12-09)
+- Image: OpenWrt 25.12.6 ath79/generic `tplink_archer-c7-v5` sysupgrade (SHA-256 `0ec9643b...be9d`), declared
+  documents: the target SBOM `openwrt-25.12.6-ath79-generic.bom.cdx.json` (CycloneDX 1.4, 145 components,
+  no dependencies, no hashes or suppliers) and the device entry in `profiles.json`.
+- The image's apk database lists 157 packages. By exact name, 29 are not in the SBOM and 104 versions differ.
+  With the normalisation in DECISIONS D8, 17 of the 29 are the same libraries declared without their ABI
+  suffix (5 by unique origin, 12 by ABI strip, reported NEEDS-REVIEW); the remaining 12 (kernel modules and
+  two firmware blobs) are all device packages from `profiles.json`, so they are a granularity gap of a
+  target-wide SBOM. Of the version differences, 116 differ only by the packaging release or build hash
+  (S3a) and 5 kernel-module packages carry a backports version the SBOM does not show (S3b).
+- The same check on the 24.10.4 image of the same device (opkg database) gives the same pattern.
+- These were smoke runs of `triadbom scan`; corpus numbers come from the experiment scripts.

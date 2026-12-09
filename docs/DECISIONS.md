@@ -46,3 +46,18 @@ Short record of project-level decisions. Each entry states the decision, the rea
   The first piece has a valid superblock, but `unsquashfs` reports corruption. Parsing the documented UBI
   headers keeps the unpacker format-specific and deterministic.
 - Undo: `git revert`; such images then report `unsquashfs_failed` (UNVERIFIABLE).
+
+## D8. SBOM matching and reporting details (K6 applied)
+- Decision: an installed package is matched to a declared component by exact name, then by its origin
+  (apk `o:`, opkg `Source:`) only when no other installed package shares that origin, then by an ABI-suffix
+  strip (provided name, opkg `ABIVersion`, or the `abi_suffix` pattern) that is reported as S1
+  NEEDS-REVIEW. Each declared component is matched once. A version that differs only by the packaging
+  release (`-rN`) or a trailing build hash (`~<hex>`, the kernel) is S3a; anything else is S3b.
+- S4 is reported once per (consumer component, provider package) edge found through ELF `NEEDED`; S7 once
+  per declared component that has no hash, supplier or purl.
+- An S1/S2 finding is labelled "granularity" when the package belongs to the device composition in
+  `profiles.json` (default and device packages, closed over installed dependencies), otherwise "accuracy".
+- Reason: on the Archer C7 v5 image, several library packages share one origin (`libubox` builds
+  `libubox` and `libblobmsg-json`); matching by shared origin paired the wrong packages. The kernel package
+  version carries a 32-hex build hash the BOM omits, which is not an upstream difference.
+- Undo: `git revert`; patterns live in `data/rules.json` ("normalize").

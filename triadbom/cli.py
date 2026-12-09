@@ -64,9 +64,15 @@ def _not_ready(args: argparse.Namespace, msg: Messages) -> int:
     return EXIT_NOT_READY
 
 
+def _scan(args: argparse.Namespace, msg: Messages) -> int:
+    from triadbom.scan import run
+
+    return run(args, msg)
+
+
 # Sub-command handlers; each later module replaces its entry when it lands.
 HANDLERS: dict[str, Callable[[argparse.Namespace, Messages], int]] = {
-    "scan": _not_ready,
+    "scan": _scan,
     "bench": _not_ready,
     "unify": _not_ready,
     "report": _not_ready,
