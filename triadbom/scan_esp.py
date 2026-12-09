@@ -7,6 +7,7 @@ recorded in the image's ``esp_app_desc_t`` (the build binds the two); otherwise 
 from __future__ import annotations
 
 import hashlib
+import re
 from pathlib import Path
 from typing import Any
 
@@ -16,7 +17,7 @@ from triadbom.declared.esphome import ReleaseDocs
 from triadbom.evidence import elf as elf_ev
 from triadbom.evidence import models, strings
 from triadbom.model import Evidence
-from triadbom.rules import aibom, cross
+from triadbom.rules import aibom, cross, sbom_esp
 from triadbom.unpack import UnpackResult
 
 
@@ -39,6 +40,19 @@ def _bound_elf(elf_path: Path | None, app_desc: dict | None, cfg: dict) -> tuple
     return info, kernels, ev
 
 
+def _sbom_input(image_ev: Evidence, app_desc: dict | None, found: list[Evidence], runtime: Evidence | None,
+                kernel_ev: Evidence | None, cbom_body: dict, cfg: dict) -> sbom_esp.EspSbomInput:
+    """Signatures (crypto libraries + ML runtime) and their hits in this image, for the SBOM presence check."""
+    rt = cfg["ai"]["runtime"]
+    signatures = {lib["name"]: lib["sbom_patterns"] for lib in config.load("algorithms")["libraries"]}
+    signatures[rt["name"]] = ["^" + re.escape(n.lower()) + "$" for n in rt["sbom_names"]]
+    hits = {ev["subject"]: Evidence(**ev) for ev in cbom_body["evidence"].get("libraries", [])}
+    if runtime is not None or kernel_ev is not None:
+        hits[rt["name"]] = runtime or kernel_ev
+    return sbom_esp.EspSbomInput(image_ev, app_desc, {f"{e.subject}.{e.attribute}": e for e in found}, signatures,
+                                 hits, cfg)
+
+
 def analyse(image: Path, result: UnpackResult, docs: ReleaseDocs, sbom_docs: list[DeclaredDoc],
             elf_path: Path | None = None) -> dict[str, Any]:
     cfg, policy = config.load("rules"), config.load("policy")
@@ -57,6 +71,7 @@ def analyse(image: Path, result: UnpackResult, docs: ReleaseDocs, sbom_docs: lis
     findings = aibom.check(inp) + cross.check(inp)
     cbom_body = scan_crypto.analyse_blob(data, sbom_docs, image_ev)
     findings += cbom_body["findings"]
+    findings += sbom_esp.check(_sbom_input(image_ev, app_desc, found, runtime, kernel_ev, cbom_body, cfg), sbom_docs)
     matched = inp.matched()
     evidence = {
         "app_desc": app_desc,

@@ -1,0 +1,51 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "firmware",
+      "name": "voice-pe-26.11.0",
+      "bom-ref": "voice-pe-26.11.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "triadbom:seeded-test-document",
+        "value": "true"
+      },
+      {
+        "name": "triadbom:seed",
+        "value": "sha256-omitted: SHA-256 left out of the CBOM although its constants are in the image (expected rule C4)"
+      },
+      {
+        "name": "triadbom:seed",
+        "value": "phantom-3des: Triple DES declared without any evidence in the image (expected rule C4)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:aes",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:3des",
+      "name": "3DES",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      }
+    }
+  ],
+  "dependencies": []
+}

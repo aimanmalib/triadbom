@@ -272,5 +272,29 @@
     "ids_per_finding": 10,
     "retries": 2,
     "retry_wait_s": 30
+  },
+  "esp_sbom": {
+    "_comment": "SBOM checks for single-file ESP32 application images (no package database). versions: where the image records a component's version; esp_app_desc_t is a structured header (a mismatch is CONFIRMED), a pattern-matched string is NEEDS-REVIEW. Components with neither a version source nor a library signature (data/algorithms.json libraries, ai.runtime) are UNVERIFIABLE.",
+    "version_prefixes": [
+      "v"
+    ],
+    "versions": [
+      {
+        "names": [
+          "^esp-idf$",
+          "^esp_idf$",
+          "^idf$"
+        ],
+        "source": "app_desc",
+        "field": "idf_version"
+      },
+      {
+        "names": [
+          "^esphome$"
+        ],
+        "source": "string",
+        "subject": "esphome"
+      }
+    ]
   }
 }

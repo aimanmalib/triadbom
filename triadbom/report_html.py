@@ -8,7 +8,7 @@ from typing import Any
 
 from triadbom import __version__, config
 from triadbom.i18n import Messages
-from triadbom.report_common import by_rule, layer_matrix, location, message, short_hash, verdict_counts
+from triadbom.report_common import by_rule, document_rows, layer_matrix, location, message, short_hash, verdict_counts
 
 CSS_FILE = Path(__file__).resolve().parent / "report.css"
 
@@ -27,12 +27,19 @@ def _chip(msg: Messages, verdict: str, count: int | None = None) -> str:
     return f'<span class="chip v-{_slug(verdict)}">{label}{tail}</span>'
 
 
+def _documents(scan: dict[str, Any], msg: Messages) -> str:
+    items = []
+    for row in document_rows(scan):
+        tag = f' <span class="tag seeded">{_e(msg("report.seeded"))}</span>' if row["seeded"] else ""
+        items.append(f'<li><b>{_e(msg("bom." + row["bom"]))}</b> {_e(", ".join(row["files"]))}{tag}</li>')
+    return f'<ul class="docs">{"".join(items)}</ul>' if items else "-"
+
+
 def _masthead(scan: dict[str, Any], msg: Messages) -> str:
     image = scan.get("image") or {}
-    docs = scan.get("documents") or []
     rows = [(msg("report.format"), f"<code>{_e(image.get('format'))}</code>"),
             ("SHA-256", f'<code class="hash">{_e(image.get("sha256"))}</code>'),
-            (msg("report.documents"), _e(", ".join(d.get("file", "-") for d in docs) or "-")),
+            (msg("report.documents"), _documents(scan, msg)),
             (msg("report.tool"), f"triadbom {_e(scan.get('tool', {}).get('version', __version__))}")]
     meta = "".join(f"<div><dt>{_e(k)}</dt><dd>{v}</dd></div>" for k, v in rows)
     note = ""

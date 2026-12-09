@@ -1,0 +1,27 @@
+{
+  "_comment": "Triad example: one device checked against an SBOM, a CBOM and an AI-BOM at once. The AI-BOM is what the vendor publishes (release and model manifests). No vendor publishes an SBOM or CBOM for this device, so both are seeded test documents: the clean benchmark documents of the image (bench ground truth) with the errors below injected on purpose. Each seed names the rule expected to report it.",
+  "device": "voice-pe-26.11.0",
+  "files": {
+    "sbom": "voice-pe-26.11.0.sbom.cdx.json",
+    "cbom": "voice-pe-26.11.0.cbom.cdx.json"
+  },
+  "platform_components": [
+    {"name": "esp-idf", "app_desc": "idf_version", "purl": "pkg:github/espressif/esp-idf@{version}"},
+    {"name": "esphome", "binary": "esphome.version", "purl": "pkg:pypi/esphome@{version}"}
+  ],
+  "seeds": [
+    {"id": "wrong-idf-version", "bom": "sbom", "op": "set_version", "component": "esp-idf", "value": "v5.4.1", "expect": "S3b",
+     "text": "ESP-IDF declared as v5.4.1; the image header records another version"},
+    {"id": "unbound-esphome", "bom": "sbom", "op": "strip_provenance", "component": "esphome", "expect": "S7",
+     "text": "ESPHome entry without purl, supplier or hashes"},
+    {"id": "runtime-omitted", "bom": "sbom", "op": "remove", "component": "tflite-micro", "expect": "X2",
+     "text": "ML runtime left out of the SBOM although the image runs wake-word models"},
+    {"id": "unprovable-lwip", "bom": "sbom", "op": "add", "expect": "S2",
+     "component": {"name": "lwip", "version": "2.1.3", "purl": "pkg:generic/lwip@2.1.3"},
+     "text": "a plausible component the image can neither confirm nor refute"},
+    {"id": "sha256-omitted", "bom": "cbom", "op": "remove_algorithm", "algorithm": "sha256", "expect": "C4",
+     "text": "SHA-256 left out of the CBOM although its constants are in the image"},
+    {"id": "phantom-3des", "bom": "cbom", "op": "add_algorithm", "algorithm": "3des", "expect": "C4",
+     "text": "Triple DES declared without any evidence in the image"}
+  ]
+}

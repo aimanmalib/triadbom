@@ -110,3 +110,22 @@ def short_hash(value: str | None) -> str:
         return "-"
     n = config.load("report")["hash_display_chars"]
     return value if len(value) <= n else value[:n] + "…"
+
+
+AIBOM_KINDS = ("release-manifest", "device-yaml", "model-manifest")
+
+
+def document_rows(scan: dict[str, Any]) -> list[dict[str, Any]]:
+    """Declared documents grouped by the BOM type they claim (sbom, cbom, aibom) and origin (seeded or supplied)."""
+    groups: dict[tuple[str, bool], list[str]] = {}
+    for doc in scan.get("documents") or []:
+        if doc.get("kind") in AIBOM_KINDS:
+            boms = ["aibom"]
+        else:
+            boms = (["sbom"] if doc.get("components") or doc.get("kind") == "profiles" else []) + \
+                   (["cbom"] if doc.get("crypto_assets") else [])
+        for bom in boms or ["sbom"]:
+            groups.setdefault((bom, bool(doc.get("seeded"))), []).append(doc.get("file", "-"))
+    order = {"sbom": 0, "cbom": 1, "aibom": 2}
+    return [{"bom": bom, "seeded": seeded, "files": files}
+            for (bom, seeded), files in sorted(groups.items(), key=lambda kv: (order[kv[0][0]], kv[0][1]))]

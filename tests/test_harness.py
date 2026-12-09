@@ -72,7 +72,7 @@ class Manifest(unittest.TestCase):
         device = next(d for d in self.manifest["devices"] if d.get("elf"))
         args = harness.scan_args(device, Path("/w"), Path("/o/scan.json"))
         self.assertEqual(args[:2], ["scan", f"/w/{device['image']['name']}"])
-        self.assertEqual(args.count("--bom"), len(device["documents"]))
+        self.assertEqual(args.count("--bom"), len(device["documents"]) + len(device.get("seeded_documents", [])))
         self.assertIn("--elf", args)
         licensed = [d for d in device["documents"] if d.get("model_license")]
         self.assertEqual(args.count("--model-license"), len(licensed))

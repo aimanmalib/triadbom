@@ -25,7 +25,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable
 
-from triadbom import __version__, cli
+from triadbom import __version__, cli, triad
 from triadbom.fetch import PoliteClient, cache_dir
 from triadbom.unpack import sha256_file
 
@@ -36,6 +36,9 @@ EXAMPLE_DIR = OUTPUT_DIR / "example"  # committed; rewritten only by ``quick --r
 LATEST_DIR = OUTPUT_DIR / "latest"  # ignored by git; the default target of ``quick``
 RECORD_NAME = "harness.json"
 COMMITTED_RECORD = ROOT / "results" / RECORD_NAME  # rewritten only by ``quick --record`` and ``full``
+SEEDED_DIR = triad.SEEDED_DIR  # seeded test documents (committed)
+TRIAD_NAME = "triad.json"
+COMMITTED_TRIAD = ROOT / "results" / "triad_example.json"  # rewritten only by ``quick --record``
 SCHEMA = "triadbom.harness/1"
 REPORTS = (("md", "report.md"), ("html", "report.html"), ("sarif", "report.sarif"))
 
@@ -83,6 +86,8 @@ def scan_args(device: dict[str, Any], base: Path, out: Path) -> list[str]:
         args += ["--bom", str(base / doc["name"])]
         if doc.get("model_license"):
             args += ["--model-license", f"{doc['name']}={doc['model_license']}"]
+    for name in device.get("seeded_documents", []):
+        args += ["--bom", str(SEEDED_DIR / name)]
     if device.get("elf"):
         args += ["--elf", str(base / device["elf"]["name"])]
     return args + ["-o", str(out)]
@@ -144,7 +149,10 @@ def quick(manifest: dict[str, Any], dest: Path, example: Path, started: float,
                 record["failed"] = f"{device['id']}: {name} exited {rc}"
                 record["quick_seconds"] = round(clock() - started, 1)
                 return record
-        summary = json.loads((out / "scan.json").read_text(encoding="utf-8"))["summary"]
+        scan_result = json.loads((out / "scan.json").read_text(encoding="utf-8"))
+        summary = scan_result["summary"]
+        if device.get("seeded_documents"):
+            write_json(out / TRIAD_NAME, triad.summarise(scan_result))
         record["devices"].append({"id": device["id"], "label": device["label"], "findings": summary["findings"],
                                   "by_verdict": summary["by_verdict"],
                                   "outputs": sorted(p.name for p in out.iterdir())})
@@ -231,6 +239,10 @@ def main(argv: list[str] | None = None) -> int:
     out, record_path = quick_targets(args.record, args.out)
     record = quick(manifest, dest, out, args.started or time.time())
     write_json(record_path, record)
+    if args.record:
+        for d in record["devices"]:
+            if (out / d["id"] / TRIAD_NAME).is_file():
+                shutil.copyfile(out / d["id"] / TRIAD_NAME, COMMITTED_TRIAD)
     for d in record["devices"]:
         print(f"{d['id']}: {d['findings']} findings {d['by_verdict']} -> {out / d['id']}", file=sys.stderr)
     print(f"quick: rc {record['rc']} in {record['quick_seconds']} s -> {record_path}", file=sys.stderr)

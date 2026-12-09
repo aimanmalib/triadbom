@@ -89,5 +89,17 @@ def parse(doc: dict, source_file: str, sha256: str) -> DeclaredDoc:
     _walk(doc.get("components", []), "/components", source_file, components)
     deps = {d.get("ref", ""): list(d.get("dependsOn", []) or []) for d in doc.get("dependencies", []) or []}
     crypto = cbom.parse(doc, source_file, config.load("algorithms")["algorithms"])
-    return DeclaredDoc("cyclonedx", source_file, sha256, components, deps,
-                       {"spec_version": doc.get("specVersion", "")}, crypto, raw=doc)
+    details = {"spec_version": doc.get("specVersion", "")}
+    if is_seeded(doc):
+        details["seeded"] = True
+    return DeclaredDoc("cyclonedx", source_file, sha256, components, deps, details, crypto, raw=doc)
+
+
+SEEDED_PROPERTY = "triadbom:seeded-test-document"
+
+
+def is_seeded(doc: dict) -> bool:
+    """A test document with errors injected on purpose marks itself with this metadata property."""
+    props = (doc.get("metadata") or {}).get("properties") or []
+    return any(isinstance(p, dict) and p.get("name") == SEEDED_PROPERTY and str(p.get("value")).lower() == "true"
+               for p in props)

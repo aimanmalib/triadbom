@@ -86,6 +86,10 @@
           "model_license": "Apache-2.0"
         }
       ],
+      "seeded_documents": [
+        "voice-pe-26.11.0.sbom.cdx.json",
+        "voice-pe-26.11.0.cbom.cdx.json"
+      ],
       "elf": {
         "name": "home-assistant-voice-esp32s3.elf",
         "url": "https://github.com/esphome/home-assistant-voice-pe/releases/download/26.11.0/home-assistant-voice-esp32s3.elf",

@@ -382,3 +382,22 @@ Short record of project-level decisions. Each entry states the decision, the rea
 - To stay within five body pages: shorter captions, figures at 85 % and 80 % width, and three sentences cut from
   related work, discussion and conclusion.
 - Undo: revert the commit; `results/` is unchanged.
+
+## D27. Triad example: one device, three declared documents, seeded SBOM and CBOM
+
+- The Track 2 video must show one device whose SBOM, CBOM and AI-BOM are checked against extracted evidence. No
+  device in the corpus has all three published, so the quick run's Voice PE 26.11.0 scan now takes the vendor's
+  AI-BOM documents plus two **seeded test documents** (`safeiot/1_analysis_object/triadbom/seeded/`): the clean
+  benchmark SBOM and CBOM of the image with six errors injected on purpose (`data/triad.json`). Each document marks
+  itself with `metadata.properties` `triadbom:seeded-test-document = true`; reports show a "seeded test document"
+  tag next to it. They are never presented as vendor claims.
+- A single-file ESP32 image has no package database, so SBOM components are now checked by what the image records
+  (`triadbom/rules/sbom_esp.py`): S3b against `esp_app_desc_t` (CONFIRMED) or a version string (NEEDS-REVIEW); S2
+  for a library whose known signature is missing (NEEDS-REVIEW) or a component with no signature and no version
+  source at all (UNVERIFIABLE); S7 as for any SBOM. Which components have a version source is `data/rules.json`
+  `esp_sbom`.
+- The mutation benchmark is unaffected: its clean ESP documents declare only signature-backed libraries with a
+  purl, so the new checks are silent on them, and the benchmark operators for ESP images change only the CBOM and
+  AI-BOM. `results/rq2_bench.json` is not rerun.
+- `quick` writes `triad.json` next to the device report; `quick --record` also refreshes `results/triad_example.json`.
+- Undo: revert the commits; remove `seeded_documents` from the manifest to return to the vendor-only scan.

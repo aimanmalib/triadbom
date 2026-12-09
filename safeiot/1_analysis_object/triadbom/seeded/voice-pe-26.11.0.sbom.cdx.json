@@ -1,0 +1,69 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "firmware",
+      "name": "voice-pe-26.11.0",
+      "bom-ref": "voice-pe-26.11.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "triadbom:seeded-test-document",
+        "value": "true"
+      },
+      {
+        "name": "triadbom:seed",
+        "value": "wrong-idf-version: ESP-IDF declared as v5.4.1; the image header records another version (expected rule S3b)"
+      },
+      {
+        "name": "triadbom:seed",
+        "value": "unbound-esphome: ESPHome entry without purl, supplier or hashes (expected rule S7)"
+      },
+      {
+        "name": "triadbom:seed",
+        "value": "runtime-omitted: ML runtime left out of the SBOM although the image runs wake-word models (expected rule X2)"
+      },
+      {
+        "name": "triadbom:seed",
+        "value": "unprovable-lwip: a plausible component the image can neither confirm nor refute (expected rule S2)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "lib:esp-idf",
+      "name": "esp-idf",
+      "version": "v5.4.1",
+      "purl": "pkg:github/espressif/esp-idf@v5.4.1"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib:esphome",
+      "name": "esphome",
+      "version": "2026.11.0b4"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib:mbedtls",
+      "name": "mbedtls",
+      "purl": "pkg:generic/mbedtls"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib:lwip",
+      "name": "lwip",
+      "version": "2.1.3",
+      "purl": "pkg:generic/lwip@2.1.3"
+    }
+  ],
+  "dependencies": []
+}

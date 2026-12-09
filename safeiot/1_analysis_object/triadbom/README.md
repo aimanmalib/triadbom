@@ -11,5 +11,12 @@ at least one second between requests to the same host and deletes any file whose
 The full corpus used in the paper is locked in
 `corpus/openwrt.lock.json` and `corpus/havpe.lock.json` at the repository root.
 
-To add a device, append an object with `id`, `label`, `image`, `documents` (and optionally `companions`, `elf`)
-to `manifest.json`; a model manifest may carry `model_license` when only its repository states a licence.
+**Triad example (seeded test documents).** The Track 2 workflow checks one device against an SBOM, a CBOM and an
+AI-BOM at once. The Voice PE vendor publishes the AI-BOM side (release manifest, device YAML, model manifests)
+but no SBOM or CBOM, so `seeded/` holds two **seeded test documents** for that image: the clean benchmark
+documents with a few errors injected on purpose (listed in `data/triad.json` and in each document's
+`metadata.properties`). They are not vendor claims. The manifest's `seeded_documents` passes them to the scan,
+and the report labels them. Regenerate with `python -m triadbom.triad seed --image <the .ota.bin>`.
+
+To add a device, append an object with `id`, `label`, `image`, `documents` (and optionally `companions`, `elf`,
+`seeded_documents`) to `manifest.json`; a model manifest may carry `model_license` when only its repository states a licence.

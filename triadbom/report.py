@@ -8,8 +8,8 @@ from typing import Any, Callable
 
 from triadbom import __version__, config, schemas
 from triadbom.i18n import Messages
-from triadbom.report_common import (NotAScanResult, by_rule, layer, layer_matrix, load_scan, location, message,
-                                    verdict_counts)
+from triadbom.report_common import (NotAScanResult, by_rule, document_rows, layer, layer_matrix, load_scan,
+                                    location, message, verdict_counts)
 
 REPORT_SCHEMA = "triadbom.report/1"
 
@@ -38,10 +38,13 @@ def markdown(scan: dict[str, Any], msg: Messages) -> str:
     out = [f"# {msg('report.title')}: {image.get('image', '-')}", "",
            f"- {msg('report.format')}: `{image.get('format', '-')}`",
            f"- SHA-256: `{image.get('sha256') or '-'}`",
-           f"- {msg('report.tool')}: triadbom {scan.get('tool', {}).get('version', __version__)}", "",
-           f"## {msg('report.summary')}", "",
-           "| " + " | ".join([msg("report.layer")] + [msg(f"verdict.{v}") for v in verdicts]) + " |",
-           "|" + "---|" * (len(verdicts) + 1)]
+           f"- {msg('report.tool')}: triadbom {scan.get('tool', {}).get('version', __version__)}"]
+    for row in document_rows(scan):
+        seeded = f" ({msg('report.seeded')})" if row["seeded"] else ""
+        out.append(f"- {msg('bom.' + row['bom'])}: " + ", ".join(f"`{f}`" for f in row["files"]) + seeded)
+    out += ["", f"## {msg('report.summary')}", "",
+            "| " + " | ".join([msg("report.layer")] + [msg(f"verdict.{v}") for v in verdicts]) + " |",
+            "|" + "---|" * (len(verdicts) + 1)]
     for lay, row in layer_matrix(scan["findings"]).items():
         out.append("| " + " | ".join([msg(f"layer.{lay}")] + [str(row.get(v, 0)) for v in verdicts]) + " |")
     out.append("| **" + msg("report.total") + "** | " + " | ".join(f"**{n}**" for n in verdicts.values()) + " |")
