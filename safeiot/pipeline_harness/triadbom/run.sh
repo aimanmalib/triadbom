@@ -26,7 +26,14 @@ if command -v uv >/dev/null 2>&1; then
   if [ "$mode" = full ]; then uv sync --frozen --quiet --group figures; else uv sync --frozen --quiet; fi
   py=(uv run --frozen --quiet --no-sync python)
 else
-  [ -x .venv/bin/python ] || python3 -m venv .venv
+  if ! .venv/bin/python -m pip --version >/dev/null 2>&1; then
+    rm -rf .venv  # missing or half-created (no pip)
+    if ! python3 -m venv .venv >/dev/null 2>&1; then
+      rm -rf .venv
+      echo "need uv (https://docs.astral.sh/uv/) or the Python venv module (Debian/Ubuntu: apt install python3-venv)" >&2
+      exit 2
+    fi
+  fi
   .venv/bin/python -m pip install --quiet .
   if [ "$mode" = full ]; then .venv/bin/python -m pip install --quiet "matplotlib>=3.8"; fi
   py=(.venv/bin/python)
