@@ -61,3 +61,14 @@ Short record of project-level decisions. Each entry states the decision, the rea
   `libubox` and `libblobmsg-json`); matching by shared origin paired the wrong packages. The kernel package
   version carries a 32-hex build hash the BOM omits, which is not an upstream difference.
 - Undo: `git revert`; patterns live in `data/rules.json` ("normalize").
+
+## D9. Corpus evidence records are compact
+- A full scan report keeps every evidence object and the complete package list (586 KB for the Archer C7 v5
+  image), which is too large to track for the whole corpus.
+- The corpus run writes one record per image to `evidence/openwrt/<release>/<target-subtarget>/<profile>.json`.
+  It keeps every finding as a row (rule, verdict, message key, parameters), the evidence counts, the summary
+  and the timing split (download, unpack, analysis, total). Running `triadbom scan` on the same image (its
+  SHA-256 is in the record) reproduces the full evidence objects.
+- Runs are resumable: a record with the same image SHA-256 and tool version is reused. An image that fails is
+  reported and skipped; `results/rq1_sbom_partial.json` lists every planned image without a record.
+- Undo: `git revert`; the full report format is unchanged.

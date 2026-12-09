@@ -43,3 +43,15 @@ Working notes that support the paper and the decisions in [DECISIONS.md](DECISIO
   (S3a) and 5 kernel-module packages carry a backports version the SBOM does not show (S3b).
 - The same check on the 24.10.4 image of the same device (opkg database) gives the same pattern.
 - These were smoke runs of `triadbom scan`; corpus numbers come from the experiment scripts.
+
+## SBOM corpus run (2026-12-09)
+- `python experiments/rq1_sbom.py --comparison` scanned every image in `corpus/openwrt.lock.json` (the 25.12.6
+  set and the 24.10.4 ath79 comparison set) one at a time against the target SBOM and the device entry in
+  `profiles.json`. Records are in `evidence/openwrt/`, the aggregate in `results/rq1_sbom_partial.json`
+  (record format: DECISIONS D9). No planned image is missing and no image failed to unpack.
+- Almost every undeclared package is a granularity gap (a device package the target-wide SBOM does not list);
+  the one accuracy-gap package is `libbz2-1.0` on the lantiq/xrx200 `avm_fritz5490-micron` image.
+- S2 (declared but not installed) occurs only as granularity gaps, for example `swconfig` and `uboot-envtools`
+  on 24.10.4 ath79 devices that do not ship them.
+- Timings were taken on a shared host under varying load; download time depends on the mirror. The cost
+  study (RQ4) repeats them under controlled conditions.
