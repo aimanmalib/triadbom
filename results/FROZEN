@@ -1,11 +1,11 @@
 {
   "schema": "triadbom.frozen/1",
-  "frozen_at": "2026-12-09T12:04:48Z",
-  "code_commit": "c63a85d032f8f9a589071eaa84b334563315623e",
+  "frozen_at": "2026-12-09T12:07:24Z",
+  "code_commit": "a136193e3f0adb21617e4132dea10d8cccbdedce",
   "files": {
     "compliance_openwrt.json": "450e2aa9fbb0e34b4298afbd3f6fcf5d1ff03b4c92981cb957776c19cb9a3529",
     "havpe_evidence.json": "671d879f32143a2585b4d70b6a220317e1cc5e7949cd0aa6c8de5eb4bf5c9df3",
-    "rq1.json": "1361729eb70d914b0b123dfec80bbcc2e918de61bbcdf26c6da6c84dda35aec6",
+    "rq1.json": "ccdfd1bc3a9695b8346e61696cd15076642b116f970edc56e2a8909fb69706e2",
     "rq1_sbom_partial.json": "e2a9d06e8f67a179f80d365c565a6732133658deba1a8070c051081652babd28",
     "rq2_bench.json": "909369ec12bba6806087fa7a9938d8bf9cc11feaf5faa373a7aa9b20b2355a84",
     "rq2_cases.json": "93695dd9be56acfaaa0f0dac92d4ab7d8dbc01c1ce3d6343f5a9d26f67ed19ec",
