@@ -13,13 +13,13 @@
                       "path": "cbomkit/cbomkit-theia", "build": "go build of the v1.2.0 source tag (no binary release)"}
   },
   "baselines": {
-    "syft_diff": {"mode": "label", "input": "image", "text": "Syft SBOM of the image, diffed against the declared SBOM by package name, version and licence"},
-    "trivy_diff": {"mode": "label", "input": "image", "text": "Trivy filesystem scan (packages + secret scanner), diffed against the declared SBOM"},
-    "ext_search": {"mode": "label", "input": "image", "text": "file-extension search for model files, diffed against the declared AI-BOM"},
-    "openssl_certs": {"mode": "label", "input": "image", "text": "PEM certificates and keys found in every file, checked with the openssl CLI (expiry, RSA size, private key)"},
-    "cbomkit": {"mode": "label", "input": "image", "text": "cbomkit-theia directory scan (certificates, keys, secrets)"},
-    "sbomqs": {"mode": "flag", "input": "bom", "text": "sbomqs quality score of the declared SBOM; flags a case when a feature score changes"},
-    "ntia": {"mode": "flag", "input": "bom", "text": "NTIA minimum elements (ntia-conformance-checker on the SPDX conversion of the declared SBOM)"}
+    "syft_diff": {"kind": "tool", "mode": "label", "input": "image", "text": "Syft SBOM of the image, diffed against the declared SBOM by package name, version and licence"},
+    "trivy_diff": {"kind": "tool", "mode": "label", "input": "image", "text": "Trivy filesystem scan (packages + secret scanner), diffed against the declared SBOM"},
+    "ext_search": {"kind": "script", "mode": "label", "input": "image", "text": "file-extension search for model files, diffed against the declared AI-BOM"},
+    "openssl_certs": {"kind": "script", "mode": "label", "input": "image", "text": "PEM certificates and keys found in every file, checked with the openssl CLI (expiry, RSA size, private key)"},
+    "cbomkit": {"kind": "tool", "mode": "label", "input": "image", "text": "cbomkit-theia directory scan (certificates, keys, secrets)"},
+    "sbomqs": {"kind": "tool", "mode": "flag", "input": "bom", "text": "sbomqs quality score of the declared SBOM; flags a case when a feature score changes"},
+    "ntia": {"kind": "tool", "mode": "flag", "input": "bom", "text": "NTIA minimum elements (ntia-conformance-checker on the SPDX conversion of the declared SBOM)"}
   },
   "class_map": {"_comment": "Label classes a baseline cannot tell apart are scored as one class.", "S3a": "S3", "S3b": "S3"},
   "model_extensions": [".tflite", ".lite", ".onnx", ".pb", ".pt", ".pth", ".h5", ".keras", ".gguf", ".safetensors", ".mlmodel", ".caffemodel", ".nb", ".rknn"],

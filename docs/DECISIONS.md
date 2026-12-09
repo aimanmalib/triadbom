@@ -361,3 +361,24 @@ Short record of project-level decisions. Each entry states the decision, the rea
   committed `example/` and `results/harness.json`; `full` still writes its step timings to the committed record.
 - `tests/test_harness.py` runs the harness in a throwaway git repository and requires `git status` to stay empty.
 - Undo: revert the commit; the committed record and example are unchanged by this decision.
+
+## D26. Paper problem definition: claims we can defend, baselines split, competitors where they lead
+
+- The abstract no longer says no tool checks a BOM against its firmware: other Track 2 entries do. It now says we
+  found none that checks the SBOM, CBOM and AI-BOM together, and states that the benchmark uses the tool's own
+  extractors. `tests/test_paper.py` checks that "every case" and "no false positive" still hold in `results/`.
+- The seven baselines are reported as five existing tools and two scripted baselines (OpenSSL certificate scan,
+  file-extension search). Each baseline carries `kind` (`tool` or `script`) in `data/baselines.json`;
+  `paper/gen_numbers.py` counts them, so the paper, README, slides and narration use the same split.
+- Table 3 lists eleven concurrent entries under a dated inclusion rule and adds three columns where other entries
+  lead: a signed publisher reference, a held-out set with frozen rules, and labels made by hand on real images.
+  A "yes" needs a README quote (`flag_quotes`); two borderline readings were recorded as "--" (claim-level
+  publisher checks without a signature; a held-out protocol with no reported results). Our own row has none of
+  the three.
+- The threat model states that the SBOM rules trust the package database inside the image and what a vendor who
+  edits it gains.
+- Regulatory motivation (EU CRA Annex I Part II(1), NIST IR 8425 section 2.2.2, NIST IR 8259A) is quoted only from
+  the official texts, read on 2026-12-09 (`docs/NOTES.md`).
+- To stay within five body pages: shorter captions, figures at 85 % and 80 % width, and three sentences cut from
+  related work, discussion and conclusion.
+- Undo: revert the commit; `results/` is unchanged.

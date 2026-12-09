@@ -3,7 +3,10 @@
 A Software Bill of Materials (SBOM) is now a procurement and regulatory artifact: the NTIA minimum
 elements~\cite{ntia2021}, the CISA 2025 draft update~\cite{cisa2025} and the German BSI TR-03183-2~\cite{bsi2025}
 define what it must contain, and the same idea is being extended to cryptography (CBOM) and to machine-learning
-models (AI-BOM) in CycloneDX~1.6~\cite{cyclonedx16}. These documents are only useful if they are true. An IoT
+models (AI-BOM) in CycloneDX~1.6~\cite{cyclonedx16}. The EU Cyber Resilience Act requires manufacturers to draw up
+an SBOM ``in a commonly used and machine-readable format''~\cite[Annex~I, Part~II(1)]{cra2024}, and NIST's consumer
+IoT profile asks developers to document ``all hardware and software components, from all
+sources''~\cite[\S2.2.2]{nistir8425}, extending the device baseline of NIST IR 8259A~\cite{nistir8259a}. These documents are only useful if they are true. An IoT
 vendor that ships an SBOM omitting a vulnerable library, a CBOM silent about a weak key, or an AI-BOM that does
 not mention an embedded model misleads every downstream consumer, whether by negligence or on purpose.
 
@@ -12,8 +15,8 @@ produce a \emph{new} document from an artifact; quality checkers such as sbomqs~
 conformance checker~\cite{ntiachecker} score the \emph{fields} of a document without looking at the artifact;
 firmware analysers such as EMBA~\cite{emba} and FACT~\cite{fact} report on the image without reading the
 declared BOM. The question a buyer, auditor or regulator actually asks, ``is this vendor's BOM a faithful
-description of the firmware it ships?'', falls between them, and no tool asks it jointly for software,
-cryptography and AI.
+description of the firmware it ships?'', falls between them; among the published tools we know of, none asks it jointly for
+software, cryptography and AI (concurrent hackathon entries are compared in Section~\ref{sec:related}).
 
 We built \tool to answer it. \tool unpacks an image, extracts evidence, and evaluates \nRqTwoClasses{}
 verification rules that map onto the Track~2 taxonomy, each yielding a verdict with the file, offset and hash
@@ -28,7 +31,7 @@ that support it. Our contributions are:
   releases of a commercial edge-AI voice assistant firmware, with every confirmed package and certificate
   finding re-derived by a second tool (\nValAgree{} of \nValChecked{} agree).
 \item A \textbf{labelled mutation benchmark} of \nRqTwoCases{} cases built from \nRqTwoOperators{} operators over
-  \nRqTwoBases{} real bases, with \nRqThreeBaselines{} established tools as baselines on the same cases.
+  \nRqTwoBases{} real bases, with \nRqThreeToolsWord{} existing tools and \nRqThreeScriptsWord{} scripted baselines on the same cases.
 \item A \textbf{SafeIoT pipeline contribution}: stage folders, a SHA-256 manifest, and a
   \texttt{run.sh quick|full} harness that reproduces the examples from a fresh clone, with outputs in JSON,
   Markdown, HTML, SARIF~2.1.0 and a schema-valid CycloneDX~1.6 unified BOM. Code is MIT licensed.

@@ -101,6 +101,19 @@ Working notes that support the paper and the decisions in [DECISIONS.md](DECISIO
   CycloneDX mapping in Appendix 8.2.
   <https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile>
 
+## Regulatory motivation sources (read 2026-12-09, cited in the paper introduction)
+- EU Cyber Resilience Act, Regulation (EU) 2024/2847, OJ L, 2024/2847, 20.11.2024, Annex I Part II point (1):
+  manufacturers shall "identify and document vulnerabilities and components contained in products with digital
+  elements, including by drawing up a software bill of materials in a commonly used and machine-readable format
+  covering at the very least the top-level dependencies of the products".
+  <https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng>
+- NIST IR 8425 (September 2022), section 2.2.2, Documentation: the developer documents "All hardware and
+  software components, from all sources (e.g., open source, propriety third-party, internally developed) used to
+  create the IoT product". <https://doi.org/10.6028/NIST.IR.8425>
+- NIST IR 8259A (May 2020): the device core baseline (device identification, device configuration, data
+  protection, logical access to interfaces, software update, cybersecurity state awareness) that IR 8425 profiles.
+  It does not mention an SBOM; the paper cites it only as the baseline. <https://doi.org/10.6028/NIST.IR.8259A>
+
 ## Compliance and CVE lookups on the OpenWrt target SBOMs (2026-12-09)
 - `python experiments/compliance_openwrt.py` checks the thirteen target SBOMs of the corpus
   (`results/compliance_openwrt.json`). They are CycloneDX 1.4 with a timestamp and no author, tools, suppliers,

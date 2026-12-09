@@ -9,7 +9,7 @@
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · Sasa Teguh</p>
 
 <!-- hero:start -->
-Across 152 OpenWrt 25.12.6 images, 87.5% contain packages their official SBOM omits. On 1,051 labelled cases TriadBOM reaches macro F1 1.00; 7 existing tools together reach recall 0.69.
+Across 152 OpenWrt 25.12.6 images, 87.5% contain packages their official SBOM omits. On 1,051 labelled cases TriadBOM reaches macro F1 1.00; five existing tools and two scripted baselines together reach recall 0.69.
 <!-- hero:end -->
 
 <p align="center"><img src="docs/images/report-desktop.png" width="640" alt="TriadBOM HTML report for an OpenWrt Archer C7 v5 image: summary of confirmed and needs-review findings by layer"> <img src="docs/images/report-mobile.png" width="180" alt="The Voice PE report on a phone: CBOM and AI-BOM findings with evidence offsets"></p>
@@ -39,7 +39,7 @@ All figures are generated from [`results/`](results/) by `docs/gen_readme.py`, t
 | Labelled benchmark | 1,051 cases, 18 operators, 20 base images |
 | Macro precision / recall / F1 | 1.00 / 1.00 / 1.00 |
 | False-positive rate on unmutated controls | 0.00 |
-| Macro recall, union of 7 existing tools | 0.69 (best single tool 0.33) |
+| Macro recall, union of 5 existing tools and 2 scripted baselines | 0.69 (best single tool 0.33) |
 | Analysis time per image, median / p95 | 1.37 s / 2.51 s |
 | `run.sh quick` from a fresh clone | 35.9 s, exit code 0 |
 <!-- numbers:end -->
@@ -141,17 +141,22 @@ matching table in the paper, taking the TriadBOM row from `results/`.
 TriBOM-Verify is an unrelated project despite the similar name.
 
 <!-- related:start -->
-| Entry | BOMs checked | Public images | Labelled cases |
-| --- | --- | ---: | ---: |
-| [TriBOM-Verify](https://github.com/Nocha12/tribom-verify) | S C A | 12 | 24 |
-| [BOMwitness](https://github.com/awinton64/bomwitness) | S C A (hash) | 14 | 900 |
-| [FirmBOM-Verify](https://github.com/ByKite/firmbom-verify) | S C A | 7 | 28 |
-| [Firmware BOM Evidence Verifier](https://github.com/Aqaboos/safeiot-firmware-bom-verifier) | S C A | -- | 25 |
-| [fwbomcheck](https://github.com/vigohan95/fwbomcheck) | S A | 2 | 12 |
-| [CryptoClaim](https://github.com/engr-dr-ammad/SafeIoT-Track-2) | S C A +live | -- | -- |
-| **TriadBOM (this work)** | S C A | 170 | 1,051 |
+| Entry | BOMs checked | Public images | Labelled cases | Signed reference | Held-out set | Manual labels |
+| --- | --- | ---: | ---: | :---: | :---: | :---: |
+| [TriBOM-Verify](https://github.com/Nocha12/tribom-verify) | S C A | 12 | 24 | -- | -- | -- |
+| [BOMwitness](https://github.com/awinton64/bomwitness) | S C A (hash) | 14 | 900 | yes | yes | -- |
+| [bomcheck-iot](https://github.com/swiftbotlabs/bomcheck-iot) | S C A | 36 | 936 | yes | yes | yes |
+| [FirmBOM-Verify](https://github.com/ByKite/firmbom-verify) | S C A | 6 | 28 | -- | -- | -- |
+| [Firmware BOM Evidence Verifier](https://github.com/Aqaboos/safeiot-firmware-bom-verifier) | S C A (hash) | -- | 25 | -- | -- | -- |
+| [fwbomcheck](https://github.com/vigohan95/fwbomcheck) | S A | 2 | 12 | -- | -- | -- |
+| [CryptoClaim](https://github.com/engr-dr-ammad/SafeIoT-Track-2) | S C A +live | -- | -- | -- | -- | -- |
+| [UniBOM-Verify](https://github.com/Thanushreesridhara/unibom-verify) | S C A | 3 | 94 | -- | yes | -- |
+| [BomTrace](https://github.com/ssophiz/bomtrace-iot-bom-verifier) | S C A (hash) | 6 | 30 | -- | -- | -- |
+| [IoTBOMGuard](https://github.com/khanglvm/iot-bom-guard) | S C A | -- | 48 | -- | -- | -- |
+| [IoTBOM Sentinel Firmware Edition](https://github.com/Deffult/IoTBOM-Sentinel-Firmware) | S C A (meta) | -- | 14 | -- | -- | -- |
+| **TriadBOM (this work)** | S C A | 170 | 1,051 | -- | -- | -- |
 
-Read from each README on 2026-12-09; quotes and README hashes are in [`data/related_entries.json`](data/related_entries.json). BOMs: BOM kinds the README says the tool checks: S = SBOM, C = CBOM, A = AI-BOM; 'A (hash)' = model presence or hash only; '+live' = also probes a running device. `--` = not stated in the README.
+Entries: public repositories found on 2026-12-09 by GitHub search ('safeiot', 'SafeIoT in:readme', entry names) and among pull requests to the organisers' pipeline repositories, whose README describes a Track 2 tool; each README was read on 2026-12-09. Quotes and README hashes are in [`data/related_entries.json`](data/related_entries.json). BOMs: BOM kinds the README says the tool checks: S = SBOM, C = CBOM, A = AI-BOM; 'A (hash)' = model presence or hash only; 'A (meta)' = BOM fields only; '+live' = also probes a running device. Signed reference: compares the claim with a publisher reference whose signature is checked (for OpenWrt, the usign-signed checksum file), so an edited package database in the image does not pass. Held-out set: reports a held-out set scored with rules frozen beforehand. Manual labels: reports ground truth labelled by hand on real images. `--` = not stated in the README.
 <!-- related:end -->
 
 ## Limitations

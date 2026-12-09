@@ -115,7 +115,7 @@
           "Macro recall per tool, right; {nRqThreeAnyMissedCount} classes no baseline detects: {nRqThreeAnyMissed}"
         ]
       },
-      "say": "To measure it, we injected {nRqTwoOperators} kinds of contradiction into copies of {nRqTwoBases} real images, giving {nRqTwoCases} labelled cases. TriadBOM detects them with a macro F1 of {nRqTwoMacroF}, with a false-positive rate of {nRqTwoControlFpr} on clean controls. The benchmark is built on our own extractors, so read that as each check working on real data. The comparison is the point: the best existing tool reaches a recall of {nRqThreeBestSingle}, and all {nRqThreeBaselines} baselines together reach {nRqThreeAnyRecall}.",
+      "say": "To measure it, we injected {nRqTwoOperators} kinds of contradiction into copies of {nRqTwoBases} real images, giving {nRqTwoCases} labelled cases. TriadBOM detects them with a macro F1 of {nRqTwoMacroF}, with a false-positive rate of {nRqTwoControlFpr} on clean controls. The benchmark is built on our own extractors, so read that as each check working on real data. The comparison is the point: the best existing tool reaches a recall of {nRqThreeBestSingle}, and {nRqThreeToolsWord} existing tools and {nRqThreeScriptsWord} scripted baselines together reach {nRqThreeAnyRecall}.",
       "chart": {
         "kind": "rq3_recall",
         "left_in": 6.9,

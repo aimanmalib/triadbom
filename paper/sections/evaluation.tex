@@ -2,7 +2,7 @@
 \label{sec:eval}
 
 We ask four questions. \textbf{RQ1}: what does \tool find in real vendor BOMs? \textbf{RQ2}: how accurate is it
-on labelled contradictions? \textbf{RQ3}: how do established tools do on the same cases? \textbf{RQ4}: what does
+on labelled contradictions? \textbf{RQ3}: how do existing tools and simple scripts do on the same cases? \textbf{RQ4}: what does
 it cost? All numbers below are generated from the frozen result files in the repository.
 
 \subsection{RQ1: Real-world audit}
@@ -64,7 +64,7 @@ inspection; disagreements would be reported, not dropped.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/rq1_images.pdf}
+\includegraphics[width=0.85\columnwidth]{../figures/rq1_images.pdf}
 \caption{OpenWrt \nOwRelease{} images (n = \nOwImages) with at least one confirmed finding, per rule.}
 \label{fig:rq1}
 \end{figure}
@@ -92,7 +92,7 @@ whether the taxonomy is complete.
 
 \subsection{RQ3: Baselines}
 
-We ran \nRqThreeBaselines{} baselines on the same \nRqTwoCases{} cases: Syft~\nVerSyft{} and
+We ran \nRqThreeToolsWord{} existing tools and \nRqThreeScriptsWord{} scripted baselines on the same \nRqTwoCases{} cases: Syft~\nVerSyft{} and
 Trivy~\nVerTrivy{} SBOMs of the mutated image diffed against the declared SBOM, sbomqs~\nVerSbomqs{} and the
 NTIA conformance checker~\nVerNtia{} on the declared SBOM (a case counts if the score or verdict changes),
 cbomkit-theia~\nVerCbomkit{} and an OpenSSL certificate scan on the root filesystem, and a file-extension
@@ -106,7 +106,7 @@ a reviewer must triage.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{../figures/rq3_recall.pdf}
+\includegraphics[width=0.8\textwidth]{../figures/rq3_recall.pdf}
 \caption{Recall per class on the \nRqTwoCases-case benchmark: \tool, \nRqThreeBaselines{} baselines and their union
 (\texttt{any}). * = score-based tools, credited when the score changes, without a subject match.}
 \label{fig:rq3}

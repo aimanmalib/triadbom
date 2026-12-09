@@ -26,6 +26,16 @@ def _int(v) -> str:
     return f"{int(v):,}".replace(",", "{,}")
 
 
+NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                "eleven", "twelve")
+
+
+def _word(v: str) -> str:
+    """Small counts spelled out for running text ('5' -> 'five'); larger ones stay digits."""
+    i = int(v.replace("{,}", ""))
+    return NUMBER_WORDS[i] if i < len(NUMBER_WORDS) else v
+
+
 def _num(v, digits: int = 1) -> str:
     v = float(v)
     if v == int(v) and digits <= 1:
@@ -60,6 +70,8 @@ def collect(results: Path, root: Path | None = None) -> dict[str, str]:
     root = results.parent if root is None else root
     corpus = json.loads((root / "corpus" / "openwrt.json").read_text(encoding="utf-8"))
     project = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    kinds = {k: v["kind"] for k, v in json.loads(
+        (root / "data" / "baselines.json").read_text(encoding="utf-8"))["baselines"].items()}
     rq1 = _load(results, "rq1.json")
     rq2 = _load(results, "rq2_bench.json")
     rq3 = _load(results, "rq3_baselines.json")
@@ -181,6 +193,12 @@ def collect(results: Path, root: Path | None = None) -> dict[str, str]:
 
     bl = rq3["baselines"]
     n["rq3 baselines"] = _int(len([b for b in BASELINES if b in bl]))
+    # "tool" = an existing third-party tool; "script" = a baseline we scripted ourselves.
+    n["rq3 tools"] = _int(len([b for b in BASELINES if b in bl and kinds.get(b) == "tool"]))
+    n["rq3 scripts"] = _int(len([b for b in BASELINES if b in bl and kinds.get(b) == "script"]))
+    n["rq3 tools word"] = _word(n["rq3 tools"])
+    n["rq3 scripts word"] = _word(n["rq3 scripts"])
+    n["rq3 tools word cap"] = n["rq3 tools word"][:1].upper() + n["rq3 tools word"][1:]
     for key in BASELINES:
         b = bl[key]
         tag = key.replace("_", " ")

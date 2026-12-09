@@ -69,7 +69,12 @@ class NumbersTests(unittest.TestCase):
             (root / "corpus" / "openwrt.json").write_text(json.dumps({"max_devices_per_subtarget": 7}))
             (root / "pyproject.toml").write_text(
                 '[project]\nrequires-python = ">=3.12"\ndependencies = ["a", "b"]\n')
+            (root / "data").mkdir()
+            (root / "data" / "baselines.json").write_text(json.dumps({"baselines": {
+                "syft_diff": {"kind": "script"}, "ntia": {"kind": "tool"}}}))
             numbers = self.gen.collect(ROOT / "results", root)
+        self.assertEqual(numbers["rq3 tools"], "1")
+        self.assertEqual(numbers["rq3 scripts"], "1")
         self.assertEqual(numbers["ow max devices"], "7")
         self.assertEqual(numbers["runtime deps"], "2")
         self.assertEqual(numbers["python min"], "3.12")
@@ -78,6 +83,22 @@ class NumbersTests(unittest.TestCase):
         text = "\n".join(p.read_text(encoding="utf-8") for p in (PAPER / "sections").glob("*.tex"))
         self.assertNotRegex(text, r"\d+-core")
         self.assertNotRegex(text, r"up to \d+ devices")
+
+    def test_abstract_claims_follow_results(self):
+        """'detected every case' and 'no false positive' in the abstract must hold in rq2_bench.json,
+        and the baseline count must be split into existing tools and scripts, never one 'established' total."""
+        main = (PAPER / "main.tex").read_text(encoding="utf-8")
+        abstract = main[main.index("\\begin{abstract}"):main.index("\\end{abstract}")]
+        rq2 = json.loads((ROOT / "results" / "rq2_bench.json").read_text(encoding="utf-8"))
+        if "every case" in abstract:
+            self.assertEqual(rq2["detected"], rq2["cases"])
+        if "no false positive" in abstract:
+            self.assertEqual(rq2["control"]["fpr"], 0.0)
+        sources = [main] + [p.read_text(encoding="utf-8") for p in (PAPER / "sections").glob("*.tex")]
+        for text in sources:
+            self.assertNotIn("none checks whether", text)
+            self.assertNotRegex(text, r"RqThreeBaselines\}?\{?\}? established")
+        self.assertIn("\\nRqThreeScriptsWord", abstract)
 
     def test_main_writes_file(self):
         with tempfile.TemporaryDirectory() as tmp:

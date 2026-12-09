@@ -1,11 +1,11 @@
 \section{Related Work}
+\label{sec:related}
 
 \paragraph{BOM generation.} Syft~\cite{syft} and cdxgen~\cite{cdxgen} generate SBOMs from images, file systems
 and source; cbomkit-theia~\cite{cbomkit} generates CBOMs from container images and directories. UniBOM generates,
 analyses and visualises SBOMs from binary, file-system and source analysis, evaluated on router firmware with a
 focus on vulnerabilities~\cite{unibom}. These tools produce a new document; comparing it with the
-vendor's is left to the user, and as RQ3 shows a plain diff covers only part of the taxonomy and also flags
-noise on clean documents.
+vendor's is left to the user, and a plain diff covers only part of the taxonomy (RQ3).
 
 \paragraph{BOM quality and compliance.} sbomqs~\cite{sbomqs} scores the completeness of an SBOM's fields and the
 NTIA conformance checker~\cite{ntiachecker} checks the minimum elements~\cite{ntia2021}; neither looks at the
@@ -13,16 +13,14 @@ artifact. JBomAudit~\cite{jbomaudit} assesses the landscape, compliance and secu
 at scale; \tool targets firmware images and adds the cryptographic and AI dimensions.
 
 \paragraph{Firmware analysis.} EMBA~\cite{emba} and FACT~\cite{fact} unpack and analyse firmware for
-vulnerabilities, weak configurations and embedded keys, but do not read a declared BOM. \tool reuses the same
-kind of evidence and turns it into verdicts about claims.
+vulnerabilities, weak configurations and embedded keys, but do not read a declared BOM.
 
 \paragraph{AI and crypto BOM formats.} CycloneDX~1.6~\cite{cyclonedx16} defines machine-learning-model and
 cryptographic-asset components, and SPDX~3.0~\cite{spdx3} adds AI and dataset profiles. They specify what to
 declare; \tool checks declarations of both kinds against firmware and against the SBOM.
 
 \begin{table}[t]
-\caption{Inputs and checks per tool, from each tool's documentation: reads the image, reads the declared BOM, crypto
-assets, AI models, cross-BOM rules (\checkmark = yes, $\circ$ = partly).}
+\caption{Inputs and checks per tool, from its documentation (\checkmark = yes, $\circ$ = partly).}
 \label{tab:related}
 \small
 \setlength{\tabcolsep}{3pt}
@@ -40,25 +38,28 @@ EMBA, FACT & \checkmark & & $\circ$ & & \\
 \end{tabular}
 \end{table}
 
-\paragraph{Concurrent Track 2 entries.} Other public repositories address the same track
-(Table~\ref{tab:entries}; values and quotes from each README in \texttt{data/related\_entries.json}). All check
-declared BOMs against firmware evidence; they differ in scale and in what serves as the claim. BOMwitness reports
-the most public images and seeded errors among them, on OpenWrt SBOMs, and checks AI-BOMs by hash;
-fwbomcheck checks Voice PE AI-BOMs statically on 12 labelled cases and adds an OpenWrt package comparison, and CryptoClaim adds live probes of a running device. \tool takes the
-publisher's own target SBOM and per-device package list as the claim on \nImagesTotal{} OpenWrt images in
-\nOwSubtargets{} subtargets and two releases, plus \nVpeReleases{} Voice PE releases, and scores \nRqTwoCases{}
-labelled cases against \nRqThreeBaselines{} external tools. TriBOM-Verify is unrelated despite the similar name.
+\paragraph{Concurrent Track 2 entries.} Table~\ref{tab:entries} lists the other public repositories for the
+track (inclusion rule, values and README quotes in \texttt{data/related\_entries.json}, read on 9 December 2026).
+Columns: BOM kinds checked (S/C/A; ``hash'' = AI-BOM by model hash only, ``meta'' = BOM fields only),
+public images or releases with results, labelled cases or seeded errors, and three practices we lack. bomcheck-iot and BOMwitness compare SBOM claims with OpenWrt's
+usign-signed checksum files, so an edited package database in the image does not pass; bomcheck-iot, BOMwitness
+and UniBOM-Verify score a held-out set with rules frozen beforehand; and bomcheck-iot labels cryptographic
+findings by hand on real images. CryptoClaim adds live probes of a running device. \tool differs in scale
+(\nImagesTotal{} OpenWrt images in \nOwSubtargets{} subtargets and two releases, plus \nVpeReleases{} Voice PE
+releases) and in measuring \nRqThreeToolsWord{} existing tools and \nRqThreeScriptsWord{} scripts on its
+labelled cases. TriBOM-Verify is unrelated despite the similar name.
 
 \input{related_entries}
-\begin{table}[t]
-\caption{Concurrent Track 2 entries as described by their READMEs. BOMs: S/C/A = SBOM/CBOM/AI-BOM; images =
-public firmware images or releases with reported results; cases = labelled cases or seeded errors; -- = not stated.}
+\begin{table}[!b]
+\caption{Concurrent Track 2 entries as their READMEs describe them (columns in Section~\ref{sec:related};
+-- = not stated).}
 \label{tab:entries}
-\small
+\footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lcrr@{}}
+\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{@{}lcrrccc@{}}
 \toprule
-Entry & BOMs & images & cases \\
+Entry & BOMs & img. & cases & sig. & held & man. \\
 \midrule
 \relatedRows
 \bottomrule

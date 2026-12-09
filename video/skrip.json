@@ -48,7 +48,7 @@
   },
   {
    "id": "bench",
-   "sari": "To measure it, we injected 18 kinds of contradiction into copies of 20 real images, giving 1,051 labelled cases. TriadBOM detects them with a macro F1 of 1.00, with a false-positive rate of 0.00 on clean controls. The benchmark is built on our own extractors, so read that as each check working on real data. The comparison is the point: the best existing tool reaches a recall of 0.33, and all 7 baselines together reach 0.69."
+   "sari": "To measure it, we injected 18 kinds of contradiction into copies of 20 real images, giving 1,051 labelled cases. TriadBOM detects them with a macro F1 of 1.00, with a false-positive rate of 0.00 on clean controls. The benchmark is built on our own extractors, so read that as each check working on real data. The comparison is the point: the best existing tool reaches a recall of 0.33, and five existing tools and two scripted baselines together reach 0.69."
   },
   {
    "id": "audit",

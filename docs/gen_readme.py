@@ -33,7 +33,8 @@ def values(results: Path = ROOT / "results") -> dict[str, str]:
 def hero(v: dict[str, str]) -> str:
     return (f"Across {v['ow images']} OpenWrt {v['ow release']} images, {v['s1 images pct']}% contain packages "
             f"their official SBOM omits. On {v['rq2 cases']} labelled cases TriadBOM reaches macro F1 "
-            f"{v['rq2 macro f']}; {v['rq3 baselines']} existing tools together reach recall {v['rq3 any recall']}.")
+            f"{v['rq2 macro f']}; {v['rq3 tools word']} existing tools and {v['rq3 scripts word']} scripted baselines "
+            f"together reach recall {v['rq3 any recall']}.")
 
 
 def numbers_table(v: dict[str, str]) -> str:
@@ -53,7 +54,7 @@ def numbers_table(v: dict[str, str]) -> str:
                                f"{v['rq2 bases']} base images"),
         ("Macro precision / recall / F1", f"{v['rq2 macro p']} / {v['rq2 macro r']} / {v['rq2 macro f']}"),
         ("False-positive rate on unmutated controls", v["rq2 control fpr"]),
-        (f"Macro recall, union of {v['rq3 baselines']} existing tools",
+        (f"Macro recall, union of {v['rq3 tools']} existing tools and {v['rq3 scripts']} scripted baselines",
          f"{v['rq3 any recall']} (best single tool {v['rq3 best single']})"),
         ("Analysis time per image, median / p95", f"{v['rq4 median s']} s / {v['rq4 p95 s']} s"),
         ("`run.sh quick` from a fresh clone", f"{v['harness s']} s, exit code {v['harness rc']}"),

@@ -1,7 +1,7 @@
 # TriadBOM pitch video: narration script
 
 Built by `slides/build_slides.py` from `slides/content.json`; numbers come from `results/`.
-Estimated length at 150 words per minute: **4:41** (limit 4:45).
+Estimated length at 150 words per minute: **4:42** (limit 4:45).
 
 ## 0:00 Slide 1: title (~16 s)
 
@@ -51,25 +51,25 @@ This is the HTML report for the Archer C7 router, with 607 findings. Each one na
 
 Now the Voice PE smart speaker. TriadBOM finds 5 TensorFlow Lite models inside the application image and matches 5 of 5 byte for byte to the declared model files, so the identity claims hold. But the model cards carry no licence, training data or hash, and the firmware embeds TensorFlow Lite Micro and mbedTLS with no SBOM declaring them. Those are cross-BOM findings, and the same report is also written as SARIF.
 
-## 2:56 Slide 6: bench (~31 s)
+## 2:56 Slide 6: bench (~33 s)
 
 *Visual: slide: SAFE-IoT — Light Content*
 
-To measure it, we injected 18 kinds of contradiction into copies of 20 real images, giving 1,051 labelled cases. TriadBOM detects them with a macro F1 of 1.00, with a false-positive rate of 0.00 on clean controls. The benchmark is built on our own extractors, so read that as each check working on real data. The comparison is the point: the best existing tool reaches a recall of 0.33, and all 7 baselines together reach 0.69.
+To measure it, we injected 18 kinds of contradiction into copies of 20 real images, giving 1,051 labelled cases. TriadBOM detects them with a macro F1 of 1.00, with a false-positive rate of 0.00 on clean controls. The benchmark is built on our own extractors, so read that as each check working on real data. The comparison is the point: the best existing tool reaches a recall of 0.33, and five existing tools and two scripted baselines together reach 0.69.
 
-## 3:27 Slide 7: audit (~28 s)
+## 3:29 Slide 7: audit (~28 s)
 
 *Visual: slide: SAFE-IoT — Dark Content*
 
 On real firmware, the findings come from documents we did not write. Across 167 public OpenWrt images, every confirmed package and certificate finding was re-derived by a second tool, and 21,575 of 21,575 checks agreed. Release to release, 30 expired certificate findings on 24.10.4 drop to 0 on 25.12.6. And a scan takes a median of 1.37 seconds per image, so it can run on every build.
 
-## 3:55 Slide 8: impact (~25 s)
+## 3:56 Slide 8: impact (~25 s)
 
 *Visual: slide: SAFE-IoT — Two Column*
 
 Manufacturers can run it before publishing a BOM. Auditors and labs can attach its evidence to a report. Regulators and buyers can check the claims they are handed. For SafeIoT, the repository already contains the pipeline folder and harness, so TriadBOM can sit in CI as a gate on every firmware release and hand a verified BOM to the next stage.
 
-## 4:20 Slide 9: limits (~21 s)
+## 4:22 Slide 9: limits (~21 s)
 
 *Visual: slide: SAFE-IoT — Dark Content*
 

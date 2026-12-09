@@ -53,6 +53,23 @@ class RelatedEntriesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "is '--' but a quote states"):
             self._load_variant(0, labelled_cases="--", quotes=quoted + ["On the fixed 12-case set, it matches"])
 
+    def test_practice_flags_need_a_quote(self):
+        """A 'yes' in the signed-reference / held-out / manual-label columns must cite one of the entry's quotes."""
+        with self.assertRaisesRegex(ValueError, "signed_ref is 'yes' but"):
+            self._load_variant(0, signed_ref="yes", flag_quotes={})
+        with self.assertRaisesRegex(ValueError, "must be 'yes' or '--'"):
+            self._load_variant(0, held_out="partly")
+        quote = self.data["entries"][0]["quotes"][0]
+        self._load_variant(0, manual_labels="yes", flag_quotes={"manual_labels": quote})
+
+    def test_table_has_at_least_ten_entries_and_an_inclusion_rule(self):
+        self.assertGreaterEqual(len(self.data["entries"]), 10)
+        self.assertRegex(self.data["inclusion"], r"\d{4}-\d{2}-\d{2}")
+        tex = self.gen.render_tex(self.data, self.own)
+        self.assertEqual(tex.count("\\checkmark"),
+                         sum(e[f] == "yes" for e in self.data["entries"] for f in self.gen.FLAGS)
+                         + sum(self.own[f] == "yes" for f in self.gen.FLAGS))
+
     def test_counts_are_numbers_or_not_stated(self):
         bad = json.loads(json.dumps(self.data))
         bad["entries"][0]["public_images"] = "about 12"

@@ -1,100 +1,260 @@
 {
-  "schema": "triadbom.related-entries/1",
-  "description": "Other public SafeIoT Hackathon 2026 Track 2 repositories, as described by their own README files. Only the README was read (GitHub API, no code copied or run). Every value below is backed by the quoted README text; '--' means the README does not state it.",
-  "read_at": "2026-12-09T13:05Z",
-  "columns": {
-    "domains": "BOM kinds the README says the tool checks: S = SBOM, C = CBOM, A = AI-BOM; 'A (hash)' = model presence or hash only; '+live' = also probes a running device",
-    "public_images": "public, unmodified firmware images or releases the README reports results on",
-    "labelled_cases": "labelled benchmark cases or seeded errors the README reports"
+ "schema": "triadbom.related-entries/1",
+ "description": "Other public SafeIoT Hackathon 2026 Track 2 repositories, as described by their own README files. Only the README was read (GitHub API, no code copied or run). Every value below is backed by the quoted README text; '--' means the README does not state it.",
+ "read_at": "2026-12-09T22:30Z",
+ "columns": {
+  "domains": "BOM kinds the README says the tool checks: S = SBOM, C = CBOM, A = AI-BOM; 'A (hash)' = model presence or hash only; 'A (meta)' = BOM fields only; '+live' = also probes a running device",
+  "public_images": "public, unmodified firmware images or releases the README reports results on",
+  "labelled_cases": "labelled benchmark cases or seeded errors the README reports",
+  "signed_ref": "compares the claim with a publisher reference whose signature is checked (for OpenWrt, the usign-signed checksum file), so an edited package database in the image does not pass",
+  "held_out": "reports a held-out set scored with rules frozen beforehand",
+  "manual_labels": "reports ground truth labelled by hand on real images"
+ },
+ "entries": [
+  {
+   "repo": "Nocha12/tribom-verify",
+   "url": "https://github.com/Nocha12/tribom-verify",
+   "name": "TriBOM-Verify",
+   "short": "TriBOM-Verify",
+   "domains": "S C A",
+   "public_images": "12",
+   "labelled_cases": "24",
+   "signed_ref": "--",
+   "held_out": "--",
+   "manual_labels": "--",
+   "flag_quotes": {},
+   "quotes": [
+    "TriBOM-Verify: Unified SBOM + CBOM + AI-BOM Cross-Verification for IoT Firmware",
+    "cross-verifies it against declared CycloneDX 1.5/1.6 (unified SBOM + CBOM + ML-BOM)",
+    "full results of the 12-image multi-arch firmware corpus, 6 edge-AI models",
+    "TriBOM-Bench (24 ground-truth cases)"
+   ],
+   "readme_sha256": "22c25d0d62d9c3f082fc8e51b6f64a6a708fdd0d50efd2e5a893884665aa904f"
   },
-  "entries": [
-    {
-      "name": "TriBOM-Verify",
-      "repo": "Nocha12/tribom-verify",
-      "url": "https://github.com/Nocha12/tribom-verify",
-      "readme_sha256": "22c25d0d62d9c3f082fc8e51b6f64a6a708fdd0d50efd2e5a893884665aa904f",
-      "domains": "S C A",
-      "public_images": "12",
-      "labelled_cases": "24",
-      "quotes": [
-        "full results of the 12-image multi-arch firmware corpus, 6 edge-AI models, and the Syft/Trivy baseline comparison",
-        "TriBOM-Bench (24 ground-truth cases)"
-      ]
-    },
-    {
-      "name": "BOMwitness",
-      "repo": "awinton64/bomwitness",
-      "url": "https://github.com/awinton64/bomwitness",
-      "readme_sha256": "844f70fdb2463ca5cfcb1025345589fa7ebcdf3a8a475696910b402bc386d3d9",
-      "domains": "S C A (hash)",
-      "public_images": "14",
-      "labelled_cases": "900",
-      "quotes": [
-        "SBOM, CBOM, and a presence check for AI-BOM",
-        "Held-out set: 10 official OpenWrt images (23.05.6 and 24.10.8, 6 package architectures), 900 distinct seeded errors",
-        "Tuning set (4 images, 744 cases)"
-      ]
-    },
-    {
-      "name": "FirmBOM-Verify",
-      "repo": "ByKite/firmbom-verify",
-      "url": "https://github.com/ByKite/firmbom-verify",
-      "readme_sha256": "8b8577bcde40444d492ddc0e4dc8a746231f0acefca0a011b2ba3fb1af434813",
-      "domains": "S C A",
-      "public_images": "7",
-      "labelled_cases": "28",
-      "quotes": [
-        "Fetches 6 wild upstream artifacts + OpenWrt 23.05.0 drift BOM",
-        "28-case per-case traces"
-      ]
-    },
-    {
-      "name": "Firmware BOM Evidence Verifier",
-      "repo": "Aqaboos/safeiot-firmware-bom-verifier",
-      "url": "https://github.com/Aqaboos/safeiot-firmware-bom-verifier",
-      "readme_sha256": "753418207479fae3552d6ce5b695d7c26f5b2406f13129c70c876136d166859a",
-      "domains": "S C A",
-      "public_images": "--",
-      "labelled_cases": "25",
-      "quotes": [
-        "checks three CycloneDX 1.7 declarations against a single firmware ELF",
-        "The project authored the 25 cases and their expected labels.",
-        "End-to-end verification of a publisher's three-BOM set and accuracy on deployed devices remain unmeasured."
-      ]
-    },
-    {
-      "name": "fwbomcheck",
-      "repo": "vigohan95/fwbomcheck",
-      "url": "https://github.com/vigohan95/fwbomcheck",
-      "readme_sha256": "af8b28d159ea5ec19bb676f3c2bc7f5e94dba12f3cf03c7d1b3efb94e168dbb0",
-      "domains": "S A",
-      "public_images": "2",
-      "labelled_cases": "12",
-      "quotes": [
-        "fwbomcheck checks whether an AI-BOM claim agrees with the bytes and model resolver registrations in a paired firmware image and ELF.",
-        "The published examples use Home Assistant Voice PE 26.9.0 and 26.5.0.",
-        "On the fixed 12-case set, the full checker matches 48/48 labels",
-        "The evaluation scope covers software package comparison and static AI-BOM checks."
-      ]
-    },
-    {
-      "name": "CryptoClaim",
-      "repo": "engr-dr-ammad/SafeIoT-Track-2",
-      "url": "https://github.com/engr-dr-ammad/SafeIoT-Track-2",
-      "readme_sha256": "57bede804642b8b135c68d52f601e35ef36f783faf9f30613f537157b8510057",
-      "domains": "S C A +live",
-      "public_images": "--",
-      "labelled_cases": "--",
-      "quotes": [
-        "which cryptography the running device really enables and executes, and for what purpose"
-      ]
-    }
-  ],
-  "excluded": [
-    {
-      "repo": "boyridingpig/SBOMCheck",
-      "readme_sha256": "a462c480777c1ece154e5800be93586660fdfd4c31a38aa4e98cabfa3a062d67",
-      "reason": "the README is the organisers' pipeline README and describes no tool"
-    }
-  ]
+  {
+   "repo": "awinton64/bomwitness",
+   "url": "https://github.com/awinton64/bomwitness",
+   "name": "BOMwitness",
+   "short": "BOMwitness",
+   "domains": "S C A (hash)",
+   "public_images": "14",
+   "labelled_cases": "900",
+   "signed_ref": "yes",
+   "held_out": "yes",
+   "manual_labels": "--",
+   "flag_quotes": {
+    "signed_ref": "one usign signature on the target's checksum file, checked against pinned keys",
+    "held_out": "The verdict rules were frozen at commit `0f83a98` (tag `rules-frozen-r2a`) before the held-out images were scored"
+   },
+   "quotes": [
+    "BOMwitness checks a declared bill of materials for an IoT firmware image (SBOM, CBOM, and a presence check for AI-BOM)",
+    "The AI-BOM check compares the hashes of the model files found in the image with the declaration",
+    "OpenWrt's published per-target BOMs, verified unchanged against the 14 device images",
+    "900 distinct seeded errors scored in 1860 condition rows",
+    "one usign signature on the target's checksum file, checked against pinned keys",
+    "The verdict rules were frozen at commit `0f83a98` (tag `rules-frozen-r2a`) before the held-out images were scored"
+   ],
+   "readme_sha256": "844f70fdb2463ca5cfcb1025345589fa7ebcdf3a8a475696910b402bc386d3d9"
+  },
+  {
+   "repo": "swiftbotlabs/bomcheck-iot",
+   "url": "https://github.com/swiftbotlabs/bomcheck-iot",
+   "name": "bomcheck-iot",
+   "short": "bomcheck-iot",
+   "domains": "S C A",
+   "public_images": "36",
+   "labelled_cases": "936",
+   "signed_ref": "yes",
+   "held_out": "yes",
+   "manual_labels": "yes",
+   "flag_quotes": {
+    "signed_ref": "The usign signature is checked against pinned OpenWrt keys.",
+    "held_out": "Rules frozen at a commit before the held-out run",
+    "manual_labels": "manual (algorithm, file) labels on 6 images from 6 targets and 3 releases"
+   },
+   "quotes": [
+    "Check what an IoT firmware's SBOM, CBOM and AI-BOM claim against the bytes the device actually runs",
+    "(36 images, development and held-out;",
+    "936 injected errors on 12 official images",
+    "The usign signature is checked against pinned OpenWrt keys.",
+    "Rules frozen at a commit before the held-out run",
+    "manual (algorithm, file) labels on 6 images from 6 targets and 3 releases"
+   ],
+   "readme_sha256": "2f878069ce890d5e1aa55729fe28c2a017f15580774aa971fe5964f03cda942f"
+  },
+  {
+   "repo": "ByKite/firmbom-verify",
+   "url": "https://github.com/ByKite/firmbom-verify",
+   "name": "FirmBOM-Verify",
+   "short": "FirmBOM-Verify",
+   "domains": "S C A",
+   "public_images": "6",
+   "labelled_cases": "28",
+   "signed_ref": "--",
+   "held_out": "--",
+   "manual_labels": "--",
+   "flag_quotes": {},
+   "quotes": [
+    "extracts binary, cryptographic, and on-device machine-learning evidence, checks single- and cross-BOM claims",
+    "Wild Experiment A (6 unmodified upstream artifacts vs. native `syft scan` raw BOMs)",
+    "Builds the 28-case deterministic binary Ground-Truth benchmark"
+   ],
+   "readme_sha256": "8b8577bcde40444d492ddc0e4dc8a746231f0acefca0a011b2ba3fb1af434813"
+  },
+  {
+   "repo": "Aqaboos/safeiot-firmware-bom-verifier",
+   "url": "https://github.com/Aqaboos/safeiot-firmware-bom-verifier",
+   "name": "Firmware BOM Evidence Verifier",
+   "short": "FW BOM Evid.\\ Verifier",
+   "domains": "S C A (hash)",
+   "public_images": "--",
+   "labelled_cases": "25",
+   "signed_ref": "--",
+   "held_out": "--",
+   "manual_labels": "--",
+   "flag_quotes": {},
+   "quotes": [
+    "checks three CycloneDX 1.7 declarations against a single firmware ELF",
+    "The declared hash matches the dedicated model section or the named native simulator model object.",
+    "The project authored the 25 cases and their expected labels.",
+    "Supplemental checks corroborate selected claims against publisher artifacts."
+   ],
+   "readme_sha256": "753418207479fae3552d6ce5b695d7c26f5b2406f13129c70c876136d166859a"
+  },
+  {
+   "repo": "vigohan95/fwbomcheck",
+   "url": "https://github.com/vigohan95/fwbomcheck",
+   "name": "fwbomcheck",
+   "short": "fwbomcheck",
+   "domains": "S A",
+   "public_images": "2",
+   "labelled_cases": "12",
+   "signed_ref": "--",
+   "held_out": "--",
+   "manual_labels": "--",
+   "flag_quotes": {},
+   "quotes": [
+    "fwbomcheck checks whether an AI-BOM claim agrees with the bytes and model resolver registrations",
+    "The published examples use Home Assistant Voice PE 26.9.0 and 26.5.0.",
+    "On the fixed 12-case set, the full checker matches 48/48 labels",
+    "The evaluation scope covers software package comparison and static AI-BOM checks."
+   ],
+   "readme_sha256": "af8b28d159ea5ec19bb676f3c2bc7f5e94dba12f3cf03c7d1b3efb94e168dbb0"
+  },
+  {
+   "repo": "engr-dr-ammad/SafeIoT-Track-2",
+   "url": "https://github.com/engr-dr-ammad/SafeIoT-Track-2",
+   "name": "CryptoClaim",
+   "short": "CryptoClaim",
+   "domains": "S C A +live",
+   "public_images": "--",
+   "labelled_cases": "--",
+   "signed_ref": "--",
+   "held_out": "--",
+   "manual_labels": "--",
+   "flag_quotes": {},
+   "quotes": [
+    "CryptoClaim v0.7 — Evidence-based verification of SBOM, CBOM and AI-BOM claims for IoT devices",
+    "which cryptography the running device really enables and executes",
+    "scenarios written by someone who has not read the engine, a fail-closed freeze of code, binaries and OpenSSL configuration"
+   ],
+   "readme_sha256": "57bede804642b8b135c68d52f601e35ef36f783faf9f30613f537157b8510057"
+  },
+  {
+   "repo": "Thanushreesridhara/unibom-verify",
+   "url": "https://github.com/Thanushreesridhara/unibom-verify",
+   "name": "UniBOM-Verify",
+   "short": "UniBOM-Verify",
+   "domains": "S C A",
+   "public_images": "3",
+   "labelled_cases": "94",
+   "signed_ref": "--",
+   "held_out": "yes",
+   "manual_labels": "--",
+   "flag_quotes": {
+    "held_out": "refuses to run unless the tag `rules-frozen` is an ancestor of HEAD"
+   },
+   "quotes": [
+    "UniBOM-Verify checks whether an edge-AI device's declared SBOM, CBOM and AI-BOM (CycloneDX 1.6) are complete and correct.",
+    "Entry for the SafeIoT hackathon, Track 2 (BOM Verification).",
+    "Real OpenWrt firmware (3 public images, unpacked with `unibom/unpack.py`; small sample, not a detection rate)",
+    "Synthetic v2 test split (60 bundles, 94 ground-truth fault findings)",
+    "refuses to run unless the tag `rules-frozen` is an ancestor of HEAD"
+   ],
+   "readme_sha256": "1c2322c86bacc05516be5075f2ca10f2c65de4fc5063dc99ad82da074ab75f12"
+  },
+  {
+   "repo": "ssophiz/bomtrace-iot-bom-verifier",
+   "url": "https://github.com/ssophiz/bomtrace-iot-bom-verifier",
+   "name": "BomTrace",
+   "short": "BomTrace",
+   "domains": "S C A (hash)",
+   "public_images": "6",
+   "labelled_cases": "30",
+   "signed_ref": "--",
+   "held_out": "--",
+   "manual_labels": "--",
+   "flag_quotes": {},
+   "quotes": [
+    "It checks paths and hashes, `opkg` versions, X.509 certificate fields, a TensorFlow Lite header",
+    "The SBOM, CBOM and AI-BOM components must carry `bomtrace:path` and SHA-256 claims.",
+    "The six unmodified pairs cover OpenWrt 24.10.4 on x86-64, ARMv7 and ARMv8",
+    "Five isolated, explicitly labeled metadata mutations per build produced 30 positive cases",
+    "The `opkg` or `apk` database is read from firmware and is not independently authenticated."
+   ],
+   "readme_sha256": "9d8f5310db8f4033aca788b0a8dc3db76db2785cdd67a49ec20110251b794c59"
+  },
+  {
+   "repo": "khanglvm/iot-bom-guard",
+   "url": "https://github.com/khanglvm/iot-bom-guard",
+   "name": "IoTBOMGuard",
+   "short": "IoTBOMGuard",
+   "domains": "S C A",
+   "public_images": "--",
+   "labelled_cases": "48",
+   "signed_ref": "--",
+   "held_out": "--",
+   "manual_labels": "--",
+   "flag_quotes": {},
+   "quotes": [
+    "Unified SBOM, CBOM, and AI-BOM verification framework for IoT firmware, Matter SDK builds, and Edge-AI devices. Built for Track 2 of the NSF SafeIoT Center Hackathon",
+    "Empirical Benchmark Summary (12 IoT Devices, 48 Ground-Truth Rule Instances)"
+   ],
+   "readme_sha256": "261e4a45490387830294f256bb0611594933160e25177c6191a94066bde75c06"
+  },
+  {
+   "repo": "Deffult/IoTBOM-Sentinel-Firmware",
+   "url": "https://github.com/Deffult/IoTBOM-Sentinel-Firmware",
+   "name": "IoTBOM Sentinel Firmware Edition",
+   "short": "IoTBOM Sentinel FW",
+   "domains": "S C A (meta)",
+   "public_images": "--",
+   "labelled_cases": "14",
+   "signed_ref": "--",
+   "held_out": "--",
+   "manual_labels": "--",
+   "flag_quotes": {},
+   "quotes": [
+    "All IoTBOM Sentinel 0.4.0 checks retained: CycloneDX/SPDX selected-field checks, artifact checksum verification, CBOM, AI-BOM, VEX",
+    "BomLens firmware scan: delegates unpacking and firmware component identification to BomLens.",
+    "The included evaluation contains 14 controlled cases covering seven selected rules.",
+    "Binary, firmware, or filesystem inspection"
+   ],
+   "readme_sha256": "37332a70e50cc777f98f19a53c673bdb22e879b231c97c82f82c41338aad2d76"
+  }
+ ],
+ "excluded": [
+  {
+   "repo": "boyridingpig/SBOMCheck",
+   "readme_sha256": "a462c480777c1ece154e5800be93586660fdfd4c31a38aa4e98cabfa3a062d67",
+   "reason": "the README is still the organisers' pipeline README (re-read 2026-12-09) and describes no tool"
+  }
+ ],
+ "inclusion": "Entries: public repositories found on 2026-12-09 by GitHub search ('safeiot', 'SafeIoT in:readme', entry names) and among pull requests to the organisers' pipeline repositories, whose README describes a Track 2 tool; each README was read on 2026-12-09.",
+ "own": {
+  "signed_ref": "--",
+  "held_out": "--",
+  "manual_labels": "--",
+  "note": "Own row as of this commit: the SBOM rules read the package database inside the image; the benchmark is generated, not held out; the real-image audit is cross-checked by a second tool, not labelled by hand."
+ }
 }

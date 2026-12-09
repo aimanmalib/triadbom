@@ -20,15 +20,13 @@ we report them because they are what an auditor has today, and we give each one 
 \paragraph{Fairness.} The OpenWrt findings describe a \emph{granularity gap}: one SBOM per target is published
 for many devices, and it records upstream versions without the packaging release or a dependency graph. That is
 a design choice of the build system, not a fault or an intent to mislead, and the project's per-device profile
-already closes most of the S1 gap. The value of the audit is to show how much a consumer cannot learn from such
-a document, and that the verifier keeps proven facts apart from heuristics.
+already closes most of the S1 gap. The audit shows how much a consumer cannot learn from such a document.
 
-\paragraph{Ethics.} We analysed only public artifacts downloaded from official mirrors, verified by their
-published hashes. We did not interact with any device, run any firmware code, exploit any finding or log in to
-any vendor portal. No private key was found in the real images; injected keys exist only in benchmark copies
-and are generated at test time.
+\paragraph{Ethics.} We analysed only public artifacts from official mirrors, verified by their published
+hashes; we did not interact with any device, run firmware code or log in to any vendor portal. Injected keys exist
+only in benchmark copies and are generated at test time.
 
 \paragraph{Impact.} Manufacturers can run \tool before publishing BOMs; auditors and certification labs can
 attach its evidence to a conformance report; regulators can check the claims behind a declared SBOM, as the
 CISA draft already suggests with binary analysis~\cite{cisa2025}; and buyers can gate procurement on the SARIF
-output in CI. The same rules apply to any Linux-based IoT image with a package database and to ESP32 firmware.
+output in CI.
