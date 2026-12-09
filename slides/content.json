@@ -92,7 +92,7 @@
     {
       "id": "demo-run",
       "screen": "Terminal: pipeline_harness/triadbom/run.sh quick from a fresh clone (downloads, SHA-256 checks, scans, exit code {nHarnessRc})",
-      "say": "From a fresh clone, the SafeIoT harness script downloads two public images, checks their published hashes and scans both. The quick run finishes in about {nHarnessS} seconds and exits with code {nHarnessRc}."
+      "say": "From a fresh clone, the SafeIoT harness script downloads two public images, checks their published hashes and scans both. The quick run finishes in well under a minute and exits with code {nHarnessRc}."
     },
     {
       "id": "demo-archer",

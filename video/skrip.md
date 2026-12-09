@@ -1,7 +1,7 @@
 # TriadBOM pitch video: narration script
 
 Built by `slides/build_slides.py` from `slides/content.json`; numbers come from `results/`.
-Estimated length at 150 words per minute: **4:40** (limit 4:45).
+Estimated length at 150 words per minute: **4:41** (limit 4:45).
 
 ## 0:00 Slide 1: title (~16 s)
 
@@ -37,7 +37,7 @@ Here it is running for real.
 
 *Visual: screen: Terminal: pipeline_harness/triadbom/run.sh quick from a fresh clone (downloads, SHA-256 checks, scans, exit code 0)*
 
-From a fresh clone, the SafeIoT harness script downloads two public images, checks their published hashes and scans both. The quick run finishes in about 35.9 seconds and exits with code 0.
+From a fresh clone, the SafeIoT harness script downloads two public images, checks their published hashes and scans both. The quick run finishes in well under a minute and exits with code 0.
 
 ## 1:57 Screen recording: demo-archer (~29 s)
 
@@ -45,13 +45,13 @@ From a fresh clone, the SafeIoT harness script downloads two public images, chec
 
 This is the HTML report for the Archer C7 router, with 607 findings. Each one names the claim, the rule and the label. Here an undeclared package: the SBOM is silent, the package database in the image is the evidence. Here, a version that is truncated. In the crypto section, the algorithms, certificates and SSH names found in the image, none of them declared, because there is no CBOM.
 
-## 2:25 Screen recording: demo-vpe (~30 s)
+## 2:26 Screen recording: demo-vpe (~30 s)
 
 *Visual: screen: HTML report, Voice PE 26.11.0: AI-BOM section with embedded models and cross-BOM findings*
 
 Now the Voice PE smart speaker. TriadBOM finds 5 TensorFlow Lite models inside the application image and matches 5 of 5 byte for byte to the declared model files, so the identity claims hold. But the model cards carry no licence, training data or hash, and the firmware embeds TensorFlow Lite Micro and mbedTLS with no SBOM declaring them. Those are cross-BOM findings, and the same report is also written as SARIF.
 
-## 2:55 Slide 6: bench (~31 s)
+## 2:56 Slide 6: bench (~31 s)
 
 *Visual: slide: SAFE-IoT — Light Content*
 
@@ -63,7 +63,7 @@ To measure it, we injected 18 kinds of contradiction into copies of 20 real imag
 
 On real firmware, the findings come from documents we did not write. Across 167 public OpenWrt images, every confirmed package and certificate finding was re-derived by a second tool, and 21,575 of 21,575 checks agreed. Release to release, 30 expired certificate findings on 24.10.4 drop to 0 on 25.12.6. And a scan takes a median of 1.37 seconds per image, so it can run on every build.
 
-## 3:54 Slide 8: impact (~25 s)
+## 3:55 Slide 8: impact (~25 s)
 
 *Visual: slide: SAFE-IoT — Two Column*
 

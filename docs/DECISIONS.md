@@ -320,3 +320,19 @@ Short record of project-level decisions. Each entry states the decision, the rea
 - The paper figures are too small for a 1080p frame, so `slides/charts.py` draws slide-sized bar charts (text at
   least 24 px tall at 1920 px) from `results/rq1.json` and `results/rq3_baselines.json`.
 - PDF and PNG renders come from LibreOffice in a disposable container (`slides/render.sh`); the PNGs stay out of git.
+
+## D23. The pitch video is assembled from the slides, real captures and one narration source (P14)
+
+- Narration lines are the `say` texts of `slides/content.json` (`video/voice_script.py` -> `video/skrip.json`), so the
+  slides, the script and the voice read the same `results/` numbers. Names a speech engine misreads get a spoken form;
+  captions keep the written form.
+- Screen segments are captured, not mocked: the committed HTML reports are opened in Chromium and driven by real clicks
+  and scrolling, each step timed to a phrase of the narration (`video/edit.json`); the terminal segment replays a
+  recorded `run.sh quick` from a fresh clone with an empty download cache (`video/record_run.py`), with its real line
+  timings, sped up and labelled with the speed-up on screen.
+- The narration no longer quotes the harness's recorded seconds: the run on screen and the committed
+  `results/harness.json` are different runs on a shared machine, so the line says "well under a minute" instead.
+- The title slide cuts to the real report while the narration is still on the title, so the product is on screen
+  within the first ten seconds; the rest of the order follows the slide timeline.
+- `video/compose.py` stages slide PNGs, frames, narration and burned English captions (ASS from the per-character
+  voice alignment) and writes one ffmpeg command; loudness is normalised afterwards. Media files stay out of git.
