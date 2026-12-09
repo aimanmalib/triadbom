@@ -29,6 +29,26 @@
       "taxonomy": "unverifiable provenance claim",
       "bom": "sbom"
     },
+    "C1": {
+      "taxonomy": "deprecated cryptographic primitive",
+      "bom": "cbom"
+    },
+    "C2": {
+      "taxonomy": "weak key size",
+      "bom": "cbom"
+    },
+    "C3": {
+      "taxonomy": "expired or self-signed certificate",
+      "bom": "cbom"
+    },
+    "C4": {
+      "taxonomy": "declared CBOM contradicted by evidence",
+      "bom": "cbom"
+    },
+    "C5": {
+      "taxonomy": "private key embedded in the image",
+      "bom": "cbom"
+    },
     "U0": {
       "taxonomy": "unverifiable image",
       "bom": "sbom"
@@ -44,6 +64,10 @@
     "A3": {
       "taxonomy": "inconsistent AI model/runtime dependency",
       "bom": "aibom"
+    },
+    "X1": {
+      "taxonomy": "cross-BOM consistency",
+      "bom": "cross"
     },
     "X2": {
       "taxonomy": "cross-BOM consistency",

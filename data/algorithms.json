@@ -1,0 +1,530 @@
+{
+  "_comment": "Crypto evidence catalogue (PRD 5.4). Algorithm ids, exported-symbol patterns, constant tables, SSH algorithm names and crypto libraries. Status of each algorithm lives in policy.json (crypto).",
+  "algorithms": {
+    "md5": {
+      "primitive": "hash",
+      "aliases": [
+        "md5"
+      ],
+      "symbols": [
+        "^MD5_Init$",
+        "^EVP_md5$",
+        "^mbedtls_md5_(starts|init)",
+        "^wc_InitMd5$",
+        "^nettle_md5_init$"
+      ]
+    },
+    "sha1": {
+      "primitive": "hash",
+      "aliases": [
+        "sha1",
+        "sha-1"
+      ],
+      "symbols": [
+        "^SHA1_Init$",
+        "^EVP_sha1$",
+        "^mbedtls_sha1_(starts|init)",
+        "^wc_InitSha$",
+        "^nettle_sha1_init$"
+      ]
+    },
+    "sha256": {
+      "primitive": "hash",
+      "aliases": [
+        "sha256",
+        "sha2256",
+        "sha224"
+      ],
+      "symbols": [
+        "^SHA256_Init$",
+        "^EVP_sha256$",
+        "^mbedtls_sha256_(starts|init)",
+        "^wc_InitSha256$",
+        "^nettle_sha256_init$"
+      ]
+    },
+    "sha512": {
+      "primitive": "hash",
+      "aliases": [
+        "sha512",
+        "sha384",
+        "sha2512"
+      ],
+      "symbols": [
+        "^SHA512_Init$",
+        "^EVP_sha512$",
+        "^mbedtls_sha512_(starts|init)",
+        "^wc_InitSha512$"
+      ]
+    },
+    "aes": {
+      "primitive": "block-cipher",
+      "aliases": [
+        "aes"
+      ],
+      "symbols": [
+        "^AES_set_encrypt_key$",
+        "^EVP_aes_128_",
+        "^mbedtls_aes_setkey_enc$",
+        "^wc_AesSetKey$",
+        "^nettle_aes128_set_encrypt_key$"
+      ]
+    },
+    "des": {
+      "primitive": "block-cipher",
+      "aliases": [
+        "des",
+        "desecb",
+        "descbc"
+      ],
+      "symbols": [
+        "^DES_set_key",
+        "^EVP_des_(ecb|cbc)$",
+        "^mbedtls_des_setkey_(enc|dec)$",
+        "^wc_Des_SetKey$",
+        "^nettle_des_set_key$"
+      ]
+    },
+    "3des": {
+      "primitive": "block-cipher",
+      "aliases": [
+        "3des",
+        "tripledes",
+        "desede",
+        "tdea",
+        "des3"
+      ],
+      "symbols": [
+        "^EVP_des_ede3",
+        "^mbedtls_des3_set3key_enc$",
+        "^wc_Des3_SetKey$",
+        "^nettle_des3_set_key$"
+      ]
+    },
+    "rc4": {
+      "primitive": "stream-cipher",
+      "aliases": [
+        "rc4",
+        "arc4",
+        "arcfour"
+      ],
+      "symbols": [
+        "^RC4_set_key$",
+        "^EVP_rc4$",
+        "^mbedtls_arc4_setup$",
+        "^wc_Arc4SetKey$",
+        "^nettle_arcfour_set_key$"
+      ]
+    },
+    "chacha20": {
+      "primitive": "stream-cipher",
+      "aliases": [
+        "chacha20",
+        "chacha"
+      ],
+      "symbols": [
+        "^EVP_chacha20",
+        "^mbedtls_chacha20_setkey$",
+        "^wc_Chacha_SetKey$"
+      ]
+    },
+    "rsa": {
+      "primitive": "pke",
+      "aliases": [
+        "rsa"
+      ],
+      "symbols": [
+        "^RSA_new$",
+        "^mbedtls_rsa_init$",
+        "^wc_InitRsaKey$",
+        "^nettle_rsa_public_key_init$"
+      ]
+    },
+    "dsa": {
+      "primitive": "signature",
+      "aliases": [
+        "dsa",
+        "dss"
+      ],
+      "symbols": [
+        "^DSA_new$",
+        "^wc_InitDsaKey$",
+        "^nettle_dsa_sign$"
+      ]
+    },
+    "ecdsa": {
+      "primitive": "signature",
+      "aliases": [
+        "ecdsa"
+      ],
+      "symbols": [
+        "^ECDSA_do_sign$",
+        "^mbedtls_ecdsa_sign$",
+        "^wc_ecc_sign_hash$"
+      ]
+    },
+    "ed25519": {
+      "primitive": "signature",
+      "aliases": [
+        "ed25519",
+        "eddsa"
+      ],
+      "symbols": [
+        "^ED25519_sign$",
+        "^wc_ed25519_sign_msg$"
+      ]
+    },
+    "dh": {
+      "primitive": "key-agree",
+      "aliases": [
+        "dh",
+        "ffdh",
+        "diffiehellman"
+      ],
+      "symbols": [
+        "^DH_generate_key$",
+        "^mbedtls_dhm_make_public$",
+        "^wc_DhGenerateKeyPair$"
+      ]
+    },
+    "ecdh": {
+      "primitive": "key-agree",
+      "aliases": [
+        "ecdh"
+      ],
+      "symbols": [
+        "^ECDH_compute_key$",
+        "^mbedtls_ecdh_compute_shared$",
+        "^wc_ecc_shared_secret$"
+      ]
+    },
+    "x25519": {
+      "primitive": "key-agree",
+      "aliases": [
+        "x25519",
+        "curve25519"
+      ],
+      "symbols": [
+        "^X25519$",
+        "^wc_curve25519_shared_secret$",
+        "^nettle_curve25519_mul$"
+      ]
+    },
+    "hmac": {
+      "primitive": "mac",
+      "aliases": [
+        "hmac"
+      ],
+      "symbols": [
+        "^HMAC_Init_ex$",
+        "^mbedtls_md_hmac_starts$",
+        "^wc_HmacSetKey$"
+      ]
+    },
+    "mlkem": {
+      "primitive": "kem",
+      "aliases": [
+        "mlkem",
+        "kyber"
+      ],
+      "symbols": []
+    }
+  },
+  "constants": [
+    {
+      "name": "AES S-box",
+      "algorithm": "aes",
+      "hex": "637c777bf26b6fc53001672bfed7ab76"
+    },
+    {
+      "name": "SHA-256 round constants",
+      "algorithm": "sha256",
+      "words": [
+        "428a2f98",
+        "71374491",
+        "b5c0fbcf",
+        "e9b5dba5"
+      ]
+    },
+    {
+      "name": "SHA-256 initial hash",
+      "algorithm": "sha256",
+      "words": [
+        "6a09e667",
+        "bb67ae85",
+        "3c6ef372",
+        "a54ff53a"
+      ]
+    },
+    {
+      "name": "SHA-1 initial hash",
+      "algorithm": "sha1",
+      "words": [
+        "67452301",
+        "efcdab89",
+        "98badcfe",
+        "10325476",
+        "c3d2e1f0"
+      ]
+    },
+    {
+      "name": "MD5 sine table",
+      "algorithm": "md5",
+      "words": [
+        "d76aa478",
+        "e8c7b756",
+        "242070db",
+        "c1bdceee"
+      ]
+    },
+    {
+      "name": "DES SP-box",
+      "algorithm": "des",
+      "words": [
+        "01010400",
+        "00000000",
+        "00010000",
+        "01010404"
+      ]
+    }
+  ],
+  "_comment_constants": "Byte strings (hex) or 32-bit words searched in both byte orders. A constant shows code is present, not that it is used: NEEDS-REVIEW.",
+  "ssh_names": {
+    "diffie-hellman-group1-sha1": {
+      "algorithm": "dh",
+      "policy": "dh-1024"
+    },
+    "diffie-hellman-group14-sha1": {
+      "algorithm": "dh",
+      "policy": "sha1-signature"
+    },
+    "diffie-hellman-group14-sha256": {
+      "algorithm": "dh"
+    },
+    "diffie-hellman-group16-sha512": {
+      "algorithm": "dh"
+    },
+    "curve25519-sha256": {
+      "algorithm": "x25519"
+    },
+    "curve25519-sha256@libssh.org": {
+      "algorithm": "x25519"
+    },
+    "ecdh-sha2-nistp256": {
+      "algorithm": "ecdh"
+    },
+    "ecdh-sha2-nistp384": {
+      "algorithm": "ecdh"
+    },
+    "ecdh-sha2-nistp521": {
+      "algorithm": "ecdh"
+    },
+    "sntrup761x25519-sha512": {
+      "algorithm": "x25519"
+    },
+    "mlkem768x25519-sha256": {
+      "algorithm": "mlkem"
+    },
+    "ssh-dss": {
+      "algorithm": "dsa",
+      "policy": "dsa-1024"
+    },
+    "ssh-rsa": {
+      "algorithm": "rsa",
+      "policy": "sha1-signature",
+      "ambiguous": true
+    },
+    "rsa-sha2-256": {
+      "algorithm": "rsa"
+    },
+    "rsa-sha2-512": {
+      "algorithm": "rsa"
+    },
+    "ecdsa-sha2-nistp256": {
+      "algorithm": "ecdsa"
+    },
+    "ecdsa-sha2-nistp384": {
+      "algorithm": "ecdsa"
+    },
+    "ecdsa-sha2-nistp521": {
+      "algorithm": "ecdsa"
+    },
+    "ssh-ed25519": {
+      "algorithm": "ed25519"
+    },
+    "3des-cbc": {
+      "algorithm": "3des",
+      "policy": "3des"
+    },
+    "3des-ctr": {
+      "algorithm": "3des",
+      "policy": "3des"
+    },
+    "arcfour": {
+      "algorithm": "rc4",
+      "policy": "rc4"
+    },
+    "arcfour128": {
+      "algorithm": "rc4",
+      "policy": "rc4"
+    },
+    "arcfour256": {
+      "algorithm": "rc4",
+      "policy": "rc4"
+    },
+    "aes128-ctr": {
+      "algorithm": "aes"
+    },
+    "aes256-ctr": {
+      "algorithm": "aes"
+    },
+    "aes128-cbc": {
+      "algorithm": "aes"
+    },
+    "aes256-cbc": {
+      "algorithm": "aes"
+    },
+    "aes128-gcm@openssh.com": {
+      "algorithm": "aes"
+    },
+    "aes256-gcm@openssh.com": {
+      "algorithm": "aes"
+    },
+    "chacha20-poly1305@openssh.com": {
+      "algorithm": "chacha20"
+    },
+    "hmac-md5": {
+      "algorithm": "hmac",
+      "policy": "md5"
+    },
+    "hmac-md5-96": {
+      "algorithm": "hmac",
+      "policy": "md5"
+    },
+    "hmac-sha1": {
+      "algorithm": "hmac"
+    },
+    "hmac-sha1-96": {
+      "algorithm": "hmac"
+    },
+    "hmac-sha2-256": {
+      "algorithm": "hmac"
+    },
+    "hmac-sha2-512": {
+      "algorithm": "hmac"
+    }
+  },
+  "_comment_ssh": "Names compiled into an SSH server's algorithm tables, matched as whole NUL-terminated strings. 'ssh-rsa' is also the RSA key-blob type, so its SHA-1 signature use is ambiguous (NEEDS-REVIEW).",
+  "protocol_binaries": [
+    {
+      "name": "dropbear",
+      "protocol": "ssh",
+      "files": [
+        "usr/sbin/dropbear",
+        "usr/bin/dropbearmulti"
+      ]
+    }
+  ],
+  "libraries": [
+    {
+      "name": "openssl",
+      "sonames": [
+        "^libcrypto\\.so",
+        "^libssl\\.so"
+      ],
+      "sbom_patterns": [
+        "^libopenssl",
+        "^openssl$",
+        "^libcrypto",
+        "^libssl"
+      ],
+      "binary_strings": [
+        "OpenSSL "
+      ]
+    },
+    {
+      "name": "mbedtls",
+      "sonames": [
+        "^libmbedcrypto\\.so",
+        "^libmbedtls\\.so"
+      ],
+      "sbom_patterns": [
+        "^libmbedtls",
+        "^mbedtls$",
+        "^libmbedcrypto"
+      ],
+      "binary_strings": [
+        "esp-tls-mbedtls",
+        "mbedtls_ssl_"
+      ]
+    },
+    {
+      "name": "wolfssl",
+      "sonames": [
+        "^libwolfssl\\.so"
+      ],
+      "sbom_patterns": [
+        "^libwolfssl",
+        "^wolfssl$"
+      ],
+      "binary_strings": [
+        "wolfSSL"
+      ]
+    },
+    {
+      "name": "nettle",
+      "sonames": [
+        "^libnettle\\.so",
+        "^libhogweed\\.so"
+      ],
+      "sbom_patterns": [
+        "^libnettle",
+        "^nettle$"
+      ],
+      "binary_strings": []
+    },
+    {
+      "name": "gnutls",
+      "sonames": [
+        "^libgnutls\\.so"
+      ],
+      "sbom_patterns": [
+        "^libgnutls",
+        "^gnutls$"
+      ],
+      "binary_strings": []
+    },
+    {
+      "name": "libgcrypt",
+      "sonames": [
+        "^libgcrypt\\.so"
+      ],
+      "sbom_patterns": [
+        "^libgcrypt"
+      ],
+      "binary_strings": []
+    }
+  ],
+  "files": {
+    "max_bytes": 4194304,
+    "der_extensions": [
+      ".der",
+      ".cer",
+      ".crt",
+      ".key",
+      ".pk8",
+      ".p8"
+    ],
+    "pem_begin": "-----BEGIN ",
+    "pem_label_max": 32,
+    "pem_body_max": 65536
+  },
+  "key_types": {
+    "RSA": "rsa",
+    "EC": "ecdsa",
+    "DSA": "dsa",
+    "Ed25519": "ed25519",
+    "DH": "dh"
+  },
+  "_comment_key_types": "Public-key type of a parsed certificate -> algorithm id (direct CBOM evidence)."
+}

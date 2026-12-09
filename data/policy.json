@@ -59,5 +59,91 @@
       }
     ],
     "repo_level_license_field": "license"
+  },
+  "crypto": {
+    "_comment": "Crypto policy (PRD K9). Thresholds and algorithm status; rules read these values, code holds none.",
+    "sources": [
+      {
+        "id": "SP800-131A-r2",
+        "url": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
+        "title": "NIST SP 800-131A Rev. 2, Transitioning the Use of Cryptographic Algorithms and Key Lengths (2019)"
+      },
+      {
+        "id": "SP800-57-1-r5",
+        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+        "title": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management: Part 1 - General (2020)"
+      }
+    ],
+    "min_key_bits": {
+      "RSA": {
+        "bits": 2048,
+        "source": "SP800-131A-r2",
+        "note": "below 112-bit security strength is disallowed"
+      },
+      "DSA": {
+        "bits": 2048,
+        "source": "SP800-131A-r2",
+        "note": "below 112-bit security strength is disallowed"
+      },
+      "DH": {
+        "bits": 2048,
+        "source": "SP800-131A-r2",
+        "note": "finite-field key agreement with p below 2048 bits is disallowed"
+      },
+      "EC": {
+        "bits": 224,
+        "source": "SP800-131A-r2",
+        "note": "elliptic-curve keys below 224 bits are disallowed"
+      }
+    },
+    "algorithm_status": {
+      "md5": {
+        "status": "not-approved",
+        "source": "SP800-131A-r2",
+        "note": "MD5 is not an approved hash function"
+      },
+      "sha1-signature": {
+        "status": "disallowed",
+        "source": "SP800-131A-r2",
+        "note": "SHA-1 for digital signature generation is disallowed"
+      },
+      "des": {
+        "status": "not-approved",
+        "source": "SP800-131A-r2",
+        "note": "single DES is not an approved block cipher"
+      },
+      "3des": {
+        "status": "disallowed",
+        "source": "SP800-131A-r2",
+        "note": "TDEA encryption is disallowed after 2023 (legacy decryption only)"
+      },
+      "rc4": {
+        "status": "not-approved",
+        "source": "SP800-131A-r2",
+        "note": "RC4 is not an approved cipher"
+      },
+      "dh-1024": {
+        "status": "disallowed",
+        "source": "SP800-131A-r2",
+        "note": "1024-bit finite-field Diffie-Hellman (Oakley group 2)"
+      },
+      "dsa-1024": {
+        "status": "disallowed",
+        "source": "SP800-131A-r2",
+        "note": "1024-bit DSA signatures (ssh-dss)"
+      }
+    },
+    "algorithm_policy": {
+      "md5": "md5",
+      "des": "des",
+      "3des": "3des",
+      "rc4": "rc4"
+    },
+    "_comment_algorithm_policy": "Algorithm id (algorithms.json) -> algorithm_status key used when only symbols or constants show the algorithm (C1 NEEDS-REVIEW).",
+    "signature_hash_disallowed": [
+      "md5",
+      "sha1"
+    ],
+    "expiry_warning_days": 90
   }
 }

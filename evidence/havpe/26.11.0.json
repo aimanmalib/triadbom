@@ -491,21 +491,53 @@
         "container": "/home-assistant-voice-esp32s3.ota.bin",
         "declared_as": "okay_nabu"
       }
-    ]
+    ],
+    "crypto": {
+      "libraries": [
+        {
+          "kind": "string",
+          "subject": "mbedtls",
+          "attribute": "linked",
+          "value": "esp-tls-mbedtls",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 165810,
+          "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+          "method": "binary-string"
+        }
+      ],
+      "algorithms": {
+        "aes": [
+          "constant"
+        ],
+        "sha256": [
+          "constant"
+        ]
+      },
+      "protocol": [],
+      "scanned_at": "2026-12-09T08:50:54+00:00",
+      "certificates": [],
+      "private_keys": []
+    }
   },
   "summary": {
-    "findings": 12,
+    "findings": 14,
     "by_verdict": {
-      "NEEDS-REVIEW": 6,
-      "CONFIRMED": 6
+      "NEEDS-REVIEW": 7,
+      "CONFIRMED": 7
     },
     "by_rule": {
       "A2": {
         "NEEDS-REVIEW": 5,
         "CONFIRMED": 5
       },
+      "C4": {
+        "NEEDS-REVIEW": 1
+      },
       "DOC1": {
         "NEEDS-REVIEW": 1
+      },
+      "X1": {
+        "CONFIRMED": 1
       },
       "X2": {
         "CONFIRMED": 1
@@ -904,9 +936,69 @@
         "sbom_documents": 0,
         "models": 5
       }
+    },
+    {
+      "rule_id": "C4",
+      "taxonomy": "declared CBOM contradicted by evidence",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.C4.no_cbom",
+      "evidence": [
+        {
+          "kind": "crypto-constant",
+          "subject": "aes",
+          "attribute": "present",
+          "value": "AES S-box",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 1484488,
+          "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+          "method": "constant"
+        },
+        {
+          "kind": "crypto-constant",
+          "subject": "sha256",
+          "attribute": "present",
+          "value": "SHA-256 round constants",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 1511776,
+          "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+          "method": "constant"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "algorithms": 2,
+        "direct": 0,
+        "certificates": 0,
+        "keys": 0,
+        "documents": 0
+      }
+    },
+    {
+      "rule_id": "X1",
+      "taxonomy": "cross-BOM consistency",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.X1.no_sbom",
+      "evidence": [
+        {
+          "kind": "string",
+          "subject": "mbedtls",
+          "attribute": "linked",
+          "value": "esp-tls-mbedtls",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 165810,
+          "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+          "method": "binary-string"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "libraries": "mbedtls"
+      }
     }
   ],
-  "elapsed_s": 1.734,
+  "elapsed_s": 4.284,
   "release": "26.11.0",
-  "fetch_s": 11.364
+  "fetch_s": 2.708
 }

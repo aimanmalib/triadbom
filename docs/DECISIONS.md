@@ -92,3 +92,30 @@ Short record of project-level decisions. Each entry states the decision, the rea
   notes are NEEDS-REVIEW, as the PRD specifies.
 - X2 with no SBOM supplied is CONFIRMED: the runtime found in the binary is declared nowhere.
 - Undo: `git revert`; values live in `data/rules.json` ("ai") and `data/policy.json`.
+
+## D11. CBOM evidence and rules C1-C5, X1
+- Three evidence sources, strongest first: algorithm names compiled into an SSH server's negotiation tables
+  (whole NUL-terminated strings in Dropbear; the server offers them: direct), exported symbols of a crypto
+  library found by SONAME (read through the dynamic segment, so sstripped OpenWrt libraries work), and constant
+  tables (AES S-box, SHA-1/SHA-256 initial values, SHA-256 round constants, MD5 sine table, DES SP-box) searched
+  in both byte orders in every ELF. Symbols and constants show that code exists, not that it is used: C1 and
+  C4 label them NEEDS-REVIEW. The catalogue is `data/algorithms.json`; status and thresholds are
+  `data/policy.json` (crypto), citing NIST SP 800-131A Rev. 2 and SP 800-57 Part 1 Rev. 5.
+- `ssh-rsa` is also the RSA key-blob type, so its presence does not prove SHA-1 signatures are offered: C1
+  NEEDS-REVIEW. `diffie-hellman-group14-sha1` counts as a SHA-1 signature use (the exchange hash is signed).
+  HMAC-SHA-1 is acceptable under SP 800-131A and is not flagged. MD5, DES and RC4 are "not approved".
+- Certificates: PEM blocks anywhere, DER only for certificate/key file extensions, deduplicated by fingerprint.
+  A self-signed CA is a trust anchor: its expiry is reported with role `trust-anchor`, its own SHA-1
+  self-signature is not (nobody verifies it). When the library refuses to verify a SHA-1 self-signature, equal
+  subject and issuer decide self-signed.
+- A PEM block counts only when its body is PEM text. Measured on OpenWrt 25.12.6 Archer C7 v5:
+  `libmbedcrypto` carries the BEGIN/END marker strings of its parser, which were read as three private keys
+  before this check.
+- C4 without any CBOM document is one finding for the image (CONFIRMED when a protocol list or a parsed
+  certificate gives direct evidence, otherwise NEEDS-REVIEW), not one finding per asset.
+- X1 checks one direction: a crypto library the image links (SONAME, or linked strings in monolithic ESP32
+  firmware) that no supplied SBOM names (patterns in `data/algorithms.json`). The reverse direction is S2:
+  OpenWrt's target-wide SBOM lists libraries a given device does not ship, so X1 would repeat the
+  granularity gap.
+- The scan time is recorded (`scanned_at`) because C3 depends on it; tests pass a fixed time.
+- Undo: `git revert`; values live in `data/algorithms.json` and `data/policy.json`.

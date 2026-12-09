@@ -1,11 +1,34 @@
-"""Cross-BOM rules (PRD 5.5): X2 model present but no ML runtime in the SBOM; X3 AI-BOM model hash
-not embedded. X1 (crypto library vs CBOM evidence) arrives with the CBOM layer.
+"""Cross-BOM rules (PRD 5.5): X1 crypto library evidenced by the CBOM layer but absent from every
+SBOM; X2 model present but no ML runtime in the SBOM; X3 AI-BOM model hash not embedded.
 """
 
 from __future__ import annotations
 
+import re
+
+from triadbom.declared.cyclonedx import DeclaredDoc
 from triadbom.model import CONFIRMED, UNVERIFIABLE, Evidence, Finding
 from triadbom.rules.aibom import AiInput, _finding
+
+
+def crypto_libraries(libraries: list[Evidence], sbom_docs: list[DeclaredDoc], catalogue: dict, cfg: dict) -> list[Finding]:
+    """X1: a crypto library the image links (file or linked strings) that no supplied SBOM declares."""
+    by_name: dict[str, list[Evidence]] = {}
+    for ev in libraries:
+        by_name.setdefault(ev.subject, []).append(ev)
+    if not by_name:
+        return []
+    if not sbom_docs:
+        evidence = [evs[0] for _, evs in sorted(by_name.items())]
+        return [_finding(cfg, "X1", CONFIRMED, "no_sbom", evidence, libraries=", ".join(sorted(by_name)))]
+    names = [c.name for doc in sbom_docs for c in doc.components]
+    patterns = {lib["name"]: lib["sbom_patterns"] for lib in catalogue["libraries"]}
+    out = []
+    for lib, evs in sorted(by_name.items()):
+        if not any(re.match(p, n) for p in patterns.get(lib, []) for n in names):
+            out.append(_finding(cfg, "X1", CONFIRMED, "undeclared", evs, library=lib, files=len(evs),
+                                sbom_documents=len(sbom_docs)))
+    return out
 
 
 def runtime_in_sbom(inp: AiInput) -> list[Finding]:

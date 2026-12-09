@@ -7,10 +7,12 @@ It unpacks a firmware image, extracts what is really inside (packages and ELF li
 libraries, certificates and keys, embedded AI models), and checks every claim in the vendor's declared
 SBOM, CBOM and AI-BOM against that evidence and against each other.
 
-> Status: early development. The unpackers (OpenWrt squashfs/UBI, ESP32 app images) and the SBOM layer
-> (`triadbom scan` with rules S1-S4, S6, S7 against CycloneDX SBOMs and OpenWrt `profiles.json`) work;
-> the CBOM, AI-BOM, cross-BOM and report layers land in the next commits. Results and figures will be
-> generated from `results/*.json` only.
+> Status: early development. The unpackers (OpenWrt squashfs/UBI, ESP32 app images) and three layers of
+> `triadbom scan` work: SBOM (rules S1-S4, S6, S7 against CycloneDX SBOMs and OpenWrt `profiles.json`),
+> CBOM (C1-C5: deprecated primitives, weak keys, certificate status, declared CBOM against evidence,
+> embedded private keys) and AI-BOM (A1-A3, DOC1), with the cross-BOM checks X1-X3. Compliance checks,
+> the unified BOM and the reports land in the next commits. Results and figures will be generated from
+> `results/*.json` only.
 
 ## Planned output
 

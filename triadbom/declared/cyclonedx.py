@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+from triadbom import config
+from triadbom.declared import cbom
 from triadbom.model import Claim
 
 
@@ -36,6 +38,7 @@ class DeclaredDoc:
     components: list[DeclaredComponent]
     dependencies: dict[str, list[str]] = field(default_factory=dict)
     details: dict[str, Any] = field(default_factory=dict)
+    crypto: list = field(default_factory=list)  # declared/cbom.DeclaredCrypto, CycloneDX documents only
 
     def by_name(self) -> dict[str, DeclaredComponent]:
         return {c.name: c for c in self.components}
@@ -43,7 +46,7 @@ class DeclaredDoc:
     def summary(self) -> dict[str, Any]:
         return {"kind": self.kind, "file": self.source_file, "sha256": self.sha256,
                 "components": len(self.components), "dependency_edges": sum(map(len, self.dependencies.values())),
-                **self.details}
+                **({"crypto_assets": len(self.crypto)} if self.crypto else {}), **self.details}
 
 
 def is_cyclonedx(doc: Any) -> bool:
@@ -84,5 +87,6 @@ def parse(doc: dict, source_file: str, sha256: str) -> DeclaredDoc:
     components: list[DeclaredComponent] = []
     _walk(doc.get("components", []), "/components", source_file, components)
     deps = {d.get("ref", ""): list(d.get("dependsOn", []) or []) for d in doc.get("dependencies", []) or []}
+    crypto = cbom.parse(doc, source_file, config.load("algorithms")["algorithms"])
     return DeclaredDoc("cyclonedx", source_file, sha256, components, deps,
-                       {"spec_version": doc.get("specVersion", "")})
+                       {"spec_version": doc.get("specVersion", "")}, crypto)

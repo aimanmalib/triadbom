@@ -10,7 +10,7 @@ import hashlib
 from pathlib import Path
 from typing import Any
 
-from triadbom import config
+from triadbom import config, scan_crypto
 from triadbom.declared.cyclonedx import DeclaredDoc
 from triadbom.declared.esphome import ReleaseDocs
 from triadbom.evidence import elf as elf_ev
@@ -55,6 +55,8 @@ def analyse(image: Path, result: UnpackResult, docs: ReleaseDocs, sbom_docs: lis
     inp = aibom.AiInput(image_ev, embedded, docs, cfg, policy, {f"{e.subject}.{e.attribute}": e for e in found},
                         kernels, kernel_ev, runtime, [], sbom_docs)
     findings = aibom.check(inp) + cross.check(inp)
+    cbom_body = scan_crypto.analyse_blob(data, sbom_docs, image_ev)
+    findings += cbom_body["findings"]
     matched = inp.matched()
     evidence = {
         "app_desc": app_desc,
@@ -63,5 +65,6 @@ def analyse(image: Path, result: UnpackResult, docs: ReleaseDocs, sbom_docs: lis
         "elf": elf_info,
         "models": [dict(m.to_dict(), declared_as=matched[m.sha256].model_id if m.sha256 in matched else None)
                    for m in embedded],
+        "crypto": cbom_body["evidence"],
     }
     return {"evidence": evidence, "findings": findings}

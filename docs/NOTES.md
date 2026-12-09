@@ -68,3 +68,16 @@ Working notes that support the paper and the decisions in [DECISIONS.md](DECISIO
   name as the new minimum.
 - The model manifests carry no licence, training data, intended use, metrics or hash (A2); the model
   repositories carry an Apache-2.0 licence (A2 needs review). No SBOM declares the TFLite Micro runtime (X2).
+
+## CBOM layer check (2026-12-09)
+- Archer C7 v5 (ath79/generic), the unpacked root filesystems of 25.12.6 and 24.10.4 with the target SBOM
+  (decisions: DECISIONS D11). Crypto library: mbedtls (`libmbedcrypto`, `libmbedtls`), declared in the SBOM,
+  so no X1 finding. Dropbear compiles 11 (25.12.6) and 10 (24.10.4) SSH algorithm names; none is deprecated
+  except `ssh-rsa`, which is ambiguous (C1 needs review). DES and 3DES symbols in `libmbedcrypto` and MD5 code in
+  six binaries are C1 needs review. No private key; no CBOM supplied (C4).
+- The CA bundle (`/etc/ssl/certs/ca-certificates.crt`) holds 121 trust anchors in 25.12.6 and 150 in 24.10.4;
+  two of the 24.10.4 anchors had expired at scan time (C3, role `trust-anchor`). The CBOM layer took under
+  two seconds per image on the shared host (the cost study, RQ4, measures it under controlled conditions).
+- Voice PE (all three releases): mbedtls is linked (`esp-tls-mbedtls`), AES and SHA-256 constant tables are
+  present, no PEM certificate or key is embedded. With no SBOM, X1 is confirmed; C4 needs review because the
+  only evidence is heuristic. Reports: `evidence/havpe/`.

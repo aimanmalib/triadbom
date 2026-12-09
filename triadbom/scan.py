@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from triadbom import __version__, config, scan_esp
+from triadbom import __version__, config, scan_crypto, scan_esp
 from triadbom.declared import claims, esphome
 from triadbom.declared.cyclonedx import DeclaredDoc
 from triadbom.evidence import elf, packages, strings
@@ -37,7 +37,7 @@ def _unverifiable(cfg: dict, result: UnpackResult) -> Finding:
                    params={"reason": result.reason or result.format})
 
 
-def analyse_rootfs(root: Path, docs: list[DeclaredDoc], cfg: dict) -> dict[str, Any]:
+def analyse_rootfs(root: Path, docs: list[DeclaredDoc], cfg: dict, image: Evidence | None = None) -> dict[str, Any]:
     """Evidence and findings for an already unpacked root filesystem."""
     db = packages.read(root)
     elfs = elf.scan(root)
@@ -51,6 +51,9 @@ def analyse_rootfs(root: Path, docs: list[DeclaredDoc], cfg: dict) -> dict[str, 
             device = db.closure([c.name for c in doc.components])
     inp = sbom.SbomInput(root, db, elfs, found_strings, firmware, cfg, device)
     findings = [f for doc in docs for f in sbom.check(inp, doc)]
+    image = image or Evidence("image", root.name, "rootfs", None, "/", None, None, "unpack")
+    cbom_body = scan_crypto.analyse_rootfs(root, elfs, docs, image)
+    findings += cbom_body["findings"]
     evidence = {
         "package_db": {"kind": db.kind, "path": db.path, "sha256": db.sha256, "packages": len(db.packages)},
         "packages": [{"name": p.name, "version": p.version, "origin": p.origin, "license": p.license}
@@ -58,6 +61,7 @@ def analyse_rootfs(root: Path, docs: list[DeclaredDoc], cfg: dict) -> dict[str, 
         "elf_files": len(elfs),
         "versions": [ev.__dict__ for ev in found_strings],
         "firmware_files": len(firmware),
+        "crypto": cbom_body["evidence"],
     }
     return {"evidence": evidence, "findings": findings}
 
@@ -102,7 +106,9 @@ def scan(image: Path, bom_paths: list[Path], workdir: Path | None = None, elf_pa
         if result.verifiable and result.format == FORMAT_ESP32_APP:
             body = scan_esp.analyse(image, result, release, docs, elf_path)
         elif result.verifiable and result.rootfs:
-            body = analyse_rootfs(Path(result.rootfs), docs, cfg)
+            image_ev = Evidence("image", Path(image).name, "sha256", result.sha256, "/", result.offset, result.sha256,
+                                "unpack")
+            body = analyse_rootfs(Path(result.rootfs), docs, cfg, image_ev)
         else:
             body = {"evidence": {}, "findings": [_unverifiable(cfg, result)]}
     finally:

@@ -117,10 +117,10 @@
       "elf_bound": null,
       "kernels": 0,
       "summary": {
-        "findings": 12,
+        "findings": 14,
         "by_verdict": {
-          "NEEDS-REVIEW": 6,
-          "CONFIRMED": 6
+          "NEEDS-REVIEW": 7,
+          "CONFIRMED": 7
         },
         "by_rule": {
           "A2": {
@@ -130,12 +130,18 @@
           "A3": {
             "NEEDS-REVIEW": 1
           },
+          "C4": {
+            "NEEDS-REVIEW": 1
+          },
+          "X1": {
+            "CONFIRMED": 1
+          },
           "X2": {
             "CONFIRMED": 1
           }
         }
       },
-      "elapsed_s": 0.807
+      "elapsed_s": 0.711
     },
     {
       "release": "26.9.0",
@@ -253,10 +259,10 @@
       "elf_bound": null,
       "kernels": 0,
       "summary": {
-        "findings": 12,
+        "findings": 14,
         "by_verdict": {
-          "NEEDS-REVIEW": 6,
-          "CONFIRMED": 6
+          "NEEDS-REVIEW": 7,
+          "CONFIRMED": 7
         },
         "by_rule": {
           "A2": {
@@ -266,12 +272,18 @@
           "A3": {
             "NEEDS-REVIEW": 1
           },
+          "C4": {
+            "NEEDS-REVIEW": 1
+          },
+          "X1": {
+            "CONFIRMED": 1
+          },
           "X2": {
             "CONFIRMED": 1
           }
         }
       },
-      "elapsed_s": 0.416
+      "elapsed_s": 0.502
     },
     {
       "release": "26.11.0",
@@ -389,30 +401,36 @@
       "elf_bound": true,
       "kernels": 20,
       "summary": {
-        "findings": 12,
+        "findings": 14,
         "by_verdict": {
-          "NEEDS-REVIEW": 6,
-          "CONFIRMED": 6
+          "NEEDS-REVIEW": 7,
+          "CONFIRMED": 7
         },
         "by_rule": {
           "A2": {
             "NEEDS-REVIEW": 5,
             "CONFIRMED": 5
           },
+          "C4": {
+            "NEEDS-REVIEW": 1
+          },
           "DOC1": {
             "NEEDS-REVIEW": 1
+          },
+          "X1": {
+            "CONFIRMED": 1
           },
           "X2": {
             "CONFIRMED": 1
           }
         }
       },
-      "elapsed_s": 1.734
+      "elapsed_s": 4.284
     }
   ],
   "totals": {
     "releases": 3,
     "embedded_models": 15,
-    "findings": 36
+    "findings": 42
   }
 }
