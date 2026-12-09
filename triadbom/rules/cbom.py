@@ -1,6 +1,6 @@
-"""CBOM rules C1-C5 (PRD 5.5) over the crypto evidence of one image.
+"""CBOM rules C1-C5 (paper Appendix A) over the crypto evidence of one image.
 
-Thresholds and algorithm status come from ``data/policy.json`` (crypto, PRD K9). Presence is not use:
+Thresholds and algorithm status come from ``data/policy.json`` (crypto). Presence is not use:
 an algorithm seen only through an exported symbol or a constant table is NEEDS-REVIEW; an algorithm
 compiled into an SSH server's negotiation list is offered to peers and is CONFIRMED.
 """
@@ -82,7 +82,7 @@ def _min_bits(inp: CbomInput, key_type: str) -> dict | None:
 
 
 def weak_keys(inp: CbomInput) -> list[Finding]:
-    """C2: certificate public keys and embedded private keys below the K9 minimum."""
+    """C2: certificate public keys and embedded private keys below the policy minimum."""
     out = []
     for cert, copies in inp.unique_certs:
         rule = _min_bits(inp, cert.key_type)

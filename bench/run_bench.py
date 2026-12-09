@@ -1,4 +1,4 @@
-"""Run the labelled mutation benchmark (PRD 5.6) and write ``results/rq2_bench.json`` + ``results/rq2_cases.json``.
+"""Run the labelled mutation benchmark (paper Sec. 5, RQ2) and write ``results/rq2_bench.json`` + ``results/rq2_cases.json``.
 
     uv run python bench/run_bench.py            # all bases; per-base records are cached, so a rerun resumes
     uv run python bench/run_bench.py --only havpe --dry-run

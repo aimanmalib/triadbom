@@ -1,4 +1,4 @@
-"""Declared CBOM: CycloneDX 1.6 ``cryptographic-asset`` components as claims (PRD 5.4, rule C4).
+"""Declared CBOM: CycloneDX 1.6 ``cryptographic-asset`` components as claims (rule C4).
 
 An asset's name is mapped to an algorithm id of ``data/algorithms.json`` by alias prefix after
 removing punctuation ("AES-128-GCM" -> aes, "SHA-256" -> sha256, "TripleDES" -> 3des).

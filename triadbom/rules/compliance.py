@@ -1,4 +1,4 @@
-"""Compliance rules P1-P3 (PRD 5.5, K10): minimum elements of NTIA 2021, CISA 2025 and BSI TR-03183-2.
+"""Compliance rules P1-P3 (paper Appendix A): minimum elements of NTIA 2021, CISA 2025 and BSI TR-03183-2.
 
 Each declared CycloneDX document is checked against the element lists in ``data/policy.json``
 (``minimum_elements``), copied from the official texts. A document-level element is present or not;

@@ -1,4 +1,4 @@
-"""RQ1 real-world audit (PRD 5.7): one corpus image per fresh process, so the peak resident memory of each scan is
+"""RQ1 real-world audit (paper Sec. 5): one corpus image per fresh process, so the peak resident memory of each scan is
 measured on its own, and the aggregation of the evidence records with the Voice PE releases into ``results/rq1.json``.
 """
 

@@ -1,5 +1,5 @@
 """OpenWrt corpus: deterministic device selection from official ``profiles.json`` and a one-image-
-at-a-time fetch, verify, unpack, delete loop (PRD 5.3, K8)."""
+at-a-time fetch, verify, unpack, delete loop (paper Sec. 5)."""
 
 from __future__ import annotations
 

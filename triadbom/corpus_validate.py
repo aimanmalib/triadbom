@@ -1,4 +1,4 @@
-"""Second-tool validation of corpus findings (PRD 5.7, RQ1).
+"""Second-tool validation of corpus findings (paper Sec. 5, RQ1).
 
 While an image is still unpacked, each CONFIRMED finding of a checkable rule is re-derived with an independent
 tool: Syft (package presence and version, rules S1/S3a/S3b) and the openssl CLI (certificate expiry, RSA key

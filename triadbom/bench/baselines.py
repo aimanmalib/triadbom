@@ -1,4 +1,4 @@
-"""Baseline adapters for the mutation benchmark (PRD 5.6, K11): run an existing tool, turn its output into signals.
+"""Baseline adapters for the mutation benchmark (paper Sec. 5, RQ3): run an existing tool, turn its output into signals.
 
 A signal is a ``(class, subject)`` pair in the benchmark's label space (``data/bench.json``), so a baseline is
 scored exactly like TriadBOM: only the signals that are new against the control (the clean BOM on the same

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fill the official SafeIoT slide template from slides/content.json and write the video script.
 
-    uv run python slides/build_slides.py                 # slides/triadbom.pptx + video/skrip.md
+    uv run python slides/build_slides.py                 # slides/triadbom.pptx + video/narration.md
     uv run python slides/build_slides.py --script-only   # only the narration script
 
 Text lives in slides/content.json. Numbers are written as {nMacro} tokens, the same names as the paper's

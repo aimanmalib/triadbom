@@ -1,4 +1,4 @@
-"""Certificates and private keys found in an image (PRD 5.4), parsed with ``cryptography``.
+"""Certificates and private keys found in an image (paper Sec. 3), parsed with ``cryptography``.
 
 PEM blocks are found anywhere (any file up to ``files.max_bytes``, or a whole monolithic image); DER is
 tried only for files whose extension says certificate or key. Key material never leaves this module:

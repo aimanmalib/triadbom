@@ -1,5 +1,5 @@
 {
-  "_comment": "OpenWrt corpus definition (PRD 5.3, K8). The selection is computed from the official profiles.json files; corpus/openwrt.lock.json records the result.",
+  "_comment": "OpenWrt corpus definition (paper Sec. 5). The selection is computed from the official profiles.json files; corpus/openwrt.lock.json records the result.",
   "base_url": "https://downloads.openwrt.org/releases",
   "release": "25.12.6",
   "subtargets": [

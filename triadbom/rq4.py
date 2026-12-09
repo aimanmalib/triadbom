@@ -1,4 +1,4 @@
-"""RQ4 cost (PRD 5.7): seconds per image (median, p95), corpus total, peak memory and the re-run cost after one
+"""RQ4 cost (paper Sec. 5): seconds per image (median, p95), corpus total, peak memory and the re-run cost after one
 declared-component change, all counted from the corpus evidence records."""
 
 from __future__ import annotations

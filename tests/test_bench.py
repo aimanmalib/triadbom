@@ -1,4 +1,4 @@
-"""Mutation benchmark (PRD 5.6): clean BOM, operators, scoring, the declared key-size check (C4), offline."""
+"""Mutation benchmark (paper Sec. 5, RQ2): clean BOM, operators, scoring, the declared key-size check (C4), offline."""
 
 import copy
 import json

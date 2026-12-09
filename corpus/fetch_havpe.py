@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lock, fetch and scan the Home Assistant Voice PE corpus (three releases, PRD 5.3).
+"""Lock, fetch and scan the Home Assistant Voice PE corpus (three releases, paper Sec. 5).
 
   python corpus/fetch_havpe.py --write-lock     resolve assets, models and commits; write corpus/havpe.lock.json
   python corpus/fetch_havpe.py --dry-run        print the locked artefacts

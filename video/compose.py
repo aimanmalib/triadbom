@@ -88,7 +88,7 @@ def stage(args, edit: dict, content: dict) -> int:
     durations = json.loads((work / "durations.json").read_text(encoding="utf-8"))
     segs = timeline.segments(content, durations, edit)
     voices = {s["id"]: json.loads((args.voice / f"{s['id']}.json").read_text(encoding="utf-8")) for s in segs}
-    skrip = json.loads((HERE / "skrip.json").read_text(encoding="utf-8"))
+    skrip = json.loads((HERE / "narration.json").read_text(encoding="utf-8"))
     lines = {b["id"]: b["sari"] for b in skrip["baris"]}
     spoken = {s["id"]: voice_script.spoken_forms(s["id"]) for s in segs}
     cards = timeline.captions(segs, lines, voices, spoken, edit)

@@ -17,3 +17,6 @@ paper/*.bbl
 paper/*.blg
 video/out/
 video/demo.mp4
+video/skrip.json
+video/garis.json
+video/JANA.json

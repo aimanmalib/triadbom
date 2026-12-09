@@ -1,5 +1,5 @@
 {
-  "_comment": "Mutation benchmark (PRD 5.6). Bases, operators, seeds and scoring live here; triadbom/bench reads them. Labels are (rule, subject).",
+  "_comment": "Mutation benchmark (paper Sec. 5, RQ2; operators in Appendix B). Bases, operators, seeds and scoring live here; triadbom/bench reads them. Labels are (rule, subject).",
   "seed": 20261209,
   "samples": 4,
   "bases": {
@@ -368,6 +368,6 @@
       ]
     }
   },
-  "_comment_samples": "4 samples per base and operator (PRD 5.6 says 3): M11-M14 apply to the 3 Voice PE bases only, so 3 samples give fewer than the 1,000 target cases (D15).",
+  "_comment_samples": "4 samples per base and operator (the design called for 3): M11-M14 apply to the 3 Voice PE bases only, so 3 samples give fewer than the 1,000 target cases (D15).",
   "metadata_fill": "triadbench-clean"
 }

@@ -1,5 +1,5 @@
 {
-  "_comment": "Rule metadata, normalisation patterns and evidence patterns (PRD 5.4, 5.5, K6). Taxonomy strings quote the Track 2 document.",
+  "_comment": "Rule metadata, normalisation patterns and evidence patterns (paper Sec. 3, Appendix A). Taxonomy strings quote the Track 2 document.",
   "rules": {
     "S1": {
       "taxonomy": "missing software component",
@@ -213,7 +213,7 @@
   ],
   "_comment_versions": "version_strings: regex over the first string_max_bytes of each listed file (first group = version). version_filenames: regex over file names where the library file name carries the upstream version.",
   "ai": {
-    "_comment": "AI evidence (PRD 5.4). Model files by extension; TFLite flatbuffers by identifier; runtime by symbol/string.",
+    "_comment": "AI evidence (paper Sec. 3). Model files by extension; TFLite flatbuffers by identifier; runtime by symbol/string.",
     "model_extensions": [
       ".tflite",
       ".onnx",
@@ -264,7 +264,7 @@
     ]
   },
   "nvd": {
-    "_comment": "Rule S5 lookups (PRD 5.5). Without an API key NVD allows 5 requests in a rolling 30 s window, hence the interval.",
+    "_comment": "Rule S5 lookups (Appendix A). Without an API key NVD allows 5 requests in a rolling 30 s window, hence the interval.",
     "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
     "source_url": "https://nvd.nist.gov/developers/vulnerabilities",
     "min_interval_s": 6.5,

@@ -1,4 +1,4 @@
-"""Mutation operators of the benchmark (PRD 5.6): M1-M14 change a declared document, E1-E4 add an artefact
+"""Mutation operators of the benchmark (paper Appendix B): M1-M14 change a declared document, E1-E4 add an artefact
 to a copy of the image. Each case carries its label (rule, subject); the choice of subjects is seeded.
 """
 

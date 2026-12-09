@@ -1,4 +1,4 @@
-"""Cross-BOM rules (PRD 5.5): X1 crypto library evidenced by the CBOM layer but absent from every
+"""Cross-BOM rules (paper Appendix A): X1 crypto library evidenced by the CBOM layer but absent from every
 SBOM; X2 model present but no ML runtime in the SBOM; X3 AI-BOM model hash not embedded.
 """
 

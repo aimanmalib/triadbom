@@ -30,7 +30,7 @@ LOCK_FILE = ROOT / "corpus" / "openwrt.lock.json"
 HAVPE = ROOT / "results" / "havpe_evidence.json"
 EVIDENCE = ROOT / "evidence"
 RESULT = ROOT / "results" / "rq1.json"
-SAMPLE = 40  # PRD 5.7: findings re-checked with a second tool and reported as manual validation
+SAMPLE = 40  # paper Sec. 5: findings re-checked with a second tool and reported as manual validation
 
 
 def key(t: dict) -> tuple[str, str, str]:

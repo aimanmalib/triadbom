@@ -1,4 +1,4 @@
-"""AI model evidence (PRD 5.4): model files by extension and TFLite flatbuffers embedded in binaries.
+"""AI model evidence (paper Sec. 3): model files by extension and TFLite flatbuffers embedded in binaries.
 
 A TFLite model is a flatbuffer whose file identifier ``TFL3`` sits at bytes 4-8. A candidate is
 accepted only when the root table parses, the schema version is the configured one and there is

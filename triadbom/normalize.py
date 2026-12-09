@@ -1,4 +1,4 @@
-"""Name, version and licence normalisation between installed packages and declared components (PRD K6).
+"""Name, version and licence normalisation between installed packages and declared components.
 
 Order: exact name, then the package's origin (apk ``o:`` / opkg ``Source:``) when no other package
 shares that origin, then an ABI-suffix

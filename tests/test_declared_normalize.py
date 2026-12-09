@@ -1,4 +1,4 @@
-"""Declared documents (CycloneDX, profiles.json) and K6 normalisation."""
+"""Declared documents (CycloneDX, profiles.json) and name/version normalisation."""
 
 import json
 import tempfile

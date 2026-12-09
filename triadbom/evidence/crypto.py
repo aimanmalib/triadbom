@@ -1,4 +1,4 @@
-"""Cryptographic evidence (PRD 5.4): libraries, algorithms and SSH protocol lists.
+"""Cryptographic evidence (paper Sec. 3): libraries, algorithms and SSH protocol lists.
 
 Three sources, weakest last:
 * the algorithm names compiled into an SSH server (whole NUL-terminated strings) - the server offers them;

@@ -1,4 +1,4 @@
-"""AI-BOM rules A1-A3 and the documentation rule DOC1 (PRD 5.5).
+"""AI-BOM rules A1-A3 and the documentation rule DOC1 (paper Appendix A).
 
 Inputs are the models found in the image (parsed TFLite flatbuffers, other model files), the
 declared model manifests with their model files, the binary's own version strings and, when an

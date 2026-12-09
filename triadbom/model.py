@@ -1,4 +1,4 @@
-"""Internal data model (PRD 5.2): what a BOM claims, what the image shows, and the verdict linking them."""
+"""Internal data model (paper Sec. 3): what a BOM claims, what the image shows, and the verdict linking them."""
 
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ class Finding:
         if self.verdict not in VERDICTS:
             raise ValueError(f"unknown verdict {self.verdict!r}")
         if not self.evidence:
-            raise ValueError(f"{self.rule_id}: a finding needs at least one evidence item (PRD 5.2)")
+            raise ValueError(f"{self.rule_id}: a finding needs at least one evidence item")
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

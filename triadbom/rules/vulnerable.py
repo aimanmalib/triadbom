@@ -1,4 +1,4 @@
-"""Rule S5 (PRD 5.5): a declared component whose CPE matches published CVEs.
+"""Rule S5 (paper Appendix A): a declared component whose CPE matches published CVEs.
 
 Always NEEDS-REVIEW: distributions such as OpenWrt backport fixes without changing the upstream
 version, so a CVE listed for the declared version is a lead for a person, not a confirmed exposure.

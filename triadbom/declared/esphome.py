@@ -1,4 +1,4 @@
-"""Declared documents of an ESPHome firmware release (PRD 5.3, 5.4 "non-BOM claims").
+"""Declared documents of an ESPHome firmware release (paper Sec. 3, "non-BOM claims").
 
 * release manifest (``*.manifest.json``): product version, OTA image hash, release-notes summary;
 * device YAML: the ``micro_wake_word`` model list and ``esphome: min_version``;

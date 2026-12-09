@@ -1,4 +1,4 @@
-"""Load declared documents and the OpenWrt device composition in ``profiles.json`` (PRD K5).
+"""Load declared documents and the OpenWrt device composition in ``profiles.json``.
 
 OpenWrt publishes two claims about a device image: the target-wide CycloneDX SBOM and the
 per-device package list (``default_packages`` + ``device_packages``, a leading "-" removes one).

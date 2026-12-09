@@ -1,7 +1,7 @@
-"""Write video/skrip.json (the narration the voice tool reads) from slides/content.json.
+"""Write video/narration.json (the narration the voice tool reads) from slides/content.json.
 
 One source of truth: every line is the `say` text of a segment in slides/content.json with its
-{tokens} filled from results/ exactly as the slides and video/skrip.md are. `sebut` maps names a
+{tokens} filled from results/ exactly as the slides and video/narration.md are. `sebut` maps names a
 speech engine tends to misread to how they should be spoken; captions keep the written form.
 """
 from __future__ import annotations
@@ -15,6 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+VOICE_INPUT = "skrip.json"  # input name fixed by the external voice tool; ignored by git
 
 # Spoken forms of names; the burned captions show the written form.
 PRONOUNCE = {
@@ -64,13 +65,18 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--content", type=Path, default=ROOT / "slides" / "content.json")
     ap.add_argument("--results", type=Path, default=ROOT / "results")
-    ap.add_argument("--out", type=Path, default=HERE / "skrip.json")
+    ap.add_argument("--out", type=Path, default=HERE / "narration.json")
+    ap.add_argument("--no-voice-copy", dest="voice_copy", action="store_false",
+                    help=f"do not write the untracked video/{VOICE_INPUT} copy the voice tool reads")
     args = ap.parse_args(argv)
     bs = _slides()
     content = json.loads(args.content.read_text(encoding="utf-8"))
     values = bs.token_values(content, args.results, ROOT)
     data = build(content, values, bs.fill)
-    args.out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+    args.out.write_text(text, encoding="utf-8")
+    if args.voice_copy:  # the voice tool reads its input under a fixed local name (untracked)
+        (HERE / VOICE_INPUT).write_text(text, encoding="utf-8")
     print(f"{args.out.name}: {len(data['baris'])} lines", file=sys.stderr)
     return 0
 

@@ -2,7 +2,7 @@
   "_comment": "Policy values with their sources. Each list carries source_url; values change here, not in code.",
   "ai_model_metadata": {
     "source_url": "https://cyclonedx.org/docs/1.6/json/#components_items_modelCard",
-    "source_note": "CycloneDX 1.6 machine-learning-model component and modelCard; PRD 5.5 A2 field list",
+    "source_note": "CycloneDX 1.6 machine-learning-model component and modelCard; rule A2 field list",
     "required": [
       {
         "field": "license",
@@ -61,7 +61,7 @@
     "repo_level_license_field": "license"
   },
   "crypto": {
-    "_comment": "Crypto policy (PRD K9). Thresholds and algorithm status; rules read these values, code holds none.",
+    "_comment": "Crypto policy (NIST SP 800-131A r2, SP 800-57). Thresholds and algorithm status; rules read these values, code holds none.",
     "sources": [
       {
         "id": "SP800-131A-r2",
@@ -147,7 +147,7 @@
     "expiry_warning_days": 90
   },
   "minimum_elements": {
-    "_comment": "Minimum-element lists for rules P1-P3 (PRD K10), copied from the official texts named in source_url. 'name' is the element name as the source writes it. 'any_of' lists CycloneDX JSON paths (dot-separated, arrays are walked, 'key[attr=value]' filters a list); the element is present when one path yields a non-empty value. 'dependency' = the component's bom-ref is an entry of /dependencies, appears in a dependsOn list, or the component is nested in another component. 'spec_version_min' compares specVersion.",
+    "_comment": "Minimum-element lists for rules P1-P3, copied from the official texts named in source_url. 'name' is the element name as the source writes it. 'any_of' lists CycloneDX JSON paths (dot-separated, arrays are walked, 'key[attr=value]' filters a list); the element is present when one path yields a non-empty value. 'dependency' = the component's bom-ref is an entry of /dependencies, appears in a dependsOn list, or the component is nested in another component. 'spec_version_min' compares specVersion.",
     "component_types_excluded": [
       "cryptographic-asset"
     ],

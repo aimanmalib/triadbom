@@ -1,4 +1,4 @@
-"""SBOM rules S1-S4, S6, S7: positive, negative and verdict label for each (PRD 5.5)."""
+"""SBOM rules S1-S4, S6, S7: positive, negative and verdict label for each (Appendix A)."""
 
 import tempfile
 import unittest

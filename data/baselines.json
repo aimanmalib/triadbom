@@ -1,5 +1,5 @@
 {
-  "_comment": "Baselines on the mutation benchmark (PRD 5.6, K11). Tool binaries are the official releases, installed outside the repository in <cache>/tools (TRIADBOM_TOOLS overrides); the wrapper scripts in bench/baselines/ are the exact commands. 'mode': 'label' = the baseline names a (class, subject) and must name the case label; 'flag' = the baseline only reports that something changed, so a case counts as detected when any new signal appears and precision is not defined.",
+  "_comment": "Baselines on the mutation benchmark (paper Sec. 5, RQ3). Tool binaries are the official releases, installed outside the repository in <cache>/tools (TRIADBOM_TOOLS overrides); the wrapper scripts in bench/baselines/ are the exact commands. 'mode': 'label' = the baseline names a (class, subject) and must name the case label; 'flag' = the baseline only reports that something changed, so a case counts as detected when any new signal appears and precision is not defined.",
   "tools": {
     "syft": {"version": "1.57.2", "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_amd64.tar.gz",
              "sha256": "see syft_1.57.2_checksums.txt in the same release", "path": "syft/syft"},

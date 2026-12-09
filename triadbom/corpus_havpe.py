@@ -1,4 +1,4 @@
-"""Home Assistant Voice PE corpus (PRD 5.3): lock the release artefacts and declared models, then scan.
+"""Home Assistant Voice PE corpus (paper Sec. 5): lock the release artefacts and declared models, then scan.
 
 The lock (``corpus/havpe.lock.json``) is written once from the GitHub API: release assets carry a
 published SHA-256 digest; repository files (device YAML, short-name models) are pinned to a commit

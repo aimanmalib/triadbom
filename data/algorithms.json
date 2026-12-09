@@ -1,5 +1,5 @@
 {
-  "_comment": "Crypto evidence catalogue (PRD 5.4). Algorithm ids, exported-symbol patterns, constant tables, SSH algorithm names and crypto libraries. Status of each algorithm lives in policy.json (crypto).",
+  "_comment": "Crypto evidence catalogue (paper Sec. 3). Algorithm ids, exported-symbol patterns, constant tables, SSH algorithm names and crypto libraries. Status of each algorithm lives in policy.json (crypto).",
   "locations_per_algorithm": 10,
   "_comment_locations": "How many places (file, offset, method) the scan result keeps for each algorithm; the unified BOM lists them as evidence occurrences.",
   "algorithms": {

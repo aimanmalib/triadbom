@@ -2,7 +2,7 @@
   "schema": "triadbom.slides/1",
   "template": "template.pptx",
   "output": "triadbom.pptx",
-  "script": "../video/skrip.md",
+  "script": "../video/narration.md",
   "words_per_minute": 150,
   "pause_s": 1.0,
   "max_seconds": 285,

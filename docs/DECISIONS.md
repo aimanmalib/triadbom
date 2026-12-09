@@ -47,7 +47,7 @@ Short record of project-level decisions. Each entry states the decision, the rea
   headers keeps the unpacker format-specific and deterministic.
 - Undo: `git revert`; such images then report `unsquashfs_failed` (UNVERIFIABLE).
 
-## D8. SBOM matching and reporting details (K6 applied)
+## D8. SBOM matching and reporting details (name and version normalisation)
 - Decision: an installed package is matched to a declared component by exact name, then by its origin
   (apk `o:`, opkg `Source:`) only when no other installed package shares that origin, then by an ABI-suffix
   strip (provided name, opkg `ABIVersion`, or the `abi_suffix` pattern) that is reported as S1
@@ -89,7 +89,7 @@ Short record of project-level decisions. Each entry states the decision, the rea
 - A2 fields (licence, training data, intended use, metrics, hash, supplier) and the manifest keys that satisfy
   them live in `data/policy.json`; `author` counts as supplier. A licence only at repository level is NEEDS-REVIEW.
 - DOC1: an OTA hash mismatch is CONFIRMED (deterministic); version mismatches with the manifest or the release
-  notes are NEEDS-REVIEW, as the PRD specifies.
+  notes are NEEDS-REVIEW, as the design specifies.
 - X2 with no SBOM supplied is CONFIRMED: the runtime found in the binary is declared nowhere.
 - Undo: `git revert`; values live in `data/rules.json` ("ai") and `data/policy.json`.
 
@@ -132,7 +132,7 @@ Short record of project-level decisions. Each entry states the decision, the rea
 - Compliance is a property of a document: a document-level element is present or absent, a component-level
   element is reported once with the share of components that carry it. Verdict CONFIRMED (the document is read
   directly). Cryptographic assets are not software components and are not counted. OpenWrt `profiles.json` is
-  not an SBOM format and is not checked. SPDX documents are not read; the SPDX NTIA checker is a baseline (K11).
+  not an SBOM format and is not checked. SPDX documents are not read; the SPDX NTIA checker is a baseline (RQ3).
 - Corpus records (`evidence/openwrt/`) do not repeat P1-P3 per image; `experiments/compliance_openwrt.py`
   measures each target SBOM once.
 - S5 is kept, not cut: it sends each distinct declared CPE (2.2 URI converted to a 2.3 string) to the NVD CVE API
@@ -222,7 +222,7 @@ Short record of project-level decisions. Each entry states the decision, the rea
 - Injected files are scanned in a directory of their own at their image path and merged with the control scan
   (every image scanner here reads files one at a time); ESP32 cases scan the whole modified image. AI-BOM
   mutations (M11-M14) change ESPHome release documents that no baseline reads and are scored as misses.
-- Classes a baseline never detects are reported at recall 0 and listed, as PRD 5.6 requires.
+- Classes a baseline never detects are reported at recall 0 and listed, as the benchmark design requires.
 - NTIA runs on Syft's SPDX 2.3 conversion of the declared CycloneDX document, the usual route for a CycloneDX
   producer; that conversion does not carry the CycloneDX component supplier, so the checker reports every
   component without a supplier on the clean BOMs as well, and a stripped supplier (M7) cannot show as new.
@@ -239,7 +239,7 @@ Short record of project-level decisions. Each entry states the decision, the rea
 - RQ4 re-run cost = the rules evaluated again on the already extracted evidence after one declared component
   is removed (what a CI job re-runs when only the BOM changes). Its time, and the second-tool check below, are
   measured but not counted in the per-image scan time.
-- Manual validation (PRD 5.7): while an image is still unpacked, every CONFIRMED S1/S3a/S3b finding is
+- Manual validation (paper Sec. 5): while an image is still unpacked, every CONFIRMED S1/S3a/S3b finding is
   re-derived with Syft (package present; same version, under the same name or an ABI-suffixed name) and every
   CONFIRMED C2/C3/C5 finding with the openssl CLI on the same file. All rows are kept; the paper's sample of 40
   is drawn deterministically (SHA-256 order, round-robin over rules) by `triadbom/corpus_validate.py`.
@@ -314,7 +314,7 @@ Short record of project-level decisions. Each entry states the decision, the rea
 
 - `slides/content.json` holds every slide text, chart choice and narration line; `slides/build_slides.py` fills the
   official SafeIoT template (its five own layouts; the template's sample slides are removed) and writes
-  `video/skrip.md` from the same file, with a timeline estimated at a fixed speaking rate.
+  `video/narration.md` from the same file, with a timeline estimated at a fixed speaking rate.
 - Numbers are `{nMacro}` tokens that resolve to the paper's generated macros, so slides, script and paper read the
   same `results/` values; a test rejects digits typed outside tokens (rule IDs and format versions excepted).
 - The paper figures are too small for a 1080p frame, so `slides/charts.py` draws slide-sized bar charts (text at
@@ -323,7 +323,7 @@ Short record of project-level decisions. Each entry states the decision, the rea
 
 ## D23. The pitch video is assembled from the slides, real captures and one narration source (P14)
 
-- Narration lines are the `say` texts of `slides/content.json` (`video/voice_script.py` -> `video/skrip.json`), so the
+- Narration lines are the `say` texts of `slides/content.json` (`video/voice_script.py` -> `video/narration.json`), so the
   slides, the script and the voice read the same `results/` numbers. Names a speech engine misreads get a spoken form;
   captions keep the written form.
 - Screen segments are captured, not mocked: the committed HTML reports are opened in Chromium and driven by real clicks
@@ -422,3 +422,11 @@ Short record of project-level decisions. Each entry states the decision, the rea
   silent on control documents. `results/rq2_bench.json` is not rerun (the held-out run uses the new rules).
 - ESP32 application images are not searched for bundles (ESP-IDF links mbedTLS, found by its strings).
 - Undo: revert the commits; removing `static_bundles` from `data/algorithms.json` disables the search.
+
+## D29. Repository hygiene before publication
+- Source comments and data-file notes now cite sections of the paper (Sec. 3 Design, Sec. 5 Evaluation, Appendix A
+  rule taxonomy, Appendix B mutation operators) instead of internal planning identifiers.
+- The narration files are `video/narration.md` and `video/narration.json` (written by `slides/build_slides.py` and
+  `video/voice_script.py`). The narration voice settings and the render record of the video tool stay on the author's
+  machine and are ignored by git, as is the copy of the narration under the input name that tool expects.
+- History is not rewritten. `tests/test_repo_hygiene.py` keeps the tree free of these references.

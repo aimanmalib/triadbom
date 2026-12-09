@@ -1,4 +1,4 @@
-"""Unknown containers: no guessing (PRD K2). Report UNVERIFIABLE with an entropy profile.
+"""Unknown containers: no guessing. Report UNVERIFIABLE with an entropy profile.
 
 High entropy across the file usually means encryption or compression that the unpackers do not
 recognise; the report states that as the reason instead of inventing contents.

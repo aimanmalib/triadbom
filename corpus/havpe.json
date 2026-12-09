@@ -1,5 +1,5 @@
 {
-  "_comment": "Home Assistant Voice PE corpus (PRD 5.3). Releases, asset names and the model sources the device YAML refers to.",
+  "_comment": "Home Assistant Voice PE corpus (paper Sec. 5). Releases, asset names and the model sources the device YAML refers to.",
   "repo": "esphome/home-assistant-voice-pe",
   "releases": ["26.6.0", "26.9.0", "26.11.0"],
   "assets": {

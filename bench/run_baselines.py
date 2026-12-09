@@ -1,4 +1,4 @@
-"""Run the baselines on the mutation benchmark (PRD 5.6, K11) and write ``results/rq3_baselines.json``.
+"""Run the baselines on the mutation benchmark (paper Sec. 5, RQ3) and write ``results/rq3_baselines.json``.
 
     uv run python bench/run_baselines.py               # all bases; per-base records are cached, so a rerun resumes
     uv run python bench/run_baselines.py --only havpe --dry-run

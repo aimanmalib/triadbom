@@ -1,7 +1,7 @@
-"""SBOM rules S1-S4, S6, S7 (PRD 5.5). S5 (vulnerable component) is added with the NVD layer.
+"""SBOM rules S1-S4, S6, S7 (paper Appendix A). S5 (vulnerable component) is added with the NVD layer.
 
 Every function returns findings for one declared CycloneDX document. ``gap`` separates the
-granularity gap (target-wide BOM vs. this device's composition) from the accuracy gap (PRD K5).
+granularity gap (target-wide BOM vs. this device's composition) from the accuracy gap.
 """
 
 from __future__ import annotations

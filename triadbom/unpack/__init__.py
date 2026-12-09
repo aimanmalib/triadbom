@@ -1,4 +1,4 @@
-"""Format-specific firmware unpackers (PRD K2: no generic carving, unknown formats are UNVERIFIABLE).
+"""Format-specific firmware unpackers (no generic carving: unknown formats are UNVERIFIABLE).
 
 ``unpack(image, workdir)`` detects the container and returns an :class:`UnpackResult` that later
 evidence extractors consume. Detection order: gzip wrapper, ESP32 app image, squashfs anywhere in
