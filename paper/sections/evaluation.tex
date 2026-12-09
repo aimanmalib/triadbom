@@ -9,7 +9,7 @@ it cost? All numbers below are generated from the frozen result files in the rep
 
 \paragraph{Corpus.} OpenWrt publishes, for every target, an official CycloneDX SBOM and a \texttt{profiles.json}
 listing each device's default and device-specific packages. We treat both as claims. We selected
-\nOwSubtargets{} subtargets of release \nOwRelease{} spanning MIPS, ARM, AArch64 and x86, and up to 15 devices
+\nOwSubtargets{} subtargets of release \nOwRelease{} spanning MIPS, ARM, AArch64 and x86, and up to \nOwMaxDevices{} devices
 per subtarget by a deterministic stride over sorted profile ids (\nOwImages{} images), plus the same
 \nRcDevices{} ath79 devices on release \nRcOld{} (\nImagesTotal{} OpenWrt images in total). Every download was
 checked against the published SHA-256; no image failed to unpack (\nOwUnverifiable{} \UNV images). For edge AI
@@ -114,7 +114,7 @@ a reviewer must triage.
 
 \subsection{RQ4: Cost}
 
-Processing one image at a time on a shared 16-core host, unpacking and analysis took a median \nRqFourMedianS~s per OpenWrt image (p95
+Processing one image at a time on a single shared host, unpacking and analysis took a median \nRqFourMedianS~s per OpenWrt image (p95
 \nRqFourPNineFiveS~s, maximum \nRqFourMaxS~s; unpack median \nRqFourUnpackMedianS~s), and the whole corpus of
 \nRqFourImages{} images \nRqFourOfflineTotalMin~min without downloads (\nRqFourTotalMin~min including them).
 Peak memory of the analysis process had a median of \nRqFourMemMedian~MiB (maximum \nRqFourMemMax~MiB). Because

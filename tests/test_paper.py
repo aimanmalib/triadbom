@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import io
 import json
@@ -44,6 +45,8 @@ class NumbersTests(unittest.TestCase):
         rq1 = json.loads((ROOT / "results" / "rq1.json").read_text())
         self.assertEqual(self.numbers["rq2 cases"], self.gen._int(rq2["cases"]))
         self.assertEqual(self.numbers["ow images"], self.gen._int(rq1["openwrt"]["images"]))
+        corpus = json.loads((ROOT / "corpus" / "openwrt.json").read_text())
+        self.assertEqual(self.numbers["ow max devices"], self.gen._int(corpus["max_devices_per_subtarget"]))
         self.assertEqual(self.gen._int(1051), "1{,}051")
         self.assertEqual(self.gen._pct(133, 152), "87.5")
 
@@ -58,6 +61,23 @@ class NumbersTests(unittest.TestCase):
 
     def test_committed_numbers_tex_is_current(self):
         self.assertEqual((PAPER / "numbers.tex").read_text(encoding="utf-8"), self.tex)
+
+    def test_corpus_and_project_numbers_follow_their_sources(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "corpus").mkdir()
+            (root / "corpus" / "openwrt.json").write_text(json.dumps({"max_devices_per_subtarget": 7}))
+            (root / "pyproject.toml").write_text(
+                '[project]\nrequires-python = ">=3.12"\ndependencies = ["a", "b"]\n')
+            numbers = self.gen.collect(ROOT / "results", root)
+        self.assertEqual(numbers["ow max devices"], "7")
+        self.assertEqual(numbers["runtime deps"], "2")
+        self.assertEqual(numbers["python min"], "3.12")
+
+    def test_paper_text_has_no_bare_host_or_count_literals(self):
+        text = "\n".join(p.read_text(encoding="utf-8") for p in (PAPER / "sections").glob("*.tex"))
+        self.assertNotRegex(text, r"\d+-core")
+        self.assertNotRegex(text, r"up to \d+ devices")
 
     def test_main_writes_file(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -129,6 +149,9 @@ class CheckTests(unittest.TestCase):
 
     def test_committed_paper_check_passes(self):
         result = json.loads((ROOT / "results" / "paper_check.json").read_text())
+        pdf = PAPER / result["pdf"]
+        # The record must describe the PDF that is committed, not an older build.
+        self.assertEqual(result["sha256"], hashlib.sha256(pdf.read_bytes()).hexdigest())
         self.assertTrue(result["ok"])
         self.assertLessEqual(result["body_pages"], 5)
         self.assertLessEqual(result["total_pages"], 7)

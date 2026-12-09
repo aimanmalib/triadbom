@@ -12,6 +12,7 @@ import argparse
 import json
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -51,7 +52,14 @@ def _load(results: Path, name: str) -> dict:
     return json.loads((results / name).read_text(encoding="utf-8"))
 
 
-def collect(results: Path) -> dict[str, str]:
+def collect(results: Path, root: Path | None = None) -> dict[str, str]:
+    """Numbers from results/*.json plus the corpus config and pyproject next to them.
+
+    root defaults to the parent of the results directory (the repository root).
+    """
+    root = results.parent if root is None else root
+    corpus = json.loads((root / "corpus" / "openwrt.json").read_text(encoding="utf-8"))
+    project = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]
     rq1 = _load(results, "rq1.json")
     rq2 = _load(results, "rq2_bench.json")
     rq3 = _load(results, "rq3_baselines.json")
@@ -69,6 +77,7 @@ def collect(results: Path) -> dict[str, str]:
     n["ow images"] = _int(imgs)
     n["ow release"] = ow["release"]
     n["ow subtargets"] = _int(ow["subtargets"])
+    n["ow max devices"] = _int(corpus["max_devices_per_subtarget"])
     n["ow unverifiable"] = _int(ow["unverifiable_images"])
     n["ow packages"] = _int(per["packages"]["sum"])
     n["ow packages median"] = _num(per["packages"]["median"])
@@ -207,6 +216,9 @@ def collect(results: Path) -> dict[str, str]:
     n["rq4 rerun ms"] = _num(rerun["seconds"]["median"] * 1000, 0)
     n["rq4 rerun ratio"] = _num(rerun["full_analysis_over_rerun_median"], 0)
 
+    n["runtime deps"] = _int(len(project["dependencies"]))
+    n["python min"] = re.search(r"(\d+(?:\.\d+)+)", project["requires-python"]).group(1)
+
     n["harness s"] = _num(harness["quick_seconds"])
     n["harness rc"] = str(harness["rc"])
     n["harness devices"] = _int(len(harness["devices"]))
@@ -232,9 +244,11 @@ def render(numbers: dict[str, str]) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--results", type=Path, default=HERE.parent / "results")
+    ap.add_argument("--root", type=Path, default=None,
+                    help="repository root holding corpus/ and pyproject.toml (default: parent of --results)")
     ap.add_argument("--out", type=Path, default=HERE / "numbers.tex")
     args = ap.parse_args(argv)
-    text = render(collect(args.results))
+    text = render(collect(args.results, args.root))
     args.out.write_text(text, encoding="utf-8")
     print(f"wrote {args.out} ({text.count(chr(10)) - 3} macros)", file=sys.stderr)
     return 0

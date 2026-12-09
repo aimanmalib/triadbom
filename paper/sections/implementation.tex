@@ -1,6 +1,6 @@
 \section{Implementation and SafeIoT Integration}
 
-\tool is a Python~$\geq$3.11 package with five runtime dependencies (\texttt{cryptography},
+\tool is a Python~$\geq$\nPythonMin{} package with \nRuntimeDeps{} runtime dependencies (\texttt{cryptography},
 \texttt{pyelftools}, \texttt{tflite}, \texttt{flatbuffers}, \texttt{jsonschema}) and \texttt{unsquashfs}. The
 CLI offers \texttt{scan}, \texttt{bench}, \texttt{unify} and \texttt{report}. Evidence is read, never executed:
 no content of an image is run or evaluated. The unified BOM is CycloneDX~1.6 with \texttt{library},
