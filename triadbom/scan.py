@@ -175,11 +175,26 @@ def scan(image: Path, bom_paths: list[Path], workdir: Path | None = None, elf_pa
     }
 
 
+def model_licenses(values: list[str]) -> dict[str, str]:
+    """``MANIFEST=SPDX`` pairs (``--model-license``): the licence of the repository that publishes a model manifest."""
+    out = {}
+    for value in values:
+        name, sep, spdx = value.partition("=")
+        if not sep or not name.strip() or not spdx.strip():
+            raise ValueError(value)
+        out[Path(name.strip()).name] = spdx.strip()
+    return out
+
+
 def run(args, msg) -> int:
     """CLI handler for ``triadbom scan``."""
     try:
         nvd = nvd_lookup(config.load("rules")) if getattr(args, "nvd", False) else None
-        report = scan(args.image, args.bom, elf_path=getattr(args, "elf", None), nvd=nvd)
+        licenses = model_licenses(getattr(args, "model_license", None) or [])
+        report = scan(args.image, args.bom, elf_path=getattr(args, "elf", None), licenses=licenses, nvd=nvd)
+    except ValueError as exc:
+        print(msg("scan.bad_model_license", value=str(exc)), file=sys.stderr)
+        return 2
     except claims.UnsupportedDocument as exc:
         print(msg("scan.unsupported_document", detail=str(exc)), file=sys.stderr)
         return 2  # same code as cli.EXIT_INPUT

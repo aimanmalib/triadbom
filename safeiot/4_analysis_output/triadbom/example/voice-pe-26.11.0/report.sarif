@@ -1,0 +1,563 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "triadbom",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/aimanmalib/triadbom",
+          "rules": [
+            {
+              "id": "C4",
+              "name": "C4",
+              "shortDescription": {
+                "text": "declared CBOM contradicted by evidence"
+              },
+              "properties": {
+                "layer": "cbom"
+              }
+            },
+            {
+              "id": "A2",
+              "name": "A2",
+              "shortDescription": {
+                "text": "missing AI model metadata"
+              },
+              "properties": {
+                "layer": "aibom"
+              }
+            },
+            {
+              "id": "X1",
+              "name": "X1",
+              "shortDescription": {
+                "text": "cross-BOM consistency"
+              },
+              "properties": {
+                "layer": "cross"
+              }
+            },
+            {
+              "id": "X2",
+              "name": "X2",
+              "shortDescription": {
+                "text": "cross-BOM consistency"
+              },
+              "properties": {
+                "layer": "cross"
+              }
+            },
+            {
+              "id": "DOC1",
+              "name": "DOC1",
+              "shortDescription": {
+                "text": "documentation claim contradicted by the binary"
+              },
+              "properties": {
+                "layer": "doc"
+              }
+            }
+          ]
+        }
+      },
+      "originalUriBaseIds": {
+        "IMAGEROOT": {
+          "description": {
+            "text": "Root of the unpacked file system of home-assistant-voice-esp32s3.ota.bin"
+          }
+        }
+      },
+      "properties": {
+        "image": "home-assistant-voice-esp32s3.ota.bin",
+        "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+        "lang": "en"
+      },
+      "results": [
+        {
+          "ruleId": "C4",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "The image shows 2 algorithms, 0 certificates and 0 private keys, but none of the 0 supplied documents is a CBOM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 1484488
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 1511776
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "NEEDS-REVIEW",
+            "taxonomy": "declared CBOM contradicted by evidence",
+            "layer": "cbom"
+          }
+        },
+        {
+          "ruleId": "A2",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Model okay_nabu is declared without 4 required model-card fields: training_data, intended_use, performance_metrics, hash."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 406080
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "missing AI model metadata",
+            "layer": "aibom",
+            "claim": {
+              "bom": "aibom",
+              "subject": "okay_nabu",
+              "attribute": "model_card",
+              "value": null,
+              "source_file": "okay_nabu.json",
+              "source_pointer": "/"
+            }
+          }
+        },
+        {
+          "ruleId": "A2",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Model hey_jarvis is declared without 4 required model-card fields: training_data, intended_use, performance_metrics, hash."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 353808
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "missing AI model metadata",
+            "layer": "aibom",
+            "claim": {
+              "bom": "aibom",
+              "subject": "hey_jarvis",
+              "attribute": "model_card",
+              "value": null,
+              "source_file": "hey_jarvis.json",
+              "source_pointer": "/"
+            }
+          }
+        },
+        {
+          "ruleId": "A2",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Model hey_mycroft is declared without 4 required model-card fields: training_data, intended_use, performance_metrics, hash."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 296560
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "missing AI model metadata",
+            "layer": "aibom",
+            "claim": {
+              "bom": "aibom",
+              "subject": "hey_mycroft",
+              "attribute": "model_card",
+              "value": null,
+              "source_file": "hey_mycroft.json",
+              "source_pointer": "/"
+            }
+          }
+        },
+        {
+          "ruleId": "A2",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Model stop is declared without 4 required model-card fields: training_data, intended_use, performance_metrics, hash."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 250816
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "missing AI model metadata",
+            "layer": "aibom",
+            "claim": {
+              "bom": "aibom",
+              "subject": "stop",
+              "attribute": "model_card",
+              "value": null,
+              "source_file": "stop.json",
+              "source_pointer": "/"
+            }
+          }
+        },
+        {
+          "ruleId": "A2",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Model vad is declared without 4 required model-card fields: training_data, intended_use, performance_metrics, hash."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 216488
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "missing AI model metadata",
+            "layer": "aibom",
+            "claim": {
+              "bom": "aibom",
+              "subject": "vad",
+              "attribute": "model_card",
+              "value": null,
+              "source_file": "vad.json",
+              "source_pointer": "/"
+            }
+          }
+        },
+        {
+          "ruleId": "A2",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Model okay_nabu states no licence itself; only its repository carries one (Apache-2.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 406080
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "NEEDS-REVIEW",
+            "taxonomy": "missing AI model metadata",
+            "layer": "aibom",
+            "claim": {
+              "bom": "aibom",
+              "subject": "okay_nabu",
+              "attribute": "license",
+              "value": null,
+              "source_file": "okay_nabu.json",
+              "source_pointer": "/license"
+            }
+          }
+        },
+        {
+          "ruleId": "A2",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Model hey_jarvis states no licence itself; only its repository carries one (Apache-2.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 353808
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "NEEDS-REVIEW",
+            "taxonomy": "missing AI model metadata",
+            "layer": "aibom",
+            "claim": {
+              "bom": "aibom",
+              "subject": "hey_jarvis",
+              "attribute": "license",
+              "value": null,
+              "source_file": "hey_jarvis.json",
+              "source_pointer": "/license"
+            }
+          }
+        },
+        {
+          "ruleId": "A2",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Model hey_mycroft states no licence itself; only its repository carries one (Apache-2.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 296560
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "NEEDS-REVIEW",
+            "taxonomy": "missing AI model metadata",
+            "layer": "aibom",
+            "claim": {
+              "bom": "aibom",
+              "subject": "hey_mycroft",
+              "attribute": "license",
+              "value": null,
+              "source_file": "hey_mycroft.json",
+              "source_pointer": "/license"
+            }
+          }
+        },
+        {
+          "ruleId": "A2",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Model stop states no licence itself; only its repository carries one (Apache-2.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 250816
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "NEEDS-REVIEW",
+            "taxonomy": "missing AI model metadata",
+            "layer": "aibom",
+            "claim": {
+              "bom": "aibom",
+              "subject": "stop",
+              "attribute": "license",
+              "value": null,
+              "source_file": "stop.json",
+              "source_pointer": "/license"
+            }
+          }
+        },
+        {
+          "ruleId": "A2",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Model vad states no licence itself; only its repository carries one (Apache-2.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 216488
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "NEEDS-REVIEW",
+            "taxonomy": "missing AI model metadata",
+            "layer": "aibom",
+            "claim": {
+              "bom": "aibom",
+              "subject": "vad",
+              "attribute": "license",
+              "value": null,
+              "source_file": "vad.json",
+              "source_pointer": "/license"
+            }
+          }
+        },
+        {
+          "ruleId": "X1",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "The image links the crypto libraries mbedtls, but no SBOM was supplied to declare them."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 165810
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "cross-BOM consistency",
+            "layer": "cross"
+          }
+        },
+        {
+          "ruleId": "X2",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "The image carries 5 AI models and the tflite-micro runtime, but none of the 0 supplied SBOMs declares that runtime."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 216488
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 197109
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.elf",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "cross-BOM consistency",
+            "layer": "cross"
+          }
+        },
+        {
+          "ruleId": "DOC1",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "The release notes mention esphome 2026.9.0; the binary reports 2026.11.0b4."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 52348
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "NEEDS-REVIEW",
+            "taxonomy": "documentation claim contradicted by the binary",
+            "layer": "doc",
+            "claim": {
+              "bom": "doc",
+              "subject": "release-notes",
+              "attribute": "summary",
+              "value": "## What's Changed\r\n* Update ESPHome to 2026.9.0 by @esphome[bot] in https://github.com/esphome/home-assistant-voice-pe/pull/603\r\n* Set a preference order for Sendspin codecs by @kahrendt in https://github.com/esphome/home-assistant-voice-pe/pull/642\r\n* Support wake word audio by @synesthesiam in https://github.com/esphome/home-assistant-voice-pe/pull/653\r\n\r\n\r\n**Full Changelog**: https://github.com/esphome/home-assistant-voice-pe/compare/26.9.0...26.11.0",
+              "source_file": "home-assistant-voice.manifest.json",
+              "source_pointer": "/builds/0/ota/summary"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

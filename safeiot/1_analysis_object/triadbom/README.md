@@ -1,0 +1,15 @@
+# 1. Analysis object
+
+**What:** the firmware images and the documents their makers publish about them. `manifest.json` lists, for
+each device, the image, the declared documents (OpenWrt target SBOM and `profiles.json`; the ESPHome device
+YAML, release manifest and wake-word model manifests) and the companion files those documents point to (the
+`.tflite` models, the unstripped ELF). Every entry carries its download URL, size and SHA-256.
+
+**Input:** `manifest.json`. **Output:** verified files under `<cache>/harness/<device id>/`.
+`fetch.sh [--device ID] [--dest DIR]` downloads with a fixed research User-Agent, honours `robots.txt`, waits
+at least one second between requests to the same host and deletes any file whose SHA-256 does not match.
+The full corpus used in the paper is locked in
+`corpus/openwrt.lock.json` and `corpus/havpe.lock.json` at the repository root.
+
+To add a device, append an object with `id`, `label`, `image`, `documents` (and optionally `companions`, `elf`)
+to `manifest.json`; a model manifest may carry `model_license` when only its repository states a licence.

@@ -121,5 +121,7 @@
   "layer.aibom": "AI-BOM",
   "layer.cross": "Cross-BOM",
   "layer.doc": "Documentation",
-  "layer.compliance": "Compliance"
+  "layer.compliance": "Compliance",
+  "cli.scan_model_license_help": "licence of the repository that publishes a model manifest, as MANIFEST=SPDX (for example okay_nabu.json=Apache-2.0); repeatable",
+  "scan.bad_model_license": "Expected MANIFEST=SPDX for --model-license, got '{value}'."
 }

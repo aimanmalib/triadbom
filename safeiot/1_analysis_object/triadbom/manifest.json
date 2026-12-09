@@ -1,0 +1,129 @@
+{
+  "schema": "triadbom.harness-manifest/1",
+  "note": "Public artefacts for the quick example run. Every file is verified against its SHA-256 before use; nothing here is stored in git.",
+  "devices": [
+    {
+      "id": "openwrt-25.12.6-archer-c7-v5",
+      "label": "TP-Link Archer C7 v5, OpenWrt 25.12.6 (ath79/generic)",
+      "image": {
+        "name": "openwrt-25.12.6-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/ath79/generic/openwrt-25.12.6-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin",
+        "sha256": "0ec9643bb9f43d65c689761d916a9e0c13bad5968656d74e516df010deb0be9d",
+        "size": 7405862
+      },
+      "documents": [
+        {
+          "name": "openwrt-25.12.6-ath79-generic.bom.cdx.json",
+          "url": "https://downloads.openwrt.org/releases/25.12.6/targets/ath79/generic/openwrt-25.12.6-ath79-generic.bom.cdx.json",
+          "sha256": "c570b61019518703c439d2044f6e7567b76ca49e0ca93f9a1f6accc50e122a8f",
+          "size": 19361
+        },
+        {
+          "name": "profiles.json",
+          "url": "https://downloads.openwrt.org/releases/25.12.6/targets/ath79/generic/profiles.json",
+          "sha256": "e2f1dbb608d10600b74f6d2cdd4c8da284fb00f880667aa8272a5e67bd7b6953",
+          "size": 416263
+        }
+      ],
+      "elf": null,
+      "companions": []
+    },
+    {
+      "id": "voice-pe-26.11.0",
+      "label": "Home Assistant Voice PE, firmware 26.11.0 (ESP32-S3)",
+      "image": {
+        "name": "home-assistant-voice-esp32s3.ota.bin",
+        "url": "https://github.com/esphome/home-assistant-voice-pe/releases/download/26.11.0/home-assistant-voice-esp32s3.ota.bin",
+        "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+        "size": 3229552
+      },
+      "documents": [
+        {
+          "name": "home-assistant-voice.manifest.json",
+          "url": "https://github.com/esphome/home-assistant-voice-pe/releases/download/26.11.0/home-assistant-voice.manifest.json",
+          "sha256": "d43452008066ee55e6d74552bfc27d4b4bbc9f3aeaa597e90fd7225da6d9fdde",
+          "size": 1287
+        },
+        {
+          "name": "home-assistant-voice.yaml",
+          "url": "https://raw.githubusercontent.com/esphome/home-assistant-voice-pe/c16a4d010f39b06e6b14ef9aea85e2f5f280e20a/home-assistant-voice.yaml",
+          "sha256": "b8cc07dcdfcbf6e0c894ff1d30292ee1b10055a78850263a8519d7f2cbc4bb16",
+          "size": 74311
+        },
+        {
+          "name": "okay_nabu.json",
+          "url": "https://github.com/kahrendt/microWakeWord/releases/download/okay_nabu_20241226.3/okay_nabu.json",
+          "sha256": "f8026e2ce93a0855ca23483036fd2d74ee924a2588d9ea6a6c6c7478fbf4be57",
+          "size": 416,
+          "model_license": "Apache-2.0"
+        },
+        {
+          "name": "hey_jarvis.json",
+          "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/hey_jarvis.json",
+          "sha256": "b153867d818675d8abcc9dace474afe7f83551ae0d5a9b1d71a98681320185af",
+          "size": 388,
+          "model_license": "Apache-2.0"
+        },
+        {
+          "name": "hey_mycroft.json",
+          "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/hey_mycroft.json",
+          "sha256": "57b2b06fe5fdbbe834a242fabc7af31e4194a550fc382b2c88636a6d62d0d57e",
+          "size": 390,
+          "model_license": "Apache-2.0"
+        },
+        {
+          "name": "stop.json",
+          "url": "https://github.com/kahrendt/microWakeWord/releases/download/stop/stop.json",
+          "sha256": "bd13aeb1b83852649dc4fb6135cb160ff68716d14612b06f6a405342c57447aa",
+          "size": 375,
+          "model_license": "Apache-2.0"
+        },
+        {
+          "name": "vad.json",
+          "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/vad.json",
+          "sha256": "bd8c9cd4350814f761e651685ae5196e2a56521aaf5670071ba742927de58ed7",
+          "size": 373,
+          "model_license": "Apache-2.0"
+        }
+      ],
+      "elf": {
+        "name": "home-assistant-voice-esp32s3.elf",
+        "url": "https://github.com/esphome/home-assistant-voice-pe/releases/download/26.11.0/home-assistant-voice-esp32s3.elf",
+        "sha256": "65d3f4d7840c884a415aad0eeb00eb4c5320e358648e0eafc240acafabf17b67",
+        "size": 53738080
+      },
+      "companions": [
+        {
+          "name": "okay_nabu.tflite",
+          "url": "https://github.com/kahrendt/microWakeWord/releases/download/okay_nabu_20241226.3/okay_nabu.tflite",
+          "sha256": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+          "size": 80824
+        },
+        {
+          "name": "hey_jarvis.tflite",
+          "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/hey_jarvis.tflite",
+          "sha256": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+          "size": 52272
+        },
+        {
+          "name": "hey_mycroft.tflite",
+          "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/hey_mycroft.tflite",
+          "sha256": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+          "size": 57248
+        },
+        {
+          "name": "stop.tflite",
+          "url": "https://github.com/kahrendt/microWakeWord/releases/download/stop/stop.tflite",
+          "sha256": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+          "size": 45744
+        },
+        {
+          "name": "vad.tflite",
+          "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/vad.tflite",
+          "sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+          "size": 34328
+        }
+      ]
+    }
+  ]
+}

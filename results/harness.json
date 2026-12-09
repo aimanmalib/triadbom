@@ -1,0 +1,120 @@
+{
+  "schema": "triadbom.harness/1",
+  "mode": "quick",
+  "tool_version": "0.1.0",
+  "commit": "b7132a28bd708a255eceedec47841f855ea06fa2",
+  "tree_clean_at_start": false,
+  "python": "3.12.14",
+  "platform": "Linux x86_64",
+  "started_at": "2026-12-09T12:14:35Z",
+  "setup_seconds": 0.9,
+  "steps": [
+    {
+      "device": "openwrt-25.12.6-archer-c7-v5",
+      "step": "fetch",
+      "seconds": 0.08
+    },
+    {
+      "device": "openwrt-25.12.6-archer-c7-v5",
+      "step": "scan",
+      "seconds": 6.72,
+      "rc": 0
+    },
+    {
+      "device": "openwrt-25.12.6-archer-c7-v5",
+      "step": "unify",
+      "seconds": 1.5,
+      "rc": 0
+    },
+    {
+      "device": "openwrt-25.12.6-archer-c7-v5",
+      "step": "report-md",
+      "seconds": 0.08,
+      "rc": 0
+    },
+    {
+      "device": "openwrt-25.12.6-archer-c7-v5",
+      "step": "report-html",
+      "seconds": 0.04,
+      "rc": 0
+    },
+    {
+      "device": "openwrt-25.12.6-archer-c7-v5",
+      "step": "report-sarif",
+      "seconds": 0.76,
+      "rc": 0
+    },
+    {
+      "device": "voice-pe-26.11.0",
+      "step": "fetch",
+      "seconds": 6.69
+    },
+    {
+      "device": "voice-pe-26.11.0",
+      "step": "scan",
+      "seconds": 2.51,
+      "rc": 0
+    },
+    {
+      "device": "voice-pe-26.11.0",
+      "step": "unify",
+      "seconds": 0.02,
+      "rc": 0
+    },
+    {
+      "device": "voice-pe-26.11.0",
+      "step": "report-md",
+      "seconds": 0.01,
+      "rc": 0
+    },
+    {
+      "device": "voice-pe-26.11.0",
+      "step": "report-html",
+      "seconds": 0.01,
+      "rc": 0
+    },
+    {
+      "device": "voice-pe-26.11.0",
+      "step": "report-sarif",
+      "seconds": 0.06,
+      "rc": 0
+    }
+  ],
+  "devices": [
+    {
+      "id": "openwrt-25.12.6-archer-c7-v5",
+      "label": "TP-Link Archer C7 v5, OpenWrt 25.12.6 (ath79/generic)",
+      "findings": 607,
+      "by_verdict": {
+        "CONFIRMED": 589,
+        "NEEDS-REVIEW": 17,
+        "NONE-FOUND": 1
+      },
+      "outputs": [
+        "bom.cdx.json",
+        "report.html",
+        "report.md",
+        "report.sarif",
+        "scan.json"
+      ]
+    },
+    {
+      "id": "voice-pe-26.11.0",
+      "label": "Home Assistant Voice PE, firmware 26.11.0 (ESP32-S3)",
+      "findings": 14,
+      "by_verdict": {
+        "NEEDS-REVIEW": 7,
+        "CONFIRMED": 7
+      },
+      "outputs": [
+        "bom.cdx.json",
+        "report.html",
+        "report.md",
+        "report.sarif",
+        "scan.json"
+      ]
+    }
+  ],
+  "rc": 0,
+  "quick_seconds": 19.4
+}

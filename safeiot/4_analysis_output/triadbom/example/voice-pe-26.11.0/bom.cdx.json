@@ -1,0 +1,672 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:0205cb48-0e9f-5653-8331-ad63d30edf51",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-09T12:14:54+00:00",
+    "lifecycles": [
+      {
+        "phase": "post-build"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "triadbom",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "image",
+      "type": "firmware",
+      "name": "home-assistant-voice-esp32s3.ota.bin",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "triadbom:format",
+          "value": "esp32-app"
+        },
+        {
+          "name": "triadbom:verifiable",
+          "value": "true"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "triadbom:declared-document",
+        "value": "release-manifest:home-assistant-voice.manifest.json"
+      },
+      {
+        "name": "triadbom:declared-document",
+        "value": "device-yaml:home-assistant-voice.yaml"
+      },
+      {
+        "name": "triadbom:declared-document",
+        "value": "model-manifest:okay_nabu.json"
+      },
+      {
+        "name": "triadbom:declared-document",
+        "value": "model-manifest:hey_jarvis.json"
+      },
+      {
+        "name": "triadbom:declared-document",
+        "value": "model-manifest:hey_mycroft.json"
+      },
+      {
+        "name": "triadbom:declared-document",
+        "value": "model-manifest:stop.json"
+      },
+      {
+        "name": "triadbom:declared-document",
+        "value": "model-manifest:vad.json"
+      },
+      {
+        "name": "triadbom:findings",
+        "value": "{\"CONFIRMED\": 7, \"NEEDS-REVIEW\": 7}"
+      }
+    ]
+  },
+  "components": [
+    {
+      "bom-ref": "app:esp",
+      "type": "application",
+      "name": "home-assistant-voice",
+      "version": "2026.11.0b4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/home-assistant-voice-esp32s3.ota.bin",
+            "offset": 32
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "triadbom:idf-version",
+          "value": "v5.5.6"
+        },
+        {
+          "name": "triadbom:app-elf-sha256",
+          "value": "65d3f4d7840c884a415aad0eeb00eb4c5320e358648e0eafc240acafabf17b67"
+        }
+      ]
+    },
+    {
+      "bom-ref": "fw:esphome",
+      "type": "framework",
+      "name": "esphome",
+      "version": "2026.11.0b4",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1.0,
+                "value": "/home-assistant-voice-esp32s3.ota.bin"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "/home-assistant-voice-esp32s3.ota.bin",
+            "offset": 52348
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "triadbom:method",
+          "value": "binary-pattern"
+        }
+      ]
+    },
+    {
+      "bom-ref": "fw:project",
+      "type": "framework",
+      "name": "project",
+      "version": "26.11.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1.0,
+                "value": "/home-assistant-voice-esp32s3.ota.bin"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "/home-assistant-voice-esp32s3.ota.bin",
+            "offset": 52394
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "triadbom:method",
+          "value": "binary-pattern"
+        }
+      ]
+    },
+    {
+      "bom-ref": "fw:tflite-micro",
+      "type": "framework",
+      "name": "tflite-micro",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1.0,
+                "value": "/home-assistant-voice-esp32s3.ota.bin"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "/home-assistant-voice-esp32s3.ota.bin",
+            "offset": 197109
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "triadbom:method",
+          "value": "binary-string"
+        }
+      ]
+    },
+    {
+      "bom-ref": "cryptolib:mbedtls",
+      "type": "library",
+      "name": "mbedtls",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1.0,
+                "value": "/home-assistant-voice-esp32s3.ota.bin"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "/home-assistant-voice-esp32s3.ota.bin",
+            "offset": 165810
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "triadbom:crypto-library",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "bom-ref": "crypto:algorithm:aes",
+      "type": "cryptographic-asset",
+      "name": "aes",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/home-assistant-voice-esp32s3.ota.bin",
+            "offset": 1484488
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "triadbom:detected-by",
+          "value": "constant"
+        }
+      ]
+    },
+    {
+      "bom-ref": "crypto:algorithm:sha256",
+      "type": "cryptographic-asset",
+      "name": "sha256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/home-assistant-voice-esp32s3.ota.bin",
+            "offset": 1511776
+          },
+          {
+            "location": "/home-assistant-voice-esp32s3.ota.bin",
+            "offset": 1511710
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "triadbom:detected-by",
+          "value": "constant"
+        }
+      ]
+    },
+    {
+      "bom-ref": "model:7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+      "type": "machine-learning-model",
+      "name": "vad",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f"
+        }
+      ],
+      "modelCard": {
+        "modelParameters": {
+          "modelArchitecture": "tflite",
+          "inputs": [
+            {
+              "format": "INT8[1,3,40]"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "UINT8[1,1]"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "hash",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1.0,
+                "value": "/home-assistant-voice-esp32s3.ota.bin"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "/home-assistant-voice-esp32s3.ota.bin",
+            "offset": 216488
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "triadbom:operators",
+          "value": "[\"ASSIGN_VARIABLE\", \"CALL_ONCE\", \"CONCATENATION\", \"CONV_2D\", \"DEPTHWISE_CONV_2D\", \"FULLY_CONNECTED\", \"LOGISTIC\", \"QUANTIZE\", \"READ_VARIABLE\", \"RESHAPE\", \"STRIDED_SLICE\", \"VAR_HANDLE\"]"
+        },
+        {
+          "name": "triadbom:size",
+          "value": "34328"
+        },
+        {
+          "name": "triadbom:size-method",
+          "value": "exact"
+        },
+        {
+          "name": "triadbom:tflite-schema-version",
+          "value": "3"
+        },
+        {
+          "name": "triadbom:finding",
+          "value": "A2:NEEDS-REVIEW"
+        },
+        {
+          "name": "triadbom:finding",
+          "value": "A2:CONFIRMED"
+        }
+      ]
+    },
+    {
+      "bom-ref": "model:b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+      "type": "machine-learning-model",
+      "name": "stop",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146"
+        }
+      ],
+      "modelCard": {
+        "modelParameters": {
+          "modelArchitecture": "tflite",
+          "inputs": [
+            {
+              "format": "INT8[1,3,40]"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "UINT8[1,1]"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "hash",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1.0,
+                "value": "/home-assistant-voice-esp32s3.ota.bin"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "/home-assistant-voice-esp32s3.ota.bin",
+            "offset": 250816
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "triadbom:operators",
+          "value": "[\"ASSIGN_VARIABLE\", \"CALL_ONCE\", \"CONCATENATION\", \"CONV_2D\", \"DEPTHWISE_CONV_2D\", \"FULLY_CONNECTED\", \"LOGISTIC\", \"QUANTIZE\", \"READ_VARIABLE\", \"RESHAPE\", \"SPLIT_V\", \"STRIDED_SLICE\", \"VAR_HANDLE\"]"
+        },
+        {
+          "name": "triadbom:size",
+          "value": "45744"
+        },
+        {
+          "name": "triadbom:size-method",
+          "value": "exact"
+        },
+        {
+          "name": "triadbom:tflite-schema-version",
+          "value": "3"
+        },
+        {
+          "name": "triadbom:finding",
+          "value": "A2:NEEDS-REVIEW"
+        },
+        {
+          "name": "triadbom:finding",
+          "value": "A2:CONFIRMED"
+        }
+      ]
+    },
+    {
+      "bom-ref": "model:c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+      "type": "machine-learning-model",
+      "name": "hey_mycroft",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571"
+        }
+      ],
+      "modelCard": {
+        "modelParameters": {
+          "modelArchitecture": "tflite",
+          "inputs": [
+            {
+              "format": "INT8[1,3,40]"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "UINT8[1,1]"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "hash",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1.0,
+                "value": "/home-assistant-voice-esp32s3.ota.bin"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "/home-assistant-voice-esp32s3.ota.bin",
+            "offset": 296560
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "triadbom:operators",
+          "value": "[\"ASSIGN_VARIABLE\", \"CALL_ONCE\", \"CONCATENATION\", \"CONV_2D\", \"DEPTHWISE_CONV_2D\", \"FULLY_CONNECTED\", \"LOGISTIC\", \"QUANTIZE\", \"READ_VARIABLE\", \"RESHAPE\", \"STRIDED_SLICE\", \"VAR_HANDLE\"]"
+        },
+        {
+          "name": "triadbom:size",
+          "value": "57248"
+        },
+        {
+          "name": "triadbom:size-method",
+          "value": "exact"
+        },
+        {
+          "name": "triadbom:tflite-schema-version",
+          "value": "3"
+        },
+        {
+          "name": "triadbom:finding",
+          "value": "A2:NEEDS-REVIEW"
+        },
+        {
+          "name": "triadbom:finding",
+          "value": "A2:CONFIRMED"
+        }
+      ]
+    },
+    {
+      "bom-ref": "model:21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+      "type": "machine-learning-model",
+      "name": "hey_jarvis",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77"
+        }
+      ],
+      "modelCard": {
+        "modelParameters": {
+          "modelArchitecture": "tflite",
+          "inputs": [
+            {
+              "format": "INT8[1,3,40]"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "UINT8[1,1]"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "hash",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1.0,
+                "value": "/home-assistant-voice-esp32s3.ota.bin"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "/home-assistant-voice-esp32s3.ota.bin",
+            "offset": 353808
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "triadbom:operators",
+          "value": "[\"ASSIGN_VARIABLE\", \"CALL_ONCE\", \"CONCATENATION\", \"CONV_2D\", \"DEPTHWISE_CONV_2D\", \"FULLY_CONNECTED\", \"LOGISTIC\", \"QUANTIZE\", \"READ_VARIABLE\", \"RESHAPE\", \"STRIDED_SLICE\", \"VAR_HANDLE\"]"
+        },
+        {
+          "name": "triadbom:size",
+          "value": "52272"
+        },
+        {
+          "name": "triadbom:size-method",
+          "value": "exact"
+        },
+        {
+          "name": "triadbom:tflite-schema-version",
+          "value": "3"
+        },
+        {
+          "name": "triadbom:finding",
+          "value": "A2:NEEDS-REVIEW"
+        },
+        {
+          "name": "triadbom:finding",
+          "value": "A2:CONFIRMED"
+        }
+      ]
+    },
+    {
+      "bom-ref": "model:d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+      "type": "machine-learning-model",
+      "name": "okay_nabu",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094"
+        }
+      ],
+      "modelCard": {
+        "modelParameters": {
+          "modelArchitecture": "tflite",
+          "inputs": [
+            {
+              "format": "INT8[1,3,40]"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "UINT8[1,1]"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "hash",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1.0,
+                "value": "/home-assistant-voice-esp32s3.ota.bin"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "/home-assistant-voice-esp32s3.ota.bin",
+            "offset": 406080
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "triadbom:operators",
+          "value": "[\"ASSIGN_VARIABLE\", \"CALL_ONCE\", \"CONCATENATION\", \"CONV_2D\", \"DEPTHWISE_CONV_2D\", \"FULLY_CONNECTED\", \"LOGISTIC\", \"QUANTIZE\", \"READ_VARIABLE\", \"RESHAPE\", \"SPLIT_V\", \"STRIDED_SLICE\", \"VAR_HANDLE\"]"
+        },
+        {
+          "name": "triadbom:size",
+          "value": "80824"
+        },
+        {
+          "name": "triadbom:size-method",
+          "value": "exact"
+        },
+        {
+          "name": "triadbom:tflite-schema-version",
+          "value": "3"
+        },
+        {
+          "name": "triadbom:finding",
+          "value": "A2:NEEDS-REVIEW"
+        },
+        {
+          "name": "triadbom:finding",
+          "value": "A2:CONFIRMED"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "image",
+      "dependsOn": [
+        "app:esp",
+        "fw:esphome",
+        "fw:project",
+        "fw:tflite-micro",
+        "cryptolib:mbedtls",
+        "crypto:algorithm:aes",
+        "crypto:algorithm:sha256",
+        "model:7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+        "model:b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+        "model:c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+        "model:21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+        "model:d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094"
+      ]
+    }
+  ]
+}

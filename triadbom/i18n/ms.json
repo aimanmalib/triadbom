@@ -121,5 +121,7 @@
   "layer.aibom": "AI-BOM",
   "layer.cross": "Silang BOM",
   "layer.doc": "Dokumentasi",
-  "layer.compliance": "Pematuhan"
+  "layer.compliance": "Pematuhan",
+  "cli.scan_model_license_help": "lesen repositori yang menerbitkan manifest model, dalam bentuk MANIFEST=SPDX (contoh okay_nabu.json=Apache-2.0); boleh diulang",
+  "scan.bad_model_license": "--model-license memerlukan MANIFEST=SPDX, diterima '{value}'."
 }

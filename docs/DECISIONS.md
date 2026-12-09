@@ -249,3 +249,22 @@ Short record of project-level decisions. Each entry states the decision, the rea
   `figures`, TrueType fonts embedded). `experiments/freeze.py` writes `results/FROZEN` (time, commit, SHA-256 of
   every result file) and a test fails when a frozen file changes.
 - Undo: `git revert`.
+
+## D18. SafeIoT pipeline folder and harness
+
+- Decision: `safeiot/` mirrors the pipeline stages (`1_analysis_object` to `4_analysis_output` plus
+  `pipeline_harness`), each with a `triadbom/` folder and a short README. `run.sh quick|full` is a thin shell
+  wrapper (environment via `uv`, or a local `.venv` with `pip` when `uv` is absent) around
+  `python -m triadbom.harness`, which drives the public CLI (`scan`, `unify`, `report`) in-process so the example
+  is produced by exactly the commands a user runs.
+- The quick artefacts are pinned in `safeiot/1_analysis_object/triadbom/manifest.json` (URL, size, SHA-256).
+  Voice PE 26.11.0 is taken from `corpus/havpe.lock.json` (a test keeps the two equal). The Archer C7 v5
+  sysupgrade image is not in the deterministic corpus selection, so its SHA-256 comes from the official
+  25.12.6 `profiles.json`, whose own SHA-256 is pinned next to the target SBOM.
+- Model manifests point to `.tflite` files next to them; the manifest lists these as `companions` (downloaded,
+  not passed as declared documents). `triadbom scan --model-license MANIFEST=SPDX` passes the repository licence
+  of a model, as the corpus run does, so the example findings equal the corpus record for the same release.
+- `results/harness.json` records the quick run from a fresh clone: per-step seconds, total including environment
+  setup, commit, Python version, and whether the tree was clean when it started. `full` reuses committed per-image
+  records unless `--fresh` and appends its own timing under `full`.
+- Undo: `git revert`.
