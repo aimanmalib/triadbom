@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+build/
+dist/
+work/
+cache/
+*.bin
+*.img
+*.img.gz
+*.itb
+*.trx
