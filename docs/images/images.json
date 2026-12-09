@@ -1,7 +1,7 @@
 {
  "report-desktop.png": {
   "report": "safeiot/4_analysis_output/triadbom/example/openwrt-25.12.6-archer-c7-v5/report.html",
-  "from_commit": "e56aa86f7bdf4ca73a7d8e5bb4c217780442e95e",
+  "from_commit": "fa8fb080fe87d21eff2fa552fb962bb6366ba292",
   "browser": "chromium",
   "horizontal_overflow_px": 0
  },
