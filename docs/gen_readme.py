@@ -10,6 +10,7 @@ its number macros expanded.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -64,8 +65,24 @@ def numbers_table(v: dict[str, str]) -> str:
     return "\n".join(out)
 
 
+def triad_block(results: Path = ROOT / "results") -> str:
+    """The Track 2 triad example (one device, SBOM + CBOM + AI-BOM) from results/triad_example.json."""
+    t = json.loads((results / "triad_example.json").read_text(encoding="utf-8"))
+    names = {"sbom": "SBOM", "cbom": "CBOM", "aibom": "AI-BOM"}
+    out = ["| BOM | Declared documents | Origin |", "| --- | --- | --- |"]
+    out += [f"| {names[b]} | {', '.join(f'`{f}`' for f in d['files'])} | {d['origin']} |"
+            for b, d in t["declared"].items()]
+    out += ["", f"One scan of `{t['image']}` reports {t['findings']} findings in the rule families "
+            f"{', '.join(t['families'])}, with all three labels ({', '.join(t['labels'])}). "
+            f"{t['seeds_detected']} of {len(t['seeds'])} seeds are reported by the rule expected for them:", "",
+            "| Seed | Document | Expected rule | Reported as |", "| --- | --- | --- | --- |"]
+    out += [f"| `{s['id']}` ({s['subject']}) | {names[s['bom']]} | {s['expect']} | "
+            f"{', '.join(s['verdicts']) or 'not reported'} |" for s in t["seeds"]]
+    return "\n".join(out)
+
+
 def blocks(v: dict[str, str]) -> dict[str, str]:
-    return {"hero": hero(v), "numbers": numbers_table(v)}
+    return {"hero": hero(v), "numbers": numbers_table(v), "triad": triad_block()}
 
 
 def apply(text: str, filled: dict[str, str]) -> str:

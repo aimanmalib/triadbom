@@ -41,7 +41,7 @@ All figures are generated from [`results/`](results/) by `docs/gen_readme.py`, t
 | False-positive rate on unmutated controls | 0.00 |
 | Macro recall, union of 5 existing tools and 2 scripted baselines | 0.69 (best single tool 0.33) |
 | Analysis time per image, median / p95 | 1.37 s / 2.51 s |
-| `run.sh quick` from a fresh clone | 35.9 s, exit code 0 |
+| `run.sh quick` from a fresh clone | 23.6 s, exit code 0 |
 <!-- numbers:end -->
 
 ## Run in 3 commands (for judges)
@@ -81,6 +81,34 @@ assets, `SARIF` 2.1.0 for code-scanning tools, and the unified CycloneDX 1.6 BOM
 component in that BOM is something the image itself shows, with the path where it was found and the byte
 offset when the evidence has one; declared items missing from the image are findings, not components. The
 `SARIF` output and the unified BOM are validated against the official schemas before they are written.
+
+## Triad example: one device, three BOMs
+
+The quick run also checks one device against an SBOM, a CBOM and an AI-BOM at once: the Home Assistant Voice PE
+firmware 26.11.0. Its AI-BOM is what the vendor publishes (release manifest, device YAML, wake-word model
+manifests). No SBOM or CBOM is published for it, so those two are **seeded test documents**: the clean benchmark
+documents of the image with errors injected on purpose
+([`safeiot/1_analysis_object/triadbom/seeded/`](safeiot/1_analysis_object/triadbom/seeded/)). They are not vendor
+claims, and the [report](safeiot/4_analysis_output/triadbom/example/voice-pe-26.11.0/report.md) tags them.
+
+<!-- triad:start -->
+| BOM | Declared documents | Origin |
+| --- | --- | --- |
+| SBOM | `voice-pe-26.11.0.sbom.cdx.json` | seeded test document |
+| CBOM | `voice-pe-26.11.0.cbom.cdx.json` | seeded test document |
+| AI-BOM | `home-assistant-voice.manifest.json`, `home-assistant-voice.yaml`, `okay_nabu.json`, `hey_jarvis.json`, `hey_mycroft.json`, `stop.json`, `vad.json` | vendor-published |
+
+One scan of `home-assistant-voice-esp32s3.ota.bin` reports 54 findings in the rule families A, C, DOC, P, S, X, with all three labels (CONFIRMED, NEEDS-REVIEW, UNVERIFIABLE). 6 of 6 seeds are reported by the rule expected for them:
+
+| Seed | Document | Expected rule | Reported as |
+| --- | --- | --- | --- |
+| `wrong-idf-version` (esp-idf) | SBOM | S3b | CONFIRMED |
+| `unbound-esphome` (esphome) | SBOM | S7 | CONFIRMED |
+| `runtime-omitted` (tflite-micro) | SBOM | X2 | CONFIRMED |
+| `unprovable-lwip` (lwip) | SBOM | S2 | UNVERIFIABLE |
+| `sha256-omitted` (sha256) | CBOM | C4 | NEEDS-REVIEW |
+| `phantom-3des` (3des) | CBOM | C4 | CONFIRMED |
+<!-- triad:end -->
 
 ## Where it fits in the SafeIoT pipeline
 

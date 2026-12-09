@@ -4,7 +4,7 @@
   "serialNumber": "urn:uuid:0205cb48-0e9f-5653-8331-ad63d30edf51",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-09T12:21:08+00:00",
+    "timestamp": "2026-12-09T22:06:04+00:00",
     "lifecycles": [
       {
         "phase": "post-build"
@@ -43,6 +43,14 @@
     "properties": [
       {
         "name": "triadbom:declared-document",
+        "value": "cyclonedx:voice-pe-26.11.0.sbom.cdx.json"
+      },
+      {
+        "name": "triadbom:declared-document",
+        "value": "cyclonedx:voice-pe-26.11.0.cbom.cdx.json"
+      },
+      {
+        "name": "triadbom:declared-document",
         "value": "release-manifest:home-assistant-voice.manifest.json"
       },
       {
@@ -71,7 +79,7 @@
       },
       {
         "name": "triadbom:findings",
-        "value": "{\"CONFIRMED\": 7, \"NEEDS-REVIEW\": 7}"
+        "value": "{\"CONFIRMED\": 46, \"NEEDS-REVIEW\": 7, \"UNVERIFIABLE\": 1}"
       }
     ]
   },
@@ -130,6 +138,10 @@
         {
           "name": "triadbom:method",
           "value": "binary-pattern"
+        },
+        {
+          "name": "triadbom:finding",
+          "value": "S7:CONFIRMED"
         }
       ]
     },
@@ -281,6 +293,10 @@
         {
           "name": "triadbom:detected-by",
           "value": "constant"
+        },
+        {
+          "name": "triadbom:finding",
+          "value": "C4:NEEDS-REVIEW"
         }
       ]
     },

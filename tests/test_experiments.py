@@ -153,6 +153,15 @@ class FrozenAndFigureTests(unittest.TestCase):
             (Path(tmp) / "note.txt").write_text("x")
             self.assertEqual(freeze.digest_files(Path(tmp)), {"a.json": hashlib.sha256(b"{}").hexdigest()})
 
+    def test_quick_run_records_are_not_frozen(self):
+        freeze = load_script("freeze")
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("harness.json", "triad_example.json", "rq1.json"):
+                (Path(tmp) / name).write_text("{}")
+            self.assertEqual(list(freeze.digest_files(Path(tmp))), ["rq1.json"])
+        listed = json.loads((ROOT / "results" / "FROZEN").read_text())["files"]
+        self.assertFalse(set(listed) & set(freeze.RERECORDED))
+
     def test_frozen_results_match_when_present(self):
         frozen = ROOT / "results" / "FROZEN"
         if not frozen.exists():

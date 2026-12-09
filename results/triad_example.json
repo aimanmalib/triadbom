@@ -1,0 +1,114 @@
+{
+  "schema": "triadbom.triad-example/1",
+  "device": "voice-pe-26.11.0",
+  "image": "home-assistant-voice-esp32s3.ota.bin",
+  "image_sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+  "declared": {
+    "sbom": {
+      "files": [
+        "voice-pe-26.11.0.sbom.cdx.json"
+      ],
+      "origin": "seeded test document"
+    },
+    "cbom": {
+      "files": [
+        "voice-pe-26.11.0.cbom.cdx.json"
+      ],
+      "origin": "seeded test document"
+    },
+    "aibom": {
+      "files": [
+        "home-assistant-voice.manifest.json",
+        "home-assistant-voice.yaml",
+        "okay_nabu.json",
+        "hey_jarvis.json",
+        "hey_mycroft.json",
+        "stop.json",
+        "vad.json"
+      ],
+      "origin": "vendor-published"
+    }
+  },
+  "families": [
+    "A",
+    "C",
+    "DOC",
+    "P",
+    "S",
+    "X"
+  ],
+  "labels": [
+    "CONFIRMED",
+    "NEEDS-REVIEW",
+    "UNVERIFIABLE"
+  ],
+  "findings": 54,
+  "by_verdict": {
+    "NEEDS-REVIEW": 7,
+    "CONFIRMED": 46,
+    "UNVERIFIABLE": 1
+  },
+  "seeds": [
+    {
+      "id": "wrong-idf-version",
+      "bom": "sbom",
+      "expect": "S3b",
+      "subject": "esp-idf",
+      "detected": true,
+      "verdicts": [
+        "CONFIRMED"
+      ]
+    },
+    {
+      "id": "unbound-esphome",
+      "bom": "sbom",
+      "expect": "S7",
+      "subject": "esphome",
+      "detected": true,
+      "verdicts": [
+        "CONFIRMED"
+      ]
+    },
+    {
+      "id": "runtime-omitted",
+      "bom": "sbom",
+      "expect": "X2",
+      "subject": "tflite-micro",
+      "detected": true,
+      "verdicts": [
+        "CONFIRMED"
+      ]
+    },
+    {
+      "id": "unprovable-lwip",
+      "bom": "sbom",
+      "expect": "S2",
+      "subject": "lwip",
+      "detected": true,
+      "verdicts": [
+        "UNVERIFIABLE"
+      ]
+    },
+    {
+      "id": "sha256-omitted",
+      "bom": "cbom",
+      "expect": "C4",
+      "subject": "sha256",
+      "detected": true,
+      "verdicts": [
+        "NEEDS-REVIEW"
+      ]
+    },
+    {
+      "id": "phantom-3des",
+      "bom": "cbom",
+      "expect": "C4",
+      "subject": "3des",
+      "detected": true,
+      "verdicts": [
+        "CONFIRMED"
+      ]
+    }
+  ],
+  "seeds_detected": 6
+}

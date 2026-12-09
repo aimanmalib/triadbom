@@ -213,12 +213,15 @@ class CommittedExample(unittest.TestCase):
         record = json.loads((ROOT / "results" / "harness.json").read_text())
         self.assertEqual(record["rc"], 0)
         self.assertLess(record["quick_seconds"], 900)
-        ids = [d["id"] for d in harness.load_manifest()["devices"]]
-        self.assertEqual([d["id"] for d in record["devices"]], ids)
+        devices = {d["id"]: d for d in harness.load_manifest()["devices"]}
+        self.assertEqual([d["id"] for d in record["devices"]], list(devices))
         for row in record["devices"]:
             out = harness.EXAMPLE_DIR / row["id"]
             with self.subTest(device=row["id"]):
-                self.assertEqual({p.name for p in out.iterdir()} - {"README.md"}, OUTPUTS)
+                names = {p.name for p in out.iterdir()} - {"README.md"}
+                self.assertEqual(names, set(row["outputs"]))
+                seeded = devices[row["id"]].get("seeded_documents")
+                self.assertEqual(names - OUTPUTS, {harness.TRIAD_NAME} if seeded else set())
                 summary = json.loads((out / "scan.json").read_text())["summary"]
                 self.assertEqual(summary["findings"], row["findings"])
                 self.assertEqual(summary["by_verdict"], row["by_verdict"])

@@ -79,6 +79,25 @@
   },
   "documents": [
     {
+      "kind": "cyclonedx",
+      "file": "voice-pe-26.11.0.sbom.cdx.json",
+      "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+      "components": 4,
+      "dependency_edges": 0,
+      "spec_version": "1.6",
+      "seeded": true
+    },
+    {
+      "kind": "cyclonedx",
+      "file": "voice-pe-26.11.0.cbom.cdx.json",
+      "sha256": "65048ce5116d57db7506b4969fbb35bb5139973217644feb02844d5d4de2df50",
+      "components": 0,
+      "dependency_edges": 0,
+      "crypto_assets": 2,
+      "spec_version": "1.6",
+      "seeded": true
+    },
+    {
       "kind": "release-manifest",
       "file": "home-assistant-voice.manifest.json",
       "version": "26.11.0"
@@ -535,17 +554,127 @@
         ]
       },
       "protocol": [],
-      "scanned_at": "2026-12-09T12:21:08+00:00",
+      "scanned_at": "2026-12-09T22:06:04+00:00",
       "certificates": [],
       "private_keys": []
     }
   },
-  "compliance": [],
+  "compliance": [
+    {
+      "file": "voice-pe-26.11.0.sbom.cdx.json",
+      "components": 4,
+      "standards": {
+        "ntia-2021": {
+          "rule": "P1",
+          "status": "final",
+          "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+          "elements_met": 1,
+          "elements_checked": 7,
+          "coverage_pct": {
+            "supplier_name": 0.0,
+            "component_name": 100.0,
+            "component_version": 75.0,
+            "other_unique_identifiers": 75.0,
+            "dependency_relationship": 0.0,
+            "sbom_author": 0.0,
+            "timestamp": 0.0
+          }
+        },
+        "cisa-2025": {
+          "rule": "P2",
+          "status": "public comment draft",
+          "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+          "elements_met": 1,
+          "elements_checked": 11,
+          "coverage_pct": {
+            "sbom_author": 0.0,
+            "software_producer": 0.0,
+            "component_name": 100.0,
+            "component_version": 75.0,
+            "software_identifiers": 75.0,
+            "component_hash": 0.0,
+            "license": 0.0,
+            "dependency_relationship": 0.0,
+            "tool_name": 0.0,
+            "timestamp": 0.0,
+            "generation_context": 0.0
+          }
+        },
+        "bsi-tr-03183-2": {
+          "rule": "P3",
+          "status": "final",
+          "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+          "elements_met": 2,
+          "elements_checked": 14,
+          "coverage_pct": {
+            "format": 100.0,
+            "creator": 0.0,
+            "timestamp": 0.0,
+            "component_creator": 0.0,
+            "component_name": 100.0,
+            "component_version": 75.0,
+            "filename": 0.0,
+            "dependencies": 0.0,
+            "dependencies_completeness": 0.0,
+            "distribution_licences": 0.0,
+            "hash_sha512": 0.0,
+            "executable": 0.0,
+            "archive": 0.0,
+            "structured": 0.0
+          }
+        }
+      }
+    },
+    {
+      "file": "voice-pe-26.11.0.cbom.cdx.json",
+      "components": 0,
+      "standards": {
+        "ntia-2021": {
+          "rule": "P1",
+          "status": "final",
+          "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+          "elements_met": 0,
+          "elements_checked": 2,
+          "coverage_pct": {
+            "sbom_author": 0.0,
+            "timestamp": 0.0
+          }
+        },
+        "cisa-2025": {
+          "rule": "P2",
+          "status": "public comment draft",
+          "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+          "elements_met": 0,
+          "elements_checked": 4,
+          "coverage_pct": {
+            "sbom_author": 0.0,
+            "tool_name": 0.0,
+            "timestamp": 0.0,
+            "generation_context": 0.0
+          }
+        },
+        "bsi-tr-03183-2": {
+          "rule": "P3",
+          "status": "final",
+          "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+          "elements_met": 1,
+          "elements_checked": 4,
+          "coverage_pct": {
+            "format": 100.0,
+            "creator": 0.0,
+            "timestamp": 0.0,
+            "dependencies_completeness": 0.0
+          }
+        }
+      }
+    }
+  ],
   "summary": {
-    "findings": 14,
+    "findings": 54,
     "by_verdict": {
       "NEEDS-REVIEW": 7,
-      "CONFIRMED": 7
+      "CONFIRMED": 46,
+      "UNVERIFIABLE": 1
     },
     "by_rule": {
       "A2": {
@@ -553,12 +682,28 @@
         "CONFIRMED": 5
       },
       "C4": {
+        "CONFIRMED": 1,
         "NEEDS-REVIEW": 1
       },
       "DOC1": {
         "NEEDS-REVIEW": 1
       },
-      "X1": {
+      "P1": {
+        "CONFIRMED": 8
+      },
+      "P2": {
+        "CONFIRMED": 14
+      },
+      "P3": {
+        "CONFIRMED": 15
+      },
+      "S2": {
+        "UNVERIFIABLE": 1
+      },
+      "S3b": {
+        "CONFIRMED": 1
+      },
+      "S7": {
         "CONFIRMED": 1
       },
       "X2": {
@@ -955,26 +1100,48 @@
       "impact_note": "",
       "params": {
         "runtime": "tflite-micro",
-        "sbom_documents": 0,
+        "sbom_documents": 2,
         "models": 5
       }
     },
     {
       "rule_id": "C4",
       "taxonomy": "declared CBOM contradicted by evidence",
-      "verdict": "NEEDS-REVIEW",
-      "message_key": "finding.C4.no_cbom",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.C4.declared_absent",
       "evidence": [
         {
-          "kind": "crypto-constant",
-          "subject": "aes",
-          "attribute": "present",
-          "value": "AES S-box",
+          "kind": "image",
+          "subject": "home-assistant-voice-esp32s3.ota.bin",
+          "attribute": "sha256",
+          "value": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
           "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
-          "offset": 1484488,
+          "offset": 0,
           "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
-          "method": "constant"
-        },
+          "method": "unpack"
+        }
+      ],
+      "claim": {
+        "bom": "cbom",
+        "subject": "3DES",
+        "attribute": "present",
+        "value": "3des",
+        "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+        "source_pointer": "/components/1"
+      },
+      "impact_note": "",
+      "params": {
+        "asset": "3DES",
+        "algorithm": "3des",
+        "document": "voice-pe-26.11.0.cbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "C4",
+      "taxonomy": "declared CBOM contradicted by evidence",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.C4.undeclared",
+      "evidence": [
         {
           "kind": "crypto-constant",
           "subject": "sha256",
@@ -984,41 +1151,1465 @@
           "offset": 1511776,
           "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
           "method": "constant"
+        },
+        {
+          "kind": "crypto-constant",
+          "subject": "sha256",
+          "attribute": "present",
+          "value": "SHA-256 initial hash",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 1511710,
+          "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+          "method": "constant"
         }
       ],
       "claim": null,
       "impact_note": "",
       "params": {
-        "algorithms": 2,
-        "direct": 0,
-        "certificates": 0,
-        "keys": 0,
-        "documents": 0
+        "algorithm": "sha256",
+        "document": "voice-pe-26.11.0.cbom.cdx.json",
+        "methods": "constant"
       }
     },
     {
-      "rule_id": "X1",
-      "taxonomy": "cross-BOM consistency",
+      "rule_id": "S3b",
+      "taxonomy": "incorrect component version",
       "verdict": "CONFIRMED",
-      "message_key": "finding.X1.no_sbom",
+      "message_key": "finding.S3b.esp_version",
       "evidence": [
         {
-          "kind": "string",
-          "subject": "mbedtls",
-          "attribute": "linked",
-          "value": "esp-tls-mbedtls",
+          "kind": "image",
+          "subject": "esp-idf",
+          "attribute": "version",
+          "value": "v5.5.6",
           "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
-          "offset": 165810,
+          "offset": 32,
           "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
-          "method": "binary-string"
+          "method": "esp_app_desc_t"
         }
       ],
-      "claim": null,
+      "claim": {
+        "bom": "sbom",
+        "subject": "esp-idf",
+        "attribute": "version",
+        "value": "v5.4.1",
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/0/version"
+      },
       "impact_note": "",
       "params": {
-        "libraries": "mbedtls"
+        "component": "esp-idf",
+        "declared": "v5.4.1",
+        "found": "v5.5.6",
+        "document": "voice-pe-26.11.0.sbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "S2",
+      "taxonomy": "phantom component (declared, not in the image)",
+      "verdict": "UNVERIFIABLE",
+      "message_key": "finding.S2.esp_unverifiable",
+      "evidence": [
+        {
+          "kind": "image",
+          "subject": "lwip",
+          "attribute": "signature",
+          "value": null,
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": null,
+          "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+          "method": "none"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "lwip",
+        "attribute": "present",
+        "value": "lwip",
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/3"
+      },
+      "impact_note": "",
+      "params": {
+        "component": "lwip",
+        "document": "voice-pe-26.11.0.sbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "S7",
+      "taxonomy": "unverifiable provenance claim",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.S7.unbound",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "esphome",
+          "attribute": "provenance",
+          "value": [
+            "hashes",
+            "supplier",
+            "purl"
+          ],
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "cyclonedx"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "esphome",
+        "attribute": "provenance",
+        "value": "esphome",
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/1/provenance"
+      },
+      "impact_note": "",
+      "params": {
+        "component": "esphome",
+        "fields": "hashes, supplier, purl"
+      }
+    },
+    {
+      "rule_id": "P1",
+      "taxonomy": "compliance (NTIA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "supplier_name",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/0"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "ntia-2021",
+        "element": "Supplier Name",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 4,
+        "total": 4,
+        "coverage_pct": 0.0,
+        "examples": [
+          "esp-idf",
+          "esphome",
+          "mbedtls",
+          "lwip"
+        ]
+      }
+    },
+    {
+      "rule_id": "P1",
+      "taxonomy": "compliance (NTIA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "component_version",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/2"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "ntia-2021",
+        "element": "Version of the Component",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 1,
+        "total": 4,
+        "coverage_pct": 75.0,
+        "examples": [
+          "mbedtls"
+        ]
+      }
+    },
+    {
+      "rule_id": "P1",
+      "taxonomy": "compliance (NTIA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "other_unique_identifiers",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/1"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "ntia-2021",
+        "element": "Other Unique Identifiers",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 1,
+        "total": 4,
+        "coverage_pct": 75.0,
+        "examples": [
+          "esphome"
+        ]
+      }
+    },
+    {
+      "rule_id": "P1",
+      "taxonomy": "compliance (NTIA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "dependency_relationship",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/0"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "ntia-2021",
+        "element": "Dependency Relationship",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 4,
+        "total": 4,
+        "coverage_pct": 0.0,
+        "examples": [
+          "esp-idf",
+          "esphome",
+          "mbedtls",
+          "lwip"
+        ]
+      }
+    },
+    {
+      "rule_id": "P1",
+      "taxonomy": "compliance (NTIA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "sbom_author",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "ntia-2021",
+        "element": "Author of SBOM Data",
+        "document": "voice-pe-26.11.0.sbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P1",
+      "taxonomy": "compliance (NTIA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "timestamp",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "ntia-2021",
+        "element": "Timestamp",
+        "document": "voice-pe-26.11.0.sbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P2",
+      "taxonomy": "compliance (CISA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "sbom_author",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "cisa-2025",
+        "element": "SBOM Author",
+        "document": "voice-pe-26.11.0.sbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P2",
+      "taxonomy": "compliance (CISA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "software_producer",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/0"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "cisa-2025",
+        "element": "Software Producer",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 4,
+        "total": 4,
+        "coverage_pct": 0.0,
+        "examples": [
+          "esp-idf",
+          "esphome",
+          "mbedtls",
+          "lwip"
+        ]
+      }
+    },
+    {
+      "rule_id": "P2",
+      "taxonomy": "compliance (CISA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "component_version",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/2"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "cisa-2025",
+        "element": "Component Version",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 1,
+        "total": 4,
+        "coverage_pct": 75.0,
+        "examples": [
+          "mbedtls"
+        ]
+      }
+    },
+    {
+      "rule_id": "P2",
+      "taxonomy": "compliance (CISA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "software_identifiers",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/1"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "cisa-2025",
+        "element": "Software Identifiers",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 1,
+        "total": 4,
+        "coverage_pct": 75.0,
+        "examples": [
+          "esphome"
+        ]
+      }
+    },
+    {
+      "rule_id": "P2",
+      "taxonomy": "compliance (CISA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "component_hash",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/0"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "cisa-2025",
+        "element": "Component Hash",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 4,
+        "total": 4,
+        "coverage_pct": 0.0,
+        "examples": [
+          "esp-idf",
+          "esphome",
+          "mbedtls",
+          "lwip"
+        ]
+      }
+    },
+    {
+      "rule_id": "P2",
+      "taxonomy": "compliance (CISA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "license",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/0"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "cisa-2025",
+        "element": "License",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 4,
+        "total": 4,
+        "coverage_pct": 0.0,
+        "examples": [
+          "esp-idf",
+          "esphome",
+          "mbedtls",
+          "lwip"
+        ]
+      }
+    },
+    {
+      "rule_id": "P2",
+      "taxonomy": "compliance (CISA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "dependency_relationship",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/0"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "cisa-2025",
+        "element": "Dependency Relationship",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 4,
+        "total": 4,
+        "coverage_pct": 0.0,
+        "examples": [
+          "esp-idf",
+          "esphome",
+          "mbedtls",
+          "lwip"
+        ]
+      }
+    },
+    {
+      "rule_id": "P2",
+      "taxonomy": "compliance (CISA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "tool_name",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "cisa-2025",
+        "element": "Tool Name",
+        "document": "voice-pe-26.11.0.sbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P2",
+      "taxonomy": "compliance (CISA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "timestamp",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "cisa-2025",
+        "element": "Timestamp",
+        "document": "voice-pe-26.11.0.sbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P2",
+      "taxonomy": "compliance (CISA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "generation_context",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "cisa-2025",
+        "element": "Generation Context",
+        "document": "voice-pe-26.11.0.sbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P3",
+      "taxonomy": "compliance (BSI TR-03183-2)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "creator",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "bsi-tr-03183-2",
+        "element": "Creator of the SBOM",
+        "document": "voice-pe-26.11.0.sbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P3",
+      "taxonomy": "compliance (BSI TR-03183-2)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "timestamp",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "bsi-tr-03183-2",
+        "element": "Timestamp",
+        "document": "voice-pe-26.11.0.sbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P3",
+      "taxonomy": "compliance (BSI TR-03183-2)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "component_creator",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/0"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "bsi-tr-03183-2",
+        "element": "Component creator",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 4,
+        "total": 4,
+        "coverage_pct": 0.0,
+        "examples": [
+          "esp-idf",
+          "esphome",
+          "mbedtls",
+          "lwip"
+        ]
+      }
+    },
+    {
+      "rule_id": "P3",
+      "taxonomy": "compliance (BSI TR-03183-2)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "component_version",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/2"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "bsi-tr-03183-2",
+        "element": "Component version",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 1,
+        "total": 4,
+        "coverage_pct": 75.0,
+        "examples": [
+          "mbedtls"
+        ]
+      }
+    },
+    {
+      "rule_id": "P3",
+      "taxonomy": "compliance (BSI TR-03183-2)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "filename",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/0"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "bsi-tr-03183-2",
+        "element": "Filename of the component",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 4,
+        "total": 4,
+        "coverage_pct": 0.0,
+        "examples": [
+          "esp-idf",
+          "esphome",
+          "mbedtls",
+          "lwip"
+        ]
+      }
+    },
+    {
+      "rule_id": "P3",
+      "taxonomy": "compliance (BSI TR-03183-2)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "dependencies",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/0"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "bsi-tr-03183-2",
+        "element": "Dependencies on other components",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 4,
+        "total": 4,
+        "coverage_pct": 0.0,
+        "examples": [
+          "esp-idf",
+          "esphome",
+          "mbedtls",
+          "lwip"
+        ]
+      }
+    },
+    {
+      "rule_id": "P3",
+      "taxonomy": "compliance (BSI TR-03183-2)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "dependencies_completeness",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "bsi-tr-03183-2",
+        "element": "Dependencies on other components (completeness indicated)",
+        "document": "voice-pe-26.11.0.sbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P3",
+      "taxonomy": "compliance (BSI TR-03183-2)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "distribution_licences",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/0"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "bsi-tr-03183-2",
+        "element": "Distribution licences",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 4,
+        "total": 4,
+        "coverage_pct": 0.0,
+        "examples": [
+          "esp-idf",
+          "esphome",
+          "mbedtls",
+          "lwip"
+        ]
+      }
+    },
+    {
+      "rule_id": "P3",
+      "taxonomy": "compliance (BSI TR-03183-2)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "hash_sha512",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/0"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "bsi-tr-03183-2",
+        "element": "Hash value of the deployable component (SHA-512)",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 4,
+        "total": 4,
+        "coverage_pct": 0.0,
+        "examples": [
+          "esp-idf",
+          "esphome",
+          "mbedtls",
+          "lwip"
+        ]
+      }
+    },
+    {
+      "rule_id": "P3",
+      "taxonomy": "compliance (BSI TR-03183-2)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "executable",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/0"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "bsi-tr-03183-2",
+        "element": "Executable property",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 4,
+        "total": 4,
+        "coverage_pct": 0.0,
+        "examples": [
+          "esp-idf",
+          "esphome",
+          "mbedtls",
+          "lwip"
+        ]
+      }
+    },
+    {
+      "rule_id": "P3",
+      "taxonomy": "compliance (BSI TR-03183-2)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "archive",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/0"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "bsi-tr-03183-2",
+        "element": "Archive property",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 4,
+        "total": 4,
+        "coverage_pct": 0.0,
+        "examples": [
+          "esp-idf",
+          "esphome",
+          "mbedtls",
+          "lwip"
+        ]
+      }
+    },
+    {
+      "rule_id": "P3",
+      "taxonomy": "compliance (BSI TR-03183-2)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.component_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.sbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.sbom.cdx.json",
+          "offset": null,
+          "sha256": "b28df31acd60af1251ce43c2b73c04633b30f4c010b5ba679c929be3c169db69",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.sbom.cdx.json",
+        "attribute": "structured",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+        "source_pointer": "/components/0"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "bsi-tr-03183-2",
+        "element": "Structured property",
+        "document": "voice-pe-26.11.0.sbom.cdx.json",
+        "missing": 4,
+        "total": 4,
+        "coverage_pct": 0.0,
+        "examples": [
+          "esp-idf",
+          "esphome",
+          "mbedtls",
+          "lwip"
+        ]
+      }
+    },
+    {
+      "rule_id": "P1",
+      "taxonomy": "compliance (NTIA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.cbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.cbom.cdx.json",
+          "offset": null,
+          "sha256": "65048ce5116d57db7506b4969fbb35bb5139973217644feb02844d5d4de2df50",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.cbom.cdx.json",
+        "attribute": "sbom_author",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "ntia-2021",
+        "element": "Author of SBOM Data",
+        "document": "voice-pe-26.11.0.cbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P1",
+      "taxonomy": "compliance (NTIA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.cbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.cbom.cdx.json",
+          "offset": null,
+          "sha256": "65048ce5116d57db7506b4969fbb35bb5139973217644feb02844d5d4de2df50",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.cbom.cdx.json",
+        "attribute": "timestamp",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "ntia-2021",
+        "element": "Timestamp",
+        "document": "voice-pe-26.11.0.cbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P2",
+      "taxonomy": "compliance (CISA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.cbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.cbom.cdx.json",
+          "offset": null,
+          "sha256": "65048ce5116d57db7506b4969fbb35bb5139973217644feb02844d5d4de2df50",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.cbom.cdx.json",
+        "attribute": "sbom_author",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "cisa-2025",
+        "element": "SBOM Author",
+        "document": "voice-pe-26.11.0.cbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P2",
+      "taxonomy": "compliance (CISA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.cbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.cbom.cdx.json",
+          "offset": null,
+          "sha256": "65048ce5116d57db7506b4969fbb35bb5139973217644feb02844d5d4de2df50",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.cbom.cdx.json",
+        "attribute": "tool_name",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "cisa-2025",
+        "element": "Tool Name",
+        "document": "voice-pe-26.11.0.cbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P2",
+      "taxonomy": "compliance (CISA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.cbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.cbom.cdx.json",
+          "offset": null,
+          "sha256": "65048ce5116d57db7506b4969fbb35bb5139973217644feb02844d5d4de2df50",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.cbom.cdx.json",
+        "attribute": "timestamp",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "cisa-2025",
+        "element": "Timestamp",
+        "document": "voice-pe-26.11.0.cbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P2",
+      "taxonomy": "compliance (CISA minimum elements)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.cbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.cbom.cdx.json",
+          "offset": null,
+          "sha256": "65048ce5116d57db7506b4969fbb35bb5139973217644feb02844d5d4de2df50",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.cbom.cdx.json",
+        "attribute": "generation_context",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "cisa-2025",
+        "element": "Generation Context",
+        "document": "voice-pe-26.11.0.cbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P3",
+      "taxonomy": "compliance (BSI TR-03183-2)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.cbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.cbom.cdx.json",
+          "offset": null,
+          "sha256": "65048ce5116d57db7506b4969fbb35bb5139973217644feb02844d5d4de2df50",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.cbom.cdx.json",
+        "attribute": "creator",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "bsi-tr-03183-2",
+        "element": "Creator of the SBOM",
+        "document": "voice-pe-26.11.0.cbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P3",
+      "taxonomy": "compliance (BSI TR-03183-2)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.cbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.cbom.cdx.json",
+          "offset": null,
+          "sha256": "65048ce5116d57db7506b4969fbb35bb5139973217644feb02844d5d4de2df50",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.cbom.cdx.json",
+        "attribute": "timestamp",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "bsi-tr-03183-2",
+        "element": "Timestamp",
+        "document": "voice-pe-26.11.0.cbom.cdx.json"
+      }
+    },
+    {
+      "rule_id": "P3",
+      "taxonomy": "compliance (BSI TR-03183-2)",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.compliance.document_missing",
+      "evidence": [
+        {
+          "kind": "document",
+          "subject": "voice-pe-26.11.0.cbom.cdx.json",
+          "attribute": "content",
+          "value": "cyclonedx",
+          "artifact_path": "voice-pe-26.11.0.cbom.cdx.json",
+          "offset": null,
+          "sha256": "65048ce5116d57db7506b4969fbb35bb5139973217644feb02844d5d4de2df50",
+          "method": "declared"
+        }
+      ],
+      "claim": {
+        "bom": "sbom",
+        "subject": "voice-pe-26.11.0.cbom.cdx.json",
+        "attribute": "dependencies_completeness",
+        "value": null,
+        "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+        "source_pointer": "/metadata"
+      },
+      "impact_note": "",
+      "params": {
+        "standard": "bsi-tr-03183-2",
+        "element": "Dependencies on other components (completeness indicated)",
+        "document": "voice-pe-26.11.0.cbom.cdx.json"
       }
     }
   ],
-  "elapsed_s": 3.072
+  "elapsed_s": 1.082
 }

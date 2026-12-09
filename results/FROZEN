@@ -4,7 +4,6 @@
   "code_commit": "1e72838c60878a0e2e0c0207661d0b385a1715f6",
   "files": {
     "compliance_openwrt.json": "450e2aa9fbb0e34b4298afbd3f6fcf5d1ff03b4c92981cb957776c19cb9a3529",
-    "harness.json": "a4e702062b2a13474a304bd3eb01b1d0433aa453a09bea0241371b1d25e9b550",
     "havpe_evidence.json": "671d879f32143a2585b4d70b6a220317e1cc5e7949cd0aa6c8de5eb4bf5c9df3",
     "rq1.json": "ccdfd1bc3a9695b8346e61696cd15076642b116f970edc56e2a8909fb69706e2",
     "rq1_sbom_partial.json": "e2a9d06e8f67a179f80d365c565a6732133658deba1a8070c051081652babd28",

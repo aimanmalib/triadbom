@@ -3,6 +3,7 @@
 - Image format: `squashfs`
 - SHA-256: `0ec9643bb9f43d65c689761d916a9e0c13bad5968656d74e516df010deb0be9d`
 - Tool: triadbom 0.1.0
+- SBOM: `openwrt-25.12.6-ath79-generic.bom.cdx.json`, `profiles.json`
 
 ## Summary
 

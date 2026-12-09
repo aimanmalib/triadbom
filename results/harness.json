@@ -2,57 +2,57 @@
   "schema": "triadbom.harness/1",
   "mode": "quick",
   "tool_version": "0.1.0",
-  "commit": "1e72838c60878a0e2e0c0207661d0b385a1715f6",
+  "commit": "91d6f158c289bac4adc4bbfa9468badc84d3310a",
   "tree_clean_at_start": true,
   "python": "3.12.14",
   "platform": "Linux x86_64",
-  "started_at": "2026-12-09T12:20:33Z",
-  "setup_seconds": 4.6,
+  "started_at": "2026-12-09T22:05:41Z",
+  "setup_seconds": 1.5,
   "steps": [
     {
       "device": "openwrt-25.12.6-archer-c7-v5",
       "step": "fetch",
-      "seconds": 4.02
+      "seconds": 6.44
     },
     {
       "device": "openwrt-25.12.6-archer-c7-v5",
       "step": "scan",
-      "seconds": 9.58,
-      "rc": 0
-    },
-    {
-      "device": "openwrt-25.12.6-archer-c7-v5",
-      "step": "unify",
       "seconds": 1.81,
       "rc": 0
     },
     {
       "device": "openwrt-25.12.6-archer-c7-v5",
+      "step": "unify",
+      "seconds": 0.42,
+      "rc": 0
+    },
+    {
+      "device": "openwrt-25.12.6-archer-c7-v5",
       "step": "report-md",
-      "seconds": 0.03,
+      "seconds": 0.01,
       "rc": 0
     },
     {
       "device": "openwrt-25.12.6-archer-c7-v5",
       "step": "report-html",
-      "seconds": 0.09,
+      "seconds": 0.02,
       "rc": 0
     },
     {
       "device": "openwrt-25.12.6-archer-c7-v5",
       "step": "report-sarif",
-      "seconds": 0.9,
+      "seconds": 0.2,
       "rc": 0
     },
     {
       "device": "voice-pe-26.11.0",
       "step": "fetch",
-      "seconds": 11.52
+      "seconds": 12.09
     },
     {
       "device": "voice-pe-26.11.0",
       "step": "scan",
-      "seconds": 3.09,
+      "seconds": 1.09,
       "rc": 0
     },
     {
@@ -64,19 +64,19 @@
     {
       "device": "voice-pe-26.11.0",
       "step": "report-md",
-      "seconds": 0.01,
+      "seconds": 0.0,
       "rc": 0
     },
     {
       "device": "voice-pe-26.11.0",
       "step": "report-html",
-      "seconds": 0.01,
+      "seconds": 0.0,
       "rc": 0
     },
     {
       "device": "voice-pe-26.11.0",
       "step": "report-sarif",
-      "seconds": 0.06,
+      "seconds": 0.03,
       "rc": 0
     }
   ],
@@ -101,20 +101,22 @@
     {
       "id": "voice-pe-26.11.0",
       "label": "Home Assistant Voice PE, firmware 26.11.0 (ESP32-S3)",
-      "findings": 14,
+      "findings": 54,
       "by_verdict": {
         "NEEDS-REVIEW": 7,
-        "CONFIRMED": 7
+        "CONFIRMED": 46,
+        "UNVERIFIABLE": 1
       },
       "outputs": [
         "bom.cdx.json",
         "report.html",
         "report.md",
         "report.sarif",
-        "scan.json"
+        "scan.json",
+        "triad.json"
       ]
     }
   ],
   "rc": 0,
-  "quick_seconds": 35.9
+  "quick_seconds": 23.6
 }

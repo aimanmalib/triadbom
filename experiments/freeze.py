@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Freeze the experiment numbers: write results/FROZEN with the UTC time, the commit the numbers were produced
-from and the SHA-256 of every results/*.json file. Tests check that the listed files still match.
+from and the SHA-256 of every results/*.json file except the quick-run records (RERECORDED). Tests check that
+the listed files still match.
 
   python experiments/freeze.py
 """
@@ -15,10 +16,13 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Example-run records that ``run.sh quick --record`` rewrites (timings of one machine, not experiment numbers).
+RERECORDED = ("harness.json", "triad_example.json")
 
 
 def digest_files(results: Path) -> dict[str, str]:
-    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(results.glob("*.json"))}
+    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(results.glob("*.json"))
+            if p.name not in RERECORDED}
 
 
 def main() -> int:

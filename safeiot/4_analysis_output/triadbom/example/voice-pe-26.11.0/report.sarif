@@ -10,6 +10,36 @@
           "informationUri": "https://github.com/aimanmalib/triadbom",
           "rules": [
             {
+              "id": "S2",
+              "name": "S2",
+              "shortDescription": {
+                "text": "phantom component (declared, not in the image)"
+              },
+              "properties": {
+                "layer": "sbom"
+              }
+            },
+            {
+              "id": "S3b",
+              "name": "S3b",
+              "shortDescription": {
+                "text": "incorrect component version"
+              },
+              "properties": {
+                "layer": "sbom"
+              }
+            },
+            {
+              "id": "S7",
+              "name": "S7",
+              "shortDescription": {
+                "text": "unverifiable provenance claim"
+              },
+              "properties": {
+                "layer": "sbom"
+              }
+            },
+            {
               "id": "C4",
               "name": "C4",
               "shortDescription": {
@@ -27,16 +57,6 @@
               },
               "properties": {
                 "layer": "aibom"
-              }
-            },
-            {
-              "id": "X1",
-              "name": "X1",
-              "shortDescription": {
-                "text": "cross-BOM consistency"
-              },
-              "properties": {
-                "layer": "cross"
               }
             },
             {
@@ -58,6 +78,36 @@
               "properties": {
                 "layer": "doc"
               }
+            },
+            {
+              "id": "P1",
+              "name": "P1",
+              "shortDescription": {
+                "text": "compliance (NTIA minimum elements)"
+              },
+              "properties": {
+                "layer": "compliance"
+              }
+            },
+            {
+              "id": "P2",
+              "name": "P2",
+              "shortDescription": {
+                "text": "compliance (CISA minimum elements)"
+              },
+              "properties": {
+                "layer": "compliance"
+              }
+            },
+            {
+              "id": "P3",
+              "name": "P3",
+              "shortDescription": {
+                "text": "compliance (BSI TR-03183-2)"
+              },
+              "properties": {
+                "layer": "compliance"
+              }
             }
           ]
         }
@@ -76,11 +126,42 @@
       },
       "results": [
         {
-          "ruleId": "C4",
+          "ruleId": "S2",
           "ruleIndex": 0,
-          "level": "warning",
+          "level": "note",
           "message": {
-            "text": "The image shows 2 algorithms, 0 certificates and 0 private keys, but none of the 0 supplied documents is a CBOM."
+            "text": "lwip is declared in voice-pe-26.11.0.sbom.cdx.json; a single-file image has no package list and TriadBOM has no signature for it, so the claim can be neither confirmed nor refuted."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "UNVERIFIABLE",
+            "taxonomy": "phantom component (declared, not in the image)",
+            "layer": "sbom",
+            "claim": {
+              "bom": "sbom",
+              "subject": "lwip",
+              "attribute": "present",
+              "value": "lwip",
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/3"
+            }
+          }
+        },
+        {
+          "ruleId": "S3b",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "esp-idf: declared version v5.4.1, but the image header (esp_app_desc_t) records v5.5.6."
           },
           "locations": [
             {
@@ -90,7 +171,106 @@
                   "uriBaseId": "IMAGEROOT"
                 },
                 "region": {
-                  "byteOffset": 1484488
+                  "byteOffset": 32
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "incorrect component version",
+            "layer": "sbom",
+            "claim": {
+              "bom": "sbom",
+              "subject": "esp-idf",
+              "attribute": "version",
+              "value": "v5.4.1",
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/0/version"
+            }
+          }
+        },
+        {
+          "ruleId": "S7",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "esphome has none of hashes, supplier, purl, so the entry cannot be bound to a file in the image."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "unverifiable provenance claim",
+            "layer": "sbom",
+            "claim": {
+              "bom": "sbom",
+              "subject": "esphome",
+              "attribute": "provenance",
+              "value": "esphome",
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/1/provenance"
+            }
+          }
+        },
+        {
+          "ruleId": "C4",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.cbom.cdx.json declares 3DES (3des) but the image shows no evidence of it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 0
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "declared CBOM contradicted by evidence",
+            "layer": "cbom",
+            "claim": {
+              "bom": "cbom",
+              "subject": "3DES",
+              "attribute": "present",
+              "value": "3des",
+              "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+              "source_pointer": "/components/1"
+            }
+          }
+        },
+        {
+          "ruleId": "C4",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "The image shows sha256 (constant) but voice-pe-26.11.0.cbom.cdx.json does not declare it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "home-assistant-voice-esp32s3.ota.bin",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 1511776
                 }
               }
             },
@@ -101,7 +281,7 @@
                   "uriBaseId": "IMAGEROOT"
                 },
                 "region": {
-                  "byteOffset": 1511776
+                  "byteOffset": 1511710
                 }
               }
             }
@@ -114,7 +294,7 @@
         },
         {
           "ruleId": "A2",
-          "ruleIndex": 1,
+          "ruleIndex": 4,
           "level": "error",
           "message": {
             "text": "Model okay_nabu is declared without 4 required model-card fields: training_data, intended_use, performance_metrics, hash."
@@ -148,7 +328,7 @@
         },
         {
           "ruleId": "A2",
-          "ruleIndex": 1,
+          "ruleIndex": 4,
           "level": "error",
           "message": {
             "text": "Model hey_jarvis is declared without 4 required model-card fields: training_data, intended_use, performance_metrics, hash."
@@ -182,7 +362,7 @@
         },
         {
           "ruleId": "A2",
-          "ruleIndex": 1,
+          "ruleIndex": 4,
           "level": "error",
           "message": {
             "text": "Model hey_mycroft is declared without 4 required model-card fields: training_data, intended_use, performance_metrics, hash."
@@ -216,7 +396,7 @@
         },
         {
           "ruleId": "A2",
-          "ruleIndex": 1,
+          "ruleIndex": 4,
           "level": "error",
           "message": {
             "text": "Model stop is declared without 4 required model-card fields: training_data, intended_use, performance_metrics, hash."
@@ -250,7 +430,7 @@
         },
         {
           "ruleId": "A2",
-          "ruleIndex": 1,
+          "ruleIndex": 4,
           "level": "error",
           "message": {
             "text": "Model vad is declared without 4 required model-card fields: training_data, intended_use, performance_metrics, hash."
@@ -284,7 +464,7 @@
         },
         {
           "ruleId": "A2",
-          "ruleIndex": 1,
+          "ruleIndex": 4,
           "level": "warning",
           "message": {
             "text": "Model okay_nabu states no licence itself; only its repository carries one (Apache-2.0)."
@@ -318,7 +498,7 @@
         },
         {
           "ruleId": "A2",
-          "ruleIndex": 1,
+          "ruleIndex": 4,
           "level": "warning",
           "message": {
             "text": "Model hey_jarvis states no licence itself; only its repository carries one (Apache-2.0)."
@@ -352,7 +532,7 @@
         },
         {
           "ruleId": "A2",
-          "ruleIndex": 1,
+          "ruleIndex": 4,
           "level": "warning",
           "message": {
             "text": "Model hey_mycroft states no licence itself; only its repository carries one (Apache-2.0)."
@@ -386,7 +566,7 @@
         },
         {
           "ruleId": "A2",
-          "ruleIndex": 1,
+          "ruleIndex": 4,
           "level": "warning",
           "message": {
             "text": "Model stop states no licence itself; only its repository carries one (Apache-2.0)."
@@ -420,7 +600,7 @@
         },
         {
           "ruleId": "A2",
-          "ruleIndex": 1,
+          "ruleIndex": 4,
           "level": "warning",
           "message": {
             "text": "Model vad states no licence itself; only its repository carries one (Apache-2.0)."
@@ -453,37 +633,11 @@
           }
         },
         {
-          "ruleId": "X1",
-          "ruleIndex": 2,
-          "level": "error",
-          "message": {
-            "text": "The image links the crypto libraries mbedtls, but no SBOM was supplied to declare them."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "home-assistant-voice-esp32s3.ota.bin",
-                  "uriBaseId": "IMAGEROOT"
-                },
-                "region": {
-                  "byteOffset": 165810
-                }
-              }
-            }
-          ],
-          "properties": {
-            "verdict": "CONFIRMED",
-            "taxonomy": "cross-BOM consistency",
-            "layer": "cross"
-          }
-        },
-        {
           "ruleId": "X2",
-          "ruleIndex": 3,
+          "ruleIndex": 5,
           "level": "error",
           "message": {
-            "text": "The image carries 5 AI models and the tflite-micro runtime, but none of the 0 supplied SBOMs declares that runtime."
+            "text": "The image carries 5 AI models and the tflite-micro runtime, but none of the 2 supplied SBOMs declares that runtime."
           },
           "locations": [
             {
@@ -525,7 +679,7 @@
         },
         {
           "ruleId": "DOC1",
-          "ruleIndex": 4,
+          "ruleIndex": 6,
           "level": "warning",
           "message": {
             "text": "The release notes mention esphome 2026.9.0; the binary reports 2026.11.0b4."
@@ -554,6 +708,1153 @@
               "value": "## What's Changed\r\n* Update ESPHome to 2026.9.0 by @esphome[bot] in https://github.com/esphome/home-assistant-voice-pe/pull/603\r\n* Set a preference order for Sendspin codecs by @kahrendt in https://github.com/esphome/home-assistant-voice-pe/pull/642\r\n* Support wake word audio by @synesthesiam in https://github.com/esphome/home-assistant-voice-pe/pull/653\r\n\r\n\r\n**Full Changelog**: https://github.com/esphome/home-assistant-voice-pe/compare/26.9.0...26.11.0",
               "source_file": "home-assistant-voice.manifest.json",
               "source_pointer": "/builds/0/ota/summary"
+            }
+          }
+        },
+        {
+          "ruleId": "P1",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "4 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Supplier Name (ntia-2021); coverage 0.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (NTIA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "supplier_name",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/0"
+            }
+          }
+        },
+        {
+          "ruleId": "P1",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "1 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Version of the Component (ntia-2021); coverage 75.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (NTIA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "component_version",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/2"
+            }
+          }
+        },
+        {
+          "ruleId": "P1",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "1 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Other Unique Identifiers (ntia-2021); coverage 75.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (NTIA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "other_unique_identifiers",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/1"
+            }
+          }
+        },
+        {
+          "ruleId": "P1",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "4 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Dependency Relationship (ntia-2021); coverage 0.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (NTIA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "dependency_relationship",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/0"
+            }
+          }
+        },
+        {
+          "ruleId": "P1",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.sbom.cdx.json has no Author of SBOM Data, a minimum element of ntia-2021."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (NTIA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "sbom_author",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P1",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.sbom.cdx.json has no Timestamp, a minimum element of ntia-2021."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (NTIA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "timestamp",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P1",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.cbom.cdx.json has no Author of SBOM Data, a minimum element of ntia-2021."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.cbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (NTIA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.cbom.cdx.json",
+              "attribute": "sbom_author",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P1",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.cbom.cdx.json has no Timestamp, a minimum element of ntia-2021."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.cbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (NTIA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.cbom.cdx.json",
+              "attribute": "timestamp",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P2",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.sbom.cdx.json has no SBOM Author, a minimum element of cisa-2025."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (CISA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "sbom_author",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P2",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "4 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Software Producer (cisa-2025); coverage 0.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (CISA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "software_producer",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/0"
+            }
+          }
+        },
+        {
+          "ruleId": "P2",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "1 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Component Version (cisa-2025); coverage 75.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (CISA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "component_version",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/2"
+            }
+          }
+        },
+        {
+          "ruleId": "P2",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "1 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Software Identifiers (cisa-2025); coverage 75.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (CISA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "software_identifiers",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/1"
+            }
+          }
+        },
+        {
+          "ruleId": "P2",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "4 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Component Hash (cisa-2025); coverage 0.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (CISA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "component_hash",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/0"
+            }
+          }
+        },
+        {
+          "ruleId": "P2",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "4 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack License (cisa-2025); coverage 0.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (CISA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "license",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/0"
+            }
+          }
+        },
+        {
+          "ruleId": "P2",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "4 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Dependency Relationship (cisa-2025); coverage 0.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (CISA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "dependency_relationship",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/0"
+            }
+          }
+        },
+        {
+          "ruleId": "P2",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.sbom.cdx.json has no Tool Name, a minimum element of cisa-2025."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (CISA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "tool_name",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P2",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.sbom.cdx.json has no Timestamp, a minimum element of cisa-2025."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (CISA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "timestamp",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P2",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.sbom.cdx.json has no Generation Context, a minimum element of cisa-2025."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (CISA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "generation_context",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P2",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.cbom.cdx.json has no SBOM Author, a minimum element of cisa-2025."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.cbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (CISA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.cbom.cdx.json",
+              "attribute": "sbom_author",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P2",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.cbom.cdx.json has no Tool Name, a minimum element of cisa-2025."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.cbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (CISA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.cbom.cdx.json",
+              "attribute": "tool_name",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P2",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.cbom.cdx.json has no Timestamp, a minimum element of cisa-2025."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.cbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (CISA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.cbom.cdx.json",
+              "attribute": "timestamp",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P2",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.cbom.cdx.json has no Generation Context, a minimum element of cisa-2025."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.cbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (CISA minimum elements)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.cbom.cdx.json",
+              "attribute": "generation_context",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P3",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.sbom.cdx.json has no Creator of the SBOM, a minimum element of bsi-tr-03183-2."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (BSI TR-03183-2)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "creator",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P3",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.sbom.cdx.json has no Timestamp, a minimum element of bsi-tr-03183-2."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (BSI TR-03183-2)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "timestamp",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P3",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "4 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Component creator (bsi-tr-03183-2); coverage 0.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (BSI TR-03183-2)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "component_creator",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/0"
+            }
+          }
+        },
+        {
+          "ruleId": "P3",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "1 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Component version (bsi-tr-03183-2); coverage 75.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (BSI TR-03183-2)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "component_version",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/2"
+            }
+          }
+        },
+        {
+          "ruleId": "P3",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "4 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Filename of the component (bsi-tr-03183-2); coverage 0.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (BSI TR-03183-2)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "filename",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/0"
+            }
+          }
+        },
+        {
+          "ruleId": "P3",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "4 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Dependencies on other components (bsi-tr-03183-2); coverage 0.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (BSI TR-03183-2)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "dependencies",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/0"
+            }
+          }
+        },
+        {
+          "ruleId": "P3",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.sbom.cdx.json has no Dependencies on other components (completeness indicated), a minimum element of bsi-tr-03183-2."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (BSI TR-03183-2)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "dependencies_completeness",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P3",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "4 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Distribution licences (bsi-tr-03183-2); coverage 0.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (BSI TR-03183-2)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "distribution_licences",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/0"
+            }
+          }
+        },
+        {
+          "ruleId": "P3",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "4 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Hash value of the deployable component (SHA-512) (bsi-tr-03183-2); coverage 0.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (BSI TR-03183-2)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "hash_sha512",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/0"
+            }
+          }
+        },
+        {
+          "ruleId": "P3",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "4 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Executable property (bsi-tr-03183-2); coverage 0.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (BSI TR-03183-2)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "executable",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/0"
+            }
+          }
+        },
+        {
+          "ruleId": "P3",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "4 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Archive property (bsi-tr-03183-2); coverage 0.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (BSI TR-03183-2)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "archive",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/0"
+            }
+          }
+        },
+        {
+          "ruleId": "P3",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "4 of 4 components in voice-pe-26.11.0.sbom.cdx.json lack Structured property (bsi-tr-03183-2); coverage 0.0%."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.sbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (BSI TR-03183-2)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.sbom.cdx.json",
+              "attribute": "structured",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.sbom.cdx.json",
+              "source_pointer": "/components/0"
+            }
+          }
+        },
+        {
+          "ruleId": "P3",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.cbom.cdx.json has no Creator of the SBOM, a minimum element of bsi-tr-03183-2."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.cbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (BSI TR-03183-2)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.cbom.cdx.json",
+              "attribute": "creator",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P3",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.cbom.cdx.json has no Timestamp, a minimum element of bsi-tr-03183-2."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.cbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (BSI TR-03183-2)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.cbom.cdx.json",
+              "attribute": "timestamp",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+              "source_pointer": "/metadata"
+            }
+          }
+        },
+        {
+          "ruleId": "P3",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "voice-pe-26.11.0.cbom.cdx.json has no Dependencies on other components (completeness indicated), a minimum element of bsi-tr-03183-2."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "voice-pe-26.11.0.cbom.cdx.json",
+                  "uriBaseId": "IMAGEROOT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "CONFIRMED",
+            "taxonomy": "compliance (BSI TR-03183-2)",
+            "layer": "compliance",
+            "claim": {
+              "bom": "sbom",
+              "subject": "voice-pe-26.11.0.cbom.cdx.json",
+              "attribute": "dependencies_completeness",
+              "value": null,
+              "source_file": "voice-pe-26.11.0.cbom.cdx.json",
+              "source_pointer": "/metadata"
             }
           }
         }

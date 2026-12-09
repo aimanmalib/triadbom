@@ -1436,7 +1436,7 @@
           "offset": 211776
         }
       ],
-      "scanned_at": "2026-12-09T12:20:50+00:00",
+      "scanned_at": "2026-12-09T22:05:50+00:00",
       "certificates": [
         {
           "path": "/etc/ssl/certs/ca-certificates.crt",
@@ -23492,5 +23492,5 @@
       }
     }
   ],
-  "elapsed_s": 5.109
+  "elapsed_s": 1.031
 }
