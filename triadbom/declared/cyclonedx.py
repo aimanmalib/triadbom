@@ -39,6 +39,7 @@ class DeclaredDoc:
     dependencies: dict[str, list[str]] = field(default_factory=dict)
     details: dict[str, Any] = field(default_factory=dict)
     crypto: list = field(default_factory=list)  # declared/cbom.DeclaredCrypto, CycloneDX documents only
+    raw: dict | None = field(default=None, repr=False)  # the parsed CycloneDX JSON (compliance rules P1-P3)
 
     def by_name(self) -> dict[str, DeclaredComponent]:
         return {c.name: c for c in self.components}
@@ -89,4 +90,4 @@ def parse(doc: dict, source_file: str, sha256: str) -> DeclaredDoc:
     deps = {d.get("ref", ""): list(d.get("dependsOn", []) or []) for d in doc.get("dependencies", []) or []}
     crypto = cbom.parse(doc, source_file, config.load("algorithms")["algorithms"])
     return DeclaredDoc("cyclonedx", source_file, sha256, components, deps,
-                       {"spec_version": doc.get("specVersion", "")}, crypto)
+                       {"spec_version": doc.get("specVersion", "")}, crypto, raw=doc)

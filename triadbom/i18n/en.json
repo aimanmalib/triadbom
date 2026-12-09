@@ -65,5 +65,11 @@
   "finding.DOC1.notes_version": "The release notes mention {subject} {declared}; the binary reports {found}.",
   "finding.X2.runtime_undeclared": "The image carries {models} AI models and the {runtime} runtime, but none of the {sbom_documents} supplied SBOMs declares that runtime.",
   "finding.X3.no_model_file": "Model {model} is declared but its model file was not supplied, so its hash cannot be checked.",
-  "finding.X3.hash_mismatch": "Declared model {model} (SHA-256 {declared}...) matches none of the {embedded} models embedded in the image."
+  "finding.X3.hash_mismatch": "Declared model {model} (SHA-256 {declared}...) matches none of the {embedded} models embedded in the image.",
+  "finding.compliance.document_missing": "{document} has no {element}, a minimum element of {standard}.",
+  "finding.compliance.component_missing": "{missing} of {total} components in {document} lack {element} ({standard}); coverage {coverage_pct}%.",
+  "finding.compliance.spec_version": "{document} is CycloneDX {found}; {standard} requires {required} or higher.",
+  "finding.S5.cves": "{component} {version} ({cpe}) matches {cves} published CVEs; check whether the image carries the fixes (distributions backport them).",
+  "finding.S5.lookup_failed": "The CVE lookup for {cpe} failed ({reason}).",
+  "cli.scan_nvd_help": "look up CVEs for declared CPEs in the NVD API (network, cached, rate limited)"
 }

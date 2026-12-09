@@ -145,5 +145,339 @@
       "sha1"
     ],
     "expiry_warning_days": 90
+  },
+  "minimum_elements": {
+    "_comment": "Minimum-element lists for rules P1-P3 (PRD K10), copied from the official texts named in source_url. 'name' is the element name as the source writes it. 'any_of' lists CycloneDX JSON paths (dot-separated, arrays are walked, 'key[attr=value]' filters a list); the element is present when one path yields a non-empty value. 'dependency' = the component's bom-ref is an entry of /dependencies, appears in a dependsOn list, or the component is nested in another component. 'spec_version_min' compares specVersion.",
+    "component_types_excluded": [
+      "cryptographic-asset"
+    ],
+    "standards": [
+      {
+        "rule": "P1",
+        "id": "ntia-2021",
+        "title": "NTIA, The Minimum Elements For a Software Bill of Materials (SBOM)",
+        "date": "2021-07-12",
+        "status": "final",
+        "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+        "source_section": "Minimum Elements, Data Fields (table, p. 9)",
+        "mapping_note": "The text is format-neutral; the CycloneDX paths are TriadBOM's mapping and accept every field that can carry the element, so a finding means no candidate field is filled.",
+        "elements": [
+          {
+            "id": "supplier_name",
+            "name": "Supplier Name",
+            "scope": "component",
+            "any_of": [
+              "supplier.name",
+              "manufacturer.name",
+              "publisher",
+              "author",
+              "authors.name"
+            ]
+          },
+          {
+            "id": "component_name",
+            "name": "Component Name",
+            "scope": "component",
+            "any_of": [
+              "name"
+            ]
+          },
+          {
+            "id": "component_version",
+            "name": "Version of the Component",
+            "scope": "component",
+            "any_of": [
+              "version"
+            ]
+          },
+          {
+            "id": "other_unique_identifiers",
+            "name": "Other Unique Identifiers",
+            "scope": "component",
+            "any_of": [
+              "purl",
+              "cpe",
+              "swid.tagId",
+              "omniborId",
+              "swhid"
+            ]
+          },
+          {
+            "id": "dependency_relationship",
+            "name": "Dependency Relationship",
+            "scope": "component",
+            "check": {
+              "kind": "dependency"
+            }
+          },
+          {
+            "id": "sbom_author",
+            "name": "Author of SBOM Data",
+            "scope": "document",
+            "any_of": [
+              "metadata.authors.name",
+              "metadata.authors.email",
+              "metadata.manufacturer.name",
+              "metadata.manufacture.name",
+              "metadata.supplier.name"
+            ]
+          },
+          {
+            "id": "timestamp",
+            "name": "Timestamp",
+            "scope": "document",
+            "any_of": [
+              "metadata.timestamp"
+            ]
+          }
+        ]
+      },
+      {
+        "rule": "P2",
+        "id": "cisa-2025",
+        "title": "CISA, 2025 Minimum Elements for a Software Bill of Materials (SBOM)",
+        "date": "2025-08",
+        "status": "public comment draft",
+        "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+        "source_section": "Minimum Elements, Data Fields (Appendix A lists the same fields)",
+        "mapping_note": "The text leaves encoding out of scope; the CycloneDX paths are TriadBOM's mapping. Generation Context maps to metadata.lifecycles, which CycloneDX defines from 1.5.",
+        "elements": [
+          {
+            "id": "sbom_author",
+            "name": "SBOM Author",
+            "scope": "document",
+            "any_of": [
+              "metadata.authors.name",
+              "metadata.authors.email",
+              "metadata.manufacturer.name",
+              "metadata.manufacture.name",
+              "metadata.supplier.name"
+            ]
+          },
+          {
+            "id": "software_producer",
+            "name": "Software Producer",
+            "scope": "component",
+            "any_of": [
+              "supplier.name",
+              "manufacturer.name",
+              "publisher",
+              "author",
+              "authors.name"
+            ]
+          },
+          {
+            "id": "component_name",
+            "name": "Component Name",
+            "scope": "component",
+            "any_of": [
+              "name"
+            ]
+          },
+          {
+            "id": "component_version",
+            "name": "Component Version",
+            "scope": "component",
+            "any_of": [
+              "version"
+            ]
+          },
+          {
+            "id": "software_identifiers",
+            "name": "Software Identifiers",
+            "scope": "component",
+            "any_of": [
+              "purl",
+              "cpe",
+              "swid.tagId",
+              "omniborId",
+              "swhid"
+            ]
+          },
+          {
+            "id": "component_hash",
+            "name": "Component Hash",
+            "scope": "component",
+            "any_of": [
+              "hashes.content"
+            ]
+          },
+          {
+            "id": "license",
+            "name": "License",
+            "scope": "component",
+            "any_of": [
+              "licenses.license.id",
+              "licenses.license.name",
+              "licenses.expression"
+            ]
+          },
+          {
+            "id": "dependency_relationship",
+            "name": "Dependency Relationship",
+            "scope": "component",
+            "check": {
+              "kind": "dependency"
+            }
+          },
+          {
+            "id": "tool_name",
+            "name": "Tool Name",
+            "scope": "document",
+            "any_of": [
+              "metadata.tools.name",
+              "metadata.tools.components.name",
+              "metadata.tools.services.name"
+            ]
+          },
+          {
+            "id": "timestamp",
+            "name": "Timestamp",
+            "scope": "document",
+            "any_of": [
+              "metadata.timestamp"
+            ]
+          },
+          {
+            "id": "generation_context",
+            "name": "Generation Context",
+            "scope": "document",
+            "any_of": [
+              "metadata.lifecycles.phase",
+              "metadata.lifecycles.name"
+            ]
+          }
+        ]
+      },
+      {
+        "rule": "P3",
+        "id": "bsi-tr-03183-2",
+        "title": "BSI TR-03183-2, Cyber Resilience Requirements for Manufacturers and Products, Part 2: Software Bill of Materials (SBOM)",
+        "date": "2025-08-20",
+        "version": "2.1.0",
+        "status": "final",
+        "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+        "source_section": "Section 4 (formats), 5.2.1 and 5.2.2 (required data fields), Appendix 8.2 (CycloneDX v1.6 mapping)",
+        "mapping_note": "Paths follow the CycloneDX v1.6 mapping in Appendix 8.2. Only required fields (5.2.1, 5.2.2) are checked; the additional fields of 5.2.3 and 5.2.4 apply only if they exist.",
+        "elements": [
+          {
+            "id": "format",
+            "name": "SBOM format (CycloneDX 1.6 or higher)",
+            "scope": "document",
+            "check": {
+              "kind": "spec_version_min",
+              "value": "1.6"
+            }
+          },
+          {
+            "id": "creator",
+            "name": "Creator of the SBOM",
+            "scope": "document",
+            "any_of": [
+              "metadata.manufacturer.url",
+              "metadata.manufacturer.contact.email"
+            ]
+          },
+          {
+            "id": "timestamp",
+            "name": "Timestamp",
+            "scope": "document",
+            "any_of": [
+              "metadata.timestamp"
+            ]
+          },
+          {
+            "id": "component_creator",
+            "name": "Component creator",
+            "scope": "component",
+            "any_of": [
+              "manufacturer.url",
+              "manufacturer.contact.email"
+            ]
+          },
+          {
+            "id": "component_name",
+            "name": "Component name",
+            "scope": "component",
+            "any_of": [
+              "name"
+            ]
+          },
+          {
+            "id": "component_version",
+            "name": "Component version",
+            "scope": "component",
+            "any_of": [
+              "version"
+            ]
+          },
+          {
+            "id": "filename",
+            "name": "Filename of the component",
+            "scope": "component",
+            "any_of": [
+              "properties[name=bsi:component:filename].value"
+            ]
+          },
+          {
+            "id": "dependencies",
+            "name": "Dependencies on other components",
+            "scope": "component",
+            "check": {
+              "kind": "dependency"
+            }
+          },
+          {
+            "id": "dependencies_completeness",
+            "name": "Dependencies on other components (completeness indicated)",
+            "scope": "document",
+            "any_of": [
+              "compositions.aggregate"
+            ]
+          },
+          {
+            "id": "distribution_licences",
+            "name": "Distribution licences",
+            "scope": "component",
+            "any_of": [
+              "licenses.license[acknowledgement=concluded]",
+              "licenses[acknowledgement=concluded]"
+            ]
+          },
+          {
+            "id": "hash_sha512",
+            "name": "Hash value of the deployable component (SHA-512)",
+            "scope": "component",
+            "any_of": [
+              "externalReferences.hashes[alg=SHA-512].content"
+            ]
+          },
+          {
+            "id": "executable",
+            "name": "Executable property",
+            "scope": "component",
+            "any_of": [
+              "properties[name=bsi:component:executable].value"
+            ]
+          },
+          {
+            "id": "archive",
+            "name": "Archive property",
+            "scope": "component",
+            "any_of": [
+              "properties[name=bsi:component:archive].value"
+            ]
+          },
+          {
+            "id": "structured",
+            "name": "Structured property",
+            "scope": "component",
+            "any_of": [
+              "properties[name=bsi:component:structured].value"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

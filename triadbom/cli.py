@@ -35,6 +35,7 @@ def build_parser(msg: Messages) -> argparse.ArgumentParser:
     scan.add_argument("image", type=Path, help=msg("cli.scan_image_help"))
     scan.add_argument("--bom", type=Path, action="append", default=[], help=msg("cli.scan_bom_help"))
     scan.add_argument("--elf", type=Path, help=msg("cli.scan_elf_help"))
+    scan.add_argument("--nvd", action="store_true", help=msg("cli.scan_nvd_help"))
     scan.add_argument("-o", "--output", type=Path, help=msg("cli.output_help"))
 
     bench = sub.add_parser("bench", help=msg("cli.bench_help"), description=msg("cli.bench_help"))

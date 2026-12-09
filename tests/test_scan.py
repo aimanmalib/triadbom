@@ -56,7 +56,10 @@ class ScanTests(unittest.TestCase):
         code, stdout, _ = run("scan", str(blob), "--bom", str(default_bom(self.tmp / "bom.json")))
         self.assertEqual(code, cli.EXIT_OK)
         report = json.loads(stdout)
-        self.assertEqual([(f["rule_id"], f["verdict"]) for f in report["findings"]], [("U0", "UNVERIFIABLE")])
+        image_findings = [(f["rule_id"], f["verdict"]) for f in report["findings"] if f["rule_id"][0] != "P"]
+        self.assertEqual(image_findings, [("U0", "UNVERIFIABLE")])
+        self.assertIn("P1", report["summary"]["by_rule"])  # the declared document is still checked
+        self.assertEqual([c["file"] for c in report["compliance"]], ["bom.json"])
         self.assertEqual(report["image"]["format"], "unknown")
 
     def test_unsupported_document_is_an_input_error(self):

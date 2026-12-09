@@ -1,0 +1,1106 @@
+{
+  "schema": "triadbom.s5_openwrt/1",
+  "tool": {
+    "name": "triadbom",
+    "version": "0.1.0"
+  },
+  "source": "https://nvd.nist.gov/developers/vulnerabilities",
+  "documents": 13,
+  "components": 1787,
+  "components_with_cpe": 648,
+  "distinct_cpes": 32,
+  "distinct_cpes_with_cves": 11,
+  "findings_by_verdict": {
+    "NEEDS-REVIEW": 57
+  },
+  "per_document": [
+    {
+      "release": "25.12.6",
+      "subtarget": "ath79/generic",
+      "file": "ath79-generic.bom.cdx.json",
+      "sha256": "c570b61019518703c439d2044f6e7567b76ca49e0ca93f9a1f6accc50e122a8f",
+      "components": 145,
+      "components_with_cpe": 52,
+      "findings": [
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:arm:mbed_tls:3.6.7:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "libmbedtls"
+          ],
+          "fetched_at": "2026-12-09T09:16:22Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:busybox:busybox:1.37.0:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "busybox"
+          ],
+          "fetched_at": "2026-12-09T09:16:28Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "zlib"
+          ],
+          "fetched_at": "2026-12-09T09:17:33Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:o:linux:linux_kernel:6.12.112:*:*:*:*:*:*:*",
+          "cves": 402,
+          "components": [
+            "kernel",
+            "kmod-crypto-aead",
+            "kmod-crypto-ccm",
+            "kmod-crypto-cmac",
+            "kmod-crypto-crc32c",
+            "kmod-crypto-ctr",
+            "kmod-crypto-gcm",
+            "kmod-crypto-geniv",
+            "kmod-crypto-gf128",
+            "kmod-crypto-ghash",
+            "kmod-crypto-hash",
+            "kmod-crypto-hmac",
+            "kmod-crypto-manager",
+            "kmod-crypto-null",
+            "kmod-crypto-rng",
+            "kmod-crypto-seqiv",
+            "kmod-crypto-sha3",
+            "kmod-crypto-sha512",
+            "kmod-lib-crc-ccitt",
+            "kmod-lib-crc32c",
+            "kmod-nf-conntrack",
+            "kmod-nf-conntrack6",
+            "kmod-nf-flow",
+            "kmod-nf-log",
+            "kmod-nf-log6",
+            "kmod-nf-nat",
+            "kmod-nf-reject",
+            "kmod-nf-reject6",
+            "kmod-nfnetlink",
+            "kmod-nft-core",
+            "kmod-nft-fib",
+            "kmod-nft-nat",
+            "kmod-nft-offload",
+            "kmod-ppp",
+            "kmod-pppoe",
+            "kmod-pppox",
+            "kmod-random-core",
+            "kmod-slhc"
+          ],
+          "fetched_at": "2026-12-09T09:17:40Z"
+        }
+      ]
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "ramips/mt7621",
+      "file": "ramips-mt7621.bom.cdx.json",
+      "sha256": "c94ab5639ba5ed3c361308436701af9107b0c01f5d01a6baea4d9980d0b2c02e",
+      "components": 130,
+      "components_with_cpe": 46,
+      "findings": [
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:arm:mbed_tls:3.6.7:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "libmbedtls"
+          ],
+          "fetched_at": "2026-12-09T09:16:22Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:busybox:busybox:1.37.0:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "busybox"
+          ],
+          "fetched_at": "2026-12-09T09:16:28Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "zlib"
+          ],
+          "fetched_at": "2026-12-09T09:17:33Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:o:linux:linux_kernel:6.12.112:*:*:*:*:*:*:*",
+          "cves": 402,
+          "components": [
+            "kernel",
+            "kmod-crypto-aead",
+            "kmod-crypto-authenc",
+            "kmod-crypto-crc32c",
+            "kmod-crypto-des",
+            "kmod-crypto-hash",
+            "kmod-crypto-hw-eip93",
+            "kmod-crypto-manager",
+            "kmod-crypto-md5",
+            "kmod-crypto-null",
+            "kmod-crypto-sha1",
+            "kmod-crypto-sha256",
+            "kmod-leds-gpio",
+            "kmod-lib-crc-ccitt",
+            "kmod-lib-crc32c",
+            "kmod-nf-conntrack",
+            "kmod-nf-conntrack6",
+            "kmod-nf-flow",
+            "kmod-nf-log",
+            "kmod-nf-log6",
+            "kmod-nf-nat",
+            "kmod-nf-reject",
+            "kmod-nf-reject6",
+            "kmod-nfnetlink",
+            "kmod-nft-core",
+            "kmod-nft-fib",
+            "kmod-nft-nat",
+            "kmod-nft-offload",
+            "kmod-ppp",
+            "kmod-pppoe",
+            "kmod-pppox",
+            "kmod-slhc"
+          ],
+          "fetched_at": "2026-12-09T09:17:40Z"
+        }
+      ]
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "ramips/mt76x8",
+      "file": "ramips-mt76x8.bom.cdx.json",
+      "sha256": "d8b9c81f5ea232e284cda450affc8c39e96c64739823b32c29aa6e04658e6a4e",
+      "components": 140,
+      "components_with_cpe": 52,
+      "findings": [
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:arm:mbed_tls:3.6.7:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "libmbedtls"
+          ],
+          "fetched_at": "2026-12-09T09:16:22Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:busybox:busybox:1.37.0:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "busybox"
+          ],
+          "fetched_at": "2026-12-09T09:16:28Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "zlib"
+          ],
+          "fetched_at": "2026-12-09T09:17:33Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:o:linux:linux_kernel:6.12.112:*:*:*:*:*:*:*",
+          "cves": 402,
+          "components": [
+            "kernel",
+            "kmod-crypto-aead",
+            "kmod-crypto-ccm",
+            "kmod-crypto-cmac",
+            "kmod-crypto-crc32c",
+            "kmod-crypto-ctr",
+            "kmod-crypto-gcm",
+            "kmod-crypto-geniv",
+            "kmod-crypto-gf128",
+            "kmod-crypto-ghash",
+            "kmod-crypto-hash",
+            "kmod-crypto-hmac",
+            "kmod-crypto-manager",
+            "kmod-crypto-null",
+            "kmod-crypto-rng",
+            "kmod-crypto-seqiv",
+            "kmod-crypto-sha3",
+            "kmod-crypto-sha512",
+            "kmod-leds-gpio",
+            "kmod-lib-crc-ccitt",
+            "kmod-lib-crc32c",
+            "kmod-nf-conntrack",
+            "kmod-nf-conntrack6",
+            "kmod-nf-flow",
+            "kmod-nf-log",
+            "kmod-nf-log6",
+            "kmod-nf-nat",
+            "kmod-nf-reject",
+            "kmod-nf-reject6",
+            "kmod-nfnetlink",
+            "kmod-nft-core",
+            "kmod-nft-fib",
+            "kmod-nft-nat",
+            "kmod-nft-offload",
+            "kmod-ppp",
+            "kmod-pppoe",
+            "kmod-pppox",
+            "kmod-slhc"
+          ],
+          "fetched_at": "2026-12-09T09:17:40Z"
+        }
+      ]
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "mediatek/filogic",
+      "file": "mediatek-filogic.bom.cdx.json",
+      "sha256": "acb5ef6b57e22e3fd8b0f932935237e961e5eec1e1caabe5a1d2e3435ff68b4d",
+      "components": 135,
+      "components_with_cpe": 48,
+      "findings": [
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:arm:mbed_tls:3.6.7:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "libmbedtls"
+          ],
+          "fetched_at": "2026-12-09T09:16:22Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:busybox:busybox:1.37.0:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "busybox"
+          ],
+          "fetched_at": "2026-12-09T09:16:28Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "zlib"
+          ],
+          "fetched_at": "2026-12-09T09:17:33Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:o:linux:linux_kernel:6.12.112:*:*:*:*:*:*:*",
+          "cves": 402,
+          "components": [
+            "kernel",
+            "kmod-crypto-aead",
+            "kmod-crypto-authenc",
+            "kmod-crypto-crc32c",
+            "kmod-crypto-des",
+            "kmod-crypto-hash",
+            "kmod-crypto-hmac",
+            "kmod-crypto-hw-safexcel",
+            "kmod-crypto-manager",
+            "kmod-crypto-md5",
+            "kmod-crypto-null",
+            "kmod-crypto-sha1",
+            "kmod-crypto-sha256",
+            "kmod-crypto-sha512",
+            "kmod-leds-gpio",
+            "kmod-lib-crc-ccitt",
+            "kmod-lib-crc32c",
+            "kmod-nf-conntrack",
+            "kmod-nf-conntrack6",
+            "kmod-nf-flow",
+            "kmod-nf-log",
+            "kmod-nf-log6",
+            "kmod-nf-nat",
+            "kmod-nf-reject",
+            "kmod-nf-reject6",
+            "kmod-nfnetlink",
+            "kmod-nft-core",
+            "kmod-nft-fib",
+            "kmod-nft-nat",
+            "kmod-nft-offload",
+            "kmod-ppp",
+            "kmod-pppoe",
+            "kmod-pppox",
+            "kmod-slhc"
+          ],
+          "fetched_at": "2026-12-09T09:17:40Z"
+        }
+      ]
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "ipq40xx/generic",
+      "file": "ipq40xx-generic.bom.cdx.json",
+      "sha256": "56ce50c7dc42919d8870cef27928efccf373b908ea2e5ef3ce674e3f7e58071f",
+      "components": 156,
+      "components_with_cpe": 63,
+      "findings": [
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:arm:mbed_tls:3.6.7:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "libmbedtls"
+          ],
+          "fetched_at": "2026-12-09T09:16:22Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:busybox:busybox:1.37.0:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "busybox"
+          ],
+          "fetched_at": "2026-12-09T09:16:28Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "zlib"
+          ],
+          "fetched_at": "2026-12-09T09:17:33Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:o:linux:linux_kernel:6.12.112:*:*:*:*:*:*:*",
+          "cves": 402,
+          "components": [
+            "kernel",
+            "kmod-crypto-aead",
+            "kmod-crypto-ccm",
+            "kmod-crypto-cmac",
+            "kmod-crypto-crc32c",
+            "kmod-crypto-ctr",
+            "kmod-crypto-gcm",
+            "kmod-crypto-geniv",
+            "kmod-crypto-gf128",
+            "kmod-crypto-ghash",
+            "kmod-crypto-hash",
+            "kmod-crypto-hmac",
+            "kmod-crypto-manager",
+            "kmod-crypto-null",
+            "kmod-crypto-rng",
+            "kmod-crypto-seqiv",
+            "kmod-crypto-sha3",
+            "kmod-crypto-sha512",
+            "kmod-hwmon-core",
+            "kmod-i2c-core",
+            "kmod-leds-gpio",
+            "kmod-lib-crc-ccitt",
+            "kmod-lib-crc32c",
+            "kmod-nf-conntrack",
+            "kmod-nf-conntrack6",
+            "kmod-nf-flow",
+            "kmod-nf-log",
+            "kmod-nf-log6",
+            "kmod-nf-nat",
+            "kmod-nf-reject",
+            "kmod-nf-reject6",
+            "kmod-nfnetlink",
+            "kmod-nft-core",
+            "kmod-nft-fib",
+            "kmod-nft-nat",
+            "kmod-nft-offload",
+            "kmod-nls-base",
+            "kmod-ppp",
+            "kmod-pppoe",
+            "kmod-pppox",
+            "kmod-slhc",
+            "kmod-usb-common",
+            "kmod-usb-core",
+            "kmod-usb-dwc3",
+            "kmod-usb-dwc3-qcom",
+            "kmod-usb-roles",
+            "kmod-usb-xhci-hcd",
+            "kmod-usb3"
+          ],
+          "fetched_at": "2026-12-09T09:17:40Z"
+        }
+      ]
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "qualcommax/ipq807x",
+      "file": "qualcommax-ipq807x.bom.cdx.json",
+      "sha256": "e4a97acae888cb92fa46866f978f1ed12b800c87085a2b9e90a3bb2bb7ce0b28",
+      "components": 179,
+      "components_with_cpe": 81,
+      "findings": [
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:arm:mbed_tls:3.6.7:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "libmbedtls"
+          ],
+          "fetched_at": "2026-12-09T09:16:22Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:busybox:busybox:1.37.0:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "busybox"
+          ],
+          "fetched_at": "2026-12-09T09:16:28Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:kernel:util-linux:2.41.5:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "libblkid",
+            "libsmartcols",
+            "libuuid",
+            "losetup"
+          ],
+          "fetched_at": "2026-12-09T09:17:59Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "zlib"
+          ],
+          "fetched_at": "2026-12-09T09:17:33Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:o:linux:linux_kernel:6.12.112:*:*:*:*:*:*:*",
+          "cves": 402,
+          "components": [
+            "kernel",
+            "kmod-crypto-aead",
+            "kmod-crypto-ccm",
+            "kmod-crypto-cmac",
+            "kmod-crypto-crc32c",
+            "kmod-crypto-ctr",
+            "kmod-crypto-gcm",
+            "kmod-crypto-geniv",
+            "kmod-crypto-gf128",
+            "kmod-crypto-ghash",
+            "kmod-crypto-hash",
+            "kmod-crypto-hmac",
+            "kmod-crypto-manager",
+            "kmod-crypto-michael-mic",
+            "kmod-crypto-null",
+            "kmod-crypto-rng",
+            "kmod-crypto-seqiv",
+            "kmod-crypto-sha3",
+            "kmod-crypto-sha512",
+            "kmod-fs-ext4",
+            "kmod-hwmon-core",
+            "kmod-i2c-core",
+            "kmod-leds-gpio",
+            "kmod-lib-crc-ccitt",
+            "kmod-lib-crc-itu-t",
+            "kmod-lib-crc16",
+            "kmod-lib-crc32c",
+            "kmod-libphy",
+            "kmod-nf-conntrack",
+            "kmod-nf-conntrack6",
+            "kmod-nf-flow",
+            "kmod-nf-log",
+            "kmod-nf-log6",
+            "kmod-nf-nat",
+            "kmod-nf-reject",
+            "kmod-nf-reject6",
+            "kmod-nfnetlink",
+            "kmod-nft-core",
+            "kmod-nft-fib",
+            "kmod-nft-nat",
+            "kmod-nft-offload",
+            "kmod-nls-base",
+            "kmod-phy-aquantia",
+            "kmod-ppp",
+            "kmod-pppoe",
+            "kmod-pppox",
+            "kmod-qrtr",
+            "kmod-qrtr-smd",
+            "kmod-slhc",
+            "kmod-thermal",
+            "kmod-usb-common",
+            "kmod-usb-core",
+            "kmod-usb-dwc3",
+            "kmod-usb-dwc3-qcom",
+            "kmod-usb-roles",
+            "kmod-usb-xhci-hcd",
+            "kmod-usb3"
+          ],
+          "fetched_at": "2026-12-09T09:17:40Z"
+        }
+      ]
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "mvebu/cortexa9",
+      "file": "mvebu-cortexa9.bom.cdx.json",
+      "sha256": "8bc970a5fcbddf112e91bb855566c714237a819b5efcdeca34ed6ceb41e3bf47",
+      "components": 116,
+      "components_with_cpe": 34,
+      "findings": [
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:arm:mbed_tls:3.6.7:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "libmbedtls"
+          ],
+          "fetched_at": "2026-12-09T09:16:22Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:busybox:busybox:1.37.0:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "busybox"
+          ],
+          "fetched_at": "2026-12-09T09:16:28Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "zlib"
+          ],
+          "fetched_at": "2026-12-09T09:17:33Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:o:linux:linux_kernel:6.12.112:*:*:*:*:*:*:*",
+          "cves": 402,
+          "components": [
+            "kernel",
+            "kmod-crypto-crc32c",
+            "kmod-crypto-hash",
+            "kmod-lib-crc-ccitt",
+            "kmod-lib-crc32c",
+            "kmod-nf-conntrack",
+            "kmod-nf-conntrack6",
+            "kmod-nf-flow",
+            "kmod-nf-log",
+            "kmod-nf-log6",
+            "kmod-nf-nat",
+            "kmod-nf-reject",
+            "kmod-nf-reject6",
+            "kmod-nfnetlink",
+            "kmod-nft-core",
+            "kmod-nft-fib",
+            "kmod-nft-nat",
+            "kmod-nft-offload",
+            "kmod-ppp",
+            "kmod-pppoe",
+            "kmod-pppox",
+            "kmod-slhc"
+          ],
+          "fetched_at": "2026-12-09T09:17:40Z"
+        }
+      ]
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "bcm53xx/generic",
+      "file": "bcm53xx-generic.bom.cdx.json",
+      "sha256": "d6381a61a219d1d445053c459ca5bb0bfa3ab5be9d1a65482e5ed6b8e5cd2437",
+      "components": 120,
+      "components_with_cpe": 35,
+      "findings": [
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:arm:mbed_tls:3.6.7:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "libmbedtls"
+          ],
+          "fetched_at": "2026-12-09T09:16:22Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:busybox:busybox:1.37.0:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "busybox"
+          ],
+          "fetched_at": "2026-12-09T09:16:28Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "zlib"
+          ],
+          "fetched_at": "2026-12-09T09:17:33Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:o:linux:linux_kernel:6.12.112:*:*:*:*:*:*:*",
+          "cves": 402,
+          "components": [
+            "kernel",
+            "kmod-crypto-crc32c",
+            "kmod-crypto-hash",
+            "kmod-leds-gpio",
+            "kmod-lib-crc-ccitt",
+            "kmod-lib-crc32c",
+            "kmod-nf-conntrack",
+            "kmod-nf-conntrack6",
+            "kmod-nf-flow",
+            "kmod-nf-log",
+            "kmod-nf-log6",
+            "kmod-nf-nat",
+            "kmod-nf-reject",
+            "kmod-nf-reject6",
+            "kmod-nfnetlink",
+            "kmod-nft-core",
+            "kmod-nft-fib",
+            "kmod-nft-nat",
+            "kmod-nft-offload",
+            "kmod-ppp",
+            "kmod-pppoe",
+            "kmod-pppox",
+            "kmod-slhc"
+          ],
+          "fetched_at": "2026-12-09T09:17:40Z"
+        }
+      ]
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "lantiq/xrx200",
+      "file": "lantiq-xrx200.bom.cdx.json",
+      "sha256": "92dbabb7511e543e4b81ddc88b7560ca7828dabea5ae8e8366ff88b9490175d9",
+      "components": 141,
+      "components_with_cpe": 46,
+      "findings": [
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:arm:mbed_tls:3.6.7:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "libmbedtls"
+          ],
+          "fetched_at": "2026-12-09T09:16:22Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:busybox:busybox:1.37.0:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "busybox"
+          ],
+          "fetched_at": "2026-12-09T09:16:28Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:daemonology:bsdiff:4.3:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "bspatch"
+          ],
+          "fetched_at": "2026-12-09T09:18:06Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "zlib"
+          ],
+          "fetched_at": "2026-12-09T09:17:33Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:o:linux:linux_kernel:6.12.112:*:*:*:*:*:*:*",
+          "cves": 402,
+          "components": [
+            "kernel",
+            "kmod-atm",
+            "kmod-crypto-aead",
+            "kmod-crypto-crc32c",
+            "kmod-crypto-des",
+            "kmod-crypto-hash",
+            "kmod-crypto-manager",
+            "kmod-crypto-null",
+            "kmod-dsa-gswip",
+            "kmod-leds-gpio",
+            "kmod-lib-crc-ccitt",
+            "kmod-lib-crc32c",
+            "kmod-nf-conntrack",
+            "kmod-nf-conntrack6",
+            "kmod-nf-flow",
+            "kmod-nf-log",
+            "kmod-nf-log6",
+            "kmod-nf-nat",
+            "kmod-nf-reject",
+            "kmod-nf-reject6",
+            "kmod-nfnetlink",
+            "kmod-nft-core",
+            "kmod-nft-fib",
+            "kmod-nft-nat",
+            "kmod-nft-offload",
+            "kmod-ppp",
+            "kmod-pppoa",
+            "kmod-pppoe",
+            "kmod-pppox",
+            "kmod-slhc"
+          ],
+          "fetched_at": "2026-12-09T09:17:40Z"
+        }
+      ]
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "realtek/rtl838x",
+      "file": "realtek-rtl838x.bom.cdx.json",
+      "sha256": "0ffd6d0cf5ac9c8ca4433d6012da8309b71c927cbc5450001d2d4a54be6f8282",
+      "components": 107,
+      "components_with_cpe": 26,
+      "findings": [
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:arm:mbed_tls:3.6.7:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "libmbedtls"
+          ],
+          "fetched_at": "2026-12-09T09:16:22Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:busybox:busybox:1.37.0:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "busybox"
+          ],
+          "fetched_at": "2026-12-09T09:16:28Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "zlib"
+          ],
+          "fetched_at": "2026-12-09T09:17:33Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:o:linux:linux_kernel:6.12.112:*:*:*:*:*:*:*",
+          "cves": 402,
+          "components": [
+            "kernel",
+            "kmod-crypto-crc32c",
+            "kmod-crypto-hash",
+            "kmod-lib-crc32c",
+            "kmod-nf-conntrack",
+            "kmod-nf-conntrack6",
+            "kmod-nf-flow",
+            "kmod-nf-log",
+            "kmod-nf-log6",
+            "kmod-nf-nat",
+            "kmod-nf-reject",
+            "kmod-nf-reject6",
+            "kmod-nfnetlink",
+            "kmod-nft-core",
+            "kmod-nft-fib",
+            "kmod-nft-nat",
+            "kmod-nft-offload"
+          ],
+          "fetched_at": "2026-12-09T09:17:40Z"
+        }
+      ]
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "x86/64",
+      "file": "x86-64.bom.cdx.json",
+      "sha256": "0f8461f2a44780867c938764b0a49df84323d220874f11853864812d26a54951",
+      "components": 136,
+      "components_with_cpe": 53,
+      "findings": [
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:arm:mbed_tls:3.6.7:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "libmbedtls"
+          ],
+          "fetched_at": "2026-12-09T09:16:22Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:busybox:busybox:1.37.0:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "busybox"
+          ],
+          "fetched_at": "2026-12-09T09:16:28Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:gnu:grub2:2.12:*:*:*:*:*:*:*",
+          "cves": 15,
+          "components": [
+            "grub2",
+            "grub2-bios-setup",
+            "grub2-efi"
+          ],
+          "fetched_at": "2026-12-09T09:18:32Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:kernel:util-linux:2.41.5:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "libblkid",
+            "libsmartcols",
+            "libuuid",
+            "partx-utils"
+          ],
+          "fetched_at": "2026-12-09T09:17:59Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "zlib"
+          ],
+          "fetched_at": "2026-12-09T09:17:33Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:o:linux:linux_kernel:6.12.112:*:*:*:*:*:*:*",
+          "cves": 402,
+          "components": [
+            "kernel",
+            "kmod-crypto-crc32c",
+            "kmod-crypto-hash",
+            "kmod-fs-vfat",
+            "kmod-input-core",
+            "kmod-lib-crc-ccitt",
+            "kmod-lib-crc32c",
+            "kmod-nf-conntrack",
+            "kmod-nf-conntrack6",
+            "kmod-nf-flow",
+            "kmod-nf-log",
+            "kmod-nf-log6",
+            "kmod-nf-nat",
+            "kmod-nf-reject",
+            "kmod-nf-reject6",
+            "kmod-nfnetlink",
+            "kmod-nft-core",
+            "kmod-nft-fib",
+            "kmod-nft-nat",
+            "kmod-nft-offload",
+            "kmod-nls-base",
+            "kmod-nls-cp437",
+            "kmod-nls-iso8859-1",
+            "kmod-nls-utf8",
+            "kmod-ppp",
+            "kmod-pppoe",
+            "kmod-pppox",
+            "kmod-slhc"
+          ],
+          "fetched_at": "2026-12-09T09:17:40Z"
+        }
+      ]
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "bcm27xx/bcm2711",
+      "file": "bcm27xx-bcm2711.bom.cdx.json",
+      "sha256": "6306c1738f08e4f2aa4a4f564c4c4eb379d17b28062fb74ea2cf41fd39111a47",
+      "components": 142,
+      "components_with_cpe": 59,
+      "findings": [
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:arm:mbed_tls:3.6.7:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "libmbedtls"
+          ],
+          "fetched_at": "2026-12-09T09:16:22Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:busybox:busybox:1.37.0:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "busybox"
+          ],
+          "fetched_at": "2026-12-09T09:16:28Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:kernel:util-linux:2.41.5:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "libblkid",
+            "libsmartcols",
+            "libuuid",
+            "partx-utils"
+          ],
+          "fetched_at": "2026-12-09T09:17:59Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "zlib"
+          ],
+          "fetched_at": "2026-12-09T09:17:33Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:o:linux:linux_kernel:6.12.112:*:*:*:*:*:*:*",
+          "cves": 402,
+          "components": [
+            "kernel",
+            "kmod-crypto-crc32c",
+            "kmod-crypto-hash",
+            "kmod-fs-vfat",
+            "kmod-hid",
+            "kmod-hid-generic",
+            "kmod-input-core",
+            "kmod-input-evdev",
+            "kmod-lib-crc-ccitt",
+            "kmod-lib-crc32c",
+            "kmod-nf-conntrack",
+            "kmod-nf-conntrack6",
+            "kmod-nf-flow",
+            "kmod-nf-log",
+            "kmod-nf-log6",
+            "kmod-nf-nat",
+            "kmod-nf-reject",
+            "kmod-nf-reject6",
+            "kmod-nfnetlink",
+            "kmod-nft-core",
+            "kmod-nft-fib",
+            "kmod-nft-nat",
+            "kmod-nft-offload",
+            "kmod-nls-base",
+            "kmod-nls-cp437",
+            "kmod-nls-iso8859-1",
+            "kmod-nls-utf8",
+            "kmod-ppp",
+            "kmod-pppoe",
+            "kmod-pppox",
+            "kmod-slhc",
+            "kmod-sound-arm-bcm2835",
+            "kmod-sound-core",
+            "kmod-usb-common",
+            "kmod-usb-core",
+            "kmod-usb-hid"
+          ],
+          "fetched_at": "2026-12-09T09:17:40Z"
+        }
+      ]
+    },
+    {
+      "release": "24.10.4",
+      "subtarget": "ath79/generic",
+      "file": "ath79-generic.bom.cdx.json",
+      "sha256": "5731f3ea27fe3d7dc0bddf70e406df025f7c6cc9997aa775cce3e25e8bb3641c",
+      "components": 140,
+      "components_with_cpe": 53,
+      "findings": [
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:arm:mbed_tls:3.6.5:*:*:*:*:*:*:*",
+          "cves": 1,
+          "components": [
+            "libmbedtls"
+          ],
+          "fetched_at": "2026-12-09T09:18:45Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:busybox:busybox:1.36.1:*:*:*:*:*:*:*",
+          "cves": 7,
+          "components": [
+            "busybox"
+          ],
+          "fetched_at": "2026-12-09T09:18:51Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:a:thekelleys:dnsmasq:2.90:*:*:*:*:*:*:*",
+          "cves": 2,
+          "components": [
+            "dnsmasq"
+          ],
+          "fetched_at": "2026-12-09T09:19:30Z"
+        },
+        {
+          "verdict": "NEEDS-REVIEW",
+          "cpe": "cpe:2.3:o:linux:linux_kernel:6.6.110:*:*:*:*:*:*:*",
+          "cves": 2860,
+          "components": [
+            "kernel",
+            "kmod-crypto-acompress",
+            "kmod-crypto-aead",
+            "kmod-crypto-ccm",
+            "kmod-crypto-cmac",
+            "kmod-crypto-crc32c",
+            "kmod-crypto-ctr",
+            "kmod-crypto-gcm",
+            "kmod-crypto-geniv",
+            "kmod-crypto-gf128",
+            "kmod-crypto-ghash",
+            "kmod-crypto-hash",
+            "kmod-crypto-hmac",
+            "kmod-crypto-manager",
+            "kmod-crypto-null",
+            "kmod-crypto-rng",
+            "kmod-crypto-seqiv",
+            "kmod-crypto-sha3",
+            "kmod-crypto-sha512",
+            "kmod-lib-crc-ccitt",
+            "kmod-lib-crc32c",
+            "kmod-lib-lzo",
+            "kmod-nf-conntrack",
+            "kmod-nf-conntrack6",
+            "kmod-nf-flow",
+            "kmod-nf-log",
+            "kmod-nf-log6",
+            "kmod-nf-nat",
+            "kmod-nf-reject",
+            "kmod-nf-reject6",
+            "kmod-nfnetlink",
+            "kmod-nft-core",
+            "kmod-nft-fib",
+            "kmod-nft-nat",
+            "kmod-nft-offload",
+            "kmod-ppp",
+            "kmod-pppoe",
+            "kmod-pppox",
+            "kmod-random-core",
+            "kmod-slhc"
+          ],
+          "fetched_at": "2026-12-09T09:19:44Z"
+        }
+      ]
+    }
+  ],
+  "lookup_dates": [
+    "2026-12-09",
+    "2026-12-09"
+  ]
+}

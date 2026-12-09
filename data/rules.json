@@ -21,6 +21,10 @@
       "taxonomy": "undeclared dependency",
       "bom": "sbom"
     },
+    "S5": {
+      "taxonomy": "vulnerable component",
+      "bom": "sbom"
+    },
     "S6": {
       "taxonomy": "wrong or missing license information",
       "bom": "sbom"
@@ -84,6 +88,18 @@
     "U1": {
       "taxonomy": "unverifiable declared document",
       "bom": "aibom"
+    },
+    "P1": {
+      "taxonomy": "compliance (NTIA minimum elements)",
+      "bom": "sbom"
+    },
+    "P2": {
+      "taxonomy": "compliance (CISA minimum elements)",
+      "bom": "sbom"
+    },
+    "P3": {
+      "taxonomy": "compliance (BSI TR-03183-2)",
+      "bom": "sbom"
     }
   },
   "normalize": {
@@ -246,5 +262,15 @@
         "pattern": "ESPHome(?: version)? to v?(\\d{4}\\.\\d+\\.\\d+[0-9A-Za-z.]*)"
       }
     ]
+  },
+  "nvd": {
+    "_comment": "Rule S5 lookups (PRD 5.5). Without an API key NVD allows 5 requests in a rolling 30 s window, hence the interval.",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+    "source_url": "https://nvd.nist.gov/developers/vulnerabilities",
+    "min_interval_s": 6.5,
+    "results_per_page": 20,
+    "ids_per_finding": 10,
+    "retries": 2,
+    "retry_wait_s": 30
   }
 }

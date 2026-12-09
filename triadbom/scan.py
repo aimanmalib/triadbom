@@ -15,7 +15,7 @@ from triadbom.declared import claims, esphome
 from triadbom.declared.cyclonedx import DeclaredDoc
 from triadbom.evidence import elf, packages, strings
 from triadbom.model import UNVERIFIABLE, Evidence, Finding
-from triadbom.rules import sbom
+from triadbom.rules import compliance, sbom, vulnerable
 from triadbom.unpack import FORMAT_ESP32_APP, UnpackResult, unpack
 from triadbom.unpack.openwrt import remove_tree
 
@@ -66,6 +66,22 @@ def analyse_rootfs(root: Path, docs: list[DeclaredDoc], cfg: dict, image: Eviden
     return {"evidence": evidence, "findings": findings}
 
 
+def document_checks(docs: list[DeclaredDoc], cfg: dict, nvd=None) -> tuple[list[Finding], list[dict[str, Any]]]:
+    """Rules that read the declared documents alone (P1-P3; S5 when an NVD lookup is given); they run even
+    when the image cannot be unpacked."""
+    findings, summary = compliance.check(docs, config.load("policy")["minimum_elements"], cfg)
+    if nvd is not None:
+        findings += vulnerable.check(docs, nvd, cfg)
+    return findings, summary
+
+
+def nvd_lookup(cfg: dict):
+    """The online, cached NVD lookup used by ``triadbom scan --nvd``."""
+    from triadbom.fetch import PoliteClient, cache_dir
+    from triadbom.vuln import NvdLookup
+    return NvdLookup(cfg["nvd"], cache_dir() / "nvd", PoliteClient())
+
+
 def summarise(findings: list[Finding]) -> dict[str, Any]:
     by_rule: dict[str, Counter] = {}
     for f in findings:
@@ -91,7 +107,7 @@ def split_documents(paths: list[Path]) -> tuple[list[Path], list[Path]]:
 
 
 def scan(image: Path, bom_paths: list[Path], workdir: Path | None = None, elf_path: Path | None = None,
-         licenses: dict[str, str] | None = None) -> dict[str, Any]:
+         licenses: dict[str, str] | None = None, nvd=None) -> dict[str, Any]:
     cfg = config.load("rules")
     started = time.monotonic()
     tmp = None
@@ -114,13 +130,15 @@ def scan(image: Path, bom_paths: list[Path], workdir: Path | None = None, elf_pa
     finally:
         if tmp is not None:
             remove_tree(Path(tmp))
-    findings = body["findings"]
+    findings, compliance_summary = document_checks(docs, cfg, nvd)
+    findings = body["findings"] + findings
     return {
         "schema": SCHEMA,
         "tool": {"name": "triadbom", "version": __version__},
         "image": _image_summary(result),
         "documents": [d.summary() for d in docs] + release.summary(),
         "evidence": body["evidence"],
+        "compliance": compliance_summary,
         "summary": summarise(findings),
         "findings": [f.to_dict() for f in findings],
         "elapsed_s": round(time.monotonic() - started, 3),
@@ -130,7 +148,8 @@ def scan(image: Path, bom_paths: list[Path], workdir: Path | None = None, elf_pa
 def run(args, msg) -> int:
     """CLI handler for ``triadbom scan``."""
     try:
-        report = scan(args.image, args.bom, elf_path=getattr(args, "elf", None))
+        nvd = nvd_lookup(config.load("rules")) if getattr(args, "nvd", False) else None
+        report = scan(args.image, args.bom, elf_path=getattr(args, "elf", None), nvd=nvd)
     except claims.UnsupportedDocument as exc:
         print(msg("scan.unsupported_document", detail=str(exc)), file=sys.stderr)
         return 2  # same code as cli.EXIT_INPUT

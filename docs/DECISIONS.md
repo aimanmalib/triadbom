@@ -119,3 +119,25 @@ Short record of project-level decisions. Each entry states the decision, the rea
   granularity gap.
 - The scan time is recorded (`scanned_at`) because C3 depends on it; tests pass a fixed time.
 - Undo: `git revert`; values live in `data/algorithms.json` and `data/policy.json`.
+
+## D12. Compliance rules P1-P3 and vulnerability rule S5
+- The element lists of P1 (NTIA 2021, final), P2 (CISA 2025, public comment draft of August 2025) and P3
+  (BSI TR-03183-2 v2.1.0, final) were copied from the official documents into `data/policy.json`
+  (`minimum_elements`), each with its URL and section. All three texts could be read; none was dropped.
+- NTIA and CISA leave encoding out of scope, so their CycloneDX paths are our mapping and deliberately lenient:
+  every field that can carry an element counts (for example supplier, manufacturer, publisher or author for the
+  producer). A finding therefore means no candidate field is filled. BSI publishes its own CycloneDX 1.6 mapping
+  (Appendix 8.2), which P3 follows exactly, including the `bsi:component:*` properties and SHA-512 hashes. Only
+  BSI's required fields are checked; its additional fields apply only "if they exist".
+- Compliance is a property of a document: a document-level element is present or absent, a component-level
+  element is reported once with the share of components that carry it. Verdict CONFIRMED (the document is read
+  directly). Cryptographic assets are not software components and are not counted. OpenWrt `profiles.json` is
+  not an SBOM format and is not checked. SPDX documents are not read; the SPDX NTIA checker is a baseline (K11).
+- Corpus records (`evidence/openwrt/`) do not repeat P1-P3 per image; `experiments/compliance_openwrt.py`
+  measures each target SBOM once.
+- S5 is kept, not cut: it sends each distinct declared CPE (2.2 URI converted to a 2.3 string) to the NVD CVE API
+  2.0 as `virtualMatchString`, so version ranges match. One finding per CPE, always NEEDS-REVIEW (backports).
+  It runs only with `triadbom scan --nvd`, because answers change over time; they are cached per CPE with the
+  lookup date, and a refused lookup is UNVERIFIABLE. Requests are 6.5 s apart (the public limit without a key is
+  five per rolling 30 s).
+- Undo: `git revert`; values live in `data/policy.json` (minimum_elements) and `data/rules.json` (nvd).

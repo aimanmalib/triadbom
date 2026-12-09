@@ -1,0 +1,975 @@
+{
+  "schema": "triadbom.compliance_openwrt/1",
+  "tool": {
+    "name": "triadbom",
+    "version": "0.1.0"
+  },
+  "documents": 13,
+  "standards": {
+    "ntia-2021": {
+      "rule": "P1",
+      "status": "final",
+      "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+      "documents_fully_compliant": 0,
+      "elements_checked": 7,
+      "elements_met_min": 3,
+      "elements_met_max": 3,
+      "elements_never_met": [
+        "dependency_relationship",
+        "sbom_author",
+        "supplier_name"
+      ]
+    },
+    "cisa-2025": {
+      "rule": "P2",
+      "status": "public comment draft",
+      "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+      "documents_fully_compliant": 0,
+      "elements_checked": 11,
+      "elements_met_min": 3,
+      "elements_met_max": 4,
+      "elements_never_met": [
+        "component_hash",
+        "dependency_relationship",
+        "generation_context",
+        "sbom_author",
+        "software_producer",
+        "tool_name"
+      ]
+    },
+    "bsi-tr-03183-2": {
+      "rule": "P3",
+      "status": "final",
+      "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+      "documents_fully_compliant": 0,
+      "elements_checked": 14,
+      "elements_met_min": 3,
+      "elements_met_max": 3,
+      "elements_never_met": [
+        "archive",
+        "component_creator",
+        "creator",
+        "dependencies",
+        "dependencies_completeness",
+        "distribution_licences",
+        "executable",
+        "filename",
+        "format",
+        "hash_sha512",
+        "structured"
+      ]
+    }
+  },
+  "per_document": [
+    {
+      "release": "25.12.6",
+      "subtarget": "ath79/generic",
+      "file": "ath79-generic.bom.cdx.json",
+      "sha256": "c570b61019518703c439d2044f6e7567b76ca49e0ca93f9a1f6accc50e122a8f",
+      "spec_version": "1.4",
+      "components": 145,
+      "findings": 22,
+      "standards": {
+        "ntia-2021": {
+          "rule": "P1",
+          "status": "final",
+          "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+          "elements_met": 3,
+          "elements_checked": 7,
+          "coverage_pct": {
+            "supplier_name": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "other_unique_identifiers": 35.9,
+            "dependency_relationship": 0.0,
+            "sbom_author": 0.0,
+            "timestamp": 100.0
+          }
+        },
+        "cisa-2025": {
+          "rule": "P2",
+          "status": "public comment draft",
+          "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+          "elements_met": 4,
+          "elements_checked": 11,
+          "coverage_pct": {
+            "sbom_author": 0.0,
+            "software_producer": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "software_identifiers": 35.9,
+            "component_hash": 0.0,
+            "license": 100.0,
+            "dependency_relationship": 0.0,
+            "tool_name": 0.0,
+            "timestamp": 100.0,
+            "generation_context": 0.0
+          }
+        },
+        "bsi-tr-03183-2": {
+          "rule": "P3",
+          "status": "final",
+          "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+          "elements_met": 3,
+          "elements_checked": 14,
+          "coverage_pct": {
+            "format": 0.0,
+            "creator": 0.0,
+            "timestamp": 100.0,
+            "component_creator": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "filename": 0.0,
+            "dependencies": 0.0,
+            "dependencies_completeness": 0.0,
+            "distribution_licences": 0.0,
+            "hash_sha512": 0.0,
+            "executable": 0.0,
+            "archive": 0.0,
+            "structured": 0.0
+          }
+        }
+      }
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "ramips/mt7621",
+      "file": "ramips-mt7621.bom.cdx.json",
+      "sha256": "c94ab5639ba5ed3c361308436701af9107b0c01f5d01a6baea4d9980d0b2c02e",
+      "spec_version": "1.4",
+      "components": 130,
+      "findings": 22,
+      "standards": {
+        "ntia-2021": {
+          "rule": "P1",
+          "status": "final",
+          "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+          "elements_met": 3,
+          "elements_checked": 7,
+          "coverage_pct": {
+            "supplier_name": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "other_unique_identifiers": 35.4,
+            "dependency_relationship": 0.0,
+            "sbom_author": 0.0,
+            "timestamp": 100.0
+          }
+        },
+        "cisa-2025": {
+          "rule": "P2",
+          "status": "public comment draft",
+          "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+          "elements_met": 4,
+          "elements_checked": 11,
+          "coverage_pct": {
+            "sbom_author": 0.0,
+            "software_producer": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "software_identifiers": 35.4,
+            "component_hash": 0.0,
+            "license": 100.0,
+            "dependency_relationship": 0.0,
+            "tool_name": 0.0,
+            "timestamp": 100.0,
+            "generation_context": 0.0
+          }
+        },
+        "bsi-tr-03183-2": {
+          "rule": "P3",
+          "status": "final",
+          "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+          "elements_met": 3,
+          "elements_checked": 14,
+          "coverage_pct": {
+            "format": 0.0,
+            "creator": 0.0,
+            "timestamp": 100.0,
+            "component_creator": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "filename": 0.0,
+            "dependencies": 0.0,
+            "dependencies_completeness": 0.0,
+            "distribution_licences": 0.0,
+            "hash_sha512": 0.0,
+            "executable": 0.0,
+            "archive": 0.0,
+            "structured": 0.0
+          }
+        }
+      }
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "ramips/mt76x8",
+      "file": "ramips-mt76x8.bom.cdx.json",
+      "sha256": "d8b9c81f5ea232e284cda450affc8c39e96c64739823b32c29aa6e04658e6a4e",
+      "spec_version": "1.4",
+      "components": 140,
+      "findings": 22,
+      "standards": {
+        "ntia-2021": {
+          "rule": "P1",
+          "status": "final",
+          "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+          "elements_met": 3,
+          "elements_checked": 7,
+          "coverage_pct": {
+            "supplier_name": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "other_unique_identifiers": 37.1,
+            "dependency_relationship": 0.0,
+            "sbom_author": 0.0,
+            "timestamp": 100.0
+          }
+        },
+        "cisa-2025": {
+          "rule": "P2",
+          "status": "public comment draft",
+          "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+          "elements_met": 4,
+          "elements_checked": 11,
+          "coverage_pct": {
+            "sbom_author": 0.0,
+            "software_producer": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "software_identifiers": 37.1,
+            "component_hash": 0.0,
+            "license": 100.0,
+            "dependency_relationship": 0.0,
+            "tool_name": 0.0,
+            "timestamp": 100.0,
+            "generation_context": 0.0
+          }
+        },
+        "bsi-tr-03183-2": {
+          "rule": "P3",
+          "status": "final",
+          "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+          "elements_met": 3,
+          "elements_checked": 14,
+          "coverage_pct": {
+            "format": 0.0,
+            "creator": 0.0,
+            "timestamp": 100.0,
+            "component_creator": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "filename": 0.0,
+            "dependencies": 0.0,
+            "dependencies_completeness": 0.0,
+            "distribution_licences": 0.0,
+            "hash_sha512": 0.0,
+            "executable": 0.0,
+            "archive": 0.0,
+            "structured": 0.0
+          }
+        }
+      }
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "mediatek/filogic",
+      "file": "mediatek-filogic.bom.cdx.json",
+      "sha256": "acb5ef6b57e22e3fd8b0f932935237e961e5eec1e1caabe5a1d2e3435ff68b4d",
+      "spec_version": "1.4",
+      "components": 135,
+      "findings": 23,
+      "standards": {
+        "ntia-2021": {
+          "rule": "P1",
+          "status": "final",
+          "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+          "elements_met": 3,
+          "elements_checked": 7,
+          "coverage_pct": {
+            "supplier_name": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "other_unique_identifiers": 35.6,
+            "dependency_relationship": 0.0,
+            "sbom_author": 0.0,
+            "timestamp": 100.0
+          }
+        },
+        "cisa-2025": {
+          "rule": "P2",
+          "status": "public comment draft",
+          "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+          "elements_met": 3,
+          "elements_checked": 11,
+          "coverage_pct": {
+            "sbom_author": 0.0,
+            "software_producer": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "software_identifiers": 35.6,
+            "component_hash": 0.0,
+            "license": 99.3,
+            "dependency_relationship": 0.0,
+            "tool_name": 0.0,
+            "timestamp": 100.0,
+            "generation_context": 0.0
+          }
+        },
+        "bsi-tr-03183-2": {
+          "rule": "P3",
+          "status": "final",
+          "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+          "elements_met": 3,
+          "elements_checked": 14,
+          "coverage_pct": {
+            "format": 0.0,
+            "creator": 0.0,
+            "timestamp": 100.0,
+            "component_creator": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "filename": 0.0,
+            "dependencies": 0.0,
+            "dependencies_completeness": 0.0,
+            "distribution_licences": 0.0,
+            "hash_sha512": 0.0,
+            "executable": 0.0,
+            "archive": 0.0,
+            "structured": 0.0
+          }
+        }
+      }
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "ipq40xx/generic",
+      "file": "ipq40xx-generic.bom.cdx.json",
+      "sha256": "56ce50c7dc42919d8870cef27928efccf373b908ea2e5ef3ce674e3f7e58071f",
+      "spec_version": "1.4",
+      "components": 156,
+      "findings": 23,
+      "standards": {
+        "ntia-2021": {
+          "rule": "P1",
+          "status": "final",
+          "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+          "elements_met": 3,
+          "elements_checked": 7,
+          "coverage_pct": {
+            "supplier_name": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "other_unique_identifiers": 40.4,
+            "dependency_relationship": 0.0,
+            "sbom_author": 0.0,
+            "timestamp": 100.0
+          }
+        },
+        "cisa-2025": {
+          "rule": "P2",
+          "status": "public comment draft",
+          "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+          "elements_met": 3,
+          "elements_checked": 11,
+          "coverage_pct": {
+            "sbom_author": 0.0,
+            "software_producer": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "software_identifiers": 40.4,
+            "component_hash": 0.0,
+            "license": 98.7,
+            "dependency_relationship": 0.0,
+            "tool_name": 0.0,
+            "timestamp": 100.0,
+            "generation_context": 0.0
+          }
+        },
+        "bsi-tr-03183-2": {
+          "rule": "P3",
+          "status": "final",
+          "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+          "elements_met": 3,
+          "elements_checked": 14,
+          "coverage_pct": {
+            "format": 0.0,
+            "creator": 0.0,
+            "timestamp": 100.0,
+            "component_creator": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "filename": 0.0,
+            "dependencies": 0.0,
+            "dependencies_completeness": 0.0,
+            "distribution_licences": 0.0,
+            "hash_sha512": 0.0,
+            "executable": 0.0,
+            "archive": 0.0,
+            "structured": 0.0
+          }
+        }
+      }
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "qualcommax/ipq807x",
+      "file": "qualcommax-ipq807x.bom.cdx.json",
+      "sha256": "e4a97acae888cb92fa46866f978f1ed12b800c87085a2b9e90a3bb2bb7ce0b28",
+      "spec_version": "1.4",
+      "components": 179,
+      "findings": 23,
+      "standards": {
+        "ntia-2021": {
+          "rule": "P1",
+          "status": "final",
+          "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+          "elements_met": 3,
+          "elements_checked": 7,
+          "coverage_pct": {
+            "supplier_name": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "other_unique_identifiers": 45.3,
+            "dependency_relationship": 0.0,
+            "sbom_author": 0.0,
+            "timestamp": 100.0
+          }
+        },
+        "cisa-2025": {
+          "rule": "P2",
+          "status": "public comment draft",
+          "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+          "elements_met": 3,
+          "elements_checked": 11,
+          "coverage_pct": {
+            "sbom_author": 0.0,
+            "software_producer": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "software_identifiers": 45.3,
+            "component_hash": 0.0,
+            "license": 98.3,
+            "dependency_relationship": 0.0,
+            "tool_name": 0.0,
+            "timestamp": 100.0,
+            "generation_context": 0.0
+          }
+        },
+        "bsi-tr-03183-2": {
+          "rule": "P3",
+          "status": "final",
+          "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+          "elements_met": 3,
+          "elements_checked": 14,
+          "coverage_pct": {
+            "format": 0.0,
+            "creator": 0.0,
+            "timestamp": 100.0,
+            "component_creator": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "filename": 0.0,
+            "dependencies": 0.0,
+            "dependencies_completeness": 0.0,
+            "distribution_licences": 0.0,
+            "hash_sha512": 0.0,
+            "executable": 0.0,
+            "archive": 0.0,
+            "structured": 0.0
+          }
+        }
+      }
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "mvebu/cortexa9",
+      "file": "mvebu-cortexa9.bom.cdx.json",
+      "sha256": "8bc970a5fcbddf112e91bb855566c714237a819b5efcdeca34ed6ceb41e3bf47",
+      "spec_version": "1.4",
+      "components": 116,
+      "findings": 22,
+      "standards": {
+        "ntia-2021": {
+          "rule": "P1",
+          "status": "final",
+          "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+          "elements_met": 3,
+          "elements_checked": 7,
+          "coverage_pct": {
+            "supplier_name": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "other_unique_identifiers": 29.3,
+            "dependency_relationship": 0.0,
+            "sbom_author": 0.0,
+            "timestamp": 100.0
+          }
+        },
+        "cisa-2025": {
+          "rule": "P2",
+          "status": "public comment draft",
+          "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+          "elements_met": 4,
+          "elements_checked": 11,
+          "coverage_pct": {
+            "sbom_author": 0.0,
+            "software_producer": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "software_identifiers": 29.3,
+            "component_hash": 0.0,
+            "license": 100.0,
+            "dependency_relationship": 0.0,
+            "tool_name": 0.0,
+            "timestamp": 100.0,
+            "generation_context": 0.0
+          }
+        },
+        "bsi-tr-03183-2": {
+          "rule": "P3",
+          "status": "final",
+          "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+          "elements_met": 3,
+          "elements_checked": 14,
+          "coverage_pct": {
+            "format": 0.0,
+            "creator": 0.0,
+            "timestamp": 100.0,
+            "component_creator": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "filename": 0.0,
+            "dependencies": 0.0,
+            "dependencies_completeness": 0.0,
+            "distribution_licences": 0.0,
+            "hash_sha512": 0.0,
+            "executable": 0.0,
+            "archive": 0.0,
+            "structured": 0.0
+          }
+        }
+      }
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "bcm53xx/generic",
+      "file": "bcm53xx-generic.bom.cdx.json",
+      "sha256": "d6381a61a219d1d445053c459ca5bb0bfa3ab5be9d1a65482e5ed6b8e5cd2437",
+      "spec_version": "1.4",
+      "components": 120,
+      "findings": 23,
+      "standards": {
+        "ntia-2021": {
+          "rule": "P1",
+          "status": "final",
+          "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+          "elements_met": 3,
+          "elements_checked": 7,
+          "coverage_pct": {
+            "supplier_name": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "other_unique_identifiers": 29.2,
+            "dependency_relationship": 0.0,
+            "sbom_author": 0.0,
+            "timestamp": 100.0
+          }
+        },
+        "cisa-2025": {
+          "rule": "P2",
+          "status": "public comment draft",
+          "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+          "elements_met": 3,
+          "elements_checked": 11,
+          "coverage_pct": {
+            "sbom_author": 0.0,
+            "software_producer": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "software_identifiers": 29.2,
+            "component_hash": 0.0,
+            "license": 96.7,
+            "dependency_relationship": 0.0,
+            "tool_name": 0.0,
+            "timestamp": 100.0,
+            "generation_context": 0.0
+          }
+        },
+        "bsi-tr-03183-2": {
+          "rule": "P3",
+          "status": "final",
+          "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+          "elements_met": 3,
+          "elements_checked": 14,
+          "coverage_pct": {
+            "format": 0.0,
+            "creator": 0.0,
+            "timestamp": 100.0,
+            "component_creator": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "filename": 0.0,
+            "dependencies": 0.0,
+            "dependencies_completeness": 0.0,
+            "distribution_licences": 0.0,
+            "hash_sha512": 0.0,
+            "executable": 0.0,
+            "archive": 0.0,
+            "structured": 0.0
+          }
+        }
+      }
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "lantiq/xrx200",
+      "file": "lantiq-xrx200.bom.cdx.json",
+      "sha256": "92dbabb7511e543e4b81ddc88b7560ca7828dabea5ae8e8366ff88b9490175d9",
+      "spec_version": "1.4",
+      "components": 141,
+      "findings": 23,
+      "standards": {
+        "ntia-2021": {
+          "rule": "P1",
+          "status": "final",
+          "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+          "elements_met": 3,
+          "elements_checked": 7,
+          "coverage_pct": {
+            "supplier_name": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "other_unique_identifiers": 32.6,
+            "dependency_relationship": 0.0,
+            "sbom_author": 0.0,
+            "timestamp": 100.0
+          }
+        },
+        "cisa-2025": {
+          "rule": "P2",
+          "status": "public comment draft",
+          "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+          "elements_met": 3,
+          "elements_checked": 11,
+          "coverage_pct": {
+            "sbom_author": 0.0,
+            "software_producer": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "software_identifiers": 32.6,
+            "component_hash": 0.0,
+            "license": 97.2,
+            "dependency_relationship": 0.0,
+            "tool_name": 0.0,
+            "timestamp": 100.0,
+            "generation_context": 0.0
+          }
+        },
+        "bsi-tr-03183-2": {
+          "rule": "P3",
+          "status": "final",
+          "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+          "elements_met": 3,
+          "elements_checked": 14,
+          "coverage_pct": {
+            "format": 0.0,
+            "creator": 0.0,
+            "timestamp": 100.0,
+            "component_creator": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "filename": 0.0,
+            "dependencies": 0.0,
+            "dependencies_completeness": 0.0,
+            "distribution_licences": 0.0,
+            "hash_sha512": 0.0,
+            "executable": 0.0,
+            "archive": 0.0,
+            "structured": 0.0
+          }
+        }
+      }
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "realtek/rtl838x",
+      "file": "realtek-rtl838x.bom.cdx.json",
+      "sha256": "0ffd6d0cf5ac9c8ca4433d6012da8309b71c927cbc5450001d2d4a54be6f8282",
+      "spec_version": "1.4",
+      "components": 107,
+      "findings": 22,
+      "standards": {
+        "ntia-2021": {
+          "rule": "P1",
+          "status": "final",
+          "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+          "elements_met": 3,
+          "elements_checked": 7,
+          "coverage_pct": {
+            "supplier_name": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "other_unique_identifiers": 24.3,
+            "dependency_relationship": 0.0,
+            "sbom_author": 0.0,
+            "timestamp": 100.0
+          }
+        },
+        "cisa-2025": {
+          "rule": "P2",
+          "status": "public comment draft",
+          "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+          "elements_met": 4,
+          "elements_checked": 11,
+          "coverage_pct": {
+            "sbom_author": 0.0,
+            "software_producer": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "software_identifiers": 24.3,
+            "component_hash": 0.0,
+            "license": 100.0,
+            "dependency_relationship": 0.0,
+            "tool_name": 0.0,
+            "timestamp": 100.0,
+            "generation_context": 0.0
+          }
+        },
+        "bsi-tr-03183-2": {
+          "rule": "P3",
+          "status": "final",
+          "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+          "elements_met": 3,
+          "elements_checked": 14,
+          "coverage_pct": {
+            "format": 0.0,
+            "creator": 0.0,
+            "timestamp": 100.0,
+            "component_creator": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "filename": 0.0,
+            "dependencies": 0.0,
+            "dependencies_completeness": 0.0,
+            "distribution_licences": 0.0,
+            "hash_sha512": 0.0,
+            "executable": 0.0,
+            "archive": 0.0,
+            "structured": 0.0
+          }
+        }
+      }
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "x86/64",
+      "file": "x86-64.bom.cdx.json",
+      "sha256": "0f8461f2a44780867c938764b0a49df84323d220874f11853864812d26a54951",
+      "spec_version": "1.4",
+      "components": 136,
+      "findings": 22,
+      "standards": {
+        "ntia-2021": {
+          "rule": "P1",
+          "status": "final",
+          "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+          "elements_met": 3,
+          "elements_checked": 7,
+          "coverage_pct": {
+            "supplier_name": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "other_unique_identifiers": 39.0,
+            "dependency_relationship": 0.0,
+            "sbom_author": 0.0,
+            "timestamp": 100.0
+          }
+        },
+        "cisa-2025": {
+          "rule": "P2",
+          "status": "public comment draft",
+          "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+          "elements_met": 4,
+          "elements_checked": 11,
+          "coverage_pct": {
+            "sbom_author": 0.0,
+            "software_producer": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "software_identifiers": 39.0,
+            "component_hash": 0.0,
+            "license": 100.0,
+            "dependency_relationship": 0.0,
+            "tool_name": 0.0,
+            "timestamp": 100.0,
+            "generation_context": 0.0
+          }
+        },
+        "bsi-tr-03183-2": {
+          "rule": "P3",
+          "status": "final",
+          "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+          "elements_met": 3,
+          "elements_checked": 14,
+          "coverage_pct": {
+            "format": 0.0,
+            "creator": 0.0,
+            "timestamp": 100.0,
+            "component_creator": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "filename": 0.0,
+            "dependencies": 0.0,
+            "dependencies_completeness": 0.0,
+            "distribution_licences": 0.0,
+            "hash_sha512": 0.0,
+            "executable": 0.0,
+            "archive": 0.0,
+            "structured": 0.0
+          }
+        }
+      }
+    },
+    {
+      "release": "25.12.6",
+      "subtarget": "bcm27xx/bcm2711",
+      "file": "bcm27xx-bcm2711.bom.cdx.json",
+      "sha256": "6306c1738f08e4f2aa4a4f564c4c4eb379d17b28062fb74ea2cf41fd39111a47",
+      "spec_version": "1.4",
+      "components": 142,
+      "findings": 23,
+      "standards": {
+        "ntia-2021": {
+          "rule": "P1",
+          "status": "final",
+          "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+          "elements_met": 3,
+          "elements_checked": 7,
+          "coverage_pct": {
+            "supplier_name": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "other_unique_identifiers": 41.5,
+            "dependency_relationship": 0.0,
+            "sbom_author": 0.0,
+            "timestamp": 100.0
+          }
+        },
+        "cisa-2025": {
+          "rule": "P2",
+          "status": "public comment draft",
+          "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+          "elements_met": 3,
+          "elements_checked": 11,
+          "coverage_pct": {
+            "sbom_author": 0.0,
+            "software_producer": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "software_identifiers": 41.5,
+            "component_hash": 0.0,
+            "license": 99.3,
+            "dependency_relationship": 0.0,
+            "tool_name": 0.0,
+            "timestamp": 100.0,
+            "generation_context": 0.0
+          }
+        },
+        "bsi-tr-03183-2": {
+          "rule": "P3",
+          "status": "final",
+          "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+          "elements_met": 3,
+          "elements_checked": 14,
+          "coverage_pct": {
+            "format": 0.0,
+            "creator": 0.0,
+            "timestamp": 100.0,
+            "component_creator": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "filename": 0.0,
+            "dependencies": 0.0,
+            "dependencies_completeness": 0.0,
+            "distribution_licences": 0.0,
+            "hash_sha512": 0.0,
+            "executable": 0.0,
+            "archive": 0.0,
+            "structured": 0.0
+          }
+        }
+      }
+    },
+    {
+      "release": "24.10.4",
+      "subtarget": "ath79/generic",
+      "file": "ath79-generic.bom.cdx.json",
+      "sha256": "5731f3ea27fe3d7dc0bddf70e406df025f7c6cc9997aa775cce3e25e8bb3641c",
+      "spec_version": "1.4",
+      "components": 140,
+      "findings": 22,
+      "standards": {
+        "ntia-2021": {
+          "rule": "P1",
+          "status": "final",
+          "source_url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+          "elements_met": 3,
+          "elements_checked": 7,
+          "coverage_pct": {
+            "supplier_name": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "other_unique_identifiers": 37.9,
+            "dependency_relationship": 0.0,
+            "sbom_author": 0.0,
+            "timestamp": 100.0
+          }
+        },
+        "cisa-2025": {
+          "rule": "P2",
+          "status": "public comment draft",
+          "source_url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf",
+          "elements_met": 4,
+          "elements_checked": 11,
+          "coverage_pct": {
+            "sbom_author": 0.0,
+            "software_producer": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "software_identifiers": 37.9,
+            "component_hash": 0.0,
+            "license": 100.0,
+            "dependency_relationship": 0.0,
+            "tool_name": 0.0,
+            "timestamp": 100.0,
+            "generation_context": 0.0
+          }
+        },
+        "bsi-tr-03183-2": {
+          "rule": "P3",
+          "status": "final",
+          "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile",
+          "elements_met": 3,
+          "elements_checked": 14,
+          "coverage_pct": {
+            "format": 0.0,
+            "creator": 0.0,
+            "timestamp": 100.0,
+            "component_creator": 0.0,
+            "component_name": 100.0,
+            "component_version": 100.0,
+            "filename": 0.0,
+            "dependencies": 0.0,
+            "dependencies_completeness": 0.0,
+            "distribution_licences": 0.0,
+            "hash_sha512": 0.0,
+            "executable": 0.0,
+            "archive": 0.0,
+            "structured": 0.0
+          }
+        }
+      }
+    }
+  ]
+}

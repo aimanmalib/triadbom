@@ -81,3 +81,22 @@ Working notes that support the paper and the decisions in [DECISIONS.md](DECISIO
 - Voice PE (all three releases): mbedtls is linked (`esp-tls-mbedtls`), AES and SHA-256 constant tables are
   present, no PEM certificate or key is embedded. With no SBOM, X1 is confirmed; C4 needs review because the
   only evidence is heuristic. Reports: `evidence/havpe/`.
+
+## Minimum-element sources (2026-12-09)
+- NTIA, The Minimum Elements For a Software Bill of Materials (2021): seven data fields, table on p. 9.
+  <https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf>
+- CISA, 2025 Minimum Elements for a Software Bill of Materials, public comment draft (August 2025): eleven data
+  fields. <https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf>. The draft
+  itself notes that agencies may confirm SBOM completeness "using binary analysis tools to detect components
+  not listed in the SBOM" (Discussion, Validation), which is the check the SBOM layer performs.
+- BSI TR-03183-2 v2.1.0 (2025-08-20): required fields in 5.2.1 and 5.2.2, CycloneDX 1.6 or higher (section 4),
+  CycloneDX mapping in Appendix 8.2.
+  <https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile>
+
+## Compliance and CVE lookups on the OpenWrt target SBOMs (2026-12-09)
+- `python experiments/compliance_openwrt.py` checks the thirteen target SBOMs of the corpus
+  (`results/compliance_openwrt.json`). They are CycloneDX 1.4 with a timestamp and no author, tools, suppliers,
+  hashes or dependency graph, so no document meets any of the three lists.
+- `python experiments/s5_openwrt.py` looks up every distinct declared CPE in NVD (`results/s5_openwrt.json`).
+  The kernel CPEs match thousands of CVEs; many of them concern code a router build does not enable, and
+  OpenWrt backports fixes, which is why S5 never confirms.

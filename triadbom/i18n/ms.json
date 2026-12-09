@@ -65,5 +65,11 @@
   "finding.DOC1.notes_version": "Nota keluaran menyebut {subject} {declared}; binari melaporkan {found}.",
   "finding.X2.runtime_undeclared": "Imej membawa {models} model AI dan masa jalan {runtime}, tetapi tiada satu pun daripada {sbom_documents} SBOM yang dibekalkan mengisytiharkan masa jalan itu.",
   "finding.X3.no_model_file": "Model {model} diisytiharkan tetapi fail modelnya tidak dibekalkan, jadi cincangannya tidak dapat disemak.",
-  "finding.X3.hash_mismatch": "Model diisytiharkan {model} (SHA-256 {declared}...) tidak sepadan dengan mana-mana {embedded} model yang terbenam dalam imej."
+  "finding.X3.hash_mismatch": "Model diisytiharkan {model} (SHA-256 {declared}...) tidak sepadan dengan mana-mana {embedded} model yang terbenam dalam imej.",
+  "finding.compliance.document_missing": "{document} tiada {element}, elemen minimum {standard}.",
+  "finding.compliance.component_missing": "{missing} daripada {total} komponen dalam {document} tiada {element} ({standard}); liputan {coverage_pct}%.",
+  "finding.compliance.spec_version": "{document} ialah CycloneDX {found}; {standard} menuntut {required} atau lebih tinggi.",
+  "finding.S5.cves": "{component} {version} ({cpe}) sepadan dengan {cves} CVE yang diterbitkan; semak sama ada imej membawa pembaikannya (pengedar memindahkannya ke versi lama).",
+  "finding.S5.lookup_failed": "Carian CVE bagi {cpe} gagal ({reason}).",
+  "cli.scan_nvd_help": "cari CVE bagi CPE yang diisytihar dalam API NVD (rangkaian, cache, kadar terhad)"
 }
