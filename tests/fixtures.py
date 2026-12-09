@@ -38,12 +38,13 @@ def wrap_with_junk(fs: bytes) -> tuple[bytes, int]:
     return prefix + fs + b"\xde\xad" * 300, len(prefix)
 
 
-def make_esp32(app_version: str = "26.11.0", project: str = "home-assistant-voice") -> bytes:
+def make_esp32(app_version: str = "26.11.0", project: str = "home-assistant-voice",
+               payload: bytes | None = None, elf_sha256: bytes = bytes(range(32))) -> bytes:
     desc = esp32.APP_DESC.pack(0xABCD5432, 0, b"", app_version.encode(), project.encode(),
-                               b"12:00:00", b"Dec  1 2026", b"v5.3.2", bytes(range(32)),
+                               b"12:00:00", b"Dec  1 2026", b"v5.3.2", elf_sha256,
                                0, 0, 16, b"", b"")
     seg0 = desc + b"\x11" * 100
-    seg1 = b"TFL3-like payload " * 8
+    seg1 = b"TFL3-like payload " * 8 if payload is None else payload
     body = esp32.HEADER.pack(0xE9, 2, 2, 0x2F, 0x40370000, 0xEE, b"\0\0\0", 9, 0, 0, 0xFFFF,
                              b"\0" * 4, 1)
     checksum = esp32.CHECKSUM_SEED

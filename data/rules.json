@@ -32,6 +32,34 @@
     "U0": {
       "taxonomy": "unverifiable image",
       "bom": "sbom"
+    },
+    "A1": {
+      "taxonomy": "AI model without declaration",
+      "bom": "aibom"
+    },
+    "A2": {
+      "taxonomy": "missing AI model metadata",
+      "bom": "aibom"
+    },
+    "A3": {
+      "taxonomy": "inconsistent AI model/runtime dependency",
+      "bom": "aibom"
+    },
+    "X2": {
+      "taxonomy": "cross-BOM consistency",
+      "bom": "cross"
+    },
+    "X3": {
+      "taxonomy": "cross-BOM consistency",
+      "bom": "cross"
+    },
+    "DOC1": {
+      "taxonomy": "documentation claim contradicted by the binary",
+      "bom": "doc"
+    },
+    "U1": {
+      "taxonomy": "unverifiable declared document",
+      "bom": "aibom"
     }
   },
   "normalize": {
@@ -143,5 +171,56 @@
       ]
     }
   ],
-  "_comment_versions": "version_strings: regex over the first string_max_bytes of each listed file (first group = version). version_filenames: regex over file names where the library file name carries the upstream version."
+  "_comment_versions": "version_strings: regex over the first string_max_bytes of each listed file (first group = version). version_filenames: regex over file names where the library file name carries the upstream version.",
+  "ai": {
+    "_comment": "AI evidence (PRD 5.4). Model files by extension; TFLite flatbuffers by identifier; runtime by symbol/string.",
+    "model_extensions": [
+      ".tflite",
+      ".onnx",
+      ".pt",
+      ".hef"
+    ],
+    "tflite_identifier": "TFL3",
+    "tflite_schema_version": 3,
+    "tflite_max_model_bytes": 67108864,
+    "runtime": {
+      "name": "tflite-micro",
+      "sbom_names": [
+        "tflite-micro",
+        "tensorflow-lite-micro",
+        "esp-tflite-micro",
+        "tflm",
+        "tensorflow-lite",
+        "tflite"
+      ],
+      "kernel_symbol": "^_ZN6tflite\\d+Register_([A-Z0-9_]+)Ev$",
+      "binary_strings": [
+        "tflite::MicroInterpreter",
+        "tflite::MicroAllocator",
+        "tflite::Operator",
+        "tflite::SubGraph"
+      ]
+    },
+    "esp_strings": [
+      {
+        "subject": "esphome",
+        "attribute": "version",
+        "pattern": "ESPHome version ([0-9][0-9A-Za-z.+-]*) compiled"
+      },
+      {
+        "subject": "project",
+        "attribute": "version",
+        "pattern": "\\x00Project ([^\\x00]{1,80}?) version ([0-9][0-9A-Za-z.+-]*)\\x00",
+        "group": 2,
+        "name_group": 1
+      }
+    ],
+    "notes_patterns": [
+      {
+        "subject": "esphome",
+        "attribute": "version",
+        "pattern": "ESPHome(?: version)? to v?(\\d{4}\\.\\d+\\.\\d+[0-9A-Za-z.]*)"
+      }
+    ]
+  }
 }

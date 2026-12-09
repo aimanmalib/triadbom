@@ -72,3 +72,23 @@ Short record of project-level decisions. Each entry states the decision, the rea
 - Runs are resumable: a record with the same image SHA-256 and tool version is reused. An image that fails is
   reported and skipped; `results/rq1_sbom_partial.json` lists every planned image without a record.
 - Undo: `git revert`; the full report format is unchanged.
+
+## D10. AI-BOM evidence for ESPHome firmware (Voice PE)
+- Declared AI-BOM = the device YAML (`micro_wake_word.models` plus the default VAD model), each model's JSON
+  manifest and the `.tflite` file it names, and the release manifest (version, OTA hash, release notes). The
+  vendor publishes no SBOM, CBOM or CycloneDX AI-BOM for this device.
+- Model identity = byte-exact SHA-256 match between a declared `.tflite` file and a flatbuffer embedded in the
+  image. An embedded flatbuffer is accepted only when its root table parses, the schema version is 3 and it has
+  a subgraph; its size is estimated from the farthest object the TFLite schema reaches (rounded up to 4 bytes).
+  An unmatched, fully parsed model is A1 CONFIRMED with the size marked "estimated".
+- Bare model names in the YAML resolve to a branch of `esphome/micro-wake-word-models`; the lock
+  (`corpus/havpe.lock.json`) pins the commit and verifies each repository file by its git blob hash. Release
+  assets are verified by the SHA-256 digest GitHub publishes.
+- A3 kernel check uses the release ELF only when its SHA-256 equals `app_elf_sha256` in the image's
+  `esp_app_desc_t`; a stripped image without a bound ELF gives one A3 NEEDS-REVIEW per image.
+- A2 fields (licence, training data, intended use, metrics, hash, supplier) and the manifest keys that satisfy
+  them live in `data/policy.json`; `author` counts as supplier. A licence only at repository level is NEEDS-REVIEW.
+- DOC1: an OTA hash mismatch is CONFIRMED (deterministic); version mismatches with the manifest or the release
+  notes are NEEDS-REVIEW, as the PRD specifies.
+- X2 with no SBOM supplied is CONFIRMED: the runtime found in the binary is declared nowhere.
+- Undo: `git revert`; values live in `data/rules.json` ("ai") and `data/policy.json`.

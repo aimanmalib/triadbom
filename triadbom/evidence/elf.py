@@ -7,6 +7,7 @@ OpenWrt strips section headers with ``sstrip``, so the dynamic *segment* is read
 from __future__ import annotations
 
 import hashlib
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -66,3 +67,26 @@ def scan(root: Path) -> list[ElfInfo]:
             if info is not None:
                 found.append(info)
     return found
+
+
+def symbol_names(path: Path, pattern: str) -> tuple[set[str], int] | None:
+    """Captured group 1 of every ``.symtab``/``.dynsym`` name matching ``pattern``, and the symbol count.
+
+    None when the file has no symbol table (stripped) or cannot be parsed.
+    """
+    regex, out, total = re.compile(pattern), set(), 0
+    try:
+        with open(path, "rb") as fh:
+            elf = ELFFile(fh)
+            for name in (".symtab", ".dynsym"):
+                section = elf.get_section_by_name(name)
+                if section is None:
+                    continue
+                for sym in section.iter_symbols():
+                    total += 1
+                    match = regex.match(sym.name)
+                    if match:
+                        out.add(match.group(1))
+    except (ELFError, ValueError, KeyError, IndexError, OSError, UnicodeDecodeError):
+        return None
+    return (out, total) if total else None

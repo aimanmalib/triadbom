@@ -1,0 +1,63 @@
+{
+  "_comment": "Policy values with their sources. Each list carries source_url; values change here, not in code.",
+  "ai_model_metadata": {
+    "source_url": "https://cyclonedx.org/docs/1.6/json/#components_items_modelCard",
+    "source_note": "CycloneDX 1.6 machine-learning-model component and modelCard; PRD 5.5 A2 field list",
+    "required": [
+      {
+        "field": "license",
+        "manifest_keys": [
+          "license",
+          "licenses"
+        ],
+        "cyclonedx": "/licenses"
+      },
+      {
+        "field": "training_data",
+        "manifest_keys": [
+          "training_data",
+          "datasets",
+          "dataset"
+        ],
+        "cyclonedx": "/modelCard/modelParameters/datasets"
+      },
+      {
+        "field": "intended_use",
+        "manifest_keys": [
+          "intended_use",
+          "use_cases",
+          "description"
+        ],
+        "cyclonedx": "/modelCard/considerations/useCases"
+      },
+      {
+        "field": "performance_metrics",
+        "manifest_keys": [
+          "metrics",
+          "performance_metrics",
+          "false_accept_rate"
+        ],
+        "cyclonedx": "/modelCard/quantitativeAnalysis/performanceMetrics"
+      },
+      {
+        "field": "hash",
+        "manifest_keys": [
+          "sha256",
+          "hash",
+          "hashes"
+        ],
+        "cyclonedx": "/hashes"
+      },
+      {
+        "field": "supplier",
+        "manifest_keys": [
+          "supplier",
+          "author",
+          "publisher"
+        ],
+        "cyclonedx": "/supplier"
+      }
+    ],
+    "repo_level_license_field": "license"
+  }
+}

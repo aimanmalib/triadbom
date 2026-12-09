@@ -1,0 +1,416 @@
+{
+  "schema": "triadbom.havpe-lock/1",
+  "repo": "esphome/home-assistant-voice-pe",
+  "releases": [
+    {
+      "tag": "26.6.0",
+      "image": {
+        "name": "home-assistant-voice-esp32s3.ota.bin",
+        "url": "https://github.com/esphome/home-assistant-voice-pe/releases/download/26.6.0/home-assistant-voice-esp32s3.ota.bin",
+        "sha256": "201fa08d33dc2c72c1e354c77f490743c4cbfa93a9c6a21cd1f98450e1abae37",
+        "size": 3249424
+      },
+      "manifest": {
+        "name": "home-assistant-voice.manifest.json",
+        "url": "https://github.com/esphome/home-assistant-voice-pe/releases/download/26.6.0/home-assistant-voice.manifest.json",
+        "sha256": "87a4be7655d60459c4a9a8868c2934fb38cc4c1695c1d30705a05801f6031ae6",
+        "size": 1219
+      },
+      "elf": null,
+      "yaml": {
+        "name": "home-assistant-voice.yaml",
+        "url": "https://raw.githubusercontent.com/esphome/home-assistant-voice-pe/772f2b9c8a881899a6f7b44d997aa6093c7e8aa7/home-assistant-voice.yaml",
+        "sha256": "b68a8e8df8dc5471bf23706503c04c736182d93aa7a0c78724331146b2dc2c68",
+        "size": 70621,
+        "repo": "esphome/home-assistant-voice-pe",
+        "ref": "26.6.0",
+        "commit": "772f2b9c8a881899a6f7b44d997aa6093c7e8aa7"
+      },
+      "models": [
+        {
+          "id": "okay_nabu",
+          "reference": "https://github.com/kahrendt/microWakeWord/releases/download/okay_nabu_20241226.3/okay_nabu.json",
+          "repo": "kahrendt/microWakeWord",
+          "license": "Apache-2.0",
+          "manifest": {
+            "name": "okay_nabu.json",
+            "url": "https://github.com/kahrendt/microWakeWord/releases/download/okay_nabu_20241226.3/okay_nabu.json",
+            "sha256": "f8026e2ce93a0855ca23483036fd2d74ee924a2588d9ea6a6c6c7478fbf4be57",
+            "size": 416
+          },
+          "model": {
+            "name": "okay_nabu.tflite",
+            "url": "https://github.com/kahrendt/microWakeWord/releases/download/okay_nabu_20241226.3/okay_nabu.tflite",
+            "sha256": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+            "size": 80824
+          }
+        },
+        {
+          "id": "hey_jarvis",
+          "reference": "hey_jarvis",
+          "repo": "esphome/micro-wake-word-models",
+          "license": "Apache-2.0",
+          "manifest": {
+            "name": "hey_jarvis.json",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/hey_jarvis.json",
+            "sha256": "b153867d818675d8abcc9dace474afe7f83551ae0d5a9b1d71a98681320185af",
+            "size": 388,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          },
+          "model": {
+            "name": "hey_jarvis.tflite",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/hey_jarvis.tflite",
+            "sha256": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+            "size": 52272,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          }
+        },
+        {
+          "id": "hey_mycroft",
+          "reference": "hey_mycroft",
+          "repo": "esphome/micro-wake-word-models",
+          "license": "Apache-2.0",
+          "manifest": {
+            "name": "hey_mycroft.json",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/hey_mycroft.json",
+            "sha256": "57b2b06fe5fdbbe834a242fabc7af31e4194a550fc382b2c88636a6d62d0d57e",
+            "size": 390,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          },
+          "model": {
+            "name": "hey_mycroft.tflite",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/hey_mycroft.tflite",
+            "sha256": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+            "size": 57248,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          }
+        },
+        {
+          "id": "stop",
+          "reference": "https://github.com/kahrendt/microWakeWord/releases/download/stop/stop.json",
+          "repo": "kahrendt/microWakeWord",
+          "license": "Apache-2.0",
+          "manifest": {
+            "name": "stop.json",
+            "url": "https://github.com/kahrendt/microWakeWord/releases/download/stop/stop.json",
+            "sha256": "bd13aeb1b83852649dc4fb6135cb160ff68716d14612b06f6a405342c57447aa",
+            "size": 375
+          },
+          "model": {
+            "name": "stop.tflite",
+            "url": "https://github.com/kahrendt/microWakeWord/releases/download/stop/stop.tflite",
+            "sha256": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+            "size": 45744
+          }
+        },
+        {
+          "id": "vad",
+          "reference": "vad",
+          "repo": "esphome/micro-wake-word-models",
+          "license": "Apache-2.0",
+          "manifest": {
+            "name": "vad.json",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/vad.json",
+            "sha256": "bd8c9cd4350814f761e651685ae5196e2a56521aaf5670071ba742927de58ed7",
+            "size": 373,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          },
+          "model": {
+            "name": "vad.tflite",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/vad.tflite",
+            "sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+            "size": 34328,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          }
+        }
+      ]
+    },
+    {
+      "tag": "26.9.0",
+      "image": {
+        "name": "home-assistant-voice-esp32s3.ota.bin",
+        "url": "https://github.com/esphome/home-assistant-voice-pe/releases/download/26.9.0/home-assistant-voice-esp32s3.ota.bin",
+        "sha256": "557651452f49f335bc38e7dbed793547e535ee920b660fcbe860a2e3f1d1a842",
+        "size": 3250048
+      },
+      "manifest": {
+        "name": "home-assistant-voice.manifest.json",
+        "url": "https://github.com/esphome/home-assistant-voice-pe/releases/download/26.9.0/home-assistant-voice.manifest.json",
+        "sha256": "7ffc69a9cdbd5563d20fb19d3fad7045a83625f26b4515a303cec18bd8b3e974",
+        "size": 1577
+      },
+      "elf": null,
+      "yaml": {
+        "name": "home-assistant-voice.yaml",
+        "url": "https://raw.githubusercontent.com/esphome/home-assistant-voice-pe/2644f4c794271d735d182ca7ebf899ed46164f4e/home-assistant-voice.yaml",
+        "sha256": "e69845fd24011c37969ffd8c373a87babaead41d8785a12a85f51b6b672103c4",
+        "size": 71444,
+        "repo": "esphome/home-assistant-voice-pe",
+        "ref": "26.9.0",
+        "commit": "2644f4c794271d735d182ca7ebf899ed46164f4e"
+      },
+      "models": [
+        {
+          "id": "okay_nabu",
+          "reference": "https://github.com/kahrendt/microWakeWord/releases/download/okay_nabu_20241226.3/okay_nabu.json",
+          "repo": "kahrendt/microWakeWord",
+          "license": "Apache-2.0",
+          "manifest": {
+            "name": "okay_nabu.json",
+            "url": "https://github.com/kahrendt/microWakeWord/releases/download/okay_nabu_20241226.3/okay_nabu.json",
+            "sha256": "f8026e2ce93a0855ca23483036fd2d74ee924a2588d9ea6a6c6c7478fbf4be57",
+            "size": 416
+          },
+          "model": {
+            "name": "okay_nabu.tflite",
+            "url": "https://github.com/kahrendt/microWakeWord/releases/download/okay_nabu_20241226.3/okay_nabu.tflite",
+            "sha256": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+            "size": 80824
+          }
+        },
+        {
+          "id": "hey_jarvis",
+          "reference": "hey_jarvis",
+          "repo": "esphome/micro-wake-word-models",
+          "license": "Apache-2.0",
+          "manifest": {
+            "name": "hey_jarvis.json",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/hey_jarvis.json",
+            "sha256": "b153867d818675d8abcc9dace474afe7f83551ae0d5a9b1d71a98681320185af",
+            "size": 388,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          },
+          "model": {
+            "name": "hey_jarvis.tflite",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/hey_jarvis.tflite",
+            "sha256": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+            "size": 52272,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          }
+        },
+        {
+          "id": "hey_mycroft",
+          "reference": "hey_mycroft",
+          "repo": "esphome/micro-wake-word-models",
+          "license": "Apache-2.0",
+          "manifest": {
+            "name": "hey_mycroft.json",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/hey_mycroft.json",
+            "sha256": "57b2b06fe5fdbbe834a242fabc7af31e4194a550fc382b2c88636a6d62d0d57e",
+            "size": 390,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          },
+          "model": {
+            "name": "hey_mycroft.tflite",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/hey_mycroft.tflite",
+            "sha256": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+            "size": 57248,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          }
+        },
+        {
+          "id": "stop",
+          "reference": "https://github.com/kahrendt/microWakeWord/releases/download/stop/stop.json",
+          "repo": "kahrendt/microWakeWord",
+          "license": "Apache-2.0",
+          "manifest": {
+            "name": "stop.json",
+            "url": "https://github.com/kahrendt/microWakeWord/releases/download/stop/stop.json",
+            "sha256": "bd13aeb1b83852649dc4fb6135cb160ff68716d14612b06f6a405342c57447aa",
+            "size": 375
+          },
+          "model": {
+            "name": "stop.tflite",
+            "url": "https://github.com/kahrendt/microWakeWord/releases/download/stop/stop.tflite",
+            "sha256": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+            "size": 45744
+          }
+        },
+        {
+          "id": "vad",
+          "reference": "vad",
+          "repo": "esphome/micro-wake-word-models",
+          "license": "Apache-2.0",
+          "manifest": {
+            "name": "vad.json",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/vad.json",
+            "sha256": "bd8c9cd4350814f761e651685ae5196e2a56521aaf5670071ba742927de58ed7",
+            "size": 373,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          },
+          "model": {
+            "name": "vad.tflite",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/vad.tflite",
+            "sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+            "size": 34328,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          }
+        }
+      ]
+    },
+    {
+      "tag": "26.11.0",
+      "image": {
+        "name": "home-assistant-voice-esp32s3.ota.bin",
+        "url": "https://github.com/esphome/home-assistant-voice-pe/releases/download/26.11.0/home-assistant-voice-esp32s3.ota.bin",
+        "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+        "size": 3229552
+      },
+      "manifest": {
+        "name": "home-assistant-voice.manifest.json",
+        "url": "https://github.com/esphome/home-assistant-voice-pe/releases/download/26.11.0/home-assistant-voice.manifest.json",
+        "sha256": "d43452008066ee55e6d74552bfc27d4b4bbc9f3aeaa597e90fd7225da6d9fdde",
+        "size": 1287
+      },
+      "elf": {
+        "name": "home-assistant-voice-esp32s3.elf",
+        "url": "https://github.com/esphome/home-assistant-voice-pe/releases/download/26.11.0/home-assistant-voice-esp32s3.elf",
+        "sha256": "65d3f4d7840c884a415aad0eeb00eb4c5320e358648e0eafc240acafabf17b67",
+        "size": 53738080
+      },
+      "yaml": {
+        "name": "home-assistant-voice.yaml",
+        "url": "https://raw.githubusercontent.com/esphome/home-assistant-voice-pe/c16a4d010f39b06e6b14ef9aea85e2f5f280e20a/home-assistant-voice.yaml",
+        "sha256": "b8cc07dcdfcbf6e0c894ff1d30292ee1b10055a78850263a8519d7f2cbc4bb16",
+        "size": 74311,
+        "repo": "esphome/home-assistant-voice-pe",
+        "ref": "26.11.0",
+        "commit": "c16a4d010f39b06e6b14ef9aea85e2f5f280e20a"
+      },
+      "models": [
+        {
+          "id": "okay_nabu",
+          "reference": "https://github.com/kahrendt/microWakeWord/releases/download/okay_nabu_20241226.3/okay_nabu.json",
+          "repo": "kahrendt/microWakeWord",
+          "license": "Apache-2.0",
+          "manifest": {
+            "name": "okay_nabu.json",
+            "url": "https://github.com/kahrendt/microWakeWord/releases/download/okay_nabu_20241226.3/okay_nabu.json",
+            "sha256": "f8026e2ce93a0855ca23483036fd2d74ee924a2588d9ea6a6c6c7478fbf4be57",
+            "size": 416
+          },
+          "model": {
+            "name": "okay_nabu.tflite",
+            "url": "https://github.com/kahrendt/microWakeWord/releases/download/okay_nabu_20241226.3/okay_nabu.tflite",
+            "sha256": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+            "size": 80824
+          }
+        },
+        {
+          "id": "hey_jarvis",
+          "reference": "hey_jarvis",
+          "repo": "esphome/micro-wake-word-models",
+          "license": "Apache-2.0",
+          "manifest": {
+            "name": "hey_jarvis.json",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/hey_jarvis.json",
+            "sha256": "b153867d818675d8abcc9dace474afe7f83551ae0d5a9b1d71a98681320185af",
+            "size": 388,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          },
+          "model": {
+            "name": "hey_jarvis.tflite",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/hey_jarvis.tflite",
+            "sha256": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+            "size": 52272,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          }
+        },
+        {
+          "id": "hey_mycroft",
+          "reference": "hey_mycroft",
+          "repo": "esphome/micro-wake-word-models",
+          "license": "Apache-2.0",
+          "manifest": {
+            "name": "hey_mycroft.json",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/hey_mycroft.json",
+            "sha256": "57b2b06fe5fdbbe834a242fabc7af31e4194a550fc382b2c88636a6d62d0d57e",
+            "size": 390,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          },
+          "model": {
+            "name": "hey_mycroft.tflite",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/hey_mycroft.tflite",
+            "sha256": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+            "size": 57248,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          }
+        },
+        {
+          "id": "stop",
+          "reference": "https://github.com/kahrendt/microWakeWord/releases/download/stop/stop.json",
+          "repo": "kahrendt/microWakeWord",
+          "license": "Apache-2.0",
+          "manifest": {
+            "name": "stop.json",
+            "url": "https://github.com/kahrendt/microWakeWord/releases/download/stop/stop.json",
+            "sha256": "bd13aeb1b83852649dc4fb6135cb160ff68716d14612b06f6a405342c57447aa",
+            "size": 375
+          },
+          "model": {
+            "name": "stop.tflite",
+            "url": "https://github.com/kahrendt/microWakeWord/releases/download/stop/stop.tflite",
+            "sha256": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+            "size": 45744
+          }
+        },
+        {
+          "id": "vad",
+          "reference": "vad",
+          "repo": "esphome/micro-wake-word-models",
+          "license": "Apache-2.0",
+          "manifest": {
+            "name": "vad.json",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/vad.json",
+            "sha256": "bd8c9cd4350814f761e651685ae5196e2a56521aaf5670071ba742927de58ed7",
+            "size": 373,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          },
+          "model": {
+            "name": "vad.tflite",
+            "url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/vad.tflite",
+            "sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+            "size": 34328,
+            "repo": "esphome/micro-wake-word-models",
+            "ref": "main",
+            "commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225"
+          }
+        }
+      ]
+    }
+  ]
+}

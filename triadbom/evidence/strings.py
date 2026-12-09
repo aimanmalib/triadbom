@@ -70,3 +70,25 @@ def firmware_blobs(root: Path, dirs: list[str]) -> list[Evidence]:
             found.append(Evidence("firmware", path.name, "file", len(data), image_path(root, path), None,
                                   hashlib.sha256(data).hexdigest(), "firmware-dir"))
     return found
+
+
+def binary_patterns(data: bytes, specs: list[dict], shown_as: str, sha256: str) -> list[Evidence]:
+    """First match of each configured pattern in a monolithic binary (ESP32 app image); one item per spec."""
+    found = []
+    for spec in specs:
+        match = re.search(spec["pattern"].encode(), data)
+        if match:
+            value = match.group(spec.get("group", 1)).decode("utf-8", "replace")
+            ev = Evidence("string", spec["subject"], spec["attribute"], value, shown_as, match.start(), sha256,
+                          "binary-pattern")
+            found.append(ev)
+    return found
+
+
+def contains_any(data: bytes, needles: list[str], shown_as: str, sha256: str, subject: str) -> Evidence | None:
+    """Evidence for the first of ``needles`` present in ``data`` (a runtime's own strings)."""
+    for needle in needles:
+        pos = data.find(needle.encode())
+        if pos != -1:
+            return Evidence("string", subject, "present", needle, shown_as, pos, sha256, "binary-string")
+    return None

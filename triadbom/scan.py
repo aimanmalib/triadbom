@@ -10,13 +10,13 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from triadbom import __version__, config
-from triadbom.declared import claims
+from triadbom import __version__, config, scan_esp
+from triadbom.declared import claims, esphome
 from triadbom.declared.cyclonedx import DeclaredDoc
 from triadbom.evidence import elf, packages, strings
 from triadbom.model import UNVERIFIABLE, Evidence, Finding
 from triadbom.rules import sbom
-from triadbom.unpack import UnpackResult, unpack
+from triadbom.unpack import FORMAT_ESP32_APP, UnpackResult, unpack
 from triadbom.unpack.openwrt import remove_tree
 
 SCHEMA = "triadbom.scan/1"
@@ -70,7 +70,24 @@ def summarise(findings: list[Finding]) -> dict[str, Any]:
             "by_rule": {rule: dict(c) for rule, c in sorted(by_rule.items())}}
 
 
-def scan(image: Path, bom_paths: list[Path], workdir: Path | None = None) -> dict[str, Any]:
+def split_documents(paths: list[Path]) -> tuple[list[Path], list[Path]]:
+    """(BOM/profiles documents, ESPHome release documents: device YAML, release and model manifests)."""
+    boms, release = [], []
+    for path in paths:
+        if path.suffix.lower() in (".yaml", ".yml"):
+            release.append(path)
+            continue
+        try:
+            doc = json.loads(Path(path).read_bytes())
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            boms.append(path)  # claims.load reports the error
+            continue
+        (release if esphome.is_release_manifest(doc) or esphome.is_model_manifest(doc) else boms).append(path)
+    return boms, release
+
+
+def scan(image: Path, bom_paths: list[Path], workdir: Path | None = None, elf_path: Path | None = None,
+         licenses: dict[str, str] | None = None) -> dict[str, Any]:
     cfg = config.load("rules")
     started = time.monotonic()
     tmp = None
@@ -79,8 +96,12 @@ def scan(image: Path, bom_paths: list[Path], workdir: Path | None = None) -> dic
         workdir = Path(tmp)
     try:
         result = unpack(image, workdir)
-        docs = [claims.load(p, result.sha256, Path(image).name) for p in bom_paths]
-        if result.verifiable and result.rootfs:
+        bom_only, release_paths = split_documents(list(bom_paths))
+        docs = [claims.load(p, result.sha256, Path(image).name) for p in bom_only]
+        release = esphome.load(release_paths, licenses)
+        if result.verifiable and result.format == FORMAT_ESP32_APP:
+            body = scan_esp.analyse(image, result, release, docs, elf_path)
+        elif result.verifiable and result.rootfs:
             body = analyse_rootfs(Path(result.rootfs), docs, cfg)
         else:
             body = {"evidence": {}, "findings": [_unverifiable(cfg, result)]}
@@ -92,7 +113,7 @@ def scan(image: Path, bom_paths: list[Path], workdir: Path | None = None) -> dic
         "schema": SCHEMA,
         "tool": {"name": "triadbom", "version": __version__},
         "image": _image_summary(result),
-        "documents": [d.summary() for d in docs],
+        "documents": [d.summary() for d in docs] + release.summary(),
         "evidence": body["evidence"],
         "summary": summarise(findings),
         "findings": [f.to_dict() for f in findings],
@@ -103,7 +124,7 @@ def scan(image: Path, bom_paths: list[Path], workdir: Path | None = None) -> dic
 def run(args, msg) -> int:
     """CLI handler for ``triadbom scan``."""
     try:
-        report = scan(args.image, args.bom)
+        report = scan(args.image, args.bom, elf_path=getattr(args, "elf", None))
     except claims.UnsupportedDocument as exc:
         print(msg("scan.unsupported_document", detail=str(exc)), file=sys.stderr)
         return 2  # same code as cli.EXIT_INPUT

@@ -34,6 +34,7 @@ def build_parser(msg: Messages) -> argparse.ArgumentParser:
     scan = sub.add_parser("scan", help=msg("cli.scan_help"), description=msg("cli.scan_help"))
     scan.add_argument("image", type=Path, help=msg("cli.scan_image_help"))
     scan.add_argument("--bom", type=Path, action="append", default=[], help=msg("cli.scan_bom_help"))
+    scan.add_argument("--elf", type=Path, help=msg("cli.scan_elf_help"))
     scan.add_argument("-o", "--output", type=Path, help=msg("cli.output_help"))
 
     bench = sub.add_parser("bench", help=msg("cli.bench_help"), description=msg("cli.bench_help"))
@@ -54,6 +55,8 @@ def build_parser(msg: Messages) -> argparse.ArgumentParser:
 def _input_paths(args: argparse.Namespace) -> list[Path]:
     paths = [getattr(args, name) for name in ("image", "input") if getattr(args, name, None) is not None]
     paths.extend(getattr(args, "bom", []) or [])
+    if getattr(args, "elf", None) is not None:
+        paths.append(args.elf)
     if getattr(args, "config", None) is not None:
         paths.append(args.config)
     return paths

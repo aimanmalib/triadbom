@@ -1,0 +1,418 @@
+{
+  "schema": "triadbom.havpe-evidence/1",
+  "releases": [
+    {
+      "release": "26.6.0",
+      "image_sha256": "201fa08d33dc2c72c1e354c77f490743c4cbfa93a9c6a21cd1f98450e1abae37",
+      "project_version": "26.6.0",
+      "esphome_version": "2026.6.0",
+      "idf_version": "5.5.4",
+      "embedded_models": 5,
+      "declared_models": 5,
+      "matched_models": 5,
+      "models": [
+        {
+          "declared_as": "vad",
+          "sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+          "size": 34328,
+          "size_method": "exact",
+          "operators": [
+            "ASSIGN_VARIABLE",
+            "CALL_ONCE",
+            "CONCATENATION",
+            "CONV_2D",
+            "DEPTHWISE_CONV_2D",
+            "FULLY_CONNECTED",
+            "LOGISTIC",
+            "QUANTIZE",
+            "READ_VARIABLE",
+            "RESHAPE",
+            "STRIDED_SLICE",
+            "VAR_HANDLE"
+          ]
+        },
+        {
+          "declared_as": "stop",
+          "sha256": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+          "size": 45744,
+          "size_method": "exact",
+          "operators": [
+            "ASSIGN_VARIABLE",
+            "CALL_ONCE",
+            "CONCATENATION",
+            "CONV_2D",
+            "DEPTHWISE_CONV_2D",
+            "FULLY_CONNECTED",
+            "LOGISTIC",
+            "QUANTIZE",
+            "READ_VARIABLE",
+            "RESHAPE",
+            "SPLIT_V",
+            "STRIDED_SLICE",
+            "VAR_HANDLE"
+          ]
+        },
+        {
+          "declared_as": "hey_mycroft",
+          "sha256": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+          "size": 57248,
+          "size_method": "exact",
+          "operators": [
+            "ASSIGN_VARIABLE",
+            "CALL_ONCE",
+            "CONCATENATION",
+            "CONV_2D",
+            "DEPTHWISE_CONV_2D",
+            "FULLY_CONNECTED",
+            "LOGISTIC",
+            "QUANTIZE",
+            "READ_VARIABLE",
+            "RESHAPE",
+            "STRIDED_SLICE",
+            "VAR_HANDLE"
+          ]
+        },
+        {
+          "declared_as": "hey_jarvis",
+          "sha256": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+          "size": 52272,
+          "size_method": "exact",
+          "operators": [
+            "ASSIGN_VARIABLE",
+            "CALL_ONCE",
+            "CONCATENATION",
+            "CONV_2D",
+            "DEPTHWISE_CONV_2D",
+            "FULLY_CONNECTED",
+            "LOGISTIC",
+            "QUANTIZE",
+            "READ_VARIABLE",
+            "RESHAPE",
+            "STRIDED_SLICE",
+            "VAR_HANDLE"
+          ]
+        },
+        {
+          "declared_as": "okay_nabu",
+          "sha256": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+          "size": 80824,
+          "size_method": "exact",
+          "operators": [
+            "ASSIGN_VARIABLE",
+            "CALL_ONCE",
+            "CONCATENATION",
+            "CONV_2D",
+            "DEPTHWISE_CONV_2D",
+            "FULLY_CONNECTED",
+            "LOGISTIC",
+            "QUANTIZE",
+            "READ_VARIABLE",
+            "RESHAPE",
+            "SPLIT_V",
+            "STRIDED_SLICE",
+            "VAR_HANDLE"
+          ]
+        }
+      ],
+      "elf_bound": null,
+      "kernels": 0,
+      "summary": {
+        "findings": 12,
+        "by_verdict": {
+          "NEEDS-REVIEW": 6,
+          "CONFIRMED": 6
+        },
+        "by_rule": {
+          "A2": {
+            "NEEDS-REVIEW": 5,
+            "CONFIRMED": 5
+          },
+          "A3": {
+            "NEEDS-REVIEW": 1
+          },
+          "X2": {
+            "CONFIRMED": 1
+          }
+        }
+      },
+      "elapsed_s": 0.807
+    },
+    {
+      "release": "26.9.0",
+      "image_sha256": "557651452f49f335bc38e7dbed793547e535ee920b660fcbe860a2e3f1d1a842",
+      "project_version": "26.9.0",
+      "esphome_version": "2026.6.0",
+      "idf_version": "5.5.4",
+      "embedded_models": 5,
+      "declared_models": 5,
+      "matched_models": 5,
+      "models": [
+        {
+          "declared_as": "vad",
+          "sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+          "size": 34328,
+          "size_method": "exact",
+          "operators": [
+            "ASSIGN_VARIABLE",
+            "CALL_ONCE",
+            "CONCATENATION",
+            "CONV_2D",
+            "DEPTHWISE_CONV_2D",
+            "FULLY_CONNECTED",
+            "LOGISTIC",
+            "QUANTIZE",
+            "READ_VARIABLE",
+            "RESHAPE",
+            "STRIDED_SLICE",
+            "VAR_HANDLE"
+          ]
+        },
+        {
+          "declared_as": "stop",
+          "sha256": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+          "size": 45744,
+          "size_method": "exact",
+          "operators": [
+            "ASSIGN_VARIABLE",
+            "CALL_ONCE",
+            "CONCATENATION",
+            "CONV_2D",
+            "DEPTHWISE_CONV_2D",
+            "FULLY_CONNECTED",
+            "LOGISTIC",
+            "QUANTIZE",
+            "READ_VARIABLE",
+            "RESHAPE",
+            "SPLIT_V",
+            "STRIDED_SLICE",
+            "VAR_HANDLE"
+          ]
+        },
+        {
+          "declared_as": "hey_mycroft",
+          "sha256": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+          "size": 57248,
+          "size_method": "exact",
+          "operators": [
+            "ASSIGN_VARIABLE",
+            "CALL_ONCE",
+            "CONCATENATION",
+            "CONV_2D",
+            "DEPTHWISE_CONV_2D",
+            "FULLY_CONNECTED",
+            "LOGISTIC",
+            "QUANTIZE",
+            "READ_VARIABLE",
+            "RESHAPE",
+            "STRIDED_SLICE",
+            "VAR_HANDLE"
+          ]
+        },
+        {
+          "declared_as": "hey_jarvis",
+          "sha256": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+          "size": 52272,
+          "size_method": "exact",
+          "operators": [
+            "ASSIGN_VARIABLE",
+            "CALL_ONCE",
+            "CONCATENATION",
+            "CONV_2D",
+            "DEPTHWISE_CONV_2D",
+            "FULLY_CONNECTED",
+            "LOGISTIC",
+            "QUANTIZE",
+            "READ_VARIABLE",
+            "RESHAPE",
+            "STRIDED_SLICE",
+            "VAR_HANDLE"
+          ]
+        },
+        {
+          "declared_as": "okay_nabu",
+          "sha256": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+          "size": 80824,
+          "size_method": "exact",
+          "operators": [
+            "ASSIGN_VARIABLE",
+            "CALL_ONCE",
+            "CONCATENATION",
+            "CONV_2D",
+            "DEPTHWISE_CONV_2D",
+            "FULLY_CONNECTED",
+            "LOGISTIC",
+            "QUANTIZE",
+            "READ_VARIABLE",
+            "RESHAPE",
+            "SPLIT_V",
+            "STRIDED_SLICE",
+            "VAR_HANDLE"
+          ]
+        }
+      ],
+      "elf_bound": null,
+      "kernels": 0,
+      "summary": {
+        "findings": 12,
+        "by_verdict": {
+          "NEEDS-REVIEW": 6,
+          "CONFIRMED": 6
+        },
+        "by_rule": {
+          "A2": {
+            "NEEDS-REVIEW": 5,
+            "CONFIRMED": 5
+          },
+          "A3": {
+            "NEEDS-REVIEW": 1
+          },
+          "X2": {
+            "CONFIRMED": 1
+          }
+        }
+      },
+      "elapsed_s": 0.416
+    },
+    {
+      "release": "26.11.0",
+      "image_sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+      "project_version": "26.11.0",
+      "esphome_version": "2026.11.0b4",
+      "idf_version": "v5.5.6",
+      "embedded_models": 5,
+      "declared_models": 5,
+      "matched_models": 5,
+      "models": [
+        {
+          "declared_as": "vad",
+          "sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+          "size": 34328,
+          "size_method": "exact",
+          "operators": [
+            "ASSIGN_VARIABLE",
+            "CALL_ONCE",
+            "CONCATENATION",
+            "CONV_2D",
+            "DEPTHWISE_CONV_2D",
+            "FULLY_CONNECTED",
+            "LOGISTIC",
+            "QUANTIZE",
+            "READ_VARIABLE",
+            "RESHAPE",
+            "STRIDED_SLICE",
+            "VAR_HANDLE"
+          ]
+        },
+        {
+          "declared_as": "stop",
+          "sha256": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+          "size": 45744,
+          "size_method": "exact",
+          "operators": [
+            "ASSIGN_VARIABLE",
+            "CALL_ONCE",
+            "CONCATENATION",
+            "CONV_2D",
+            "DEPTHWISE_CONV_2D",
+            "FULLY_CONNECTED",
+            "LOGISTIC",
+            "QUANTIZE",
+            "READ_VARIABLE",
+            "RESHAPE",
+            "SPLIT_V",
+            "STRIDED_SLICE",
+            "VAR_HANDLE"
+          ]
+        },
+        {
+          "declared_as": "hey_mycroft",
+          "sha256": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+          "size": 57248,
+          "size_method": "exact",
+          "operators": [
+            "ASSIGN_VARIABLE",
+            "CALL_ONCE",
+            "CONCATENATION",
+            "CONV_2D",
+            "DEPTHWISE_CONV_2D",
+            "FULLY_CONNECTED",
+            "LOGISTIC",
+            "QUANTIZE",
+            "READ_VARIABLE",
+            "RESHAPE",
+            "STRIDED_SLICE",
+            "VAR_HANDLE"
+          ]
+        },
+        {
+          "declared_as": "hey_jarvis",
+          "sha256": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+          "size": 52272,
+          "size_method": "exact",
+          "operators": [
+            "ASSIGN_VARIABLE",
+            "CALL_ONCE",
+            "CONCATENATION",
+            "CONV_2D",
+            "DEPTHWISE_CONV_2D",
+            "FULLY_CONNECTED",
+            "LOGISTIC",
+            "QUANTIZE",
+            "READ_VARIABLE",
+            "RESHAPE",
+            "STRIDED_SLICE",
+            "VAR_HANDLE"
+          ]
+        },
+        {
+          "declared_as": "okay_nabu",
+          "sha256": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+          "size": 80824,
+          "size_method": "exact",
+          "operators": [
+            "ASSIGN_VARIABLE",
+            "CALL_ONCE",
+            "CONCATENATION",
+            "CONV_2D",
+            "DEPTHWISE_CONV_2D",
+            "FULLY_CONNECTED",
+            "LOGISTIC",
+            "QUANTIZE",
+            "READ_VARIABLE",
+            "RESHAPE",
+            "SPLIT_V",
+            "STRIDED_SLICE",
+            "VAR_HANDLE"
+          ]
+        }
+      ],
+      "elf_bound": true,
+      "kernels": 20,
+      "summary": {
+        "findings": 12,
+        "by_verdict": {
+          "NEEDS-REVIEW": 6,
+          "CONFIRMED": 6
+        },
+        "by_rule": {
+          "A2": {
+            "NEEDS-REVIEW": 5,
+            "CONFIRMED": 5
+          },
+          "DOC1": {
+            "NEEDS-REVIEW": 1
+          },
+          "X2": {
+            "CONFIRMED": 1
+          }
+        }
+      },
+      "elapsed_s": 1.734
+    }
+  ],
+  "totals": {
+    "releases": 3,
+    "embedded_models": 15,
+    "findings": 36
+  }
+}

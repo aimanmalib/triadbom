@@ -1,0 +1,912 @@
+{
+  "schema": "triadbom.scan/1",
+  "tool": {
+    "name": "triadbom",
+    "version": "0.1.0"
+  },
+  "image": {
+    "image": "home-assistant-voice-esp32s3.ota.bin",
+    "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+    "size": 3229552,
+    "format": "esp32-app",
+    "verifiable": true,
+    "offset": 0,
+    "layers": [],
+    "details": {
+      "header": {
+        "segment_count": 6,
+        "spi_mode": 2,
+        "spi_speed_size": 79,
+        "entry_addr": 1077384084,
+        "chip_id": 9,
+        "chip": "esp32s3",
+        "min_chip_rev": 0,
+        "hash_appended": true
+      },
+      "segments": [
+        {
+          "index": 0,
+          "load_addr": 1008205856,
+          "length": 1580512,
+          "file_offset": 32
+        },
+        {
+          "index": 1,
+          "load_addr": 1070204416,
+          "length": 20576,
+          "file_offset": 1580552
+        },
+        {
+          "index": 2,
+          "load_addr": 1077379072,
+          "length": 37288,
+          "file_offset": 1601136
+        },
+        {
+          "index": 3,
+          "load_addr": 1107296288,
+          "length": 1528552,
+          "file_offset": 1638432
+        },
+        {
+          "index": 4,
+          "load_addr": 1077416360,
+          "length": 62472,
+          "file_offset": 3166992
+        },
+        {
+          "index": 5,
+          "load_addr": 1342177280,
+          "length": 32,
+          "file_offset": 3229472
+        }
+      ],
+      "checksum_ok": true,
+      "image_end": 3229552,
+      "app_desc": {
+        "offset": 32,
+        "secure_version": 0,
+        "version": "2026.11.0b4",
+        "project_name": "home-assistant-voice",
+        "time": "",
+        "date": "",
+        "idf_version": "v5.5.6",
+        "app_elf_sha256": "65d3f4d7840c884a415aad0eeb00eb4c5320e358648e0eafc240acafabf17b67"
+      },
+      "sha256_ok": true
+    },
+    "reason": null
+  },
+  "documents": [
+    {
+      "kind": "release-manifest",
+      "file": "home-assistant-voice.manifest.json",
+      "version": "26.11.0"
+    },
+    {
+      "kind": "device-yaml",
+      "file": "home-assistant-voice.yaml",
+      "models": [
+        "okay_nabu",
+        "hey_jarvis",
+        "hey_mycroft",
+        "stop",
+        "vad"
+      ],
+      "min_version": "2026.9.0"
+    },
+    {
+      "kind": "model-manifest",
+      "file": "okay_nabu.json",
+      "model": "okay_nabu",
+      "model_file": "okay_nabu.tflite",
+      "model_sha256": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094"
+    },
+    {
+      "kind": "model-manifest",
+      "file": "hey_jarvis.json",
+      "model": "hey_jarvis",
+      "model_file": "hey_jarvis.tflite",
+      "model_sha256": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77"
+    },
+    {
+      "kind": "model-manifest",
+      "file": "hey_mycroft.json",
+      "model": "hey_mycroft",
+      "model_file": "hey_mycroft.tflite",
+      "model_sha256": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571"
+    },
+    {
+      "kind": "model-manifest",
+      "file": "stop.json",
+      "model": "stop",
+      "model_file": "stop.tflite",
+      "model_sha256": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146"
+    },
+    {
+      "kind": "model-manifest",
+      "file": "vad.json",
+      "model": "vad",
+      "model_file": "vad.tflite",
+      "model_sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f"
+    }
+  ],
+  "evidence": {
+    "app_desc": {
+      "offset": 32,
+      "secure_version": 0,
+      "version": "2026.11.0b4",
+      "project_name": "home-assistant-voice",
+      "time": "",
+      "date": "",
+      "idf_version": "v5.5.6",
+      "app_elf_sha256": "65d3f4d7840c884a415aad0eeb00eb4c5320e358648e0eafc240acafabf17b67"
+    },
+    "binary_strings": [
+      {
+        "kind": "string",
+        "subject": "esphome",
+        "attribute": "version",
+        "value": "2026.11.0b4",
+        "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+        "offset": 52348,
+        "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+        "method": "binary-pattern"
+      },
+      {
+        "kind": "string",
+        "subject": "project",
+        "attribute": "version",
+        "value": "26.11.0",
+        "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+        "offset": 52394,
+        "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+        "method": "binary-pattern"
+      }
+    ],
+    "runtime": {
+      "kind": "string",
+      "subject": "tflite-micro",
+      "attribute": "present",
+      "value": "tflite::Operator",
+      "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+      "offset": 197109,
+      "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+      "method": "binary-string"
+    },
+    "elf": {
+      "supplied": true,
+      "file": "home-assistant-voice-esp32s3.elf",
+      "sha256": "65d3f4d7840c884a415aad0eeb00eb4c5320e358648e0eafc240acafabf17b67",
+      "bound": true,
+      "symbols": 19440,
+      "kernels": [
+        "ADD",
+        "ASSIGN_VARIABLE",
+        "AVERAGE_POOL_2D",
+        "CALL_ONCE",
+        "CONCATENATION",
+        "CONV_2D",
+        "DEPTHWISE_CONV_2D",
+        "FULLY_CONNECTED",
+        "LOGISTIC",
+        "MAX_POOL_2D",
+        "MEAN",
+        "MUL",
+        "PACK",
+        "PAD",
+        "QUANTIZE",
+        "READ_VARIABLE",
+        "RESHAPE",
+        "SPLIT_V",
+        "STRIDED_SLICE",
+        "VAR_HANDLE"
+      ]
+    },
+    "models": [
+      {
+        "format": "tflite",
+        "offset": 216488,
+        "size": 34328,
+        "size_method": "exact",
+        "sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+        "schema_version": 3,
+        "subgraphs": 2,
+        "operators": [
+          "ASSIGN_VARIABLE",
+          "CALL_ONCE",
+          "CONCATENATION",
+          "CONV_2D",
+          "DEPTHWISE_CONV_2D",
+          "FULLY_CONNECTED",
+          "LOGISTIC",
+          "QUANTIZE",
+          "READ_VARIABLE",
+          "RESHAPE",
+          "STRIDED_SLICE",
+          "VAR_HANDLE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              3,
+              40
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.102175243
+            ],
+            "zero_point": [
+              -128
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "UINT8",
+            "scale": [
+              0.00390625
+            ],
+            "zero_point": [
+              0
+            ]
+          }
+        ],
+        "description": "MLIR Converted.",
+        "container": "/home-assistant-voice-esp32s3.ota.bin",
+        "declared_as": "vad"
+      },
+      {
+        "format": "tflite",
+        "offset": 250816,
+        "size": 45744,
+        "size_method": "exact",
+        "sha256": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+        "schema_version": 3,
+        "subgraphs": 2,
+        "operators": [
+          "ASSIGN_VARIABLE",
+          "CALL_ONCE",
+          "CONCATENATION",
+          "CONV_2D",
+          "DEPTHWISE_CONV_2D",
+          "FULLY_CONNECTED",
+          "LOGISTIC",
+          "QUANTIZE",
+          "READ_VARIABLE",
+          "RESHAPE",
+          "SPLIT_V",
+          "STRIDED_SLICE",
+          "VAR_HANDLE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              3,
+              40
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.101960786
+            ],
+            "zero_point": [
+              -128
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "UINT8",
+            "scale": [
+              0.00390625
+            ],
+            "zero_point": [
+              0
+            ]
+          }
+        ],
+        "description": "MLIR Converted.",
+        "container": "/home-assistant-voice-esp32s3.ota.bin",
+        "declared_as": "stop"
+      },
+      {
+        "format": "tflite",
+        "offset": 296560,
+        "size": 57248,
+        "size_method": "exact",
+        "sha256": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+        "schema_version": 3,
+        "subgraphs": 2,
+        "operators": [
+          "ASSIGN_VARIABLE",
+          "CALL_ONCE",
+          "CONCATENATION",
+          "CONV_2D",
+          "DEPTHWISE_CONV_2D",
+          "FULLY_CONNECTED",
+          "LOGISTIC",
+          "QUANTIZE",
+          "READ_VARIABLE",
+          "RESHAPE",
+          "STRIDED_SLICE",
+          "VAR_HANDLE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              3,
+              40
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.101960786
+            ],
+            "zero_point": [
+              -128
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "UINT8",
+            "scale": [
+              0.00390625
+            ],
+            "zero_point": [
+              0
+            ]
+          }
+        ],
+        "description": "MLIR Converted.",
+        "container": "/home-assistant-voice-esp32s3.ota.bin",
+        "declared_as": "hey_mycroft"
+      },
+      {
+        "format": "tflite",
+        "offset": 353808,
+        "size": 52272,
+        "size_method": "exact",
+        "sha256": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+        "schema_version": 3,
+        "subgraphs": 2,
+        "operators": [
+          "ASSIGN_VARIABLE",
+          "CALL_ONCE",
+          "CONCATENATION",
+          "CONV_2D",
+          "DEPTHWISE_CONV_2D",
+          "FULLY_CONNECTED",
+          "LOGISTIC",
+          "QUANTIZE",
+          "READ_VARIABLE",
+          "RESHAPE",
+          "STRIDED_SLICE",
+          "VAR_HANDLE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              3,
+              40
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.101960786
+            ],
+            "zero_point": [
+              -128
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "UINT8",
+            "scale": [
+              0.00390625
+            ],
+            "zero_point": [
+              0
+            ]
+          }
+        ],
+        "description": "MLIR Converted.",
+        "container": "/home-assistant-voice-esp32s3.ota.bin",
+        "declared_as": "hey_jarvis"
+      },
+      {
+        "format": "tflite",
+        "offset": 406080,
+        "size": 80824,
+        "size_method": "exact",
+        "sha256": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+        "schema_version": 3,
+        "subgraphs": 2,
+        "operators": [
+          "ASSIGN_VARIABLE",
+          "CALL_ONCE",
+          "CONCATENATION",
+          "CONV_2D",
+          "DEPTHWISE_CONV_2D",
+          "FULLY_CONNECTED",
+          "LOGISTIC",
+          "QUANTIZE",
+          "READ_VARIABLE",
+          "RESHAPE",
+          "SPLIT_V",
+          "STRIDED_SLICE",
+          "VAR_HANDLE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              3,
+              40
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.101960786
+            ],
+            "zero_point": [
+              -128
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "UINT8",
+            "scale": [
+              0.00390625
+            ],
+            "zero_point": [
+              0
+            ]
+          }
+        ],
+        "description": "MLIR Converted.",
+        "container": "/home-assistant-voice-esp32s3.ota.bin",
+        "declared_as": "okay_nabu"
+      }
+    ]
+  },
+  "summary": {
+    "findings": 12,
+    "by_verdict": {
+      "NEEDS-REVIEW": 6,
+      "CONFIRMED": 6
+    },
+    "by_rule": {
+      "A2": {
+        "NEEDS-REVIEW": 5,
+        "CONFIRMED": 5
+      },
+      "DOC1": {
+        "NEEDS-REVIEW": 1
+      },
+      "X2": {
+        "CONFIRMED": 1
+      }
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "A2",
+      "taxonomy": "missing AI model metadata",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.A2.license_repo_level",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+          "attribute": "present",
+          "value": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 406080,
+          "sha256": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+          "method": "tflite-exact"
+        }
+      ],
+      "claim": {
+        "bom": "aibom",
+        "subject": "okay_nabu",
+        "attribute": "license",
+        "value": null,
+        "source_file": "okay_nabu.json",
+        "source_pointer": "/license"
+      },
+      "impact_note": "",
+      "params": {
+        "model": "okay_nabu",
+        "repo_license": "Apache-2.0"
+      }
+    },
+    {
+      "rule_id": "A2",
+      "taxonomy": "missing AI model metadata",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A2.missing",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+          "attribute": "present",
+          "value": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 406080,
+          "sha256": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+          "method": "tflite-exact"
+        }
+      ],
+      "claim": {
+        "bom": "aibom",
+        "subject": "okay_nabu",
+        "attribute": "model_card",
+        "value": null,
+        "source_file": "okay_nabu.json",
+        "source_pointer": "/"
+      },
+      "impact_note": "",
+      "params": {
+        "model": "okay_nabu",
+        "fields": "training_data, intended_use, performance_metrics, hash",
+        "count": 4
+      }
+    },
+    {
+      "rule_id": "A2",
+      "taxonomy": "missing AI model metadata",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.A2.license_repo_level",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+          "attribute": "present",
+          "value": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 353808,
+          "sha256": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+          "method": "tflite-exact"
+        }
+      ],
+      "claim": {
+        "bom": "aibom",
+        "subject": "hey_jarvis",
+        "attribute": "license",
+        "value": null,
+        "source_file": "hey_jarvis.json",
+        "source_pointer": "/license"
+      },
+      "impact_note": "",
+      "params": {
+        "model": "hey_jarvis",
+        "repo_license": "Apache-2.0"
+      }
+    },
+    {
+      "rule_id": "A2",
+      "taxonomy": "missing AI model metadata",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A2.missing",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+          "attribute": "present",
+          "value": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 353808,
+          "sha256": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+          "method": "tflite-exact"
+        }
+      ],
+      "claim": {
+        "bom": "aibom",
+        "subject": "hey_jarvis",
+        "attribute": "model_card",
+        "value": null,
+        "source_file": "hey_jarvis.json",
+        "source_pointer": "/"
+      },
+      "impact_note": "",
+      "params": {
+        "model": "hey_jarvis",
+        "fields": "training_data, intended_use, performance_metrics, hash",
+        "count": 4
+      }
+    },
+    {
+      "rule_id": "A2",
+      "taxonomy": "missing AI model metadata",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.A2.license_repo_level",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+          "attribute": "present",
+          "value": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 296560,
+          "sha256": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+          "method": "tflite-exact"
+        }
+      ],
+      "claim": {
+        "bom": "aibom",
+        "subject": "hey_mycroft",
+        "attribute": "license",
+        "value": null,
+        "source_file": "hey_mycroft.json",
+        "source_pointer": "/license"
+      },
+      "impact_note": "",
+      "params": {
+        "model": "hey_mycroft",
+        "repo_license": "Apache-2.0"
+      }
+    },
+    {
+      "rule_id": "A2",
+      "taxonomy": "missing AI model metadata",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A2.missing",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+          "attribute": "present",
+          "value": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 296560,
+          "sha256": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+          "method": "tflite-exact"
+        }
+      ],
+      "claim": {
+        "bom": "aibom",
+        "subject": "hey_mycroft",
+        "attribute": "model_card",
+        "value": null,
+        "source_file": "hey_mycroft.json",
+        "source_pointer": "/"
+      },
+      "impact_note": "",
+      "params": {
+        "model": "hey_mycroft",
+        "fields": "training_data, intended_use, performance_metrics, hash",
+        "count": 4
+      }
+    },
+    {
+      "rule_id": "A2",
+      "taxonomy": "missing AI model metadata",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.A2.license_repo_level",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+          "attribute": "present",
+          "value": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 250816,
+          "sha256": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+          "method": "tflite-exact"
+        }
+      ],
+      "claim": {
+        "bom": "aibom",
+        "subject": "stop",
+        "attribute": "license",
+        "value": null,
+        "source_file": "stop.json",
+        "source_pointer": "/license"
+      },
+      "impact_note": "",
+      "params": {
+        "model": "stop",
+        "repo_license": "Apache-2.0"
+      }
+    },
+    {
+      "rule_id": "A2",
+      "taxonomy": "missing AI model metadata",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A2.missing",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+          "attribute": "present",
+          "value": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 250816,
+          "sha256": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+          "method": "tflite-exact"
+        }
+      ],
+      "claim": {
+        "bom": "aibom",
+        "subject": "stop",
+        "attribute": "model_card",
+        "value": null,
+        "source_file": "stop.json",
+        "source_pointer": "/"
+      },
+      "impact_note": "",
+      "params": {
+        "model": "stop",
+        "fields": "training_data, intended_use, performance_metrics, hash",
+        "count": 4
+      }
+    },
+    {
+      "rule_id": "A2",
+      "taxonomy": "missing AI model metadata",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.A2.license_repo_level",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+          "attribute": "present",
+          "value": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 216488,
+          "sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+          "method": "tflite-exact"
+        }
+      ],
+      "claim": {
+        "bom": "aibom",
+        "subject": "vad",
+        "attribute": "license",
+        "value": null,
+        "source_file": "vad.json",
+        "source_pointer": "/license"
+      },
+      "impact_note": "",
+      "params": {
+        "model": "vad",
+        "repo_license": "Apache-2.0"
+      }
+    },
+    {
+      "rule_id": "A2",
+      "taxonomy": "missing AI model metadata",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A2.missing",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+          "attribute": "present",
+          "value": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 216488,
+          "sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+          "method": "tflite-exact"
+        }
+      ],
+      "claim": {
+        "bom": "aibom",
+        "subject": "vad",
+        "attribute": "model_card",
+        "value": null,
+        "source_file": "vad.json",
+        "source_pointer": "/"
+      },
+      "impact_note": "",
+      "params": {
+        "model": "vad",
+        "fields": "training_data, intended_use, performance_metrics, hash",
+        "count": 4
+      }
+    },
+    {
+      "rule_id": "DOC1",
+      "taxonomy": "documentation claim contradicted by the binary",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.DOC1.notes_version",
+      "evidence": [
+        {
+          "kind": "string",
+          "subject": "esphome",
+          "attribute": "version",
+          "value": "2026.11.0b4",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 52348,
+          "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+          "method": "binary-pattern"
+        }
+      ],
+      "claim": {
+        "bom": "doc",
+        "subject": "release-notes",
+        "attribute": "summary",
+        "value": "## What's Changed\r\n* Update ESPHome to 2026.9.0 by @esphome[bot] in https://github.com/esphome/home-assistant-voice-pe/pull/603\r\n* Set a preference order for Sendspin codecs by @kahrendt in https://github.com/esphome/home-assistant-voice-pe/pull/642\r\n* Support wake word audio by @synesthesiam in https://github.com/esphome/home-assistant-voice-pe/pull/653\r\n\r\n\r\n**Full Changelog**: https://github.com/esphome/home-assistant-voice-pe/compare/26.9.0...26.11.0",
+        "source_file": "home-assistant-voice.manifest.json",
+        "source_pointer": "/builds/0/ota/summary"
+      },
+      "impact_note": "",
+      "params": {
+        "subject": "esphome",
+        "declared": "2026.9.0",
+        "found": "2026.11.0b4"
+      }
+    },
+    {
+      "rule_id": "X2",
+      "taxonomy": "cross-BOM consistency",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.X2.runtime_undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+          "attribute": "present",
+          "value": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 216488,
+          "sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+          "method": "tflite-exact"
+        },
+        {
+          "kind": "string",
+          "subject": "tflite-micro",
+          "attribute": "present",
+          "value": "tflite::Operator",
+          "artifact_path": "/home-assistant-voice-esp32s3.ota.bin",
+          "offset": 197109,
+          "sha256": "c31267696094c86058d3c59e62a9b3851dd7163a42aa16f4942262285daa4e0c",
+          "method": "binary-string"
+        },
+        {
+          "kind": "elf",
+          "subject": "tflite-micro",
+          "attribute": "kernels",
+          "value": 20,
+          "artifact_path": "/home-assistant-voice-esp32s3.elf",
+          "offset": null,
+          "sha256": "65d3f4d7840c884a415aad0eeb00eb4c5320e358648e0eafc240acafabf17b67",
+          "method": "elf-symtab"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "runtime": "tflite-micro",
+        "sbom_documents": 0,
+        "models": 5
+      }
+    }
+  ],
+  "elapsed_s": 1.734,
+  "release": "26.11.0",
+  "fetch_s": 11.364
+}

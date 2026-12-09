@@ -1,0 +1,27 @@
+{
+  "_comment": "Home Assistant Voice PE corpus (PRD 5.3). Releases, asset names and the model sources the device YAML refers to.",
+  "repo": "esphome/home-assistant-voice-pe",
+  "releases": ["26.6.0", "26.9.0", "26.11.0"],
+  "assets": {
+    "image": "home-assistant-voice-esp32s3.ota.bin",
+    "manifest": "home-assistant-voice.manifest.json",
+    "elf": "home-assistant-voice-esp32s3.elf"
+  },
+  "elf_releases": ["26.11.0"],
+  "yaml": "home-assistant-voice.yaml",
+  "short_model": {
+    "_comment": "ESPHome resolves a bare model name to this repository path at a branch (a mutable reference); the lock pins the commit.",
+    "repo": "esphome/micro-wake-word-models",
+    "ref": "main",
+    "path": "models/v2/{name}.json"
+  },
+  "release_model_url": "^https://github\\.com/(?P<repo>[^/]+/[^/]+)/releases/download/(?P<tag>[^/]+)/(?P<file>[^/]+\\.json)$",
+  "urls": {
+    "release_asset": "https://github.com/{repo}/releases/download/{tag}/{name}",
+    "raw": "https://raw.githubusercontent.com/{repo}/{ref}/{path}",
+    "api_release": "https://api.github.com/repos/{repo}/releases/tags/{tag}",
+    "api_commit": "https://api.github.com/repos/{repo}/commits/{ref}",
+    "api_tree": "https://api.github.com/repos/{repo}/git/trees/{ref}?recursive=1",
+    "api_repo": "https://api.github.com/repos/{repo}"
+  }
+}

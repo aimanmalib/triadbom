@@ -55,3 +55,16 @@ Working notes that support the paper and the decisions in [DECISIONS.md](DECISIO
   on 24.10.4 ath79 devices that do not ship them.
 - Timings were taken on a shared host under varying load; download time depends on the mirror. The cost
   study (RQ4) repeats them under controlled conditions.
+
+## Voice PE AI-BOM run (2026-12-09)
+- `python corpus/fetch_havpe.py` scanned the 26.6.0, 26.9.0 and 26.11.0 OTA images against their release
+  manifest, device YAML and the five declared models (decisions: DECISIONS D10). Reports are in
+  `evidence/havpe/`, the summary in `results/havpe_evidence.json`.
+- Every release embeds five TFLite models and all five match a declared model file byte for byte, so there is
+  no A1 or X3 finding. The 26.11.0 ELF is bound to its image by `app_elf_sha256`; it registers a kernel for
+  every operator the models use (no A3 kernel finding).
+- The 26.11.0 binary reports ESPHome `2026.11.0b4`, a pre-release, while its release notes mention an update
+  to ESPHome 2026.9.0 (DOC1, needs review). The 26.9.0 binary reports ESPHome 2026.6.0, which its notes
+  name as the new minimum.
+- The model manifests carry no licence, training data, intended use, metrics or hash (A2); the model
+  repositories carry an Apache-2.0 licence (A2 needs review). No SBOM declares the TFLite Micro runtime (X2).
