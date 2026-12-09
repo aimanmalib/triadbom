@@ -227,3 +227,24 @@ Short record of project-level decisions. Each entry states the decision, the rea
   producer; that conversion does not carry the CycloneDX component supplier, so the checker reports every
   component without a supplier on the clean BOMs as well, and a stripped supplier (M7) cannot show as new.
 - Undo: `git revert`; every choice lives in `data/baselines.json`.
+
+## D17. Corpus re-run and frozen experiment numbers (RQ1-RQ4)
+- The corpus records written for the SBOM layer (D9) did not carry the CBOM and AI layers. The record format
+  is now `triadbom.corpus-evidence/2` and a record is reused only when schema, image SHA-256 and tool version
+  all match, so `experiments/rq1_audit.py` re-scanned every image of `corpus/openwrt.lock.json` with all
+  layers. `results/rq1_sbom_partial.json` is superseded by `results/rq1.json` and removed.
+- Each image runs in a fresh Python process (spawn), one at a time, so `ru_maxrss` is the peak memory of that
+  image's scan alone; the peak of child processes (unsquashfs, Syft, openssl) is recorded separately.
+- RQ4 re-run cost = the rules evaluated again on the already extracted evidence after one declared component
+  is removed (what a CI job re-runs when only the BOM changes). Its time, and the second-tool check below, are
+  measured but not counted in the per-image scan time.
+- Manual validation (PRD 5.7): while an image is still unpacked, every CONFIRMED S1/S3a/S3b finding is
+  re-derived with Syft (package present; same version, under the same name or an ABI-suffixed name) and every
+  CONFIRMED C2/C3/C5 finding with the openssl CLI on the same file. All rows are kept; the paper's sample of 40
+  is drawn deterministically (SHA-256 order, round-robin over rules) by `triadbom/corpus_validate.py`.
+  Disagreements are reported, not removed.
+- RQ2 and RQ3 are produced by `bench/run_bench.py` and `bench/run_baselines.py` (D15, D16); P10 does not re-run
+  them. `experiments/figures.py` draws the paper figures from `results/` (matplotlib, optional dependency group
+  `figures`, TrueType fonts embedded). `experiments/freeze.py` writes `results/FROZEN` (time, commit, SHA-256 of
+  every result file) and a test fails when a frozen file changes.
+- Undo: `git revert`.

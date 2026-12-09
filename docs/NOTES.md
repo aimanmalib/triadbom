@@ -44,17 +44,25 @@ Working notes that support the paper and the decisions in [DECISIONS.md](DECISIO
 - The same check on the 24.10.4 image of the same device (opkg database) gives the same pattern.
 - These were smoke runs of `triadbom scan`; corpus numbers come from the experiment scripts.
 
-## SBOM corpus run (2026-12-09)
-- `python experiments/rq1_sbom.py --comparison` scanned every image in `corpus/openwrt.lock.json` (the 25.12.6
-  set and the 24.10.4 ath79 comparison set) one at a time against the target SBOM and the device entry in
-  `profiles.json`. Records are in `evidence/openwrt/`, the aggregate in `results/rq1_sbom_partial.json`
-  (record format: DECISIONS D9). No planned image is missing and no image failed to unpack.
+## Corpus runs (2026-12-09)
+- First pass (SBOM layer only, record format D9): every image in `corpus/openwrt.lock.json` (the 25.12.6 set and
+  the 24.10.4 ath79 comparison set) scanned one at a time against the target SBOM and the device entry in
+  `profiles.json`; no image failed to unpack.
+- Full pass (D17): `python experiments/rq1_audit.py` re-scanned the same images with every layer (SBOM, CBOM,
+  AI), one fresh process per image, re-checking findings with Syft and openssl while the image was unpacked.
+  Records are in `evidence/openwrt/`, the aggregate in `results/rq1.json`, the cost study in
+  `results/rq4_cost.json` (`python experiments/rq4_cost.py`), the figures in `figures/`.
 - Almost every undeclared package is a granularity gap (a device package the target-wide SBOM does not list);
-  the one accuracy-gap package is `libbz2-1.0` on the lantiq/xrx200 `avm_fritz5490-micron` image.
-- S2 (declared but not installed) occurs only as granularity gaps, for example `swconfig` and `uboot-envtools`
+  S2 (declared but not installed) occurs only as granularity gaps, for example `swconfig` and `uboot-envtools`
   on 24.10.4 ath79 devices that do not ship them.
-- Timings were taken on a shared host under varying load; download time depends on the mirror. The cost
-  study (RQ4) repeats them under controlled conditions.
+- The second-tool check agreed on every checked finding (counts in `results/rq1.json`). Syft reads the same
+  package database, so this confirms the image-side evidence (package present, installed version), not the
+  declared side; expired certificates (C3) were re-checked with openssl on the same file. A first single-image
+  trial matched only exact names and disagreed on ABI-suffixed packages (for example `libjson-c`,
+  installed under a numbered name); the check now accepts a name plus a version number suffix with the same version.
+- One image (mvebu/cortexa9 `fortinet_fg-52e`) failed its SHA-256 check on the first download and verified on
+  the retry; no image is missing.
+- Timings come from a shared host whose load varies; download time depends on the mirror and is reported apart.
 
 ## Voice PE AI-BOM run (2026-12-09)
 - `python corpus/fetch_havpe.py` scanned the 26.6.0, 26.9.0 and 26.11.0 OTA images against their release

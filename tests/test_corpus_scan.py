@@ -84,7 +84,11 @@ class ScanTargetTests(unittest.TestCase):
         self.assertEqual(rec["evidence"]["package_db"]["packages"], 7)
         rows = sum(len(g["rows"]) for g in rec["findings"].values())
         self.assertEqual(rows, rec["summary"]["findings"])
-        self.assertEqual(set(rec["timing_s"]), {"download", "unpack", "analyse", "total"})
+        self.assertEqual(set(rec["timing_s"]),
+                         {"download", "unpack", "extract", "evaluate", "analyse", "reevaluate", "total"})
+        self.assertNotIn("validation", rec)  # no validator given
+        self.assertIn("certificates", rec["evidence"]["crypto"])
+        self.assertTrue(all(isinstance(v, (int, float)) for v in rec["evidence"]["crypto"].values()))
         self.assertEqual(list((self.tmp / "work" / "images").iterdir()), [])  # image deleted
         self.assertFalse((self.tmp / "work" / "unpacked" / "0.0" / "test-generic" / "vendor_dev").exists())
         self.assertTrue((self.tmp / "meta" / "0.0" / "test-generic.bom.cdx.json").exists())  # fetched once, cached
@@ -94,6 +98,9 @@ class ScanTargetTests(unittest.TestCase):
         cs.write_record(path, rec)
         self.assertTrue(cs.is_current(path, t))
         self.assertFalse(cs.is_current(path, dict(t, sha256="0" * 64)))
+        cs.write_record(path, dict(rec, schema="triadbom.corpus-evidence/1"))  # older record without CBOM/AI layers
+        self.assertFalse(cs.is_current(path, t))
+        cs.write_record(path, rec)
         self.assertEqual(json.loads(path.read_text())["tool"]["version"], __version__)
 
         result = cs.aggregate(cs.load_records(self.tmp / "evidence"))
@@ -103,6 +110,22 @@ class ScanTargetTests(unittest.TestCase):
         self.assertEqual(m["s1_undeclared"], m["s1_undeclared_accuracy"] + m["s1_undeclared_granularity"])
         self.assertEqual(result["per_image"]["packages"]["median"], 7)
         self.assertEqual(result["per_subtarget"]["0.0 test/generic"]["package_db"], {"apk": 1})
+
+    def test_validator_sees_the_unpacked_root_and_its_time_is_not_scan_time(self):
+        seen = []
+
+        def validator(findings, root):
+            seen.append((sorted(findings), root.is_dir()))
+            return {"rows": [["S1", "x", True]]}
+        data = self.squashfs()
+        t = self.target("test-vendor_dev-squashfs-sysupgrade.bin", data)
+        web = FakeWeb({t["url"]: data, t["profiles_url"]: make_profiles(self.tmp / "p.json", t["sha256"]).read_bytes(),
+                       t["bom_url"]: default_bom(self.tmp / "b.json").read_bytes()})
+        rec = cs.scan_target(t, web.client(), self.cfg, self.tmp / "work", self.tmp / "meta", clock=web.clock,
+                             validator=validator)
+        self.assertEqual(rec["validation"], {"rows": [["S1", "x", True]]})
+        self.assertTrue(seen and seen[0][1])
+        self.assertEqual(seen[0][0], sorted(rec["findings"]))
 
     def test_missing_bom_is_recorded(self):
         _, rec = self.run_target(self.squashfs(), with_bom=False)

@@ -1,0 +1,108 @@
+{
+  "corpus_total_s": 976.698,
+  "corpus_total_without_download_s": 240.398,
+  "images": 167,
+  "peak_memory_mib": {
+    "children": {
+      "max": 254.3,
+      "median": 202.4,
+      "min": 183.0,
+      "n": 167,
+      "p95": 211.8,
+      "sum": 33388.8
+    },
+    "scanner": {
+      "max": 254.3,
+      "median": 67.9,
+      "min": 64.2,
+      "n": 167,
+      "p95": 72.1,
+      "sum": 11691.3
+    }
+  },
+  "peak_memory_note": "scanner = the Python process of one image; children = unsquashfs and the Syft/openssl re-check",
+  "rerun_after_one_bom_change": {
+    "full_analysis_over_rerun_median": 76.0,
+    "seconds": {
+      "max": 0.064,
+      "median": 0.013,
+      "min": 0.008,
+      "n": 167,
+      "p95": 0.03,
+      "sum": 2.452
+    },
+    "what": "rules evaluated again on the stored evidence after one declared component is removed"
+  },
+  "schema": "triadbom.rq4-cost/1",
+  "seconds_per_image": {
+    "analyse": {
+      "max": 2.635,
+      "median": 0.987,
+      "min": 0.673,
+      "n": 167,
+      "p95": 1.523,
+      "sum": 175.871
+    },
+    "download": {
+      "max": 13.753,
+      "median": 4.2,
+      "min": 2.449,
+      "n": 167,
+      "p95": 6.291,
+      "sum": 736.3
+    },
+    "evaluate": {
+      "max": 0.063,
+      "median": 0.015,
+      "min": 0.01,
+      "n": 167,
+      "p95": 0.031,
+      "sum": 2.79
+    },
+    "extract": {
+      "max": 2.617,
+      "median": 0.968,
+      "min": 0.662,
+      "n": 167,
+      "p95": 1.5,
+      "sum": 173.076
+    },
+    "reevaluate": {
+      "max": 0.064,
+      "median": 0.013,
+      "min": 0.008,
+      "n": 167,
+      "p95": 0.03,
+      "sum": 2.452
+    },
+    "total": {
+      "max": 15.185,
+      "median": 5.741,
+      "min": 3.404,
+      "n": 167,
+      "p95": 7.703,
+      "sum": 976.698
+    },
+    "unpack": {
+      "max": 1.612,
+      "median": 0.275,
+      "min": 0.131,
+      "n": 167,
+      "p95": 0.531,
+      "sum": 50.733
+    }
+  },
+  "seconds_per_image_without_download": {
+    "max": 3.521,
+    "median": 1.37,
+    "min": 0.899,
+    "n": 167,
+    "p95": 2.508,
+    "sum": 240.398
+  },
+  "voice_pe_seconds": {
+    "26.11.0": 4.284,
+    "26.6.0": 0.711,
+    "26.9.0": 0.502
+  }
+}

@@ -1,0 +1,783 @@
+{
+  "corpus": {
+    "lock": "corpus/openwrt.lock.json",
+    "missing": [],
+    "planned": 167,
+    "scanned": 167
+  },
+  "generated_at": "2026-12-09T12:02:59Z",
+  "openwrt": {
+    "by_bom": {
+      "aibom": 152,
+      "cbom": 761,
+      "cross": 1,
+      "sbom": 84777
+    },
+    "by_bom_confirmed": {
+      "aibom": 0,
+      "cbom": 152,
+      "cross": 1,
+      "sbom": 82680
+    },
+    "by_taxonomy": {
+      "AI model without declaration": {
+        "NONE-FOUND": 152
+      },
+      "cross-BOM consistency": {
+        "CONFIRMED": 1
+      },
+      "declared CBOM contradicted by evidence": {
+        "CONFIRMED": 152
+      },
+      "deprecated cryptographic primitive": {
+        "NEEDS-REVIEW": 609
+      },
+      "incorrect component version": {
+        "CONFIRMED": 17199
+      },
+      "missing software component": {
+        "CONFIRMED": 2487,
+        "NEEDS-REVIEW": 1945
+      },
+      "phantom component (declared, not in the image)": {
+        "CONFIRMED": 31
+      },
+      "undeclared dependency": {
+        "CONFIRMED": 41927
+      },
+      "unverifiable provenance claim": {
+        "CONFIRMED": 20813
+      },
+      "wrong or missing license information": {
+        "CONFIRMED": 223,
+        "NEEDS-REVIEW": 152
+      }
+    },
+    "crypto_evidence_median": {
+      "algorithm_locations": 15.0,
+      "algorithms": 15.0,
+      "certificates": 121.0,
+      "libraries": 2.0,
+      "private_keys": 0.0,
+      "protocol": 11.0
+    },
+    "findings_by_rule": {
+      "A1": {
+        "NONE-FOUND": 152
+      },
+      "C1": {
+        "NEEDS-REVIEW": 609
+      },
+      "C4": {
+        "CONFIRMED": 152
+      },
+      "S1": {
+        "CONFIRMED": 2487,
+        "NEEDS-REVIEW": 1945
+      },
+      "S2": {
+        "CONFIRMED": 31
+      },
+      "S3a": {
+        "CONFIRMED": 16826
+      },
+      "S3b": {
+        "CONFIRMED": 373
+      },
+      "S4": {
+        "CONFIRMED": 41927
+      },
+      "S6": {
+        "CONFIRMED": 223,
+        "NEEDS-REVIEW": 152
+      },
+      "S7": {
+        "CONFIRMED": 20813
+      },
+      "X1": {
+        "CONFIRMED": 1
+      }
+    },
+    "images": 152,
+    "images_with_any_s1": 133,
+    "images_with_confirmed": {
+      "A1": 0,
+      "C1": 0,
+      "C4": 152,
+      "S1": 133,
+      "S2": 20,
+      "S3a": 152,
+      "S3b": 75,
+      "S4": 152,
+      "S6": 87,
+      "S7": 152,
+      "X1": 1
+    },
+    "images_with_undeclared_accuracy_gap": 1,
+    "per_image": {
+      "packages": {
+        "max": 194,
+        "median": 155.0,
+        "min": 107,
+        "n": 152,
+        "p95": 183,
+        "sum": 23269
+      },
+      "s1_abi_name": {
+        "max": 20,
+        "median": 12.0,
+        "min": 12,
+        "n": 152,
+        "p95": 19,
+        "sum": 1945
+      },
+      "s1_undeclared": {
+        "max": 78,
+        "median": 10.5,
+        "min": 0,
+        "n": 152,
+        "p95": 40,
+        "sum": 2487
+      },
+      "s1_undeclared_accuracy": {
+        "max": 1,
+        "median": 0.0,
+        "min": 0,
+        "n": 152,
+        "p95": 0,
+        "sum": 1
+      },
+      "s1_undeclared_granularity": {
+        "max": 78,
+        "median": 10.5,
+        "min": 0,
+        "n": 152,
+        "p95": 40,
+        "sum": 2486
+      },
+      "s3a_release_only": {
+        "max": 148,
+        "median": 111.5,
+        "min": 84,
+        "n": 152,
+        "p95": 148,
+        "sum": 16826
+      },
+      "s3b_version": {
+        "max": 8,
+        "median": 0.0,
+        "min": 0,
+        "n": 152,
+        "p95": 8,
+        "sum": 373
+      },
+      "s4_missing_edge": {
+        "max": 309,
+        "median": 276.0,
+        "min": 246,
+        "n": 152,
+        "p95": 309,
+        "sum": 41927
+      },
+      "s6": {
+        "max": 7,
+        "median": 2.5,
+        "min": 1,
+        "n": 152,
+        "p95": 5,
+        "sum": 375
+      },
+      "s7_unbound": {
+        "max": 179,
+        "median": 138.0,
+        "min": 107,
+        "n": 152,
+        "p95": 179,
+        "sum": 20813
+      }
+    },
+    "per_subtarget": {
+      "25.12.6 ath79/generic": {
+        "images": 15,
+        "package_db": {
+          "apk": 15
+        },
+        "verifiable": 15
+      },
+      "25.12.6 bcm27xx/bcm2711": {
+        "images": 1,
+        "package_db": {
+          "apk": 1
+        },
+        "verifiable": 1
+      },
+      "25.12.6 bcm53xx/generic": {
+        "images": 15,
+        "package_db": {
+          "apk": 15
+        },
+        "verifiable": 15
+      },
+      "25.12.6 ipq40xx/generic": {
+        "images": 15,
+        "package_db": {
+          "apk": 15
+        },
+        "verifiable": 15
+      },
+      "25.12.6 lantiq/xrx200": {
+        "images": 15,
+        "package_db": {
+          "apk": 15
+        },
+        "verifiable": 15
+      },
+      "25.12.6 mediatek/filogic": {
+        "images": 15,
+        "package_db": {
+          "apk": 15
+        },
+        "verifiable": 15
+      },
+      "25.12.6 mvebu/cortexa9": {
+        "images": 15,
+        "package_db": {
+          "apk": 15
+        },
+        "verifiable": 15
+      },
+      "25.12.6 qualcommax/ipq807x": {
+        "images": 15,
+        "package_db": {
+          "apk": 15
+        },
+        "verifiable": 15
+      },
+      "25.12.6 ramips/mt7621": {
+        "images": 15,
+        "package_db": {
+          "apk": 15
+        },
+        "verifiable": 15
+      },
+      "25.12.6 ramips/mt76x8": {
+        "images": 15,
+        "package_db": {
+          "apk": 15
+        },
+        "verifiable": 15
+      },
+      "25.12.6 realtek/rtl838x": {
+        "images": 15,
+        "package_db": {
+          "apk": 15
+        },
+        "verifiable": 15
+      },
+      "25.12.6 x86/64": {
+        "images": 1,
+        "package_db": {
+          "apk": 1
+        },
+        "verifiable": 1
+      }
+    },
+    "release": "25.12.6",
+    "subtargets": 12,
+    "unverifiable_images": 0
+  },
+  "release_comparison": {
+    "devices": 15,
+    "releases": {
+      "24.10.4": {
+        "findings_by_rule": {
+          "A1": {
+            "NONE-FOUND": 15
+          },
+          "C1": {
+            "NEEDS-REVIEW": 60
+          },
+          "C3": {
+            "CONFIRMED": 30
+          },
+          "C4": {
+            "CONFIRMED": 15
+          },
+          "S1": {
+            "CONFIRMED": 76,
+            "NEEDS-REVIEW": 180
+          },
+          "S2": {
+            "CONFIRMED": 5
+          },
+          "S3a": {
+            "CONFIRMED": 1708
+          },
+          "S3b": {
+            "CONFIRMED": 75
+          },
+          "S4": {
+            "CONFIRMED": 4106
+          },
+          "S6": {
+            "CONFIRMED": 14,
+            "NEEDS-REVIEW": 15
+          },
+          "S7": {
+            "CONFIRMED": 2100
+          }
+        },
+        "package_db": {
+          "opkg": 15
+        },
+        "per_image_median": {
+          "packages": 144,
+          "s1_abi_name": 12,
+          "s1_undeclared": 4,
+          "s1_undeclared_accuracy": 0,
+          "s1_undeclared_granularity": 4,
+          "s3a_release_only": 114,
+          "s3b_version": 5,
+          "s4_missing_edge": 275,
+          "s6": 1,
+          "s7_unbound": 140
+        }
+      },
+      "25.12.6": {
+        "findings_by_rule": {
+          "A1": {
+            "NONE-FOUND": 15
+          },
+          "C1": {
+            "NEEDS-REVIEW": 60
+          },
+          "C4": {
+            "CONFIRMED": 15
+          },
+          "S1": {
+            "CONFIRMED": 89,
+            "NEEDS-REVIEW": 180
+          },
+          "S2": {
+            "CONFIRMED": 5
+          },
+          "S3a": {
+            "CONFIRMED": 1738
+          },
+          "S3b": {
+            "CONFIRMED": 75
+          },
+          "S4": {
+            "CONFIRMED": 4271
+          },
+          "S6": {
+            "CONFIRMED": 14,
+            "NEEDS-REVIEW": 15
+          },
+          "S7": {
+            "CONFIRMED": 2175
+          }
+        },
+        "package_db": {
+          "apk": 15
+        },
+        "per_image_median": {
+          "packages": 150,
+          "s1_abi_name": 12,
+          "s1_undeclared": 5,
+          "s1_undeclared_accuracy": 0,
+          "s1_undeclared_granularity": 5,
+          "s3a_release_only": 116,
+          "s3b_version": 5,
+          "s4_missing_edge": 286,
+          "s6": 1,
+          "s7_unbound": 145
+        }
+      }
+    },
+    "subtarget": "ath79/generic"
+  },
+  "schema": "triadbom.rq1/1",
+  "validation": {
+    "agreement": {
+      "C3": {
+        "agree": 30,
+        "checked": 30
+      },
+      "S1": {
+        "agree": 2563,
+        "checked": 2563
+      },
+      "S3a": {
+        "agree": 18534,
+        "checked": 18534
+      },
+      "S3b": {
+        "agree": 448,
+        "checked": 448
+      }
+    },
+    "errors": 0,
+    "images": 167,
+    "method": "each CONFIRMED S1/S3a/S3b finding re-derived with Syft and each C2/C3/C5 finding with the openssl CLI on the same unpacked image",
+    "sample": [
+      {
+        "agree": true,
+        "image": "24.10.4 ath79/generic glinet_6416",
+        "rule": "C3",
+        "subject": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 lantiq/xrx200 avm_fritz5490-micron",
+        "rule": "S1",
+        "subject": "kmod-dsa"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 bcm53xx/generic meraki_mx64-a0",
+        "rule": "S3a",
+        "subject": "owut"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 qualcommax/ipq807x yuncore_ax880",
+        "rule": "S3b",
+        "subject": "kmod-qcom-qmi-helpers"
+      },
+      {
+        "agree": true,
+        "image": "24.10.4 ath79/generic glinet_6416",
+        "rule": "C3",
+        "subject": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 bcm53xx/generic smartrg_sr400ac",
+        "rule": "S1",
+        "subject": "kmod-phy-bcm-ns-usb3"
+      },
+      {
+        "agree": true,
+        "image": "24.10.4 ath79/generic tplink_tl-wdr7500-v3",
+        "rule": "S3a",
+        "subject": "getrandom"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 ipq40xx/generic glinet_gl-b1300",
+        "rule": "S3b",
+        "subject": "kmod-cfg80211"
+      },
+      {
+        "agree": true,
+        "image": "24.10.4 ath79/generic comfast_cf-e313ac",
+        "rule": "C3",
+        "subject": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 ramips/mt7621 netgear_r6350",
+        "rule": "S1",
+        "subject": "kmod-mt7615-firmware"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 lantiq/xrx200 arcadyan_vgv7510kw22-nor",
+        "rule": "S3a",
+        "subject": "kmod-nft-nat"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 qualcommax/ipq807x asus_rt-ax89x",
+        "rule": "S3b",
+        "subject": "kmod-mac80211"
+      },
+      {
+        "agree": true,
+        "image": "24.10.4 ath79/generic comfast_cf-e313ac",
+        "rule": "C3",
+        "subject": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 mediatek/filogic glinet_gl-xe3000",
+        "rule": "S1",
+        "subject": "kmod-usb-serial-wwan"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 mediatek/filogic konka_komi-a31",
+        "rule": "S3a",
+        "subject": "libgcc"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 ath79/generic ubnt_unifiac-lite",
+        "rule": "S3b",
+        "subject": "kmod-ath"
+      },
+      {
+        "agree": true,
+        "image": "24.10.4 ath79/generic letv_lba-047-ch",
+        "rule": "C3",
+        "subject": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 lantiq/xrx200 avm_fritz7490-micron",
+        "rule": "S1",
+        "subject": "libbz2-1.0"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 ath79/generic asus_rp-ac66",
+        "rule": "S3a",
+        "subject": "kmod-nf-conntrack"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 ipq40xx/generic teltonika_rutx50",
+        "rule": "S3b",
+        "subject": "kmod-ath10k-ct"
+      },
+      {
+        "agree": true,
+        "image": "24.10.4 ath79/generic letv_lba-047-ch",
+        "rule": "C3",
+        "subject": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 ath79/generic embeddedwireless_balin",
+        "rule": "S1",
+        "subject": "kmod-usb-roles"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 ramips/mt76x8 7links_wlr-1230",
+        "rule": "S3a",
+        "subject": "ucode-mod-digest"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 ipq40xx/generic linksys_whw03v2",
+        "rule": "S3b",
+        "subject": "kmod-ath10k-ct"
+      },
+      {
+        "agree": true,
+        "image": "24.10.4 ath79/generic tplink_cpe610-v2",
+        "rule": "C3",
+        "subject": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 ramips/mt7621 zbtlink_zbt-we3526",
+        "rule": "S1",
+        "subject": "kmod-usb-ledtrig-usbport"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 ipq40xx/generic 8dev_habanero-dvk",
+        "rule": "S3a",
+        "subject": "fwtool"
+      },
+      {
+        "agree": true,
+        "image": "24.10.4 ath79/generic asus_rp-ac66",
+        "rule": "S3b",
+        "subject": "kmod-cfg80211"
+      },
+      {
+        "agree": true,
+        "image": "24.10.4 ath79/generic tplink_cpe610-v2",
+        "rule": "C3",
+        "subject": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 ramips/mt7621 netgear_r6350",
+        "rule": "S1",
+        "subject": "kmod-crypto-sha3"
+      },
+      {
+        "agree": true,
+        "image": "24.10.4 ath79/generic letv_lba-047-ch",
+        "rule": "S3a",
+        "subject": "opkg"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 ath79/generic ocedo_koala",
+        "rule": "S3b",
+        "subject": "kmod-ath9k-common"
+      },
+      {
+        "agree": true,
+        "image": "24.10.4 ath79/generic asus_rp-ac66",
+        "rule": "C3",
+        "subject": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 mvebu/cortexa9 cznic_turris-omnia",
+        "rule": "S1",
+        "subject": "kmod-mt7915e"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 ath79/generic tplink_archer-c58-v1",
+        "rule": "S3a",
+        "subject": "kmod-crypto-ctr"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 qualcommax/ipq807x cmcc_rm2-6",
+        "rule": "S3b",
+        "subject": "kmod-qca-ssdk"
+      },
+      {
+        "agree": true,
+        "image": "24.10.4 ath79/generic asus_rp-ac66",
+        "rule": "C3",
+        "subject": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 mvebu/cortexa9 marvell_a370-rd",
+        "rule": "S1",
+        "subject": "kmod-dsa-mv88e6xxx"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 bcm53xx/generic buffalo_wxr-1900dhp",
+        "rule": "S3a",
+        "subject": "ubox"
+      },
+      {
+        "agree": true,
+        "image": "25.12.6 ramips/mt76x8 tplink_tl-wr840n-v4",
+        "rule": "S3b",
+        "subject": "kmod-mt76-core"
+      }
+    ],
+    "sample_size": 40,
+    "tools": {
+      "openssl": "system openssl CLI",
+      "syft": "1.57.2"
+    }
+  },
+  "voice_pe": {
+    "by_bom": {
+      "aibom": 32,
+      "cbom": 3,
+      "cross": 6,
+      "doc": 1
+    },
+    "findings_by_rule": {
+      "A2": {
+        "CONFIRMED": 15,
+        "NEEDS-REVIEW": 15
+      },
+      "A3": {
+        "NEEDS-REVIEW": 2
+      },
+      "C4": {
+        "NEEDS-REVIEW": 3
+      },
+      "DOC1": {
+        "NEEDS-REVIEW": 1
+      },
+      "X1": {
+        "CONFIRMED": 3
+      },
+      "X2": {
+        "CONFIRMED": 3
+      }
+    },
+    "releases": [
+      {
+        "declared_models": 5,
+        "elapsed_s": 0.711,
+        "embedded_models": 5,
+        "esphome_version": "2026.6.0",
+        "findings_by_rule": {
+          "A2": {
+            "CONFIRMED": 5,
+            "NEEDS-REVIEW": 5
+          },
+          "A3": {
+            "NEEDS-REVIEW": 1
+          },
+          "C4": {
+            "NEEDS-REVIEW": 1
+          },
+          "X1": {
+            "CONFIRMED": 1
+          },
+          "X2": {
+            "CONFIRMED": 1
+          }
+        },
+        "idf_version": "5.5.4",
+        "matched_models": 5,
+        "release": "26.6.0"
+      },
+      {
+        "declared_models": 5,
+        "elapsed_s": 0.502,
+        "embedded_models": 5,
+        "esphome_version": "2026.6.0",
+        "findings_by_rule": {
+          "A2": {
+            "CONFIRMED": 5,
+            "NEEDS-REVIEW": 5
+          },
+          "A3": {
+            "NEEDS-REVIEW": 1
+          },
+          "C4": {
+            "NEEDS-REVIEW": 1
+          },
+          "X1": {
+            "CONFIRMED": 1
+          },
+          "X2": {
+            "CONFIRMED": 1
+          }
+        },
+        "idf_version": "5.5.4",
+        "matched_models": 5,
+        "release": "26.9.0"
+      },
+      {
+        "declared_models": 5,
+        "elapsed_s": 4.284,
+        "embedded_models": 5,
+        "esphome_version": "2026.11.0b4",
+        "findings_by_rule": {
+          "A2": {
+            "CONFIRMED": 5,
+            "NEEDS-REVIEW": 5
+          },
+          "C4": {
+            "NEEDS-REVIEW": 1
+          },
+          "DOC1": {
+            "NEEDS-REVIEW": 1
+          },
+          "X1": {
+            "CONFIRMED": 1
+          },
+          "X2": {
+            "CONFIRMED": 1
+          }
+        },
+        "idf_version": "v5.5.6",
+        "matched_models": 5,
+        "release": "26.11.0"
+      }
+    ]
+  }
+}

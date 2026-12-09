@@ -26,6 +26,9 @@ triadbom = "triadbom.cli:main"
 
 [dependency-groups]
 dev = ["python-pptx>=1.0"]
+figures = [
+    "matplotlib>=3.8",
+]
 
 [build-system]
 requires = ["hatchling>=1.26"]
