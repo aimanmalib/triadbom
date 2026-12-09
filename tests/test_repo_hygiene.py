@@ -3,6 +3,8 @@
 Runs on the files on disk (no git needed), so it also holds in a clean export of the repository.
 """
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -37,6 +39,15 @@ class HygieneTest(unittest.TestCase):
         ignored = (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
         for path in VOICE_LOCAL:
             self.assertIn(path, ignored)
+
+    def test_voice_settings_are_not_tracked(self):
+        # Only meaningful inside a git checkout; a clean export has no index to inspect.
+        if not (ROOT / ".git").exists() or not shutil.which("git"):
+            return
+        env = {"PATH": "/usr/bin:/bin"}  # no inherited GIT_DIR / GIT_INDEX_FILE from a hook
+        out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "--", *VOICE_LOCAL],
+                             capture_output=True, text=True, env=env, check=True).stdout.split()
+        self.assertEqual(out, [])
 
     def test_narration_files_have_english_names(self):
         names = {p.name for p in (ROOT / "video").glob("narration.*")}
