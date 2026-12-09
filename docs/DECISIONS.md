@@ -290,3 +290,15 @@ Short record of project-level decisions. Each entry states the decision, the rea
   from the same unpacked image; a deterministic sample of 40 is listed for inspection), not as a manual review.
 - The author block lives in `paper/authors.tex` so it can change without touching the text.
 - Undo: `git revert`.
+
+## D20. Concurrent Track 2 entries table
+- Seven other public Track 2 repositories were found. Only their README files were read (GitHub API), as data; no
+  code was copied or run. One repository holds only the organisers' README and is listed as excluded.
+- Facts live in `data/related_entries.json`: per entry the BOM kinds checked, public images and labelled cases the
+  README reports, verbatim quotes backing each value, and the README's SHA-256 at reading time. `--` = not stated.
+- `paper/gen_related.py` renders Table 3 rows (`paper/related_entries.tex`, run by `paper/build.sh`) and the README
+  block; the TriadBOM row comes from `results/` through `gen_numbers.collect`. `--readmes DIR` re-checks saved README
+  copies against the stored hashes and quotes. The prose names no competitor count, so the table carries the numbers.
+- Wording claims no uniqueness that the READMEs contradict (BOMwitness also uses OpenWrt release metadata;
+  FirmBOM-Verify also parses TFLite). TriBOM-Verify is stated to be unrelated despite the similar name.
+- Undo: `git revert`.

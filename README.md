@@ -65,6 +65,27 @@ then change one declared claim and E1-E4 add one artefact (expired or weak certi
 `uv run python bench/mutate.py --list` prints the operators, and `bench/mutate.py ROOTFS --out DIR` writes the
 cases of one unpacked root filesystem for use with other tools.
 
+## Other Track 2 entries
+
+Other public repositories address the same track. The table summarises what each README reports (a further
+repository holds only the organisers' README). `uv run python paper/gen_related.py` regenerates it and the matching
+table in the paper, taking the TriadBOM row from `results/`.
+TriBOM-Verify is an unrelated project despite the similar name.
+
+<!-- related:start -->
+| Entry | BOMs checked | Public images | Labelled cases |
+| --- | --- | ---: | ---: |
+| [TriBOM-Verify](https://github.com/Nocha12/tribom-verify) | S C A | 12 | 24 |
+| [BOMwitness](https://github.com/awinton64/bomwitness) | S C A (hash) | 14 | 900 |
+| [FirmBOM-Verify](https://github.com/ByKite/firmbom-verify) | S C A | 7 | 28 |
+| [Firmware BOM Evidence Verifier](https://github.com/Aqaboos/safeiot-firmware-bom-verifier) | S C A | -- | 25 |
+| [fwbomcheck](https://github.com/vigohan95/fwbomcheck) | A | 2 | -- |
+| [CryptoClaim](https://github.com/engr-dr-ammad/SafeIoT-Track-2) | S C A +live | -- | -- |
+| **TriadBOM (this work)** | S C A | 170 | 1,051 |
+
+Read from each README on 2026-12-09; quotes and README hashes are in [`data/related_entries.json`](data/related_entries.json). BOMs: BOM kinds the README says the tool checks: S = SBOM, C = CBOM, A = AI-BOM; 'A (hash)' = model presence or hash only; '+live' = also probes a running device. `--` = not stated in the README.
+<!-- related:end -->
+
 ## Tests
 
 ```sh

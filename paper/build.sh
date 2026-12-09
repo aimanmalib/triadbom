@@ -11,6 +11,7 @@ sha256="dfb82876f2986862996e564fa507a9e576e0c1e3bee63c2c1bd677c2543e6407"
 url="https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40${version}/tectonic-${version}-x86_64-unknown-linux-musl.tar.gz"
 
 python3 "$here/gen_numbers.py" --results "$root/results" --out "$here/numbers.tex"
+python3 "$here/gen_related.py" --results "$root/results"
 
 tectonic="${TECTONIC:-}"
 if [ -z "$tectonic" ]; then

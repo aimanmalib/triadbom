@@ -1,0 +1,98 @@
+{
+  "schema": "triadbom.related-entries/1",
+  "description": "Other public SafeIoT Hackathon 2026 Track 2 repositories, as described by their own README files. Only the README was read (GitHub API, no code copied or run). Every value below is backed by the quoted README text; '--' means the README does not state it.",
+  "read_at": "2026-12-09T13:05Z",
+  "columns": {
+    "domains": "BOM kinds the README says the tool checks: S = SBOM, C = CBOM, A = AI-BOM; 'A (hash)' = model presence or hash only; '+live' = also probes a running device",
+    "public_images": "public, unmodified firmware images or releases the README reports results on",
+    "labelled_cases": "labelled benchmark cases or seeded errors the README reports"
+  },
+  "entries": [
+    {
+      "name": "TriBOM-Verify",
+      "repo": "Nocha12/tribom-verify",
+      "url": "https://github.com/Nocha12/tribom-verify",
+      "readme_sha256": "22c25d0d62d9c3f082fc8e51b6f64a6a708fdd0d50efd2e5a893884665aa904f",
+      "domains": "S C A",
+      "public_images": "12",
+      "labelled_cases": "24",
+      "quotes": [
+        "full results of the 12-image multi-arch firmware corpus, 6 edge-AI models, and the Syft/Trivy baseline comparison",
+        "TriBOM-Bench (24 ground-truth cases)"
+      ]
+    },
+    {
+      "name": "BOMwitness",
+      "repo": "awinton64/bomwitness",
+      "url": "https://github.com/awinton64/bomwitness",
+      "readme_sha256": "844f70fdb2463ca5cfcb1025345589fa7ebcdf3a8a475696910b402bc386d3d9",
+      "domains": "S C A (hash)",
+      "public_images": "14",
+      "labelled_cases": "900",
+      "quotes": [
+        "SBOM, CBOM, and a presence check for AI-BOM",
+        "Held-out set: 10 official OpenWrt images (23.05.6 and 24.10.8, 6 package architectures), 900 distinct seeded errors",
+        "Tuning set (4 images, 744 cases)"
+      ]
+    },
+    {
+      "name": "FirmBOM-Verify",
+      "repo": "ByKite/firmbom-verify",
+      "url": "https://github.com/ByKite/firmbom-verify",
+      "readme_sha256": "8b8577bcde40444d492ddc0e4dc8a746231f0acefca0a011b2ba3fb1af434813",
+      "domains": "S C A",
+      "public_images": "7",
+      "labelled_cases": "28",
+      "quotes": [
+        "Fetches 6 wild upstream artifacts + OpenWrt 23.05.0 drift BOM",
+        "28-case per-case traces"
+      ]
+    },
+    {
+      "name": "Firmware BOM Evidence Verifier",
+      "repo": "Aqaboos/safeiot-firmware-bom-verifier",
+      "url": "https://github.com/Aqaboos/safeiot-firmware-bom-verifier",
+      "readme_sha256": "753418207479fae3552d6ce5b695d7c26f5b2406f13129c70c876136d166859a",
+      "domains": "S C A",
+      "public_images": "--",
+      "labelled_cases": "25",
+      "quotes": [
+        "checks three CycloneDX 1.7 declarations against a single firmware ELF",
+        "The project authored the 25 cases and their expected labels.",
+        "End-to-end verification of a publisher's three-BOM set and accuracy on deployed devices remain unmeasured."
+      ]
+    },
+    {
+      "name": "fwbomcheck",
+      "repo": "vigohan95/fwbomcheck",
+      "url": "https://github.com/vigohan95/fwbomcheck",
+      "readme_sha256": "af8b28d159ea5ec19bb676f3c2bc7f5e94dba12f3cf03c7d1b3efb94e168dbb0",
+      "domains": "A",
+      "public_images": "2",
+      "labelled_cases": "--",
+      "quotes": [
+        "fwbomcheck checks whether an AI-BOM claim agrees with the bytes and model resolver registrations in a paired firmware image and ELF.",
+        "The published examples use Home Assistant Voice PE 26.9.0 and 26.5.0."
+      ]
+    },
+    {
+      "name": "CryptoClaim",
+      "repo": "engr-dr-ammad/SafeIoT-Track-2",
+      "url": "https://github.com/engr-dr-ammad/SafeIoT-Track-2",
+      "readme_sha256": "57bede804642b8b135c68d52f601e35ef36f783faf9f30613f537157b8510057",
+      "domains": "S C A +live",
+      "public_images": "--",
+      "labelled_cases": "--",
+      "quotes": [
+        "which cryptography the running device really enables and executes, and for what purpose"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "repo": "boyridingpig/SBOMCheck",
+      "readme_sha256": "a462c480777c1ece154e5800be93586660fdfd4c31a38aa4e98cabfa3a062d67",
+      "reason": "the README is the organisers' pipeline README and describes no tool"
+    }
+  ]
+}

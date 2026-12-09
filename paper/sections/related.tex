@@ -39,3 +39,28 @@ EMBA, FACT & \checkmark & & $\circ$ & & \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Concurrent Track 2 entries.} Other public repositories address the same track
+(Table~\ref{tab:entries}; values and quotes from each README in \texttt{data/related\_entries.json}). All check
+declared BOMs against firmware evidence; they differ in scale and in what serves as the claim. BOMwitness reports
+the most public images and seeded errors among them, on OpenWrt SBOMs, and checks AI-BOMs by hash;
+fwbomcheck checks Voice PE AI-BOMs only, and CryptoClaim adds live probes of a running device. \tool takes the
+publisher's own target SBOM and per-device package list as the claim on \nImagesTotal{} OpenWrt images in
+\nOwSubtargets{} subtargets and two releases, plus \nVpeReleases{} Voice PE releases, and scores \nRqTwoCases{}
+labelled cases against \nRqThreeBaselines{} external tools. TriBOM-Verify is unrelated despite the similar name.
+
+\input{related_entries}
+\begin{table}[t]
+\caption{Concurrent Track 2 entries as described by their READMEs. BOMs: S/C/A = SBOM/CBOM/AI-BOM; images =
+public firmware images or releases with reported results; cases = labelled cases or seeded errors; -- = not stated.}
+\label{tab:entries}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Entry & BOMs & images & cases \\
+\midrule
+\relatedRows
+\bottomrule
+\end{tabular}
+\end{table}
