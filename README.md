@@ -1,75 +1,142 @@
-# TriadBOM
+<p align="center"><img src="docs/images/logo.svg" width="112" height="112" alt="TriadBOM logo"></p>
 
-Verifying SBOM, CBOM, and AI-BOM claims against IoT firmware evidence.
+<h1 align="center">TriadBOM</h1>
+
+<p align="center"><a href="https://github.com/aimanmalib/triadbom/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/triadbom/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/license-MIT-1f4e79" alt="License: MIT"> <img src="https://img.shields.io/badge/python-3.11%2B-1f4e79" alt="Python 3.11+"> <img src="https://img.shields.io/badge/CycloneDX-1.6-1f4e79" alt="CycloneDX 1.6"></p>
+
+<p align="center"><b>Check whether a firmware's SBOM, CBOM and AI-BOM tell the truth.</b> · <i>Semak sama ada SBOM, CBOM dan AI-BOM sesuatu firmware bercakap benar.</i><br>
+<a href="safeiot/4_analysis_output/triadbom/example/openwrt-25.12.6-archer-c7-v5/report.md">▶︎ Demo report</a> · <a href="paper/main.pdf">Paper (PDF)</a> · <a href="#run-in-3-commands">Run in 3 commands</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · Sasa Teguh</p>
+
+<!-- hero:start -->
+Across 152 OpenWrt 25.12.6 images, 87.5% contain packages their official SBOM omits. On 1,051 labelled cases TriadBOM reaches macro F1 1.00; 7 existing tools together reach recall 0.69.
+<!-- hero:end -->
+
+<p align="center"><img src="docs/images/report-desktop.png" width="640" alt="TriadBOM HTML report for an OpenWrt Archer C7 v5 image: summary of confirmed and needs-review findings by layer"> <img src="docs/images/report-mobile.png" width="180" alt="The Voice PE report on a phone: CBOM and AI-BOM findings with evidence offsets"></p>
 
 TriadBOM is our entry for the **SafeIoT Hackathon 2026, Track 2: IoT SBOM, CBOM, and AI-BOM Verification**.
-It unpacks a firmware image, extracts what is really inside (packages and ELF libraries, cryptographic
-libraries, certificates and keys, embedded AI models), and checks every claim in the vendor's declared
+It unpacks a firmware image and extracts what is really inside: packages and ELF libraries, cryptographic
+libraries, certificates and keys, embedded AI models. It then checks every claim in the vendor's declared
 SBOM, CBOM and AI-BOM against that evidence and against each other.
 
-> Status: early development. The unpackers (OpenWrt squashfs/UBI, ESP32 app images) and all three layers of
-> `triadbom scan` work: SBOM (rules S1-S7 against CycloneDX SBOMs and OpenWrt `profiles.json`), CBOM (C1-C5:
-> deprecated primitives, weak keys, certificate status, declared CBOM against evidence, embedded private keys),
-> AI-BOM (A1-A3, DOC1), the cross-BOM checks X1-X3 and minimum-element compliance (P1-P3: NTIA 2021, CISA 2025
-> draft, BSI TR-03183-2). `triadbom unify` and `triadbom report` turn a scan into a unified CycloneDX 1.6 BOM and
-> JSON, Markdown, SARIF 2.1.0 or HTML reports. The benchmark and experiments land in the next commits. Results
-> and figures will be generated from `results/*.json` only.
+Tools that generate a BOM or score its completeness do not tell you whether the document is true of the
+image it describes. TriadBOM does, and it keeps proven facts apart from heuristics: every finding carries
+file-level evidence and one of three labels.
 
-## Output
+## Key numbers
 
-Every finding carries at least one piece of evidence and one of three labels (plus `NONE-FOUND` when
-TriadBOM looked for something, such as an AI model, and found no evidence of it):
+All figures are generated from [`results/`](results/) by `docs/gen_readme.py`, the same numbers the paper uses.
 
-| Label | Meaning |
-|---|---|
-| `CONFIRMED` | direct, deterministic evidence (for example a package database entry or a hash match) |
-| `NEEDS-REVIEW` | heuristic evidence that a person should check (for example a symbol name or a string) |
-| `UNVERIFIABLE` | the evidence cannot be obtained from the image (for example an unknown or encrypted format) |
+<!-- numbers:start -->
+| Measure | Result |
+| --- | --- |
+| Real firmware audited | 167 OpenWrt images in 12 subtargets (152 on 25.12.6, 15 on 24.10.4), 3 Home Assistant Voice PE releases |
+| OpenWrt images with packages missing from the SBOM (S1) | 87.5% (133 of 152) |
+| Declared versions without the packaging release (S3a) | 16,826 |
+| Library dependencies the SBOM does not record (S4) | 41,927 |
+| Voice PE wake-word models bound to their declared files | 5 of 5 |
+| Image-side findings re-derived by a second tool (Syft, openssl) | 21,575 of 21,575 agree |
+| Labelled benchmark | 1,051 cases, 18 operators, 20 base images |
+| Macro precision / recall / F1 | 1.00 / 1.00 / 1.00 |
+| False-positive rate on unmutated controls | 0.00 |
+| Macro recall, union of 7 existing tools | 0.69 (best single tool 0.33) |
+| Analysis time per image, median / p95 | 1.37 s / 2.51 s |
+| `run.sh quick` from a fresh clone | 35.9 s, exit code 0 |
+<!-- numbers:end -->
 
-Formats: canonical JSON, Markdown, SARIF 2.1.0 (for code-scanning tools), a single-file HTML report without
-scripts or external assets, and one evidence-backed CycloneDX 1.6 BOM that merges software components,
-cryptographic assets and machine-learning models. Every component in that BOM is something the image itself
-shows, with the path where it was found and the byte offset when the evidence has one (an exported symbol has
-none); declared items missing from the image are findings, not components. The SARIF output and the unified BOM are checked against the official schemas before they are
-written.
+## Run in 3 commands
 
-## Install
-
-Requires Python 3.11 or newer, [uv](https://docs.astral.sh/uv/), and `unsquashfs` (package
-`squashfs-tools`) on Linux.
+Linux with Python 3.11 or newer, [uv](https://docs.astral.sh/uv/) and `unsquashfs` (package `squashfs-tools`):
 
 ```sh
-git clone https://github.com/aimanmalib/triadbom.git
-cd triadbom
+git clone https://github.com/aimanmalib/triadbom.git && cd triadbom
 uv sync
-uv run triadbom --help
+bash safeiot/pipeline_harness/triadbom/run.sh quick
 ```
+
+The quick run downloads two public firmware releases (an OpenWrt router and the Home Assistant Voice PE
+speaker), checks them by SHA-256, scans them and writes every output format to
+[`safeiot/4_analysis_output/triadbom/example/`](safeiot/4_analysis_output/triadbom/example/). Downloads go to `~/.cache/triadbom/` (override with `TRIADBOM_CACHE`); firmware
+never enters the repository.
 
 ## Usage
 
 ```sh
 uv run triadbom scan <firmware-image> --bom <declared-bom.json> -o scan.json
-uv run triadbom report scan.json --format html -o report.html
-uv run triadbom unify scan.json -o unified.cdx.json
-uv run triadbom bench -o bench.json         # same benchmark, result to one file
-uv run triadbom --lang ms --help   # messages and reports in Malay
+uv run triadbom report scan.json --format html -o report.html   # also json, md, sarif
+uv run triadbom unify scan.json -o unified.cdx.json             # one evidence-backed CycloneDX 1.6 BOM
+uv run triadbom --lang ms --help                                # messages and reports in Malay
 ```
 
-## Benchmark
+`--bom` may be given several times (SBOM, CBOM, AI-BOM, OpenWrt `profiles.json`, ESPHome manifests).
+`scan --nvd` adds known-vulnerability lookups (S5) through the NVD API.
 
-`uv run python bench/run_bench.py` runs the labelled mutation benchmark and writes `results/rq2_bench.json`
-(precision, recall and F1 per rule, per operator, and the rate on unmutated controls) and `results/rq2_cases.json`
-(one row per case). For each base image a clean triad BOM is built from the image's own evidence; operators M1-M14
-then change one declared claim and E1-E4 add one artefact (expired or weak certificate, private key, undeclared
-`.tflite` model) to a copy of the image. Bases, operators, seed and scoring rules are in `data/bench.json`;
-`uv run python bench/mutate.py --list` prints the operators, and `bench/mutate.py ROOTFS --out DIR` writes the
-cases of one unpacked root filesystem for use with other tools.
+## Example report
+
+The [Archer C7 v5 report](safeiot/4_analysis_output/triadbom/example/openwrt-25.12.6-archer-c7-v5/report.md) and the
+[Voice PE report](safeiot/4_analysis_output/triadbom/example/voice-pe-26.11.0/report.md) are real outputs of the quick run. Each folder holds the
+same result as canonical JSON (`scan.json`), Markdown, a single-file HTML report without scripts or external
+assets, `SARIF` 2.1.0 for code-scanning tools, and the unified CycloneDX 1.6 BOM (`bom.cdx.json`). Every
+component in that BOM is something the image itself shows, with the path where it was found and the byte
+offset when the evidence has one; declared items missing from the image are findings, not components. The
+`SARIF` output and the unified BOM are validated against the official schemas before they are written.
+
+## Where it fits in the SafeIoT pipeline
+
+[`safeiot/`](safeiot/) has the shape of the SafeIoT supply-chain pipeline, ready to copy into a fork:
+
+| Stage | Folder | What TriadBOM does there |
+| --- | --- | --- |
+| 1 | `1_analysis_object/triadbom/` | lists public firmware images and declared BOMs with SHA-256 and fetches them |
+| 2 | `2_preprocess/triadbom/` | unpacks a squashfs or UBI root filesystem or an ESP32 app image; unknown formats are reported, not guessed |
+| 3 | `3_security_analysis/triadbom/` | extracts software, crypto and AI-model evidence and checks the declared claims |
+| 4 | `4_analysis_output/triadbom/` | labelled findings (JSON, Markdown, HTML, `SARIF`) and the evidence-backed BOM |
+| harness | `pipeline_harness/triadbom/` | `run.sh quick` runs stages 1 to 4; `run.sh full` reruns the paper experiments |
+
+## Confirmed, needs review, unverifiable
+
+Every finding carries at least one piece of evidence and one label (plus `NONE-FOUND` when TriadBOM looked
+for something, such as an AI model, and found no evidence of it):
+
+| Label | Meaning | Example |
+| --- | --- | --- |
+| `CONFIRMED` | direct, deterministic evidence; no manual check needed | an installed package missing from the SBOM, an expired certificate, a model hash that matches its manifest |
+| `NEEDS-REVIEW` | heuristic evidence that a person should check | a crypto symbol or constant table that shows an algorithm is present, not that it is used |
+| `UNVERIFIABLE` | the evidence cannot be obtained from the image | an encrypted or unknown container format |
+
+Rules: S1-S7 (SBOM), C1-C5 (CBOM), A1-A3 and DOC1 (AI-BOM), X1-X3 (across BOMs) and P1-P3 (minimum
+elements of NTIA 2021, CISA 2025 draft, BSI TR-03183-2). IDs, taxonomy classes and thresholds are in
+[`data/rules.json`](data/rules.json) and [`data/policy.json`](data/policy.json).
+
+## Adding a device, format or rule
+
+[CONTRIBUTING.md](CONTRIBUTING.md) walks through each case. In short: an unpacker in `triadbom/unpack/`
+with its constants in `data/unpack.json`; a declared-BOM parser in `triadbom/declared/`; a rule in
+`triadbom/rules/` registered in `data/rules.json`, with positive, negative and label tests, and a mutation
+operator in `bench/mutate.py` so the benchmark measures it. New OpenWrt devices are one entry in
+[`corpus/openwrt.json`](corpus/openwrt.json).
+
+## Benchmark and reproducing the paper
+
+```sh
+bash safeiot/pipeline_harness/triadbom/run.sh full --dry-run   # list every step behind the paper numbers
+bash safeiot/pipeline_harness/triadbom/run.sh full             # rerun them (hours; downloads the corpus)
+```
+
+`uv run python bench/run_bench.py` runs only the labelled mutation benchmark and writes
+`results/rq2_bench.json` (precision, recall and F1 per rule and per operator, and the rate on unmutated
+controls). For each base image a clean triad BOM is built from the image's own evidence; operators M1-M14
+change one declared claim and E1-E4 add one artefact (expired or weak certificate, private key, undeclared
+`.tflite` model) to a copy of the image. Bases, operators, seed and scoring are in
+[`data/bench.json`](data/bench.json). The baselines run from their official releases (versions in
+[`data/baselines.json`](data/baselines.json)); a missing tool is reported as not installed, never skipped
+silently. Figures and `paper/numbers.tex` are regenerated from `results/`.
 
 ## Other Track 2 entries
 
 Other public repositories address the same track. The table summarises what each README reports (a further
-repository holds only the organisers' README). `uv run python paper/gen_related.py` regenerates it and the matching
-table in the paper, taking the TriadBOM row from `results/`.
+repository holds only the organisers' README). `uv run python paper/gen_related.py` regenerates it and the
+matching table in the paper, taking the TriadBOM row from `results/`.
 TriBOM-Verify is an unrelated project despite the similar name.
 
 <!-- related:start -->
@@ -86,33 +153,73 @@ TriBOM-Verify is an unrelated project despite the similar name.
 Read from each README on 2026-12-09; quotes and README hashes are in [`data/related_entries.json`](data/related_entries.json). BOMs: BOM kinds the README says the tool checks: S = SBOM, C = CBOM, A = AI-BOM; 'A (hash)' = model presence or hash only; '+live' = also probes a running device. `--` = not stated in the README.
 <!-- related:end -->
 
+## Limitations
+
+- TriadBOM sees what the image contains. Encrypted or vendor-packed images are reported as `UNVERIFIABLE`
+  with the payload's entropy; we do not bypass encryption.
+- Stripped binaries lose symbols, so algorithm evidence falls back to constant tables and is labelled
+  `NEEDS-REVIEW`. A symbol or constant shows that code is present, not that it is used.
+- Statically linked code leaves no `NEEDED` entry, so missing-dependency checks cannot see it.
+- Package-name normalisation covers OpenWrt (origin field, ABI suffixes) and ESPHome; other distributions
+  need their own mapping.
+- Cloud components and models downloaded at run time are outside a firmware image by definition.
+- The benchmark is built from the same extractors TriadBOM uses and its operators target classes the rules
+  implement. It shows each check works on real data and stays quiet on clean documents; it does not bound
+  recall on contradictions no operator models. The real-firmware audit is the stronger signal.
+- The OpenWrt findings describe a granularity gap: one SBOM per target is published for many devices and it
+  records upstream versions without the packaging release or a dependency graph. That is a design choice of
+  the build system, not a fault.
+
+## Ethics
+
+We analysed only public artefacts downloaded from official mirrors and verified by their published hashes.
+We did not interact with any device, run any firmware code, exploit any finding or log in to any vendor
+portal. No private key was found in the real images; the keys and certificates in the benchmark are
+generated at test time and never committed.
+
 ## Tests
 
 ```sh
 uv run python -m unittest discover -s tests -t . -v
 ```
 
-Tests use small synthetic fixtures generated at test time and never touch the network.
+Tests use small synthetic fixtures generated at test time and never touch the network. CI runs them on
+Python 3.11 and 3.12.
 
 ## Repository layout
 
 | Path | Contents |
-|---|---|
+| --- | --- |
 | `triadbom/` | the tool: unpackers, evidence extractors, declared-BOM parsers, rules, reports |
 | `triadbom/i18n/` | user-facing messages (English default, Malay) |
 | `data/`, `corpus/` | policy, rule thresholds and corpus selection as editable JSON |
 | `bench/`, `experiments/`, `results/` | mutation benchmark, baselines, experiment scripts and their outputs |
 | `safeiot/` | contribution in the shape of the SafeIoT pipeline folders |
-| `paper/`, `slides/`, `video/` | submission material |
-| `docs/` | design decisions and technical notes |
+| `paper/`, `slides/`, `video/` | submission material: paper source and PDF, slides on the official template, video build |
+| `docs/` | design decisions, technical notes, README images and generators |
 
-Firmware images are downloaded at run time and verified by SHA-256; they are never stored in this repository.
+## Bahasa Melayu
+
+TriadBOM membongkar imej firmware IoT, mengekstrak bukti sebenar di dalamnya (pakej dan pustaka ELF,
+pustaka kriptografi, sijil dan kunci, model AI terbenam) lalu menyemak setiap tuntutan dalam SBOM, CBOM dan
+AI-BOM yang diisytiharkan pengeluar terhadap bukti itu dan antara satu sama lain. Setiap dapatan membawa
+bukti peringkat fail dan satu label: disahkan (`CONFIRMED`), perlu semakan manusia (`NEEDS-REVIEW`) atau
+tidak dapat disahkan (`UNVERIFIABLE`). Jalankan `uv run triadbom --lang ms ...` untuk mesej dan laporan
+dalam Bahasa Melayu. Cara memasang dan menjalankan sama seperti bahagian
+[Run in 3 commands](#run-in-3-commands) di atas.
+
+## Citation
+
+If you use TriadBOM, please cite it with the metadata in [`CITATION.cff`](CITATION.cff) (GitHub shows a
+"Cite this repository" button).
 
 ## Third-party material
 
 `data/schemas/` holds unmodified copies of the official JSON schemas used for validation: CycloneDX 1.6
-(`bom-1.6`, `spdx`, `jsf-0.82`; Apache-2.0, from the CycloneDX specification repository) and SARIF 2.1.0
-(OASIS, from the OASIS SARIF specification repository).
+(`bom-1.6`, `spdx`, `jsf-0.82`; Apache-2.0, from the CycloneDX specification repository) and `SARIF` 2.1.0
+(`OASIS`, from the `OASIS` `SARIF` specification repository). The slides use the official SafeIoT Hackathon
+template. Firmware images and vendor BOMs are downloaded at run time from their publishers and are not
+redistributed.
 
 ## License
 

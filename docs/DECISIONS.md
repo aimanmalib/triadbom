@@ -336,3 +336,17 @@ Short record of project-level decisions. Each entry states the decision, the rea
   within the first ten seconds; the rest of the order follows the slide timeline.
 - `video/compose.py` stages slide PNGs, frames, narration and burned English captions (ASS from the per-character
   voice alignment) and writes one ffmpeg command; loudness is normalised afterwards. Media files stay out of git.
+
+## D24. The README and the submission-form answers are generated from results (P15)
+
+- `docs/gen_readme.py` fills two marked README blocks (the one-sentence summary under the header and the key
+  numbers table) and writes `docs/BORANG-HOTCRP.md` (title, author, track, abstract, PC conflicts). It reuses
+  the collector behind `paper/numbers.tex`, and the abstract is the paper's own abstract with its number macros
+  expanded, so the README, paper and form cannot disagree. `tests/test_readme_numbers.py` fails when either file
+  is stale.
+- README order follows the plan: summary, key numbers, run in 3 commands, example report, SafeIoT stage map, label
+  table, extending, reproducing the paper, limitations, ethics, citation, licence; a short Malay section.
+- README images are real screenshots of the committed example reports (`docs/shoot_readme.py`: Chromium 1440 px and
+  WebKit iPhone 13, both without horizontal overflow); `docs/images/images.json` records the commit of each report.
+- CI runs the unit tests on Python 3.11 and 3.12. A macOS job checks the harness under bash 3.2, only once the
+  repository is public, so it never uses private runner minutes.

@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: System tools used by the unpackers and fixtures
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends squashfs-tools openssl
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: uv sync --group dev
+      - name: Test
+        run: uv run python -m unittest discover -s tests -t . -v
+
+  harness-bash32:
+    # macOS ships bash 3.2: check the harness script reviewers run still parses and plans there.
+    # Only on the public repository, where macOS runner minutes are free.
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install squashfs
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: run.sh full --dry-run under /bin/bash 3.2
+        run: |
+          /bin/bash --version | head -1
+          /bin/bash safeiot/pipeline_harness/triadbom/run.sh full --dry-run

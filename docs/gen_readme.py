@@ -1,0 +1,150 @@
+"""Fill the generated blocks of README.md and write docs/BORANG-HOTCRP.md (the HotCRP submission-form answers) from results/*.json.
+
+  uv run python docs/gen_readme.py          # rewrite the blocks and the form answers
+  uv run python docs/gen_readme.py --check  # exit 1 when a file is out of date
+
+Every number comes from the same collector that writes paper/numbers.tex (paper/gen_numbers.py), so the
+README, the paper and the submission form cannot disagree. The abstract is taken from paper/main.tex with
+its number macros expanded.
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "paper"))
+import gen_numbers  # noqa: E402
+
+README = ROOT / "README.md"
+FORM = ROOT / "docs" / "BORANG-HOTCRP.md"
+REPO_URL = "https://github.com/aimanmalib/triadbom"
+TRACK = "Track 2: IoT SBOM, CBOM, and AI-BOM Verification"
+ABSTRACT_MAX_WORDS = 250
+
+
+def values(results: Path = ROOT / "results") -> dict[str, str]:
+    """Collector keys -> plain-text values (LaTeX thousands separators removed)."""
+    return {k: v.replace("{,}", ",") for k, v in gen_numbers.collect(results, ROOT).items()}
+
+
+def hero(v: dict[str, str]) -> str:
+    return (f"Across {v['ow images']} OpenWrt {v['ow release']} images, {v['s1 images pct']}% contain packages "
+            f"their official SBOM omits. On {v['rq2 cases']} labelled cases TriadBOM reaches macro F1 "
+            f"{v['rq2 macro f']}; {v['rq3 baselines']} existing tools together reach recall {v['rq3 any recall']}.")
+
+
+def numbers_table(v: dict[str, str]) -> str:
+    rows = [
+        ("Real firmware audited", f"{v['images total']} OpenWrt images in {v['ow subtargets']} subtargets "
+                                  f"({v['ow images']} on {v['ow release']}, {v['rc devices']} on {v['rc old']}), "
+                                  f"{v['vpe releases']} Home Assistant Voice PE releases"),
+        ("OpenWrt images with packages missing from the SBOM (S1)",
+         f"{v['s1 images pct']}% ({v['s1 images']} of {v['ow images']})"),
+        ("Declared versions without the packaging release (S3a)", v["s3a confirmed"]),
+        ("Library dependencies the SBOM does not record (S4)", v["s4 confirmed"]),
+        ("Voice PE wake-word models bound to their declared files",
+         f"{v['vpe matched']} of {v['vpe models']}"),
+        ("Image-side findings re-derived by a second tool (Syft, openssl)",
+         f"{v['val agree']} of {v['val checked']} agree"),
+        ("Labelled benchmark", f"{v['rq2 cases']} cases, {v['rq2 operators']} operators, "
+                               f"{v['rq2 bases']} base images"),
+        ("Macro precision / recall / F1", f"{v['rq2 macro p']} / {v['rq2 macro r']} / {v['rq2 macro f']}"),
+        ("False-positive rate on unmutated controls", v["rq2 control fpr"]),
+        (f"Macro recall, union of {v['rq3 baselines']} existing tools",
+         f"{v['rq3 any recall']} (best single tool {v['rq3 best single']})"),
+        ("Analysis time per image, median / p95", f"{v['rq4 median s']} s / {v['rq4 p95 s']} s"),
+        ("`run.sh quick` from a fresh clone", f"{v['harness s']} s, exit code {v['harness rc']}"),
+    ]
+    out = ["| Measure | Result |", "| --- | --- |"]
+    out += [f"| {k} | {val} |" for k, val in rows]
+    return "\n".join(out)
+
+
+def blocks(v: dict[str, str]) -> dict[str, str]:
+    return {"hero": hero(v), "numbers": numbers_table(v)}
+
+
+def apply(text: str, filled: dict[str, str]) -> str:
+    for name, body in filled.items():
+        pat = re.compile(rf"(<!-- {name}:start -->\n).*?(<!-- {name}:end -->)", re.S)
+        if not pat.search(text):
+            raise SystemExit(f"README.md has no <!-- {name}:start --> ... <!-- {name}:end --> block")
+        text = pat.sub(lambda m: m.group(1) + body + "\n" + m.group(2), text)
+    return text
+
+
+def _latex_to_text(tex: str, v: dict[str, str]) -> str:
+    macros = {gen_numbers.macro_name(k): val for k, val in v.items()}
+
+    def number(m: re.Match) -> str:
+        name = m.group(1)
+        if name not in macros:
+            raise SystemExit(f"unknown number macro \\{name} in paper/main.tex")
+        return macros[name]
+
+    tex = re.sub(r"\\(n[A-Z][A-Za-z]*)(\{\})?", number, tex)
+    tex = tex.replace("\\tool", "TriadBOM").replace("\\%", "%").replace("~", " ")
+    tex = re.sub(r"\\[a-zA-Z]+\{([^}]*)\}", r"\1", tex)
+    return re.sub(r"\s+", " ", tex).strip()
+
+
+def paper_fields(v: dict[str, str]) -> dict[str, str]:
+    main = (ROOT / "paper" / "main.tex").read_text(encoding="utf-8")
+    authors = (ROOT / "paper" / "authors.tex").read_text(encoding="utf-8")
+    abstract = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", main, re.S).group(1)
+    title = re.search(r"\\title\{(.*?)\}\s*\n", main, re.S).group(1)
+    author = re.search(r"\\author\{(.*?)\}", authors).group(1)
+    inst = re.search(r"\\institution\{(.*?)\}", authors).group(1)
+    country = re.search(r"\\country\{(.*?)\}", authors).group(1)
+    return {"title": _latex_to_text(title, v), "abstract": _latex_to_text(abstract, v),
+            "author": author, "affiliation": f"{inst}, {country}"}
+
+
+def form(v: dict[str, str]) -> str:
+    f = paper_fields(v)
+    words = len(f["abstract"].split())
+    if words > ABSTRACT_MAX_WORDS:
+        raise SystemExit(f"abstract has {words} words, limit {ABSTRACT_MAX_WORDS}")
+    return f"""# Submission form answers
+
+Prepared answers for the HotCRP submission form of the SafeIoT Hackathon 2026. Generated by
+`docs/gen_readme.py` from `paper/main.tex`, `paper/authors.tex` and `results/`; do not edit by hand.
+
+| Field | Answer |
+| --- | --- |
+| Title | {f['title']} |
+| Authors | {f['author']} ({f['affiliation']}) |
+| Track | {TRACK} |
+| Paper | `paper/main.pdf` (ACM sigconf, double column) |
+| Code repository | {REPO_URL} (MIT License) |
+| Pitch video | YouTube link, unlisted; recorded with the official slide template |
+| PC conflicts | None |
+
+## Abstract ({words} words)
+
+{f['abstract']}
+"""
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--check", action="store_true", help="exit 1 when README.md or the form answers are stale")
+    args = ap.parse_args()
+    v = values()
+    want = {README: apply(README.read_text(encoding="utf-8"), blocks(v)), FORM: form(v)}
+    stale = [p for p, text in want.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
+    if args.check:
+        for p in stale:
+            print(f"out of date: {p.relative_to(ROOT)} (run: uv run python docs/gen_readme.py)")
+        return 1 if stale else 0
+    for p in stale:
+        p.write_text(want[p], encoding="utf-8")
+        print(f"wrote {p.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to this project are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - 2026-12-11
+
+First release, submitted to the SafeIoT Hackathon 2026, Track 2.
+
+### Added
+
+- Unpackers for OpenWrt squashfs and UBI images and ESP32 application images; unknown formats are reported
+  as unverifiable with an entropy profile.
+- Evidence extraction: package databases, ELF dependencies, version strings, cryptographic libraries,
+  symbols and constants, certificates and keys, embedded TFLite models.
+- Rules S1-S7 (SBOM), C1-C5 (CBOM), A1-A3 and DOC1 (AI-BOM), cross-BOM checks X1-X3 and minimum-element
+  compliance P1-P3 (NTIA 2021, CISA 2025 draft, BSI TR-03183-2).
+- Reports as canonical JSON, Markdown, SARIF 2.1.0 and single-file HTML (English and Malay), plus one
+  evidence-backed CycloneDX 1.6 BOM.
+- Labelled mutation benchmark (`bench/`), baseline adapters, experiment scripts and frozen results.
+- `safeiot/` contribution folders and a pipeline harness (`run.sh quick|full`).
