@@ -5,7 +5,7 @@
 <p align="center"><a href="https://github.com/aimanmalib/triadbom/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/triadbom/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/license-MIT-1f4e79" alt="License: MIT"> <img src="https://img.shields.io/badge/python-3.11%2B-1f4e79" alt="Python 3.11+"> <img src="https://img.shields.io/badge/CycloneDX-1.6-1f4e79" alt="CycloneDX 1.6"></p>
 
 <p align="center"><b>Check whether a firmware's SBOM, CBOM and AI-BOM tell the truth.</b> · <i>Semak sama ada SBOM, CBOM dan AI-BOM sesuatu firmware bercakap benar.</i><br>
-<a href="safeiot/4_analysis_output/triadbom/example/openwrt-25.12.6-archer-c7-v5/report.md">▶︎ Demo report</a> · <a href="paper/main.pdf">Paper (PDF)</a> · <a href="#run-in-3-commands">Run in 3 commands</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+<a href="safeiot/4_analysis_output/triadbom/example/openwrt-25.12.6-archer-c7-v5/report.md">▶︎ Demo report</a> · <a href="paper/main.pdf">Paper (PDF)</a> · <a href="#run-in-3-commands-for-judges">Run in 3 commands</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · Sasa Teguh</p>
 
 <!-- hero:start -->
@@ -44,7 +44,7 @@ All figures are generated from [`results/`](results/) by `docs/gen_readme.py`, t
 | `run.sh quick` from a fresh clone | 35.9 s, exit code 0 |
 <!-- numbers:end -->
 
-## Run in 3 commands
+## Run in 3 commands (for judges)
 
 Linux with Python 3.11 or newer, [uv](https://docs.astral.sh/uv/) and `unsquashfs` (package `squashfs-tools`):
 
@@ -206,7 +206,7 @@ AI-BOM yang diisytiharkan pengeluar terhadap bukti itu dan antara satu sama lain
 bukti peringkat fail dan satu label: disahkan (`CONFIRMED`), perlu semakan manusia (`NEEDS-REVIEW`) atau
 tidak dapat disahkan (`UNVERIFIABLE`). Jalankan `uv run triadbom --lang ms ...` untuk mesej dan laporan
 dalam Bahasa Melayu. Cara memasang dan menjalankan sama seperti bahagian
-[Run in 3 commands](#run-in-3-commands) di atas.
+[Run in 3 commands](#run-in-3-commands-for-judges) di atas.
 
 ## Citation
 
