@@ -4,8 +4,11 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 import random
+import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -105,6 +108,47 @@ class Quick(unittest.TestCase):
                                    run_cli=lambda argv: 3 if argv[0] == "unify" else 0, client=NoNetwork())
             self.assertEqual(record["rc"], 1)
             self.assertIn("unify exited 3", record["failed"])
+
+    def test_default_targets_are_ignored_and_record_targets_the_committed_files(self):
+        out, rec = harness.quick_targets(record=False)
+        self.assertEqual((out, rec), (harness.LATEST_DIR, harness.LATEST_DIR / "harness.json"))
+        self.assertEqual(harness.quick_targets(record=True),
+                         (harness.EXAMPLE_DIR, ROOT / "results" / "harness.json"))
+        self.assertEqual(harness.quick_targets(record=False, out=Path("/x")), (Path("/x"), Path("/x/harness.json")))
+
+    def test_default_quick_run_leaves_a_clean_git_tree(self):
+        """Regression: run.sh quick used to rewrite the tracked results/harness.json and example outputs."""
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}  # hooks point GIT_DIR at the real repo
+        env.update(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid", GIT_COMMITTER_NAME="t",
+                   GIT_COMMITTER_EMAIL="t@example.invalid", PYTHONPATH="")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            repo = tmp / "repo"
+            shutil.copytree(ROOT / "triadbom", repo / "triadbom",
+                            ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+            shutil.copytree(ROOT / "safeiot", repo / "safeiot", ignore=shutil.ignore_patterns("latest"))
+            shutil.copytree(ROOT / "data", repo / "data")
+            shutil.copy(ROOT / ".gitignore", repo / ".gitignore")
+            (repo / "results").mkdir()
+            shutil.copy(ROOT / "results" / "harness.json", repo / "results" / "harness.json")
+            device, dest = self._device(tmp)
+            manifest = tmp / "manifest.json"
+            manifest.write_text(json.dumps({"schema": "triadbom.harness-manifest/1", "devices": [device]}))
+
+            def git(*args):
+                return subprocess.run(["git", *args], cwd=repo, env=env, capture_output=True, text=True,
+                                      check=True).stdout
+
+            git("init", "-q")
+            git("add", "-A")
+            git("commit", "-qm", "base")
+            proc = subprocess.run([sys.executable, "-m", "triadbom.harness", "quick", "--manifest", str(manifest),
+                                   "--dest", str(dest)], cwd=repo, env=env, capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr[-2000:])
+            self.assertEqual(git("status", "--short", "--untracked-files=all"), "")
+            latest = repo / "safeiot" / "4_analysis_output" / "triadbom" / "latest"
+            self.assertEqual({p.name for p in (latest / "synthetic").iterdir()}, OUTPUTS)
+            self.assertEqual(json.loads((latest / "harness.json").read_text())["rc"], 0)
 
     def test_full_dry_run_lists_existing_scripts_only(self):
         for _, args in harness.FULL_STEPS:

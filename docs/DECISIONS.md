@@ -350,3 +350,14 @@ Short record of project-level decisions. Each entry states the decision, the rea
   WebKit iPhone 13, both without horizontal overflow); `docs/images/images.json` records the commit of each report.
 - CI runs the unit tests on Python 3.11 and 3.12. A macOS job checks the harness under bash 3.2, only once the
   repository is public, so it never uses private runner minutes.
+
+## D25. The quick run writes to an ignored folder; only --record touches committed files
+
+- `run.sh quick` used to overwrite the committed `results/harness.json` and the timestamps inside the committed
+  example outputs, so a reader who followed the README and then ran the tests saw four failures (frozen results,
+  `paper/numbers.tex`, the form and the README blocks all compare against the committed timing).
+- The default target is now `safeiot/4_analysis_output/triadbom/latest/` (outputs and `harness.json`), ignored by a
+  `.gitignore` inside that stage folder so the rule travels with the folder. `quick --record` refreshes the
+  committed `example/` and `results/harness.json`; `full` still writes its step timings to the committed record.
+- `tests/test_harness.py` runs the harness in a throwaway git repository and requires `git status` to stay empty.
+- Undo: revert the commit; the committed record and example are unchanged by this decision.

@@ -18,5 +18,6 @@ bash safeiot/pipeline_harness/triadbom/run.sh quick
 ```
 
 The run downloads the public release artefacts listed (with sizes) in the manifest into `~/.cache/triadbom/harness/` (override with
-`TRIADBOM_CACHE`), writes the outputs to `4_analysis_output/triadbom/example/` and its timing to
-`results/harness.json`. Firmware images never enter the repository.
+`TRIADBOM_CACHE`) and writes the outputs and their timing to `4_analysis_output/triadbom/latest/`, which git
+ignores. `run.sh quick --record` refreshes the committed `4_analysis_output/triadbom/example/` and
+`results/harness.json` instead. Firmware images never enter the repository.

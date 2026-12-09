@@ -55,9 +55,10 @@ bash safeiot/pipeline_harness/triadbom/run.sh quick
 ```
 
 The quick run downloads two public firmware releases (an OpenWrt router and the Home Assistant Voice PE
-speaker), checks them by SHA-256, scans them and writes every output format to
-[`safeiot/4_analysis_output/triadbom/example/`](safeiot/4_analysis_output/triadbom/example/). Downloads go to `~/.cache/triadbom/` (override with `TRIADBOM_CACHE`); firmware
-never enters the repository.
+speaker), checks them by SHA-256, scans them and writes every output format to `safeiot/4_analysis_output/triadbom/latest/`, a folder git ignores,
+so the working tree stays clean and the tests still pass afterwards. The committed copy of the same run is in
+[`safeiot/4_analysis_output/triadbom/example/`](safeiot/4_analysis_output/triadbom/example/). Downloads go to
+`~/.cache/triadbom/` (override with `TRIADBOM_CACHE`); firmware never enters the repository.
 
 ## Usage
 

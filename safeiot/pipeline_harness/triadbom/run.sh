@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # TriadBOM pipeline harness.
-#   run.sh quick              one OpenWrt router + one Voice PE release -> safeiot/4_analysis_output/triadbom/example/
+#   run.sh quick              one OpenWrt router + one Voice PE release -> safeiot/4_analysis_output/triadbom/latest/
+#                             (ignored by git, so the working tree stays clean)
+#   run.sh quick --record     refresh the committed example/ outputs and results/harness.json instead
 #   run.sh full [--fresh]     rerun the experiments behind the paper numbers (hours; see README.md here)
 #   run.sh full --dry-run     list the full steps without running them
 # Needs Python >= 3.11 and unsquashfs (squashfs-tools); uses uv when present, otherwise a local .venv with pip.
@@ -11,7 +13,7 @@ mode=${1:-quick}
 shift || true
 case "$mode" in
   quick|full) ;;
-  *) echo "usage: $0 quick | full [--fresh] [--dry-run]" >&2; exit 2 ;;
+  *) echo "usage: $0 quick [--record] | full [--fresh] [--dry-run]" >&2; exit 2 ;;
 esac
 
 root=$(cd "$(dirname "$0")/../../.." && pwd)

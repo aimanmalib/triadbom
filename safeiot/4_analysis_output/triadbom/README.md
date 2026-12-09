@@ -12,4 +12,5 @@ speaker firmware checked against its ESPHome YAML, release manifest and wake-wor
 | `report.md`, `report.html` | the findings for people; the HTML file is self-contained |
 | `report.sarif` | SARIF 2.1.0 for code-scanning dashboards and CI |
 
-`bash safeiot/pipeline_harness/triadbom/run.sh quick` regenerates this folder.
+`bash safeiot/pipeline_harness/triadbom/run.sh quick` writes a fresh run to `latest/` (ignored by git);
+`run.sh quick --record` regenerates `example/` and `results/harness.json`.

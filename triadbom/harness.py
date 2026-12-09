@@ -4,9 +4,11 @@
   python -m triadbom.harness quick                      fetch + scan + unify + report for every manifest device
   python -m triadbom.harness full [--fresh] [--dry-run] rerun the experiments behind the paper numbers
 
-``quick`` drives the public CLI (``triadbom scan|unify|report``) in-process, times every step and writes the
-example outputs to ``safeiot/4_analysis_output/triadbom/example/<device>/`` and the timing record to
-``results/harness.json``. Downloads go to the cache directory (``TRIADBOM_CACHE``), never into the repository.
+``quick`` drives the public CLI (``triadbom scan|unify|report``) in-process and times every step. By default the
+outputs and the timing record go to ``safeiot/4_analysis_output/triadbom/latest/`` (ignored by git), so a run leaves
+the working tree clean. ``quick --record`` instead refreshes the committed example
+(``safeiot/4_analysis_output/triadbom/example/<device>/``) and the committed timing record ``results/harness.json``.
+Downloads go to the cache directory (``TRIADBOM_CACHE``), never into the repository.
 """
 
 from __future__ import annotations
@@ -29,8 +31,11 @@ from triadbom.unpack import sha256_file
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "safeiot" / "1_analysis_object" / "triadbom" / "manifest.json"
-EXAMPLE_DIR = ROOT / "safeiot" / "4_analysis_output" / "triadbom" / "example"
-RESULT = ROOT / "results" / "harness.json"
+OUTPUT_DIR = ROOT / "safeiot" / "4_analysis_output" / "triadbom"
+EXAMPLE_DIR = OUTPUT_DIR / "example"  # committed; rewritten only by ``quick --record``
+LATEST_DIR = OUTPUT_DIR / "latest"  # ignored by git; the default target of ``quick``
+RECORD_NAME = "harness.json"
+COMMITTED_RECORD = ROOT / "results" / RECORD_NAME  # rewritten only by ``quick --record`` and ``full``
 SCHEMA = "triadbom.harness/1"
 REPORTS = (("md", "report.md"), ("html", "report.html"), ("sarif", "report.sarif"))
 
@@ -149,7 +154,7 @@ def quick(manifest: dict[str, Any], dest: Path, example: Path, started: float,
 
 
 def full(fresh: bool, dry_run: bool, runner: Callable[[list[str]], int] | None = None) -> int:
-    """Run every experiment script in order with this interpreter; per-step seconds go into results/harness.json."""
+    """Run every experiment script in order with this interpreter; per-step seconds go into the committed record."""
     if fresh and not dry_run:
         shutil.rmtree(ROOT / "evidence" / "openwrt", ignore_errors=True)  # git restores the committed records
     run = runner or (lambda argv: subprocess.run(argv, cwd=ROOT, check=False).returncode)
@@ -168,11 +173,24 @@ def full(fresh: bool, dry_run: bool, runner: Callable[[list[str]], int] | None =
     if dry_run:
         return 0
     rc = next((s["rc"] for s in steps if s["rc"]), 0)
-    data = json.loads(RESULT.read_text(encoding="utf-8")) if RESULT.exists() else {"schema": SCHEMA}
+    path = COMMITTED_RECORD
+    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"schema": SCHEMA}
     data["full"] = {"rc": rc, "fresh": fresh, "seconds": round(time.time() - started, 1), "steps": steps,
                     "commit": _commit()[0]}
-    write_json(RESULT, data)
+    write_json(path, data)
     return rc
+
+
+def quick_targets(record: bool, out: Path | None = None) -> tuple[Path, Path]:
+    """Output directory and timing-record path of a quick run.
+
+    Without ``record`` both live under the git-ignored ``latest/`` folder (or ``out``), so following the README never
+    dirties the tree; ``record`` targets the committed example and ``results/harness.json``.
+    """
+    if record:
+        return EXAMPLE_DIR, COMMITTED_RECORD
+    base = out or LATEST_DIR
+    return base, base / RECORD_NAME
 
 
 def write_json(path: Path, data: dict[str, Any]) -> None:
@@ -188,8 +206,11 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--device", action="append", help="only these device ids")
     q = sub.add_parser("quick", help="example run over the manifest devices")
     q.add_argument("--started", type=float, help="epoch seconds when the run began (run.sh passes it)")
-    q.add_argument("--out", type=Path, default=EXAMPLE_DIR, help="example output directory")
-    q.add_argument("--record", type=Path, default=RESULT, help="timing record")
+    target = q.add_mutually_exclusive_group()
+    target.add_argument("--out", type=Path, default=None,
+                        help="output directory, timing record included (default safeiot/4_analysis_output/triadbom/latest)")
+    target.add_argument("--record", action="store_true",
+                        help="refresh the committed example outputs and results/harness.json (maintainers)")
     u = sub.add_parser("full", help="rerun the experiments behind the paper numbers")
     u.add_argument("--fresh", action="store_true", help="rescan every OpenWrt image instead of reusing records")
     u.add_argument("--dry-run", action="store_true", help="print the steps only")
@@ -207,11 +228,12 @@ def main(argv: list[str] | None = None) -> int:
             if not args.device or device["id"] in args.device:
                 print(fetch_device(device, dest))
         return 0
-    record = quick(manifest, dest, args.out, args.started or time.time())
-    write_json(args.record, record)
+    out, record_path = quick_targets(args.record, args.out)
+    record = quick(manifest, dest, out, args.started or time.time())
+    write_json(record_path, record)
     for d in record["devices"]:
-        print(f"{d['id']}: {d['findings']} findings {d['by_verdict']} -> {args.out / d['id']}", file=sys.stderr)
-    print(f"quick: rc {record['rc']} in {record['quick_seconds']} s -> {args.record}", file=sys.stderr)
+        print(f"{d['id']}: {d['findings']} findings {d['by_verdict']} -> {out / d['id']}", file=sys.stderr)
+    print(f"quick: rc {record['rc']} in {record['quick_seconds']} s -> {record_path}", file=sys.stderr)
     return record["rc"]
 
 
