@@ -4,7 +4,7 @@
   "serialNumber": "urn:uuid:a15ba208-5af8-5260-9f4b-ffd5d0b21b72",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-09T22:05:50+00:00",
+    "timestamp": "2026-12-09T23:19:56+00:00",
     "lifecycles": [
       {
         "phase": "post-build"
@@ -51,7 +51,7 @@
       },
       {
         "name": "triadbom:findings",
-        "value": "{\"CONFIRMED\": 589, \"NEEDS-REVIEW\": 17, \"NONE-FOUND\": 1}"
+        "value": "{\"CONFIRMED\": 589, \"NEEDS-REVIEW\": 19, \"NONE-FOUND\": 1}"
       }
     ]
   },
@@ -8295,6 +8295,70 @@
       ]
     },
     {
+      "bom-ref": "cryptolib:libtomcrypt",
+      "type": "library",
+      "name": "libtomcrypt",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1.0,
+                "value": "/usr/sbin/dropbear"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "/usr/sbin/dropbear",
+            "offset": 232604
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "triadbom:crypto-library",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "bom-ref": "cryptolib:libtommath",
+      "type": "library",
+      "name": "libtommath",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 1.0,
+                "value": "/usr/sbin/dropbear"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "/usr/sbin/dropbear",
+            "offset": 228544
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "triadbom:crypto-library",
+          "value": "true"
+        }
+      ]
+    },
+    {
       "bom-ref": "crypto:algorithm:3des",
       "type": "cryptographic-asset",
       "name": "3des",
@@ -14720,6 +14784,8 @@
         "bin:mbedtls",
         "bin:wpa_supplicant",
         "cryptolib:mbedtls",
+        "cryptolib:libtomcrypt",
+        "cryptolib:libtommath",
         "crypto:algorithm:3des",
         "crypto:algorithm:aes",
         "crypto:algorithm:chacha20",

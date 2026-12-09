@@ -100,6 +100,16 @@
               }
             },
             {
+              "id": "X1",
+              "name": "X1",
+              "shortDescription": {
+                "text": "cross-BOM consistency"
+              },
+              "properties": {
+                "layer": "cross"
+              }
+            },
+            {
               "id": "P1",
               "name": "P1",
               "shortDescription": {
@@ -18664,8 +18674,60 @@
           }
         },
         {
-          "ruleId": "P1",
+          "ruleId": "X1",
           "ruleIndex": 9,
+          "level": "warning",
+          "message": {
+            "text": "Crypto library libtomcrypt appears compiled into /usr/sbin/dropbear (LibTomCrypt hash descriptor OID (SHA-256)); no supplied SBOM declares it as a component. Check the program's build: a static copy needs its own SBOM entry."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "usr/sbin/dropbear",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 232604
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "NEEDS-REVIEW",
+            "taxonomy": "cross-BOM consistency",
+            "layer": "cross"
+          }
+        },
+        {
+          "ruleId": "X1",
+          "ruleIndex": 9,
+          "level": "warning",
+          "message": {
+            "text": "Crypto library libtommath appears compiled into /usr/sbin/dropbear (LibTomMath small-prime table); no supplied SBOM declares it as a component. Check the program's build: a static copy needs its own SBOM entry."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "usr/sbin/dropbear",
+                  "uriBaseId": "IMAGEROOT"
+                },
+                "region": {
+                  "byteOffset": 228544
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "NEEDS-REVIEW",
+            "taxonomy": "cross-BOM consistency",
+            "layer": "cross"
+          }
+        },
+        {
+          "ruleId": "P1",
+          "ruleIndex": 10,
           "level": "error",
           "message": {
             "text": "145 of 145 components in openwrt-25.12.6-ath79-generic.bom.cdx.json lack Supplier Name (ntia-2021); coverage 0.0%."
@@ -18696,7 +18758,7 @@
         },
         {
           "ruleId": "P1",
-          "ruleIndex": 9,
+          "ruleIndex": 10,
           "level": "error",
           "message": {
             "text": "93 of 145 components in openwrt-25.12.6-ath79-generic.bom.cdx.json lack Other Unique Identifiers (ntia-2021); coverage 35.9%."
@@ -18727,7 +18789,7 @@
         },
         {
           "ruleId": "P1",
-          "ruleIndex": 9,
+          "ruleIndex": 10,
           "level": "error",
           "message": {
             "text": "145 of 145 components in openwrt-25.12.6-ath79-generic.bom.cdx.json lack Dependency Relationship (ntia-2021); coverage 0.0%."
@@ -18758,7 +18820,7 @@
         },
         {
           "ruleId": "P1",
-          "ruleIndex": 9,
+          "ruleIndex": 10,
           "level": "error",
           "message": {
             "text": "openwrt-25.12.6-ath79-generic.bom.cdx.json has no Author of SBOM Data, a minimum element of ntia-2021."
@@ -18789,7 +18851,7 @@
         },
         {
           "ruleId": "P2",
-          "ruleIndex": 10,
+          "ruleIndex": 11,
           "level": "error",
           "message": {
             "text": "openwrt-25.12.6-ath79-generic.bom.cdx.json has no SBOM Author, a minimum element of cisa-2025."
@@ -18820,7 +18882,7 @@
         },
         {
           "ruleId": "P2",
-          "ruleIndex": 10,
+          "ruleIndex": 11,
           "level": "error",
           "message": {
             "text": "145 of 145 components in openwrt-25.12.6-ath79-generic.bom.cdx.json lack Software Producer (cisa-2025); coverage 0.0%."
@@ -18851,7 +18913,7 @@
         },
         {
           "ruleId": "P2",
-          "ruleIndex": 10,
+          "ruleIndex": 11,
           "level": "error",
           "message": {
             "text": "93 of 145 components in openwrt-25.12.6-ath79-generic.bom.cdx.json lack Software Identifiers (cisa-2025); coverage 35.9%."
@@ -18882,7 +18944,7 @@
         },
         {
           "ruleId": "P2",
-          "ruleIndex": 10,
+          "ruleIndex": 11,
           "level": "error",
           "message": {
             "text": "145 of 145 components in openwrt-25.12.6-ath79-generic.bom.cdx.json lack Component Hash (cisa-2025); coverage 0.0%."
@@ -18913,7 +18975,7 @@
         },
         {
           "ruleId": "P2",
-          "ruleIndex": 10,
+          "ruleIndex": 11,
           "level": "error",
           "message": {
             "text": "145 of 145 components in openwrt-25.12.6-ath79-generic.bom.cdx.json lack Dependency Relationship (cisa-2025); coverage 0.0%."
@@ -18944,7 +19006,7 @@
         },
         {
           "ruleId": "P2",
-          "ruleIndex": 10,
+          "ruleIndex": 11,
           "level": "error",
           "message": {
             "text": "openwrt-25.12.6-ath79-generic.bom.cdx.json has no Tool Name, a minimum element of cisa-2025."
@@ -18975,7 +19037,7 @@
         },
         {
           "ruleId": "P2",
-          "ruleIndex": 10,
+          "ruleIndex": 11,
           "level": "error",
           "message": {
             "text": "openwrt-25.12.6-ath79-generic.bom.cdx.json has no Generation Context, a minimum element of cisa-2025."
@@ -19006,7 +19068,7 @@
         },
         {
           "ruleId": "P3",
-          "ruleIndex": 11,
+          "ruleIndex": 12,
           "level": "error",
           "message": {
             "text": "openwrt-25.12.6-ath79-generic.bom.cdx.json is CycloneDX 1.4; bsi-tr-03183-2 requires 1.6 or higher."
@@ -19037,7 +19099,7 @@
         },
         {
           "ruleId": "P3",
-          "ruleIndex": 11,
+          "ruleIndex": 12,
           "level": "error",
           "message": {
             "text": "openwrt-25.12.6-ath79-generic.bom.cdx.json has no Creator of the SBOM, a minimum element of bsi-tr-03183-2."
@@ -19068,7 +19130,7 @@
         },
         {
           "ruleId": "P3",
-          "ruleIndex": 11,
+          "ruleIndex": 12,
           "level": "error",
           "message": {
             "text": "145 of 145 components in openwrt-25.12.6-ath79-generic.bom.cdx.json lack Component creator (bsi-tr-03183-2); coverage 0.0%."
@@ -19099,7 +19161,7 @@
         },
         {
           "ruleId": "P3",
-          "ruleIndex": 11,
+          "ruleIndex": 12,
           "level": "error",
           "message": {
             "text": "145 of 145 components in openwrt-25.12.6-ath79-generic.bom.cdx.json lack Filename of the component (bsi-tr-03183-2); coverage 0.0%."
@@ -19130,7 +19192,7 @@
         },
         {
           "ruleId": "P3",
-          "ruleIndex": 11,
+          "ruleIndex": 12,
           "level": "error",
           "message": {
             "text": "145 of 145 components in openwrt-25.12.6-ath79-generic.bom.cdx.json lack Dependencies on other components (bsi-tr-03183-2); coverage 0.0%."
@@ -19161,7 +19223,7 @@
         },
         {
           "ruleId": "P3",
-          "ruleIndex": 11,
+          "ruleIndex": 12,
           "level": "error",
           "message": {
             "text": "openwrt-25.12.6-ath79-generic.bom.cdx.json has no Dependencies on other components (completeness indicated), a minimum element of bsi-tr-03183-2."
@@ -19192,7 +19254,7 @@
         },
         {
           "ruleId": "P3",
-          "ruleIndex": 11,
+          "ruleIndex": 12,
           "level": "error",
           "message": {
             "text": "145 of 145 components in openwrt-25.12.6-ath79-generic.bom.cdx.json lack Distribution licences (bsi-tr-03183-2); coverage 0.0%."
@@ -19223,7 +19285,7 @@
         },
         {
           "ruleId": "P3",
-          "ruleIndex": 11,
+          "ruleIndex": 12,
           "level": "error",
           "message": {
             "text": "145 of 145 components in openwrt-25.12.6-ath79-generic.bom.cdx.json lack Hash value of the deployable component (SHA-512) (bsi-tr-03183-2); coverage 0.0%."
@@ -19254,7 +19316,7 @@
         },
         {
           "ruleId": "P3",
-          "ruleIndex": 11,
+          "ruleIndex": 12,
           "level": "error",
           "message": {
             "text": "145 of 145 components in openwrt-25.12.6-ath79-generic.bom.cdx.json lack Executable property (bsi-tr-03183-2); coverage 0.0%."
@@ -19285,7 +19347,7 @@
         },
         {
           "ruleId": "P3",
-          "ruleIndex": 11,
+          "ruleIndex": 12,
           "level": "error",
           "message": {
             "text": "145 of 145 components in openwrt-25.12.6-ath79-generic.bom.cdx.json lack Archive property (bsi-tr-03183-2); coverage 0.0%."
@@ -19316,7 +19378,7 @@
         },
         {
           "ruleId": "P3",
-          "ruleIndex": 11,
+          "ruleIndex": 12,
           "level": "error",
           "message": {
             "text": "145 of 145 components in openwrt-25.12.6-ath79-generic.bom.cdx.json lack Structured property (bsi-tr-03183-2); coverage 0.0%."

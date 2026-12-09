@@ -1094,6 +1094,26 @@
           "offset": null,
           "sha256": "867fd1bad508ff4d7803eb1694f05c4c62b72df7a9ffb34b67b91ca545f4fe0e",
           "method": "elf-dynamic"
+        },
+        {
+          "kind": "static-bundle",
+          "subject": "libtomcrypt",
+          "attribute": "marker",
+          "value": "LibTomCrypt hash descriptor OID (SHA-256)",
+          "artifact_path": "/usr/sbin/dropbear",
+          "offset": 232604,
+          "sha256": "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd",
+          "method": "static-bundle"
+        },
+        {
+          "kind": "static-bundle",
+          "subject": "libtommath",
+          "attribute": "marker",
+          "value": "LibTomMath small-prime table",
+          "artifact_path": "/usr/sbin/dropbear",
+          "offset": 228544,
+          "sha256": "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd",
+          "method": "static-bundle"
         }
       ],
       "algorithms": {
@@ -1436,7 +1456,7 @@
           "offset": 211776
         }
       ],
-      "scanned_at": "2026-12-09T22:05:50+00:00",
+      "scanned_at": "2026-12-09T23:19:56+00:00",
       "certificates": [
         {
           "path": "/etc/ssl/certs/ca-certificates.crt",
@@ -3447,10 +3467,10 @@
     }
   ],
   "summary": {
-    "findings": 607,
+    "findings": 609,
     "by_verdict": {
       "CONFIRMED": 589,
-      "NEEDS-REVIEW": 17,
+      "NEEDS-REVIEW": 19,
       "NONE-FOUND": 1
     },
     "by_rule": {
@@ -3491,6 +3511,9 @@
       },
       "S7": {
         "CONFIRMED": 145
+      },
+      "X1": {
+        "NEEDS-REVIEW": 2
       }
     }
   },
@@ -22613,6 +22636,58 @@
       }
     },
     {
+      "rule_id": "X1",
+      "taxonomy": "cross-BOM consistency",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.X1.static_bundle",
+      "evidence": [
+        {
+          "kind": "static-bundle",
+          "subject": "libtomcrypt",
+          "attribute": "marker",
+          "value": "LibTomCrypt hash descriptor OID (SHA-256)",
+          "artifact_path": "/usr/sbin/dropbear",
+          "offset": 232604,
+          "sha256": "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd",
+          "method": "static-bundle"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "library": "libtomcrypt",
+        "host": "/usr/sbin/dropbear",
+        "marker": "LibTomCrypt hash descriptor OID (SHA-256)",
+        "sbom_documents": 2
+      }
+    },
+    {
+      "rule_id": "X1",
+      "taxonomy": "cross-BOM consistency",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.X1.static_bundle",
+      "evidence": [
+        {
+          "kind": "static-bundle",
+          "subject": "libtommath",
+          "attribute": "marker",
+          "value": "LibTomMath small-prime table",
+          "artifact_path": "/usr/sbin/dropbear",
+          "offset": 228544,
+          "sha256": "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd",
+          "method": "static-bundle"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "library": "libtommath",
+        "host": "/usr/sbin/dropbear",
+        "marker": "LibTomMath small-prime table",
+        "sbom_documents": 2
+      }
+    },
+    {
       "rule_id": "A1",
       "taxonomy": "AI model without declaration",
       "verdict": "NONE-FOUND",
@@ -23492,5 +23567,5 @@
       }
     }
   ],
-  "elapsed_s": 1.031
+  "elapsed_s": 1.462
 }

@@ -12,10 +12,10 @@
 | SBOM | 566 | 13 | 0 | 0 |
 | CBOM | 1 | 4 | 0 | 0 |
 | AI-BOM | 0 | 0 | 0 | 1 |
-| Cross-BOM | 0 | 0 | 0 | 0 |
+| Cross-BOM | 0 | 2 | 0 | 0 |
 | Documentation | 0 | 0 | 0 | 0 |
 | Compliance | 22 | 0 | 0 | 0 |
-| **Total** | **589** | **17** | **0** | **1** |
+| **Total** | **589** | **19** | **0** | **1** |
 
 > Every finding carries one of four labels and at least one piece of evidence (a path and offset inside the image, or the reason it could not be obtained).
 
@@ -197,6 +197,13 @@
 | Label | Finding | Evidence |
 |---|---|---|
 | None found | No AI model evidence was found in the image (0 models declared). | `/ @ 2751134` (unpack) |
+
+### X1: cross-BOM consistency (2)
+
+| Label | Finding | Evidence |
+|---|---|---|
+| Needs review | Crypto library libtomcrypt appears compiled into /usr/sbin/dropbear (LibTomCrypt hash descriptor OID (SHA-256)); no supplied SBOM declares it as a component. Check the program's build: a static copy needs its own SBOM entry. | `/usr/sbin/dropbear @ 232604` (static-bundle) |
+| Needs review | Crypto library libtommath appears compiled into /usr/sbin/dropbear (LibTomMath small-prime table); no supplied SBOM declares it as a component. Check the program's build: a static copy needs its own SBOM entry. | `/usr/sbin/dropbear @ 228544` (static-bundle) |
 
 ### P1: compliance (NTIA minimum elements) (4)
 

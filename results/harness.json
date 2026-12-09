@@ -2,17 +2,17 @@
   "schema": "triadbom.harness/1",
   "mode": "quick",
   "tool_version": "0.1.0",
-  "commit": "91d6f158c289bac4adc4bbfa9468badc84d3310a",
-  "tree_clean_at_start": true,
+  "commit": "9472b21c0726f992798b2096f654729919ae611d",
+  "tree_clean_at_start": false,
   "python": "3.12.14",
   "platform": "Linux x86_64",
-  "started_at": "2026-12-09T22:05:41Z",
-  "setup_seconds": 1.5,
+  "started_at": "2026-12-09T23:19:49Z",
+  "setup_seconds": 0.6,
   "steps": [
     {
       "device": "openwrt-25.12.6-archer-c7-v5",
       "step": "fetch",
-      "seconds": 6.44
+      "seconds": 4.89
     },
     {
       "device": "openwrt-25.12.6-archer-c7-v5",
@@ -23,13 +23,13 @@
     {
       "device": "openwrt-25.12.6-archer-c7-v5",
       "step": "unify",
-      "seconds": 0.42,
+      "seconds": 0.39,
       "rc": 0
     },
     {
       "device": "openwrt-25.12.6-archer-c7-v5",
       "step": "report-md",
-      "seconds": 0.01,
+      "seconds": 0.06,
       "rc": 0
     },
     {
@@ -41,18 +41,18 @@
     {
       "device": "openwrt-25.12.6-archer-c7-v5",
       "step": "report-sarif",
-      "seconds": 0.2,
+      "seconds": 0.26,
       "rc": 0
     },
     {
       "device": "voice-pe-26.11.0",
       "step": "fetch",
-      "seconds": 12.09
+      "seconds": 12.08
     },
     {
       "device": "voice-pe-26.11.0",
       "step": "scan",
-      "seconds": 1.09,
+      "seconds": 1.15,
       "rc": 0
     },
     {
@@ -70,7 +70,7 @@
     {
       "device": "voice-pe-26.11.0",
       "step": "report-html",
-      "seconds": 0.0,
+      "seconds": 0.01,
       "rc": 0
     },
     {
@@ -84,10 +84,10 @@
     {
       "id": "openwrt-25.12.6-archer-c7-v5",
       "label": "TP-Link Archer C7 v5, OpenWrt 25.12.6 (ath79/generic)",
-      "findings": 607,
+      "findings": 609,
       "by_verdict": {
         "CONFIRMED": 589,
-        "NEEDS-REVIEW": 17,
+        "NEEDS-REVIEW": 19,
         "NONE-FOUND": 1
       },
       "outputs": [
@@ -118,5 +118,5 @@
     }
   ],
   "rc": 0,
-  "quick_seconds": 23.6
+  "quick_seconds": 21.3
 }

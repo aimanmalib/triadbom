@@ -554,7 +554,7 @@
         ]
       },
       "protocol": [],
-      "scanned_at": "2026-12-09T22:06:04+00:00",
+      "scanned_at": "2026-12-09T23:20:10+00:00",
       "certificates": [],
       "private_keys": []
     }
@@ -2611,5 +2611,5 @@
       }
     }
   ],
-  "elapsed_s": 1.082
+  "elapsed_s": 1.149
 }

@@ -43,7 +43,7 @@ From a fresh clone, the SafeIoT harness script downloads two public images, chec
 
 *Visual: screen: HTML report, Archer C7 v5: summary by label, SBOM findings with evidence, CBOM section*
 
-This is the HTML report for the Archer C7 router, with 607 findings. Each one names the claim, the rule and the label. Here an undeclared package: the SBOM is silent, the package database in the image is the evidence. Here, a version that is truncated. In the crypto section, the algorithms, certificates and SSH names found in the image, none of them declared, because there is no CBOM.
+This is the HTML report for the Archer C7 router, with 609 findings. Each one names the claim, the rule and the label. Here an undeclared package: the SBOM is silent, the package database in the image is the evidence. Here, a version that is truncated. In the crypto section, the algorithms, certificates and SSH names found in the image, none of them declared, because there is no CBOM.
 
 ## 2:26 Screen recording: demo-vpe (~30 s)
 
