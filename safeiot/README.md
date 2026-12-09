@@ -1,7 +1,9 @@
 # TriadBOM in the SafeIoT pipeline
 
 This folder has the same shape as the SafeIoT supply-chain pipeline: one sub-folder per stage, each holding a
-`triadbom/` directory that can be copied into a fork of the pipeline repository as it is.
+`triadbom/` directory. The five `triadbom/` directories can be copied into a clone of the pipeline repository as
+they are: inside a TriadBOM checkout the scripts use that checkout, and anywhere else they install the pinned
+release (tag `v0.1.0`) into a virtual environment under the cache folder (`pipeline_harness/triadbom/env.sh`).
 
 | Stage | Folder | What TriadBOM does there |
 |---|---|---|
@@ -21,3 +23,11 @@ The run downloads the public release artefacts listed (with sizes) in the manife
 `TRIADBOM_CACHE`) and writes the outputs and their timing to `4_analysis_output/triadbom/latest/`, which git
 ignores. `run.sh quick --record` refreshes the committed `4_analysis_output/triadbom/example/` and
 `results/harness.json` instead. Firmware images never enter the repository.
+
+In a clone of the pipeline repository the same command runs from the clone's root:
+
+```sh
+bash pipeline_harness/triadbom/run.sh quick
+```
+
+Set `TRIADBOM_SPEC` to install something other than the `v0.1.0` tag, for example a local checkout path.

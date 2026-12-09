@@ -5,5 +5,8 @@
 set -euo pipefail
 [ $# -eq 2 ] || { echo "usage: $0 IMAGE WORKDIR" >&2; exit 2; }
 image=$(realpath "$1"); mkdir -p "$2"; work=$(realpath "$2")
-cd "$(dirname "$0")/../../.."
-exec uv run --frozen --quiet python -m triadbom.unpack "$image" "$work"
+here=$(cd "$(dirname "$0")" && pwd)
+# shellcheck source=../../pipeline_harness/triadbom/env.sh
+. "$here/../../pipeline_harness/triadbom/env.sh"
+triadbom_env "$here" || exit 2
+exec "${TB_PY[@]}" -m triadbom.unpack "$image" "$work"

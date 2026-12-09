@@ -6,6 +6,8 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-09
+
 First release, submitted to the SafeIoT Hackathon 2026, Track 2.
 
 ### Added
@@ -21,4 +23,5 @@ First release, submitted to the SafeIoT Hackathon 2026, Track 2.
 - Reports as canonical JSON, Markdown, SARIF 2.1.0 and single-file HTML (English and Malay), plus one
   evidence-backed CycloneDX 1.6 BOM.
 - Labelled mutation benchmark (`bench/`), baseline adapters, experiment scripts and frozen results.
-- `safeiot/` contribution folders and a pipeline harness (`run.sh quick|full`).
+- `safeiot/` contribution folders and a pipeline harness (`run.sh quick|full`). The folders also run when copied
+  into a clone of the SafeIoT pipeline repository: they then install this tagged release.

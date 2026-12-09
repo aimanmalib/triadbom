@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # TriadBOM pipeline harness.
-#   run.sh quick              one OpenWrt router + one Voice PE release -> safeiot/4_analysis_output/triadbom/latest/
+#   run.sh quick              one OpenWrt router + one Voice PE release -> 4_analysis_output/triadbom/latest/
 #                             (ignored by git, so the working tree stays clean)
-#   run.sh quick --record     refresh the committed example/ outputs and results/harness.json instead
-#   run.sh full [--fresh]     rerun the experiments behind the paper numbers (hours; see README.md here)
+#   run.sh quick --record     refresh the committed example/ outputs and results/harness.json (TriadBOM checkout only)
+#   run.sh full [--fresh]     rerun the experiments behind the paper numbers (hours; TriadBOM checkout only)
 #   run.sh full --dry-run     list the full steps without running them
-# Needs Python >= 3.11 and unsquashfs (squashfs-tools); uses uv when present, otherwise a local .venv with pip.
+# Works inside a TriadBOM checkout and in a copy of the stage folders, such as a clone of the SafeIoT pipeline
+# repository; env.sh next to this file says how TriadBOM itself is found or installed.
+# Needs Python >= 3.11 and unsquashfs (squashfs-tools); uses uv when present, otherwise a virtual environment with pip.
 set -euo pipefail
 
 started=$(date +%s)
@@ -16,32 +18,24 @@ case "$mode" in
   *) echo "usage: $0 quick [--record] | full [--fresh] [--dry-run]" >&2; exit 2 ;;
 esac
 
-root=$(cd "$(dirname "$0")/../../.." && pwd)
-cd "$root"
-
 if ! command -v unsquashfs >/dev/null 2>&1; then
   echo "unsquashfs not found: install squashfs-tools (Debian/Ubuntu: apt install squashfs-tools)" >&2
   exit 2
 fi
 
-if command -v uv >/dev/null 2>&1; then
-  if [ "$mode" = full ]; then uv sync --frozen --quiet --group figures; else uv sync --frozen --quiet; fi
-  py=(uv run --frozen --quiet --no-sync python)
-else
-  if ! .venv/bin/python -m pip --version >/dev/null 2>&1; then
-    rm -rf .venv  # missing or half-created (no pip)
-    if ! python3 -m venv .venv >/dev/null 2>&1; then
-      rm -rf .venv
-      echo "need uv (https://docs.astral.sh/uv/) or the Python venv module (Debian/Ubuntu: apt install python3-venv)" >&2
-      exit 2
-    fi
-  fi
-  .venv/bin/python -m pip install --quiet .
-  if [ "$mode" = full ]; then .venv/bin/python -m pip install --quiet "matplotlib>=3.8"; fi
-  py=(.venv/bin/python)
-fi
+here=$(cd "$(dirname "$0")" && pwd)
+# shellcheck source=env.sh
+. "$here/env.sh"
+group=""
+if [ "$mode" = full ]; then group=figures; fi
+triadbom_env "$here" "$group" || exit 2
 
 if [ "$mode" = quick ]; then
-  exec "${py[@]}" -m triadbom.harness quick --started "$started" "$@"
+  exec "${TB_PY[@]}" -m triadbom.harness quick --pipeline "$PIPELINE" --started "$started" "$@"
 fi
-exec "${py[@]}" -m triadbom.harness full "$@"
+if [ -z "$TB_REPO" ]; then
+  echo "run.sh full reruns the paper experiments and needs a TriadBOM checkout: git clone https://github.com/aimanmalib/triadbom" >&2
+  exit 2
+fi
+cd "$TB_REPO"
+exec "${TB_PY[@]}" -m triadbom.harness full "$@"

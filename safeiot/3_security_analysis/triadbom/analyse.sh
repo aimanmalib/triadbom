@@ -9,8 +9,11 @@ args=()
 for a in "$@"; do
   if [ -e "$a" ]; then args+=("$(realpath "$a")"); else args+=("$a"); fi
 done
-cd "$(dirname "$0")/../../.."
-tb=(uv run --frozen --quiet triadbom)
+here=$(cd "$(dirname "$0")" && pwd)
+# shellcheck source=../../pipeline_harness/triadbom/env.sh
+. "$here/../../pipeline_harness/triadbom/env.sh"
+triadbom_env "$here" || exit 2
+tb=("${TB_PY[@]}" -m triadbom)
 "${tb[@]}" scan "${args[@]}" -o "$out/scan.json"
 "${tb[@]}" unify "$out/scan.json" -o "$out/bom.cdx.json"
 for f in md html sarif; do "${tb[@]}" report "$out/scan.json" --format "$f" -o "$out/report.$f"; done

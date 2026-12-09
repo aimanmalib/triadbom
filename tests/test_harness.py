@@ -150,6 +150,47 @@ class Quick(unittest.TestCase):
             self.assertEqual({p.name for p in (latest / "synthetic").iterdir()}, OUTPUTS)
             self.assertEqual(json.loads((latest / "harness.json").read_text())["rc"], 0)
 
+    def test_quick_runs_from_a_copy_of_the_stage_folders_in_another_repository(self):
+        """The stage folders copied into a clone of the pipeline repository: manifest, seeded documents and outputs come
+        from that copy, and the clone stays clean."""
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        env.update(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid", GIT_COMMITTER_NAME="t",
+                   GIT_COMMITTER_EMAIL="t@example.invalid", PYTHONPATH=str(ROOT))
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            pipeline = tmp / "pipeline"
+            for stage in SAFEIOT.glob("*/triadbom"):
+                shutil.copytree(stage, pipeline / stage.parent.name / "triadbom",
+                                ignore=shutil.ignore_patterns("latest", "example"))
+            seeded = pipeline / "1_analysis_object" / "triadbom" / "seeded"
+            name = sorted(p.name for p in seeded.glob("*.sbom.cdx.json"))[0]
+            device, dest = self._device(tmp)
+            device["seeded_documents"] = [name]
+            copy = seeded / name  # differs from this repository's file, so the hash shows which one was read
+            copy.write_text(copy.read_text() + "\n")
+            (pipeline / "1_analysis_object" / "triadbom" / "manifest.json").write_text(
+                json.dumps({"schema": "triadbom.harness-manifest/1", "devices": [device]}))
+
+            def git(*args):
+                return subprocess.run(["git", *args], cwd=pipeline, env=env, capture_output=True, text=True,
+                                      check=True).stdout
+
+            git("init", "-q")
+            git("add", "-A")
+            git("commit", "-qm", "base")
+            proc = subprocess.run([sys.executable, "-m", "triadbom.harness", "quick", "--pipeline", str(pipeline),
+                                   "--dest", str(dest)], cwd=tmp, env=env, capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr[-2000:])
+            self.assertEqual(git("status", "--short", "--untracked-files=all"), "")
+            latest = pipeline / "4_analysis_output" / "triadbom" / "latest" / "synthetic"
+            self.assertEqual({p.name for p in latest.iterdir()}, OUTPUTS | {"triad.json"})
+            scanned = json.loads((latest / "scan.json").read_text())["documents"]
+            self.assertEqual([d["sha256"] for d in scanned], [hashlib.sha256(copy.read_bytes()).hexdigest()])
+            proc = subprocess.run([sys.executable, "-m", "triadbom.harness", "quick", "--pipeline", str(pipeline),
+                                   "--record"], cwd=tmp, env=env, capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("--record", proc.stderr)
+
     def test_full_dry_run_lists_existing_scripts_only(self):
         for _, args in harness.FULL_STEPS:
             self.assertTrue((ROOT / args[0]).is_file(), args[0])
@@ -191,7 +232,7 @@ class StageScripts(unittest.TestCase):
 
     def test_shell_scripts_parse_and_reject_an_unknown_mode(self):
         scripts = sorted(SAFEIOT.glob("*/triadbom/*.sh"))
-        self.assertEqual(len(scripts), 4)
+        self.assertEqual(len(scripts), 5)  # four stage scripts + the shared env.sh
         for script in scripts:
             with self.subTest(script=script.name):
                 subprocess.run(["bash", "-n", str(script)], check=True)
@@ -199,6 +240,37 @@ class StageScripts(unittest.TestCase):
                               capture_output=True, text=True)
         self.assertEqual(proc.returncode, 2)
         self.assertIn("usage", proc.stderr)
+
+    def _choice(self, stage: Path, **env) -> list[str]:
+        """Which install path env.sh picks for a stage folder, without installing anything."""
+        script = ('. "$1/env.sh"; triadbom_env_checkout() { echo checkout; }; triadbom_env_release() { echo release; }; '
+                  'triadbom_env "$2"; echo "$PIPELINE"; echo "$TB_REPO"')
+        clean = {k: v for k, v in os.environ.items() if not k.startswith("TRIADBOM_")}
+        proc = subprocess.run(["bash", "-c", script, "x", str(SAFEIOT / "pipeline_harness" / "triadbom"), str(stage)],
+                              env={**clean, **env}, capture_output=True, text=True, check=True)
+        return proc.stdout.split("\n")[:3]
+
+    def test_env_uses_the_checkout_here_and_the_pinned_release_in_a_copied_pipeline(self):
+        stage = SAFEIOT / "3_security_analysis" / "triadbom"
+        self.assertEqual(self._choice(stage), ["checkout", str(SAFEIOT), str(ROOT)])
+        self.assertEqual(self._choice(stage, TRIADBOM_SPEC="/elsewhere")[0], "release")
+        self.assertEqual(self._choice(stage, TRIADBOM_LOCAL="0")[0], "release")
+        with tempfile.TemporaryDirectory() as tmp:
+            copied = Path(tmp) / "safeiot-supply-chain-pipeline" / "3_security_analysis" / "triadbom"
+            copied.mkdir(parents=True)
+            self.assertEqual(self._choice(copied), ["release", str(copied.parent.parent), ""])
+
+    def test_default_release_is_the_pinned_tag_of_this_version(self):
+        from triadbom import __version__
+        text = (SAFEIOT / "pipeline_harness" / "triadbom" / "env.sh").read_text()
+        self.assertIn(f'git+https://github.com/aimanmalib/triadbom@v{__version__}"', text)
+
+    def test_wheel_carries_the_data_folder(self):
+        import tomllib
+        from triadbom import config
+        build = tomllib.loads((ROOT / "pyproject.toml").read_text())["tool"]["hatch"]["build"]["targets"]["wheel"]
+        self.assertEqual(build["force-include"], {"data": "triadbom/data"})
+        self.assertTrue((config.DATA_DIR / "rules.json").is_file())
 
     def test_every_stage_has_a_readme(self):
         for stage in ("1_analysis_object", "2_preprocess", "3_security_analysis", "4_analysis_output",

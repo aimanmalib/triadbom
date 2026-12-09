@@ -36,3 +36,7 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["triadbom"]
+
+[tool.hatch.build.targets.wheel.force-include]
+# The rule, policy and schema files the package reads at run time, so `pip install` from git works outside a checkout.
+"data" = "triadbom/data"

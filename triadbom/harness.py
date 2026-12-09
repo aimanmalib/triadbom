@@ -9,6 +9,10 @@ outputs and the timing record go to ``safeiot/4_analysis_output/triadbom/latest/
 the working tree clean. ``quick --record`` instead refreshes the committed example
 (``safeiot/4_analysis_output/triadbom/example/<device>/``) and the committed timing record ``results/harness.json``.
 Downloads go to the cache directory (``TRIADBOM_CACHE``), never into the repository.
+
+``--pipeline DIR`` points ``fetch`` and ``quick`` at another copy of the stage folders, for example a clone of the
+SafeIoT pipeline repository with the ``triadbom/`` folders copied in. The manifest, the seeded documents and the output
+folder are then read from and written to that copy; ``--record`` and ``full`` stay tied to this repository.
 """
 
 from __future__ import annotations
@@ -30,13 +34,24 @@ from triadbom.fetch import PoliteClient, cache_dir
 from triadbom.unpack import sha256_file
 
 ROOT = Path(__file__).resolve().parent.parent
-MANIFEST = ROOT / "safeiot" / "1_analysis_object" / "triadbom" / "manifest.json"
-OUTPUT_DIR = ROOT / "safeiot" / "4_analysis_output" / "triadbom"
+PIPELINE = ROOT / "safeiot"  # this repository's copy of the pipeline stage folders
+
+
+def manifest_path(pipeline: Path) -> Path:
+    return pipeline / "1_analysis_object" / "triadbom" / "manifest.json"
+
+
+def output_dir(pipeline: Path) -> Path:
+    return pipeline / "4_analysis_output" / "triadbom"
+
+
+MANIFEST = manifest_path(PIPELINE)
+OUTPUT_DIR = output_dir(PIPELINE)
 EXAMPLE_DIR = OUTPUT_DIR / "example"  # committed; rewritten only by ``quick --record``
 LATEST_DIR = OUTPUT_DIR / "latest"  # ignored by git; the default target of ``quick``
 RECORD_NAME = "harness.json"
 COMMITTED_RECORD = ROOT / "results" / RECORD_NAME  # rewritten only by ``quick --record`` and ``full``
-SEEDED_DIR = triad.SEEDED_DIR  # seeded test documents (committed)
+SEEDED_DIR = triad.SEEDED_DIR  # seeded test documents (committed), next to the manifest
 TRIAD_NAME = "triad.json"
 COMMITTED_TRIAD = ROOT / "results" / "triad_example.json"  # rewritten only by ``quick --record``
 SCHEMA = "triadbom.harness/1"
@@ -79,7 +94,7 @@ def fetch_device(device: dict[str, Any], dest: Path, client: PoliteClient | None
     return base
 
 
-def scan_args(device: dict[str, Any], base: Path, out: Path) -> list[str]:
+def scan_args(device: dict[str, Any], base: Path, out: Path, seeded: Path = SEEDED_DIR) -> list[str]:
     """``triadbom scan`` arguments for one device: every declared document, the bound ELF and model licences."""
     args = ["scan", str(base / device["image"]["name"])]
     for doc in device["documents"]:
@@ -87,15 +102,16 @@ def scan_args(device: dict[str, Any], base: Path, out: Path) -> list[str]:
         if doc.get("model_license"):
             args += ["--model-license", f"{doc['name']}={doc['model_license']}"]
     for name in device.get("seeded_documents", []):
-        args += ["--bom", str(SEEDED_DIR / name)]
+        args += ["--bom", str(seeded / name)]
     if device.get("elf"):
         args += ["--elf", str(base / device["elf"]["name"])]
     return args + ["-o", str(out)]
 
 
-def cli_steps(device: dict[str, Any], base: Path, out: Path) -> list[tuple[str, list[str]]]:
+def cli_steps(device: dict[str, Any], base: Path, out: Path,
+              seeded: Path = SEEDED_DIR) -> list[tuple[str, list[str]]]:
     scan_json = out / "scan.json"
-    steps = [("scan", scan_args(device, base, scan_json)),
+    steps = [("scan", scan_args(device, base, scan_json, seeded)),
              ("unify", ["unify", str(scan_json), "-o", str(out / "bom.cdx.json")])]
     steps += [(f"report-{fmt}", ["report", str(scan_json), "--format", fmt, "-o", str(out / name)])
               for fmt, name in REPORTS]
@@ -124,7 +140,7 @@ def _commit() -> tuple[str, bool]:
 
 def quick(manifest: dict[str, Any], dest: Path, example: Path, started: float,
           run_cli: Callable[[list[str]], int] = _run_cli, client: PoliteClient | None = None,
-          clock: Callable[[], float] = time.time) -> dict[str, Any]:
+          clock: Callable[[], float] = time.time, seeded: Path = SEEDED_DIR) -> dict[str, Any]:
     """Fetch, scan, unify and report every device; return the timing record (rc 0 only when every step passed)."""
     head, clean = _commit()  # before any output is written
     record: dict[str, Any] = {"schema": SCHEMA, "mode": "quick", "tool_version": __version__, "commit": head,
@@ -140,7 +156,7 @@ def quick(manifest: dict[str, Any], dest: Path, example: Path, started: float,
         if out.exists():
             shutil.rmtree(out)
         out.mkdir(parents=True)
-        for name, argv in cli_steps(device, base, out):
+        for name, argv in cli_steps(device, base, out, seeded):
             t0 = clock()
             rc = run_cli(argv)
             record["steps"].append({"device": device["id"], "step": name, "seconds": round(clock() - t0, 2),
@@ -189,15 +205,15 @@ def full(fresh: bool, dry_run: bool, runner: Callable[[list[str]], int] | None =
     return rc
 
 
-def quick_targets(record: bool, out: Path | None = None) -> tuple[Path, Path]:
+def quick_targets(record: bool, out: Path | None = None, pipeline: Path = PIPELINE) -> tuple[Path, Path]:
     """Output directory and timing-record path of a quick run.
 
-    Without ``record`` both live under the git-ignored ``latest/`` folder (or ``out``), so following the README never
-    dirties the tree; ``record`` targets the committed example and ``results/harness.json``.
+    Without ``record`` both live under the git-ignored ``latest/`` folder of ``pipeline`` (or ``out``), so following the
+    README never dirties the tree; ``record`` targets the committed example and ``results/harness.json``.
     """
     if record:
         return EXAMPLE_DIR, COMMITTED_RECORD
-    base = out or LATEST_DIR
+    base = out or output_dir(pipeline) / "latest"
     return base, base / RECORD_NAME
 
 
@@ -223,21 +239,27 @@ def main(argv: list[str] | None = None) -> int:
     u.add_argument("--fresh", action="store_true", help="rescan every OpenWrt image instead of reusing records")
     u.add_argument("--dry-run", action="store_true", help="print the steps only")
     for p in (f, q):
-        p.add_argument("--manifest", type=Path, default=MANIFEST)
+        p.add_argument("--pipeline", type=Path, default=PIPELINE,
+                       help="root of the pipeline stage folders (default: safeiot/ in this repository)")
+        p.add_argument("--manifest", type=Path, default=None, help="default <pipeline>/1_analysis_object/triadbom/")
         p.add_argument("--dest", type=Path, default=None, help="download directory (default <cache>/harness)")
     args = ap.parse_args(argv)
 
     if args.mode == "full":
         return full(args.fresh, args.dry_run)
-    manifest = load_manifest(args.manifest)
+    pipeline = args.pipeline.resolve()
+    manifest_file = args.manifest or manifest_path(pipeline)
+    if args.mode == "quick" and args.record and pipeline != PIPELINE.resolve():
+        ap.error("--record refreshes the committed files of this repository; it cannot be combined with --pipeline")
+    manifest = load_manifest(manifest_file)
     dest = args.dest or cache_dir() / "harness"
     if args.mode == "fetch":
         for device in manifest["devices"]:
             if not args.device or device["id"] in args.device:
                 print(fetch_device(device, dest))
         return 0
-    out, record_path = quick_targets(args.record, args.out)
-    record = quick(manifest, dest, out, args.started or time.time())
+    out, record_path = quick_targets(args.record, args.out, pipeline)
+    record = quick(manifest, dest, out, args.started or time.time(), seeded=manifest_file.parent / "seeded")
     write_json(record_path, record)
     if args.record:
         for d in record["devices"]:
