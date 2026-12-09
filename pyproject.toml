@@ -25,7 +25,7 @@ dependencies = [
 triadbom = "triadbom.cli:main"
 
 [dependency-groups]
-dev = ["python-pptx>=1.0"]
+dev = ["python-pptx>=1.0", "pypdf>=5.0"]
 figures = [
     "matplotlib>=3.8",
 ]

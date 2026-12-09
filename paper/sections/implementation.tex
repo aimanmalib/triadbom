@@ -1,0 +1,19 @@
+\section{Implementation and SafeIoT Integration}
+
+\tool is a Python~$\geq$3.11 package with five runtime dependencies (\texttt{cryptography},
+\texttt{pyelftools}, \texttt{tflite}, \texttt{flatbuffers}, \texttt{jsonschema}) and \texttt{unsquashfs}. The
+CLI offers \texttt{scan}, \texttt{bench}, \texttt{unify} and \texttt{report}. Evidence is read, never executed:
+no content of an image is run or evaluated. The unified BOM is CycloneDX~1.6 with \texttt{library},
+\texttt{cryptographic-asset} and \texttt{machine-learning-model} components, each with an \texttt{evidence}
+block, and is validated against the official schema; the SARIF log is validated against SARIF~2.1.0 so that a CI
+system can gate on it. Report text is localised (English and Malay) from message catalogues.
+
+The repository ships a \texttt{safeiot/} folder in the layout of the SafeIoT supply-chain pipeline: a SHA-256
+manifest and \texttt{fetch.sh} (\texttt{1\_analysis\_object}), an unpack step (\texttt{2\_preprocess}), the
+analysis call (\texttt{3\_security\_analysis}), one example run per device with all five output formats
+(\texttt{4\_analysis\_output}), and \texttt{pipeline\_harness/triadbom/run.sh}. The \texttt{quick} mode
+downloads \nHarnessDevices{} public images (a TP-Link Archer C7 v5 on OpenWrt and Voice PE~\nVpeLatest),
+verifies their hashes and regenerates the examples; from a fresh clone with an empty cache it completed with
+exit code \nHarnessRc{} in \nHarnessS~s. The \texttt{full} mode re-runs the experiments of
+Section~\ref{sec:eval}. Adding a device means adding a manifest entry; adding a rule means a function that maps
+claims and evidence to findings plus an entry in the rule catalogue.

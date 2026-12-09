@@ -1,0 +1,22 @@
+\section{Background and Threat Model}
+
+\paragraph{Three BOMs.} An SBOM lists software components with versions, licences, suppliers, hashes and
+dependency relations~\cite{ntia2021}. A CBOM lists cryptographic assets: algorithms, protocols, certificates
+and keys, with properties such as key size and validity~\cite{cyclonedx16}. An AI-BOM describes models: identity
+(hash), provenance, licence, training data, intended use and metrics~\cite{cyclonedx16,spdx3}. In IoT firmware
+the three overlap: a TLS library is a component (SBOM) and a provider of algorithms (CBOM); a wake-word model
+(AI-BOM) needs an inference runtime that is itself a component (SBOM).
+
+\paragraph{Threat model.} The adversary controls the \emph{documents} but not the shipped image. A negligent
+vendor produces a BOM from a build manifest that drifts from what is installed; a misleading vendor omits a
+component, a weak key or a model to pass procurement or a regulator's check. We assume the verifier obtains the
+same image that is deployed (for example, from the vendor's public download or an OTA endpoint), and that
+images may be stripped, statically linked or partly encrypted. We do not assume the adversary can make the
+image lie about its own contents (for example, a rootkit that hides files), which would require dynamic
+analysis. Our goal is to detect every contradiction between a claim and the evidence, label how strong the
+evidence is, and say explicitly when a claim cannot be checked.
+
+\paragraph{Why this matters for IoT.} Consumer routers, smart speakers and appliances run for years on firmware
+that their owners never inspect. A false SBOM hides a vulnerable component from the CVE matching the SBOM exists
+to enable; a false CBOM hides keys and certificates that block post-quantum or deprecation migrations; an
+incomplete AI-BOM hides which model listens to a household microphone.

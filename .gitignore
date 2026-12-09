@@ -11,3 +11,7 @@ cache/
 *.img.gz
 *.itb
 *.trx
+paper/*.log
+paper/*.aux
+paper/*.bbl
+paper/*.blg

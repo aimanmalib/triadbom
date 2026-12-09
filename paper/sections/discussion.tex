@@ -1,0 +1,34 @@
+\section{Discussion}
+\label{sec:disc}
+
+\paragraph{Limits of the evidence.} \tool sees what the image contains. Encrypted or vendor-packed images yield
+\UNV with the payload's entropy; we do not bypass encryption. Stripped binaries remove symbols, so algorithm and
+kernel evidence falls back to constant tables and becomes \REV. Statically linked code leaves no
+\texttt{NEEDED} entry, so S4 cannot see it; version strings then become the only (review-level) evidence.
+Package names are a convention: our normalisation handles OpenWrt's origin field and ABI suffixes, and other
+distributions need their own mapping. Components that run in the cloud, and models downloaded at run time, are
+outside a firmware image by definition.
+
+\paragraph{Threats to validity.} The benchmark is built from the same evidence extractors that \tool uses and
+its operators target classes the rules implement, so RQ2 shows that each check works on real data and does not
+fire on clean documents; it does not bound recall on contradictions no operator models. RQ1 is therefore the
+stronger signal: its findings come from documents we did not write, and the image side of every confirmed
+package and certificate finding was re-derived by a second tool. The baselines were not designed for this task;
+we report them because they are what an auditor has today, and we give each one the most favourable scoring
+(class-only for score-based tools). Timings come from a shared host and vary with its load.
+
+\paragraph{Fairness.} The OpenWrt findings describe a \emph{granularity gap}: one SBOM per target is published
+for many devices, and it records upstream versions without the packaging release or a dependency graph. That is
+a design choice of the build system, not a fault or an intent to mislead, and the project's per-device profile
+already closes most of the S1 gap. The value of the audit is to show how much a consumer cannot learn from such
+a document, and that the verifier keeps proven facts apart from heuristics.
+
+\paragraph{Ethics.} We analysed only public artifacts downloaded from official mirrors, verified by their
+published hashes. We did not interact with any device, run any firmware code, exploit any finding or log in to
+any vendor portal. No private key was found in the real images; injected keys exist only in benchmark copies
+and are generated at test time.
+
+\paragraph{Impact.} Manufacturers can run \tool before publishing BOMs; auditors and certification labs can
+attach its evidence to a conformance report; regulators can check the claims behind a declared SBOM, as the
+CISA draft already suggests with binary analysis~\cite{cisa2025}; and buyers can gate procurement on the SARIF
+output in CI. The same rules apply to any Linux-based IoT image with a package database and to ESP32 firmware.

@@ -1,0 +1,78 @@
+\section{Design}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  stage/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=1.25cm,
+                text width=2.65cm, fill=gray!8},
+  sio/.style={font=\scriptsize\sffamily, text=gray!70!black, align=center},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[stage] (a) {\textbf{1 Acquire}\\image + declared SBOM, CBOM, AI-BOM, manifests; SHA-256 check};
+\node[stage, right=0.35cm of a] (b) {\textbf{2 Unpack}\\squashfs at \texttt{hsqs}; ESP32 app (\texttt{0xE9}, app descriptor); else entropy};
+\node[stage, right=0.35cm of b] (c) {\textbf{3 Extract evidence}\\package DB, ELF NEEDED/symbols, crypto constants, PEM/DER, TFLite flatbuffers};
+\node[stage, right=0.35cm of c] (d) {\textbf{4 Verify}\\normalise names, evaluate S/C/A/X/P rules, attach evidence, assign verdict};
+\node[stage, right=0.35cm of d] (e) {\textbf{5 Report}\\JSON, Markdown, HTML, SARIF 2.1.0, unified CycloneDX 1.6 BOM};
+\foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[arr] (\x) -- (\y);
+\node[sio, below=0.08cm of a] {1\_analysis\_object};
+\node[sio, below=0.08cm of b] {2\_preprocess};
+\node[sio, below=0.08cm of c] {3\_security\_analysis};
+\node[sio, below=0.08cm of d] {3\_security\_analysis};
+\node[sio, below=0.08cm of e] {4\_analysis\_output};
+\end{tikzpicture}
+\caption{The \tool pipeline. Grey labels give the SafeIoT pipeline stage each step is packaged in.}
+\label{fig:pipeline}
+\end{figure*}
+
+Figure~\ref{fig:pipeline} shows the five stages. The internal model has three record types: a \emph{claim}
+(which document, subject, attribute, value, and a pointer into the source document), a piece of
+\emph{evidence} (kind, subject, value, artifact path, offset, SHA-256, extraction method) and a \emph{finding}
+(rule, taxonomy class, verdict, the claim if any, and at least one piece of evidence or a reason why none can
+exist). A finding without evidence cannot be emitted.
+
+\paragraph{Unpacking.} Unpackers are format specific rather than generic carvers: a squashfs root filesystem at
+its magic, ESP32 application images by magic byte and the \texttt{esp\_app\_desc\_t} descriptor (project
+version, IDF version, ELF hash). An unknown format is reported \UNV with its entropy, never guessed.
+
+\paragraph{Evidence.} \emph{Software}: the installed-package database (\texttt{apk} or \texttt{opkg}) with
+names, versions, origin, licence and owned files; ELF \texttt{NEEDED}, \texttt{SONAME} and dynamic symbols;
+version strings; firmware blobs under \texttt{/lib/firmware}. \emph{Crypto}: libraries (package, SONAME,
+version string), algorithms from exported symbols and from constant tables (AES S-box, SHA-1/SHA-256 IVs and
+round constants, MD5 T-table, DES S-boxes) in every ELF, the SSH algorithm list compiled into Dropbear, and every
+PEM/DER certificate and private key. \emph{AI}: model files and TFLite flatbuffers embedded at any offset
+(identifier \texttt{TFL3}, validated root table, schema version, at least one subgraph), with operators, tensor
+shapes, quantisation, exact size and SHA-256.
+
+\paragraph{Rules and verdicts.} Table~\ref{tab:rules} lists the rule families (the full list is in
+Appendix~\ref{app:taxonomy}). A verdict is \CONF when the evidence is direct and deterministic (an installed
+package absent from the SBOM; a parsed certificate past \texttt{notAfter}; an embedded model whose hash differs
+from the AI-BOM), \REV when it is heuristic (a DES S-box in a library proves the code is present, not that it is
+used: ``present $\neq$ used''), and \UNV when the evidence cannot be obtained (encrypted payload, no package
+database). Absence of a model is \NONE (``no model evidence''), not ``no AI''. Before matching, names are
+normalised by the package's origin field and, only when the base name is declared, by stripping an ABI suffix
+(\REV); a version that differs only in the packaging release (\texttt{2.93} vs.\ \texttt{2.93-r1}) is a separate
+class (S3a) from a different upstream version (S3b). Policies and thresholds (NIST SP~800-131A
+Rev.~2~\cite{nist131a} and SP~800-57~\cite{nist57} for crypto; the NTIA, CISA and BSI element lists, each copied
+with its source URL) live in JSON files, not in code.
+
+\begin{table}[t]
+\caption{Rule families and what makes a finding confirmed.}
+\label{tab:rules}
+\small
+\begin{tabular}{@{}lp{6.1cm}@{}}
+\toprule
+ID & Confirmed when \dots \\
+\midrule
+S1--S7 & package installed but undeclared (S1) or declared but absent (S2); version differs in release only (S3a)
+or upstream (S3b); \texttt{NEEDED} library's package lacks a dependency edge (S4); licence differs (S6); no
+hash, supplier or purl binds the component (S7); S5 (CVE via NVD CPE) is always review \\
+C1--C5 & deprecated algorithm in a compiled protocol list (C1); key below policy (C2); certificate expired,
+self-signed leaf or SHA-1 signed (C3); CBOM asset without evidence or vice versa (C4); private key in image (C5) \\
+A1--A3 & parsed model not declared (A1); required model metadata missing (A2); model operator without a kernel in
+the binary or runtime older than the model requires (A3) \\
+X1--X3 & crypto library in evidence but not SBOM (X1); model present but no ML runtime in SBOM (X2); AI-BOM hash
+$\neq$ embedded model (X3) \\
+P1--P3 & NTIA / CISA / BSI minimum element missing \\
+DOC1 & release-note or manifest version $\neq$ version the binary reports (review) \\
+\bottomrule
+\end{tabular}
+\end{table}

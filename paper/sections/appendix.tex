@@ -1,0 +1,61 @@
+\section{Full Rule Taxonomy}
+\label{app:taxonomy}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.5cm}@{}}
+\toprule
+ID & Track 2 class & Needs review when \dots \\
+\midrule
+S1 & missing software component & only a file or string, no package; ABI-suffix match \\
+S2 & phantom component & no package database \\
+S3a/b & incorrect component version & version only from a binary string \\
+S4 & undeclared dependency & -- \\
+S5 & vulnerable component & always (backports possible) \\
+S6 & wrong or missing licence & SPDX spelling difference only \\
+S7 & unverifiable provenance claim & -- \\
+C1 & deprecated crypto primitive & only symbols or constants \\
+C2 & weak key size & -- \\
+C3 & expired or self-signed certificate & expires within the policy window \\
+C4 & declared CBOM vs.\ evidence & heuristic evidence only \\
+C5 & private key in image & -- \\
+A1 & AI model without declaration & model size estimated \\
+A2 & missing AI model metadata & licence only at repository level \\
+A3 & inconsistent model/runtime dependency & symbols missing (stripped) \\
+X1--X3 & cross-BOM consistency & -- \\
+P1--P3 & NTIA / CISA / BSI compliance & -- \\
+DOC1 & documentation vs.\ binary & always \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Mutation Operators}
+\label{app:operators}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+Op & Label & Mutation \\
+\midrule
+M1 & S1 & remove a component \\
+M2 & S2 & add a phantom component \\
+M3 & S3b & change the upstream version \\
+M4 & S3a & drop the packaging release suffix \\
+M5 & S4 & remove a dependency edge \\
+M6 & S6 & change the licence \\
+M7 & S7 & strip hash, supplier and purl \\
+M8--M10 & C4 & remove a crypto asset; add an algorithm without evidence; change a declared key size \\
+M11 & A1 & remove a model from the AI-BOM \\
+M12 & A2 & strip model metadata \\
+M13 & X3 & change a declared model hash \\
+M14 & A3 & declare a wrong runtime version \\
+E1 & C3 & inject an expired certificate (root file system copy) \\
+E2 & C2 & inject an RSA-1024 certificate \\
+E3 & C5 & inject a private key \\
+E4 & A1 & inject an undeclared \texttt{.tflite} model \\
+\bottomrule
+\end{tabular}
+\end{center}

@@ -1,0 +1,123 @@
+\section{Evaluation}
+\label{sec:eval}
+
+We ask four questions. \textbf{RQ1}: what does \tool find in real vendor BOMs? \textbf{RQ2}: how accurate is it
+on labelled contradictions? \textbf{RQ3}: how do established tools do on the same cases? \textbf{RQ4}: what does
+it cost? All numbers below are generated from the frozen result files in the repository.
+
+\subsection{RQ1: Real-world audit}
+
+\paragraph{Corpus.} OpenWrt publishes, for every target, an official CycloneDX SBOM and a \texttt{profiles.json}
+listing each device's default and device-specific packages. We treat both as claims. We selected
+\nOwSubtargets{} subtargets of release \nOwRelease{} spanning MIPS, ARM, AArch64 and x86, and up to 15 devices
+per subtarget by a deterministic stride over sorted profile ids (\nOwImages{} images), plus the same
+\nRcDevices{} ath79 devices on release \nRcOld{} (\nImagesTotal{} OpenWrt images in total). Every download was
+checked against the published SHA-256; no image failed to unpack (\nOwUnverifiable{} \UNV images). For edge AI
+we used the Home Assistant Voice PE, an ESP32-S3 voice assistant, in releases \nVpeNames: the OTA image, its
+release manifest and notes, the device YAML that names its wake-word and voice-activity models, and the declared
+model files with their JSON manifests.
+
+\paragraph{OpenWrt findings.} The \nOwImages{} images hold \nOwPackages{} installed packages (median
+\nOwPackagesMedian{} per image); \tool reported \nOwFindings{} findings. Figure~\ref{fig:rq1} gives the share
+of images with each confirmed finding. \emph{Undeclared packages} (S1) were confirmed in \nSOneImages{}
+images (\nSOneImagesPct\%; median \nSOneMedian, maximum \nSOneMax{} per image), and \nSOneReview{} more
+matches were left for review because they required stripping an ABI suffix. Of the \nSOneConfirmed{} confirmed
+S1 findings, \nSOneGranularity{} are packages that the device profile declares but the target-wide SBOM does
+not, mostly kernel modules and Wi-Fi firmware blobs: a \emph{granularity gap} of a per-target document applied
+to per-device images, not an error by the project. Only \nSOneAccuracy{} is absent from both documents.
+\emph{Versions} (S3a) are truncated in \nSThreeAConfirmed{} components (median \nSThreeAMedian{} per image):
+the SBOM gives the upstream version while the image installs a packaging release, which matters for exact
+vulnerability matching; \nSThreeBConfirmed{} components in \nSThreeBImages{} images differ in upstream version,
+mainly kernel modules built from a backports tree. The SBOMs carry no dependency graph, so every library
+linked through \texttt{NEEDED} becomes an S4 finding (\nSFourConfirmed, median \nSFourMedian{} per image), and
+no component carries a hash, supplier or purl, so \nSSevenConfirmed{} components cannot be bound to a file (S7).
+Licences disagree in \nSSixConfirmed{} components across \nSSixImages{} images; \nSTwoConfirmed{} declared
+components are absent from \nSTwoImages{} images (S2).
+
+No image ships a CBOM, so every image has a confirmed C4 finding: a median of \nCryptoAlgorithmsMedian{}
+algorithms, \nCryptoCertificatesMedian{} CA certificates and \nCryptoProtocolMedian{} SSH algorithm names are
+evidenced but undeclared. Deprecated primitives (DES, 3DES, MD5 code; the ambiguous \texttt{ssh-rsa} name) occur
+\nCOneReview{} times, always as \REV because presence does not prove use. Between releases, the
+\nRcDevices{} ath79 devices show \nRcOldSOne{} confirmed S1 findings on \nRcOld{} and \nRcNewSOne{} on
+\nRcNew, and \nRcOldCThree{} expired-certificate findings (two expired CA anchors per image) on \nRcOld{} that
+disappear in \nRcNew{} (\nRcNewCThree). No model evidence was found in any router image (\nAOneNonefound{}
+\NONE). On compliance, none of the \nCompDocuments{} target SBOMs meets the NTIA, CISA or BSI element lists
+(\nCompCompliant{} compliant); they meet \nNtiaMet{} of \nNtiaChecked{} NTIA elements. Looking up the
+\nSFiveDistinct{} distinct declared CPEs in NVD gave \nSFiveFindings{} vulnerable-component findings, all
+\REV because OpenWrt backports fixes.
+
+\paragraph{Voice PE findings.} In each of the \nVpeReleases{} releases, \tool located \nVpeModels{} embedded
+TFLite models inside the application image and matched all \nVpeMatched{} byte for byte to declared model files,
+so the AI-BOM identity claims hold (no A1 or X3). The model manifests carry no licence, training data, intended
+use, metrics or hash (A2, \nVpeATwoConfirmed{} confirmed), and the model repositories carry only a repository
+licence (\nVpeATwoReview{} review). The firmware embeds TensorFlow Lite Micro and mbedTLS, yet no SBOM is
+published, so X2 (model without declared runtime) and X1 are confirmed in every release. In \nVpeLatest, the
+binary reports ESPHome \nVpeLatestEsphome{}, a pre-release, while the release notes mention a different
+version (DOC1, review).
+
+\paragraph{Second-tool validation.} While each image was unpacked, every confirmed S1, S3a and S3b finding was
+re-derived with Syft~\nSyftVersion{} and every expired-certificate finding with the OpenSSL CLI;
+\nValAgree{} of \nValChecked{} checks agreed across \nValImages{} images, with \nValErrors{} errors. Syft reads
+the same package database, so this confirms the image-side evidence, not the declared side. A deterministic
+sample of \nValSample{} findings, one rule at a time, is listed with its re-check in the result file for
+inspection; disagreements would be reported, not dropped.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/rq1_images.pdf}
+\caption{OpenWrt \nOwRelease{} images (n = \nOwImages) with at least one confirmed finding, per rule.}
+\label{fig:rq1}
+\end{figure}
+
+\subsection{RQ2: Labelled benchmark}
+
+From the evidence of \nRqTwoBases{} real images (OpenWrt and Voice PE) we generated a ``clean'' triad of
+CycloneDX~1.6 documents that agrees with the evidence (ground truth), then applied \nRqTwoOperators{} mutation
+operators with a fixed seed (\nRqTwoSeed), \nRqTwoSamples{} samples per base and operator where the base allows
+it. Fourteen operators edit the documents (remove or add a component, change a version, licence, dependency
+edge, hash, crypto asset, key size, model, model metadata, model hash or runtime version); four edit a copy of
+the root filesystem (inject an expired certificate, an RSA-1024 certificate, a private key, an undeclared
+\texttt{.tflite} model). The label is the (class, subject) pair; a detection counts only if both match. The
+\nRqTwoControlBases{} unmutated bases are the control set.
+
+\tool detected \nRqTwoDetected{} of \nRqTwoCases{} cases with the right class and subject across
+\nRqTwoClasses{} classes (macro precision \nRqTwoMacroP, recall \nRqTwoMacroR, F1 \nRqTwoMacroF) and raised no
+consistency finding on any control base (FPR \nRqTwoControlFpr). \nRqTwoConfirmedPct\% of the detections were
+\CONF; the rest were \REV as the rules require when the only evidence is heuristic (for example,
+\nRqTwoMEightConfirmed{} of \nRqTwoMEightCases{} removed crypto assets were confirmed; the others were
+evidenced only by symbols or constant tables). These
+numbers must be read with the benchmark's construction in mind (Section~\ref{sec:disc}): the operators target
+the classes the rules implement, so RQ2 measures whether each check is implemented and robust on real data, not
+whether the taxonomy is complete.
+
+\subsection{RQ3: Baselines}
+
+We ran \nRqThreeBaselines{} baselines on the same \nRqTwoCases{} cases: Syft~\nVerSyft{} and
+Trivy~\nVerTrivy{} SBOMs of the mutated image diffed against the declared SBOM, sbomqs~\nVerSbomqs{} and the
+NTIA conformance checker~\nVerNtia{} on the declared SBOM (a case counts if the score or verdict changes),
+cbomkit-theia~\nVerCbomkit{} and an OpenSSL certificate scan on the root filesystem, and a file-extension
+search for models. Figure~\ref{fig:rq3} shows recall per class. The best single tool reaches a macro recall of
+\nRqThreeBestSingle; the union of all \nRqThreeBaselines{} reaches \nRqThreeAnyRecall{} and covers
+\nRqThreeAnyClasses{} of \nRqTwoClasses{} classes, missing \nRqThreeAnyMissed{} entirely: no baseline reads
+\texttt{NEEDED} against declared dependency edges, model metadata, operator kernels, or model hashes inside an
+application image. The extension search misses models embedded in a firmware binary by construction, and the
+SBOM differs also flag differences on the unmutated controls (a generated SBOM is not the declared one), which
+a reviewer must triage.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/rq3_recall.pdf}
+\caption{Recall per class on the \nRqTwoCases-case benchmark: \tool, \nRqThreeBaselines{} baselines and their union
+(\texttt{any}). * = score-based tools, credited when the score changes, without a subject match.}
+\label{fig:rq3}
+\end{figure*}
+
+\subsection{RQ4: Cost}
+
+Processing one image at a time on a shared 16-core host, unpacking and analysis took a median \nRqFourMedianS~s per OpenWrt image (p95
+\nRqFourPNineFiveS~s, maximum \nRqFourMaxS~s; unpack median \nRqFourUnpackMedianS~s), and the whole corpus of
+\nRqFourImages{} images \nRqFourOfflineTotalMin~min without downloads (\nRqFourTotalMin~min including them).
+Peak memory of the analysis process had a median of \nRqFourMemMedian~MiB (maximum \nRqFourMemMax~MiB). Because
+evidence is stored, re-evaluating the rules after a one-line BOM change takes a median \nRqFourRerunMs~ms,
+\nRqFourRerunRatio$\times$ faster than a full analysis, which makes \tool cheap as a CI gate on every BOM
+revision.

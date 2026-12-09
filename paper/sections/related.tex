@@ -1,0 +1,41 @@
+\section{Related Work}
+
+\paragraph{BOM generation.} Syft~\cite{syft} and cdxgen~\cite{cdxgen} generate SBOMs from images, file systems
+and source; cbomkit-theia~\cite{cbomkit} generates CBOMs from container images and directories. UniBOM generates,
+analyses and visualises SBOMs from binary, file-system and source analysis, evaluated on router firmware with a
+focus on vulnerabilities~\cite{unibom}. These tools produce a new document; comparing it with the
+vendor's is left to the user, and as RQ3 shows a plain diff covers only part of the taxonomy and also flags
+noise on clean documents.
+
+\paragraph{BOM quality and compliance.} sbomqs~\cite{sbomqs} scores the completeness of an SBOM's fields and the
+NTIA conformance checker~\cite{ntiachecker} checks the minimum elements~\cite{ntia2021}; neither looks at the
+artifact. JBomAudit~\cite{jbomaudit} assesses the landscape, compliance and security implications of Java SBOMs
+at scale; \tool targets firmware images and adds the cryptographic and AI dimensions.
+
+\paragraph{Firmware analysis.} EMBA~\cite{emba} and FACT~\cite{fact} unpack and analyse firmware for
+vulnerabilities, weak configurations and embedded keys, but do not read a declared BOM. \tool reuses the same
+kind of evidence and turns it into verdicts about claims.
+
+\paragraph{AI and crypto BOM formats.} CycloneDX~1.6~\cite{cyclonedx16} defines machine-learning-model and
+cryptographic-asset components, and SPDX~3.0~\cite{spdx3} adds AI and dataset profiles. They specify what to
+declare; \tool checks declarations of both kinds against firmware and against the SBOM.
+
+\begin{table}[t]
+\caption{Inputs and checks per tool, from each tool's documentation: reads the image, reads the declared BOM, crypto
+assets, AI models, cross-BOM rules (\checkmark = yes, $\circ$ = partly).}
+\label{tab:related}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Tool & image & declared & crypto & AI & cross \\
+\midrule
+Syft & \checkmark & & & & \\
+cbomkit-theia & \checkmark & & \checkmark & & \\
+UniBOM & \checkmark & & & & \\
+sbomqs, NTIA chk. & & \checkmark & & & \\
+EMBA, FACT & \checkmark & & $\circ$ & & \\
+\tool & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}
