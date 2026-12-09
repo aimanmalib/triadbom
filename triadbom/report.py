@@ -40,7 +40,7 @@ def markdown(scan: dict[str, Any], msg: Messages) -> str:
            f"- SHA-256: `{image.get('sha256') or '-'}`",
            f"- {msg('report.tool')}: triadbom {scan.get('tool', {}).get('version', __version__)}"]
     for row in document_rows(scan):
-        seeded = f" ({msg('report.seeded')})" if row["seeded"] else ""
+        seeded = f" ({msg('report.seeded' if row['seeded'] else 'report.supplied')})"
         out.append(f"- {msg('bom.' + row['bom'])}: " + ", ".join(f"`{f}`" for f in row["files"]) + seeded)
     out += ["", f"## {msg('report.summary')}", "",
             "| " + " | ".join([msg("report.layer")] + [msg(f"verdict.{v}") for v in verdicts]) + " |",

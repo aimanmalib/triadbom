@@ -30,7 +30,8 @@ def _chip(msg: Messages, verdict: str, count: int | None = None) -> str:
 def _documents(scan: dict[str, Any], msg: Messages) -> str:
     items = []
     for row in document_rows(scan):
-        tag = f' <span class="tag seeded">{_e(msg("report.seeded"))}</span>' if row["seeded"] else ""
+        kind = "seeded" if row["seeded"] else "supplied"
+        tag = f' <span class="tag {kind}">{_e(msg("report." + kind))}</span>'
         items.append(f'<li><b>{_e(msg("bom." + row["bom"]))}</b> {_e(", ".join(row["files"]))}{tag}</li>')
     return f'<ul class="docs">{"".join(items)}</ul>' if items else "-"
 

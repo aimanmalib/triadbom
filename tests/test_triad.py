@@ -69,7 +69,7 @@ class EspSbomRuleTests(unittest.TestCase):
         for lang in ("en", "ms"):
             data = json.loads((ROOT / "triadbom" / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))
             for key in ("finding.S2.esp_no_signature", "finding.S2.esp_unverifiable", "finding.S3b.esp_version",
-                        "report.seeded", "bom.sbom", "bom.cbom", "bom.aibom"):
+                        "report.seeded", "report.supplied", "bom.sbom", "bom.cbom", "bom.aibom"):
                 self.assertIn(key, data, f"{lang}: {key}")
 
 
@@ -121,6 +121,7 @@ class TriadExampleTests(unittest.TestCase):
         for text in (html, md):
             self.assertIn(msg("report.seeded"), text)
         self.assertIn('class="tag seeded"', html)
+        self.assertIn(f'<span class="tag supplied">{msg("report.supplied")}</span>', html)  # the vendor AI-BOM
 
     def test_an_unseeded_document_is_not_labelled(self):
         rows = document_rows({"documents": [{"kind": "cyclonedx", "file": "a.json", "components": 3},

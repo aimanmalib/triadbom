@@ -90,6 +90,7 @@
   "report.tool": "Tool",
   "report.documents": "Declared documents",
   "report.seeded": "seeded test document: errors injected on purpose",
+  "report.supplied": "as supplied, unmodified",
   "bom.sbom": "SBOM",
   "bom.cbom": "CBOM",
   "bom.aibom": "AI-BOM",

@@ -5,7 +5,7 @@
 - Tool: triadbom 0.1.0
 - SBOM: `voice-pe-26.11.0.sbom.cdx.json` (seeded test document: errors injected on purpose)
 - CBOM: `voice-pe-26.11.0.cbom.cdx.json` (seeded test document: errors injected on purpose)
-- AI-BOM: `home-assistant-voice.manifest.json`, `home-assistant-voice.yaml`, `okay_nabu.json`, `hey_jarvis.json`, `hey_mycroft.json`, `stop.json`, `vad.json`
+- AI-BOM: `home-assistant-voice.manifest.json`, `home-assistant-voice.yaml`, `okay_nabu.json`, `hey_jarvis.json`, `hey_mycroft.json`, `stop.json`, `vad.json` (as supplied, unmodified)
 
 ## Summary
 

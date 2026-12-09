@@ -90,6 +90,7 @@
   "report.tool": "Alat",
   "report.documents": "Dokumen diisytihar",
   "report.seeded": "dokumen ujian bersuntik: ralat disuntik dengan sengaja",
+  "report.supplied": "seperti dibekalkan, tidak diubah",
   "bom.sbom": "SBOM",
   "bom.cbom": "CBOM",
   "bom.aibom": "AI-BOM",
