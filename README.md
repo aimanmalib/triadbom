@@ -51,9 +51,19 @@ uv run triadbom --help
 uv run triadbom scan <firmware-image> --bom <declared-bom.json> -o scan.json
 uv run triadbom report scan.json --format html -o report.html
 uv run triadbom unify scan.json -o unified.cdx.json
-uv run triadbom bench -o results/bench.json
+uv run triadbom bench -o bench.json         # same benchmark, result to one file
 uv run triadbom --lang ms --help   # messages and reports in Malay
 ```
+
+## Benchmark
+
+`uv run python bench/run_bench.py` runs the labelled mutation benchmark and writes `results/rq2_bench.json`
+(precision, recall and F1 per rule, per operator, and the rate on unmutated controls) and `results/rq2_cases.json`
+(one row per case). For each base image a clean triad BOM is built from the image's own evidence; operators M1-M14
+then change one declared claim and E1-E4 add one artefact (expired or weak certificate, private key, undeclared
+`.tflite` model) to a copy of the image. Bases, operators, seed and scoring rules are in `data/bench.json`;
+`uv run python bench/mutate.py --list` prints the operators, and `bench/mutate.py ROOTFS --out DIR` writes the
+cases of one unpacked root filesystem for use with other tools.
 
 ## Tests
 

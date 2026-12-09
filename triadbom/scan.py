@@ -7,15 +7,17 @@ import sys
 import tempfile
 import time
 from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from triadbom import __version__, config, scan_crypto, scan_esp
 from triadbom.declared import claims, esphome
+from triadbom.declared.esphome import ReleaseDocs
 from triadbom.declared.cyclonedx import DeclaredDoc
-from triadbom.evidence import elf, packages, strings
+from triadbom.evidence import elf, models, packages, strings
 from triadbom.model import UNVERIFIABLE, Evidence, Finding
-from triadbom.rules import compliance, sbom, vulnerable
+from triadbom.rules import aibom, compliance, sbom, vulnerable
 from triadbom.unpack import FORMAT_ESP32_APP, UnpackResult, unpack
 from triadbom.unpack.openwrt import remove_tree
 
@@ -37,33 +39,61 @@ def _unverifiable(cfg: dict, result: UnpackResult) -> Finding:
                    params={"reason": result.reason or result.format})
 
 
-def analyse_rootfs(root: Path, docs: list[DeclaredDoc], cfg: dict, image: Evidence | None = None) -> dict[str, Any]:
-    """Evidence and findings for an already unpacked root filesystem."""
-    db = packages.read(root)
+@dataclass
+class RootfsEvidence:
+    """Everything read from an unpacked root filesystem; the rules then run against any declared documents."""
+    root: Path
+    db: packages.PackageDb
+    elfs: list
+    strings: list[Evidence]
+    firmware: list[Evidence]
+    crypto: tuple  # scan_crypto.extract_rootfs
+    models: list  # parsed TFLite files
+    other_models: list[Evidence]  # other model-extension files
+
+
+def extract_rootfs(root: Path, cfg: dict) -> RootfsEvidence:
     elfs = elf.scan(root)
     found_strings = strings.version_strings(root, cfg["version_strings"], cfg["string_max_bytes"])
     found_strings += strings.version_filenames(root, cfg["version_filenames"])
     found_strings += strings.kernel_versions(root)
-    firmware = strings.firmware_blobs(root, cfg["firmware_dirs"])
+    parsed, other = models.scan_files(root, cfg["ai"])
+    return RootfsEvidence(root, packages.read(root), elfs, found_strings,
+                          strings.firmware_blobs(root, cfg["firmware_dirs"]), scan_crypto.extract_rootfs(root, elfs),
+                          parsed, other)
+
+
+def evaluate_rootfs(ev: RootfsEvidence, docs: list[DeclaredDoc], cfg: dict, image: Evidence | None = None,
+                    now=None) -> dict[str, Any]:
+    """Findings of the SBOM, CBOM and AI (A1) rules for extracted evidence and a set of declared documents."""
+    db = ev.db
     device = None
     for doc in docs:
         if doc.kind == "profiles" and doc.components:
             device = db.closure([c.name for c in doc.components])
-    inp = sbom.SbomInput(root, db, elfs, found_strings, firmware, cfg, device)
+    inp = sbom.SbomInput(ev.root, db, ev.elfs, ev.strings, ev.firmware, cfg, device)
     findings = [f for doc in docs for f in sbom.check(inp, doc)]
-    image = image or Evidence("image", root.name, "rootfs", None, "/", None, None, "unpack")
-    cbom_body = scan_crypto.analyse_rootfs(root, elfs, docs, image)
+    image = image or Evidence("image", ev.root.name, "rootfs", None, "/", None, None, "unpack")
+    cbom_body = scan_crypto.evaluate(image, ev.crypto, docs, now)
     findings += cbom_body["findings"]
+    ai = aibom.AiInput(image, ev.models, ReleaseDocs(), cfg, config.load("policy"), other_model_files=ev.other_models)
+    findings += aibom.undeclared_models(ai)
     evidence = {
         "package_db": {"kind": db.kind, "path": db.path, "sha256": db.sha256, "packages": len(db.packages)},
         "packages": [{"name": p.name, "version": p.version, "origin": p.origin, "license": p.license}
                      for p in sorted(db.packages.values(), key=lambda p: p.name)],
-        "elf_files": len(elfs),
-        "versions": [ev.__dict__ for ev in found_strings],
-        "firmware_files": len(firmware),
+        "elf_files": len(ev.elfs),
+        "versions": [e.__dict__ for e in ev.strings],
+        "firmware_files": len(ev.firmware),
         "crypto": cbom_body["evidence"],
+        "models": [m.to_dict() for m in ev.models] + [e.__dict__ for e in ev.other_models],
     }
     return {"evidence": evidence, "findings": findings}
+
+
+def analyse_rootfs(root: Path, docs: list[DeclaredDoc], cfg: dict, image: Evidence | None = None) -> dict[str, Any]:
+    """Evidence and findings for an already unpacked root filesystem."""
+    return evaluate_rootfs(extract_rootfs(root, cfg), docs, cfg, image)
 
 
 def document_checks(docs: list[DeclaredDoc], cfg: dict, nvd=None) -> tuple[list[Finding], list[dict[str, Any]]]:

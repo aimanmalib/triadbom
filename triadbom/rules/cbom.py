@@ -154,10 +154,34 @@ def declared_vs_evidence(inp: CbomInput) -> list[Finding]:
             if asset.algorithm and asset.algorithm not in found:
                 out.append(_finding(inp.cfg, "C4", CONFIRMED, "declared_absent", [inp.image], asset.claim(),
                                     asset=asset.name, algorithm=asset.algorithm, document=doc.source_file))
+        out += declared_key_sizes(inp, doc)
         for alg in sorted(set(found) - declared):
             verdict = CONFIRMED if alg in direct else NEEDS_REVIEW
             out.append(_finding(inp.cfg, "C4", verdict, "undeclared", found[alg][:inp.max_evidence], algorithm=alg,
                                 document=doc.source_file, methods=", ".join(sorted({e.method for e in found[alg]}))))
+    return out
+
+
+def declared_key_sizes(inp: CbomInput, doc: DeclaredDoc) -> list[Finding]:
+    """C4: a declared key size (``relatedCryptoMaterialProperties.size``) bound by location (and offset, for a
+    file that holds several, such as a CA bundle) to a certificate or key whose parsed size differs."""
+    material: dict[str, list[tuple[int | None, int, Evidence]]] = {}
+    for c in inp.certs:
+        if c.key_bits:
+            material.setdefault(c.path, []).append((c.offset, c.key_bits, c.evidence("key_bits", c.key_bits)))
+    for k in inp.keys:
+        if k.key_bits:
+            material.setdefault(k.path, []).append((k.offset, k.key_bits, k.evidence()))
+    out = []
+    for asset in doc.crypto:
+        for where, offset in asset.locations if asset.size is not None else ():
+            items = material.get(where, [])
+            hits = [m for m in items if m[0] == offset] if offset is not None else (items if len(items) == 1 else [])
+            for _, bits, ev in hits[:1]:
+                if bits != asset.size:
+                    out.append(_finding(inp.cfg, "C4", CONFIRMED, "key_size", [ev], asset.claim(), asset=asset.name,
+                                        file=where, offset=offset, declared=asset.size, found=bits,
+                                        document=doc.source_file))
     return out
 
 

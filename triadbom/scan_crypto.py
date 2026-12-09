@@ -27,12 +27,23 @@ def _run(image: Evidence, found: crypto.CryptoEvidence, cert_list: list, keys: l
     return {"evidence": evidence, "findings": findings}
 
 
-def analyse_rootfs(root: Path, elfs: list[ElfInfo], docs: list[DeclaredDoc], image: Evidence,
-                   now: datetime | None = None) -> dict[str, Any]:
+def extract_rootfs(root: Path, elfs: list[ElfInfo]) -> tuple[crypto.CryptoEvidence, list, list]:
+    """Crypto evidence, certificates and keys of a root filesystem (read once, checked against many BOMs)."""
     catalogue = config.load("algorithms")
     found = crypto.scan_rootfs(root, elfs, catalogue)
     cert_list, keys = certs.scan_rootfs(root, catalogue["files"])
+    return found, cert_list, keys
+
+
+def evaluate(image: Evidence, extracted: tuple[crypto.CryptoEvidence, list, list], docs: list[DeclaredDoc],
+             now: datetime | None = None) -> dict[str, Any]:
+    found, cert_list, keys = extracted
     return _run(image, found, cert_list, keys, docs, now)
+
+
+def analyse_rootfs(root: Path, elfs: list[ElfInfo], docs: list[DeclaredDoc], image: Evidence,
+                   now: datetime | None = None) -> dict[str, Any]:
+    return evaluate(image, extract_rootfs(root, elfs), docs, now)
 
 
 def analyse_blob(data: bytes, docs: list[DeclaredDoc], image: Evidence, now: datetime | None = None) -> dict[str, Any]:

@@ -1,0 +1,472 @@
+{
+  "schema": "triadbom.rq2-bench/1",
+  "tool": {
+    "name": "triadbom",
+    "version": "0.1.0"
+  },
+  "config": "523d842a18f1a483",
+  "seed": 20261209,
+  "samples": 4,
+  "base_ids": [
+    "openwrt-25.12.6-ath79-generic-8dev_carambola2",
+    "openwrt-25.12.6-ramips-mt7621-adslr_g7",
+    "openwrt-25.12.6-ramips-mt76x8-7links_wlr-1230",
+    "openwrt-25.12.6-mediatek-filogic-abt_asr3000",
+    "openwrt-25.12.6-ipq40xx-generic-8dev_habanero-dvk",
+    "openwrt-25.12.6-qualcommax-ipq807x-aliyun_ap8220",
+    "openwrt-25.12.6-mvebu-cortexa9-buffalo_ls220de",
+    "openwrt-25.12.6-bcm53xx-generic-asus_rt-ac3100",
+    "openwrt-25.12.6-lantiq-xrx200-arcadyan_vgv7510kw22-nor",
+    "openwrt-25.12.6-realtek-rtl838x-allnet_all-sg8208m",
+    "openwrt-25.12.6-x86-64-generic",
+    "openwrt-25.12.6-bcm27xx-bcm2711-rpi-4",
+    "openwrt-25.12.6-ath79-generic-asus_rp-ac66",
+    "openwrt-25.12.6-ramips-mt7621-asus_rt-ax54",
+    "openwrt-25.12.6-ramips-mt76x8-comfast_cf-wr758ac-v1",
+    "openwrt-25.12.6-mediatek-filogic-asus_rt-ax57m",
+    "openwrt-25.12.6-ipq40xx-generic-aruba_ap-365",
+    "havpe-26.6.0",
+    "havpe-26.9.0",
+    "havpe-26.11.0"
+  ],
+  "unusable_bases": [],
+  "cases": 1051,
+  "operators": 18,
+  "bases": 20,
+  "detected": 1051,
+  "per_class": {
+    "A1": {
+      "tp": 92,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 92
+    },
+    "A2": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 9
+    },
+    "A3": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 12
+    },
+    "C2": {
+      "tp": 80,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 80
+    },
+    "C3": {
+      "tp": 80,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 80
+    },
+    "C4": {
+      "tp": 207,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 173
+    },
+    "C5": {
+      "tp": 80,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 80
+    },
+    "S1": {
+      "tp": 68,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 68
+    },
+    "S2": {
+      "tp": 68,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 68
+    },
+    "S3a": {
+      "tp": 68,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 68
+    },
+    "S3b": {
+      "tp": 68,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 68
+    },
+    "S4": {
+      "tp": 68,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 68
+    },
+    "S6": {
+      "tp": 68,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 68
+    },
+    "S7": {
+      "tp": 68,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 68
+    },
+    "X3": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 12
+    }
+  },
+  "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "per_operator": {
+    "E1": {
+      "text": "inject an expired certificate",
+      "label": "C3",
+      "cases": 80,
+      "detected": 80,
+      "confirmed": 80,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "E2": {
+      "text": "inject an RSA-1024 certificate",
+      "label": "C2",
+      "cases": 80,
+      "detected": 80,
+      "confirmed": 80,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "E3": {
+      "text": "inject a private key",
+      "label": "C5",
+      "cases": 80,
+      "detected": 80,
+      "confirmed": 80,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "E4": {
+      "text": "inject an undeclared .tflite model",
+      "label": "A1",
+      "cases": 80,
+      "detected": 80,
+      "confirmed": 80,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M1": {
+      "text": "remove a component",
+      "label": "S1",
+      "cases": 68,
+      "detected": 68,
+      "confirmed": 68,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M2": {
+      "text": "add a phantom component",
+      "label": "S2",
+      "cases": 68,
+      "detected": 68,
+      "confirmed": 68,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M3": {
+      "text": "change the upstream version",
+      "label": "S3b",
+      "cases": 68,
+      "detected": 68,
+      "confirmed": 68,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M4": {
+      "text": "drop the packaging release suffix",
+      "label": "S3a",
+      "cases": 68,
+      "detected": 68,
+      "confirmed": 68,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M5": {
+      "text": "remove a dependency edge",
+      "label": "S4",
+      "cases": 68,
+      "detected": 68,
+      "confirmed": 68,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M6": {
+      "text": "change the licence",
+      "label": "S6",
+      "cases": 68,
+      "detected": 68,
+      "confirmed": 68,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M7": {
+      "text": "strip hash, supplier and purl",
+      "label": "S7",
+      "cases": 68,
+      "detected": 68,
+      "confirmed": 68,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M8": {
+      "text": "remove a crypto asset",
+      "label": "C4",
+      "cases": 74,
+      "detected": 74,
+      "fp": 0,
+      "confirmed": 40,
+      "recall": 1.0
+    },
+    "M9": {
+      "text": "add an algorithm without evidence",
+      "label": "C4",
+      "cases": 65,
+      "detected": 65,
+      "confirmed": 65,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M10": {
+      "text": "change a declared key size",
+      "label": "C4",
+      "cases": 68,
+      "detected": 68,
+      "confirmed": 68,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M11": {
+      "text": "remove a model from the AI-BOM",
+      "label": "A1",
+      "cases": 12,
+      "detected": 12,
+      "confirmed": 12,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M12": {
+      "text": "strip model metadata",
+      "label": "A2",
+      "cases": 12,
+      "detected": 12,
+      "fp": 0,
+      "confirmed": 9,
+      "recall": 1.0
+    },
+    "M13": {
+      "text": "change a declared model hash",
+      "label": "X3",
+      "cases": 12,
+      "detected": 12,
+      "confirmed": 12,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M14": {
+      "text": "declare a wrong runtime version",
+      "label": "A3",
+      "cases": 12,
+      "detected": 12,
+      "confirmed": 12,
+      "fp": 0,
+      "recall": 1.0
+    }
+  },
+  "fp_by_class": {},
+  "control": {
+    "bases": 20,
+    "bases_with_consistency_finding": 0,
+    "fpr": 0.0,
+    "bases_with_confirmed_consistency_finding": 0,
+    "fpr_confirmed": 0.0,
+    "per_base": [
+      {
+        "base": "openwrt-25.12.6-ath79-generic-8dev_carambola2",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "openwrt-25.12.6-ramips-mt7621-adslr_g7",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "openwrt-25.12.6-ramips-mt76x8-7links_wlr-1230",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "openwrt-25.12.6-mediatek-filogic-abt_asr3000",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "openwrt-25.12.6-ipq40xx-generic-8dev_habanero-dvk",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "openwrt-25.12.6-qualcommax-ipq807x-aliyun_ap8220",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "openwrt-25.12.6-mvebu-cortexa9-buffalo_ls220de",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "openwrt-25.12.6-bcm53xx-generic-asus_rt-ac3100",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "openwrt-25.12.6-lantiq-xrx200-arcadyan_vgv7510kw22-nor",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "openwrt-25.12.6-realtek-rtl838x-allnet_all-sg8208m",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "openwrt-25.12.6-x86-64-generic",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "openwrt-25.12.6-bcm27xx-bcm2711-rpi-4",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "openwrt-25.12.6-ath79-generic-asus_rp-ac66",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "openwrt-25.12.6-ramips-mt7621-asus_rt-ax54",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "openwrt-25.12.6-ramips-mt76x8-comfast_cf-wr758ac-v1",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "openwrt-25.12.6-mediatek-filogic-asus_rt-ax57m",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "openwrt-25.12.6-ipq40xx-generic-aruba_ap-365",
+        "findings": {
+          "C1": 4
+        }
+      },
+      {
+        "base": "havpe-26.6.0",
+        "findings": {}
+      },
+      {
+        "base": "havpe-26.9.0",
+        "findings": {}
+      },
+      {
+        "base": "havpe-26.11.0",
+        "findings": {}
+      }
+    ]
+  },
+  "timing_s": {
+    "bases": 20,
+    "sum": 620.097,
+    "median_per_base": 32.532
+  }
+}

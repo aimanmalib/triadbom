@@ -19,6 +19,8 @@ class DeclaredCrypto:
     algorithm: str | None  # algorithm id, None when the name maps to none
     pointer: str
     source_file: str
+    size: int | None = None  # declared key size (related-crypto-material)
+    locations: tuple[tuple[str, int | None], ...] = ()  # evidence.occurrences[]: (location, offset) in the image
 
     def claim(self) -> Claim:
         return Claim("cbom", self.name, "present", self.algorithm or self.name, self.source_file, self.pointer)
@@ -48,7 +50,11 @@ def _walk(items, pointer: str, source_file: str, algorithms: dict, out: list[Dec
             name = str(entry.get("name", ""))
             asset = str(props.get("assetType", ""))
             alg = algorithm_id(name, algorithms) if asset in ("algorithm", "") else None
-            out.append(DeclaredCrypto(name, asset, alg, here, source_file))
+            size = (props.get("relatedCryptoMaterialProperties") or {}).get("size")
+            where = tuple((str(o["location"]), o.get("offset") if isinstance(o.get("offset"), int) else None)
+                          for o in (entry.get("evidence") or {}).get("occurrences", []) or [] if o.get("location"))
+            out.append(DeclaredCrypto(name, asset, alg, here, source_file,
+                                      size if isinstance(size, int) and not isinstance(size, bool) else None, where))
         _walk(entry.get("components"), f"{here}/components", source_file, algorithms, out)
 
 

@@ -63,15 +63,16 @@ def _input_paths(args: argparse.Namespace) -> list[Path]:
     return paths
 
 
-def _not_ready(args: argparse.Namespace, msg: Messages) -> int:
-    print(msg("cli.not_ready", command=args.command), file=sys.stderr)
-    return EXIT_NOT_READY
-
-
 def _scan(args: argparse.Namespace, msg: Messages) -> int:
     from triadbom.scan import run
 
     return run(args, msg)
+
+
+def _bench(args: argparse.Namespace, msg: Messages) -> int:
+    from triadbom.bench.runner import cli
+
+    return cli(args, msg)
 
 
 def _unify(args: argparse.Namespace, msg: Messages) -> int:
@@ -89,7 +90,7 @@ def _report(args: argparse.Namespace, msg: Messages) -> int:
 # Sub-command handlers; each later module replaces its entry when it lands.
 HANDLERS: dict[str, Callable[[argparse.Namespace, Messages], int]] = {
     "scan": _scan,
-    "bench": _not_ready,
+    "bench": _bench,
     "unify": _unify,
     "report": _report,
 }

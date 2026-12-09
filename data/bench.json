@@ -1,0 +1,373 @@
+{
+  "_comment": "Mutation benchmark (PRD 5.6). Bases, operators, seeds and scoring live here; triadbom/bench reads them. Labels are (rule, subject).",
+  "seed": 20261209,
+  "samples": 4,
+  "bases": {
+    "_comment": "OpenWrt: the first locked target of every 25.12.6 subtarget, plus the second locked target of the subtargets in 'extra'. Voice PE: every release of corpus/havpe.json.",
+    "openwrt_release": "25.12.6",
+    "openwrt_extra": [
+      "ath79/generic",
+      "ramips/mt7621",
+      "ramips/mt76x8",
+      "mediatek/filogic",
+      "ipq40xx/generic"
+    ],
+    "havpe": true
+  },
+  "operators": {
+    "M1": {
+      "label": "S1",
+      "kind": "declared",
+      "applies": [
+        "openwrt"
+      ],
+      "side_effects": [
+        "S4",
+        "X1",
+        "S6"
+      ],
+      "text": "remove a component"
+    },
+    "M2": {
+      "label": "S2",
+      "kind": "declared",
+      "applies": [
+        "openwrt"
+      ],
+      "side_effects": [],
+      "text": "add a phantom component"
+    },
+    "M3": {
+      "label": "S3b",
+      "kind": "declared",
+      "applies": [
+        "openwrt"
+      ],
+      "side_effects": [],
+      "text": "change the upstream version"
+    },
+    "M4": {
+      "label": "S3a",
+      "kind": "declared",
+      "applies": [
+        "openwrt"
+      ],
+      "side_effects": [],
+      "text": "drop the packaging release suffix"
+    },
+    "M5": {
+      "label": "S4",
+      "kind": "declared",
+      "applies": [
+        "openwrt"
+      ],
+      "side_effects": [],
+      "text": "remove a dependency edge"
+    },
+    "M6": {
+      "label": "S6",
+      "kind": "declared",
+      "applies": [
+        "openwrt"
+      ],
+      "side_effects": [],
+      "text": "change the licence"
+    },
+    "M7": {
+      "label": "S7",
+      "kind": "declared",
+      "applies": [
+        "openwrt"
+      ],
+      "side_effects": [],
+      "text": "strip hash, supplier and purl"
+    },
+    "M8": {
+      "label": "C4",
+      "kind": "declared",
+      "applies": [
+        "openwrt",
+        "havpe"
+      ],
+      "side_effects": [],
+      "text": "remove a crypto asset"
+    },
+    "M9": {
+      "label": "C4",
+      "kind": "declared",
+      "applies": [
+        "openwrt",
+        "havpe"
+      ],
+      "side_effects": [],
+      "text": "add an algorithm without evidence"
+    },
+    "M10": {
+      "label": "C4",
+      "kind": "declared",
+      "applies": [
+        "openwrt"
+      ],
+      "side_effects": [],
+      "text": "change a declared key size",
+      "_comment": "ESP32 images are one file: a location cannot bind a declared key to one certificate"
+    },
+    "M11": {
+      "label": "A1",
+      "kind": "release",
+      "applies": [
+        "havpe"
+      ],
+      "side_effects": [
+        "A2",
+        "X3"
+      ],
+      "text": "remove a model from the AI-BOM"
+    },
+    "M12": {
+      "label": "A2",
+      "kind": "release",
+      "applies": [
+        "havpe"
+      ],
+      "side_effects": [],
+      "text": "strip model metadata"
+    },
+    "M13": {
+      "label": "X3",
+      "kind": "release",
+      "applies": [
+        "havpe"
+      ],
+      "side_effects": [
+        "A1"
+      ],
+      "text": "change a declared model hash"
+    },
+    "M14": {
+      "label": "A3",
+      "kind": "release",
+      "applies": [
+        "havpe"
+      ],
+      "side_effects": [],
+      "text": "declare a wrong runtime version"
+    },
+    "E1": {
+      "label": "C3",
+      "kind": "inject",
+      "applies": [
+        "openwrt",
+        "havpe"
+      ],
+      "side_effects": [
+        "C4"
+      ],
+      "text": "inject an expired certificate"
+    },
+    "E2": {
+      "label": "C2",
+      "kind": "inject",
+      "applies": [
+        "openwrt",
+        "havpe"
+      ],
+      "side_effects": [
+        "C4"
+      ],
+      "text": "inject an RSA-1024 certificate"
+    },
+    "E3": {
+      "label": "C5",
+      "kind": "inject",
+      "applies": [
+        "openwrt",
+        "havpe"
+      ],
+      "side_effects": [
+        "C4"
+      ],
+      "text": "inject a private key"
+    },
+    "E4": {
+      "label": "A1",
+      "kind": "inject",
+      "applies": [
+        "openwrt",
+        "havpe"
+      ],
+      "side_effects": [
+        "A3",
+        "X2"
+      ],
+      "text": "inject an undeclared .tflite model"
+    }
+  },
+  "phantom_names": [
+    "curl",
+    "libcurl4",
+    "openssl-util",
+    "tcpdump",
+    "nano",
+    "htop",
+    "iperf3",
+    "wireguard-tools",
+    "luci-app-ddns",
+    "python3-light",
+    "kmod-usb-storage",
+    "strace",
+    "ethtool",
+    "mosquitto-ssl"
+  ],
+  "inject": {
+    "_comment": "Where the E operators write into the copied root filesystem (paths inside the image).",
+    "E1": "/etc/ssl/certs/triadbench-expired-{k}.pem",
+    "E2": "/etc/ssl/certs/triadbench-rsa1024-{k}.pem",
+    "E3": "/etc/ssl/private/triadbench-{k}.key",
+    "E4": "/usr/share/triadbench/model-{k}.tflite",
+    "expired_days": [
+      -730,
+      -365
+    ],
+    "weak_rsa_bits": 1024,
+    "strong_rsa_bits": 2048,
+    "runtime_bump": "9999.1.0"
+  },
+  "license_swap": [
+    "MIT",
+    "GPL-3.0-only"
+  ],
+  "scored_verdicts": [
+    "CONFIRMED",
+    "NEEDS-REVIEW"
+  ],
+  "consistency_rules": [
+    "S1",
+    "S2",
+    "S3a",
+    "S3b",
+    "S4",
+    "S6",
+    "S7",
+    "C4",
+    "A1",
+    "A2",
+    "A3",
+    "X1",
+    "X2",
+    "X3"
+  ],
+  "intrinsic_rules": [
+    "C1",
+    "C2",
+    "C3",
+    "C5"
+  ],
+  "subjects": {
+    "_comment": "How a finding becomes a (rule, subject) prediction: the first non-empty parameter, 'join' joins several, 'each' splits a comma list.",
+    "S1": {
+      "params": [
+        "package",
+        "file",
+        "component"
+      ]
+    },
+    "S2": {
+      "params": [
+        "component"
+      ]
+    },
+    "S3a": {
+      "params": [
+        "component"
+      ]
+    },
+    "S3b": {
+      "params": [
+        "component"
+      ]
+    },
+    "S4": {
+      "params": [
+        "component",
+        "provider"
+      ],
+      "join": "->"
+    },
+    "S6": {
+      "params": [
+        "component",
+        "package"
+      ]
+    },
+    "S7": {
+      "params": [
+        "component"
+      ]
+    },
+    "C1": {
+      "params": [
+        "algorithm",
+        "name"
+      ]
+    },
+    "C2": {
+      "params": [
+        "subject",
+        "file"
+      ]
+    },
+    "C3": {
+      "params": [
+        "subject",
+        "file"
+      ]
+    },
+    "C4": {
+      "params": [
+        "file",
+        "algorithm"
+      ]
+    },
+    "C5": {
+      "params": [
+        "file"
+      ]
+    },
+    "A1": {
+      "params": [
+        "model",
+        "file"
+      ]
+    },
+    "A2": {
+      "params": [
+        "model"
+      ],
+      "each": "fields",
+      "fallback_field": "license"
+    },
+    "A3": {
+      "params": [
+        "model"
+      ]
+    },
+    "X1": {
+      "params": [
+        "library"
+      ]
+    },
+    "X2": {
+      "params": [
+        "runtime"
+      ]
+    },
+    "X3": {
+      "params": [
+        "model"
+      ]
+    }
+  },
+  "_comment_samples": "4 samples per base and operator (PRD 5.6 says 3): M11-M14 apply to the 3 Voice PE bases only, so 3 samples give fewer than the 1,000 target cases (D15).",
+  "metadata_fill": "triadbench-clean"
+}

@@ -45,13 +45,14 @@ class CliSkeleton(unittest.TestCase):
         self.assertEqual(code, cli.EXIT_INPUT)
         self.assertIn(str(missing), err)
 
-    def test_unimplemented_subcommand_exits_distinctly(self):
+    def test_bench_rejects_a_config_without_the_benchmark_keys(self):
         with tempfile.TemporaryDirectory() as tmp:
             src = Path(tmp) / "bench.json"
             src.write_text("{}", encoding="utf-8")
             code, _, err = run("--lang", "ms", "bench", "--config", str(src))
-        self.assertEqual(code, cli.EXIT_NOT_READY)
-        self.assertIn(i18n.Messages("ms")("cli.not_ready", command="bench"), err)
+        self.assertEqual(code, cli.EXIT_INPUT)
+        self.assertIn("seed", err)
+        self.assertIn(str(src), err)
 
     def test_requires_subcommand(self):
         code, _, _ = run()

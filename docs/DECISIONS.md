@@ -173,3 +173,33 @@ Short record of project-level decisions. Each entry states the decision, the rea
 - Findings attach to every component they are about: the named component, the algorithm in `params.algorithm`,
   and for an SSH algorithm name (`params.name`, for example `ssh-rsa`) both the algorithm it maps to and the SSH
   server's protocol component. This refines D13.
+
+## D15. Mutation benchmark
+- Bases: the first locked 25.12.6 image of every OpenWrt subtarget, the second image of five subtargets
+  (`data/bench.json` `bases`), and the three Voice PE releases. Each is downloaded once (SHA-256 verified),
+  used, and deleted; one record per base is cached so a run resumes.
+- Ground truth: a clean CycloneDX 1.6 triad BOM built from the base's own evidence (`triadbom/bench/truth.py`):
+  every package with version, licence, supplier and purl; the dependency edges its ELF files need; every evidenced
+  algorithm; one key-material asset per certificate or key with its size, location and offset. For Voice PE the
+  clean AI-BOM is the published release documents with missing model-card fields filled by a marker, so that the
+  control has no finding of its own. The benchmark therefore scores declared-versus-evidence checking, not the
+  completeness of evidence extraction (RQ1 measures that on the real declared documents).
+- Operators: M1-M14 change one claim of the clean documents, E1-E4 write one artefact into a hard-linked copy of
+  the root filesystem (the file is unlinked first, so the base is never written through) or append it to a copy of
+  an ESP32 image. Subjects are chosen with a seeded generator; operators without a candidate yield no case.
+- 4 samples per base and operator instead of the 3 in the plan: M11-M14 apply to the three Voice PE bases only
+  and M10 to root filesystems only, so 3 samples stay below the 1,000-case target.
+- Scoring (`triadbom/bench/score.py`): findings become (rule, subject) predictions; only predictions absent from
+  the control are attributed to a case. Detected = label among them. Other new predictions are false positives of
+  their own class unless the operator lists that rule as a side effect (removing a package also leaves its
+  consumers with an undeclared provider). Control rate = bases whose clean BOM still yields a consistency finding.
+- New check needed by M10: a declared key size (`relatedCryptoMaterialProperties.size`) bound by
+  `evidence.occurrences` location and offset to a certificate or key in the image whose parsed size differs is
+  C4 CONFIRMED (`key_size`). A location without an offset binds only when that file holds a single key.
+- Root-filesystem scans now also look for model files (A1): an injected `.tflite` in an OpenWrt image is
+  reported, and an image without models gets the A1 NONE-FOUND record.
+- Because the clean BOM and the rules read the same evidence, full recall on this benchmark is the expected result
+  for a correct implementation; it is a regression check of every rule against real images. What it adds beyond
+  that is the verdict split (CONFIRMED versus NEEDS-REVIEW per class), the control rate, and the common case set
+  on which the baselines (RQ3) are scored.
+- Undo: `git revert`; all choices live in `data/bench.json`.
