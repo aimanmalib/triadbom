@@ -93,6 +93,10 @@ def build(records: list[dict], havpe: dict, plan: dict, sample_size: int) -> dic
     validated = [r for r in records if r.get("validation")]
     return {
         "schema": "triadbom.rq1/1",
+        # corpus-wide totals (every release scanned); the per-release figures are under "openwrt"
+        "images": len(records),
+        "subtargets": len({r["target"]["subtarget"] for r in records}),
+        "releases": sorted({r["target"]["release"] for r in records}),
         "openwrt": {
             "release": plan["release"],
             **{k: agg[k] for k in ("images", "subtargets", "unverifiable_images", "images_with_undeclared_accuracy_gap",

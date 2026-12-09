@@ -120,6 +120,7 @@ class AggregateTests(unittest.TestCase):
         res = rq1.build(recs, havpe, {"release": "25", "comparison": {"old": "24", "subtarget": "ath79/generic"}}, 40)
         ow = res["openwrt"]
         self.assertEqual((ow["images"], ow["subtargets"]), (2, 2))
+        self.assertEqual((res["images"], res["subtargets"], res["releases"]), (3, 2, ["24", "25"]))
         self.assertEqual(ow["by_bom_confirmed"], {"cbom": 1, "sbom": 6, "aibom": 0})
         self.assertEqual(ow["images_with_confirmed"], {"A1": 0, "C3": 1, "S1": 1, "S7": 1})
         cmp_ = res["release_comparison"]

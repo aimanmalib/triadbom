@@ -5,7 +5,8 @@
     "planned": 167,
     "scanned": 167
   },
-  "generated_at": "2026-12-09T12:02:59Z",
+  "generated_at": "2026-12-09T12:07:19Z",
+  "images": 167,
   "openwrt": {
     "by_bom": {
       "aibom": 152,
@@ -397,7 +398,12 @@
     },
     "subtarget": "ath79/generic"
   },
+  "releases": [
+    "24.10.4",
+    "25.12.6"
+  ],
   "schema": "triadbom.rq1/1",
+  "subtargets": 12,
   "validation": {
     "agreement": {
       "C3": {
