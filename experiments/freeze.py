@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 # Example-run records that ``run.sh quick --record`` rewrites (timings of one machine, not experiment numbers).
-RERECORDED = ("harness.json", "triad_example.json")
+RERECORDED = ("harness.json", "triad_example.json", "paper_check.json")  # re-recorded by quick runs and paper builds
 
 
 def digest_files(results: Path) -> dict[str, str]:
