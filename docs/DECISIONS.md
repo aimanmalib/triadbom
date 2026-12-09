@@ -29,3 +29,20 @@ Short record of project-level decisions. Each entry states the decision, the rea
 - Decision: other public Track 2 repositories exist. We do not reuse their code. The paper's related-work
   section compares what each tool verifies, based on their public documentation.
 - Reason: fair comparison and a clear statement of what TriadBOM adds.
+
+## D6. Device selection spreads evenly over the sorted profile list
+- Decision: per sub-target, eligible profiles (those with an image matching `image_preference` in
+  `corpus/openwrt.json`) are sorted and `min(n, 15)` are taken at indices `floor(i*n/15)`. The bcm53xx
+  sub-target ships its sysupgrade images as `.trx`, so `trx` is an accepted image type.
+- Reason: measured on the 25.12.6 `profiles.json` files, a plain "every ceil(n/15)-th profile" step gives
+  134 images (23 profiles yield 12, 29 yield 15) and misses the 15-per-sub-target cap the corpus is
+  designed around. Even spacing is equally deterministic and gives 152 images over 12 sub-targets.
+- Undo: change `select_spread` in `triadbom/corpus_openwrt.py` and regenerate `corpus/openwrt.lock.json`.
+
+## D7. UBI-wrapped root filesystems are reassembled, not carved
+- Decision: images that carry UBI erase-counter headers are parsed as UBI (volume table, logical block
+  numbers) and the `rootfs` volume is extracted; only then is squashfs looked for.
+- Reason: on NAND devices (for example bcm53xx Asus RT-AC3100) the squashfs is split across erase blocks.
+  The first piece has a valid superblock, but `unsquashfs` reports corruption. Parsing the documented UBI
+  headers keeps the unpacker format-specific and deterministic.
+- Undo: `git revert`; such images then report `unsquashfs_failed` (UNVERIFIABLE).

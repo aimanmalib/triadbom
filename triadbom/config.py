@@ -1,0 +1,17 @@
+"""Access to the JSON configuration shipped in ``data/`` (values live there, not in code)."""
+
+from __future__ import annotations
+
+import json
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+
+@lru_cache(maxsize=None)
+def load(name: str) -> dict[str, Any]:
+    """Load ``data/<name>.json``."""
+    with open(DATA_DIR / f"{name}.json", encoding="utf-8") as fh:
+        return json.load(fh)

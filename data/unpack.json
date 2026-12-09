@@ -1,0 +1,57 @@
+{
+  "_comment": "Format constants and thresholds used by triadbom.unpack. Change values here, not in code.",
+  "squashfs": {
+    "magic": "hsqs",
+    "major": 4,
+    "minor": 0,
+    "min_block_size": 4096,
+    "max_block_size": 1048576,
+    "superblock_size": 96,
+    "unsquashfs": "unsquashfs",
+    "unsquashfs_timeout_s": 600,
+    "compression": {
+      "1": "gzip",
+      "2": "lzma",
+      "3": "lzo",
+      "4": "xz",
+      "5": "lz4",
+      "6": "zstd"
+    }
+  },
+  "gzip": {
+    "max_output_bytes": 1073741824
+  },
+  "esp32": {
+    "image_magic": 233,
+    "app_desc_magic": 2882360370,
+    "max_segments": 16,
+    "chip_ids": {
+      "0": "esp32",
+      "2": "esp32s2",
+      "5": "esp32c3",
+      "9": "esp32s3",
+      "12": "esp32c2",
+      "13": "esp32c6",
+      "16": "esp32h2",
+      "18": "esp32p4",
+      "20": "esp32c61",
+      "23": "esp32c5"
+    }
+  },
+  "entropy": {
+    "window_bytes": 65536,
+    "high_bits_per_byte": 7.5,
+    "encrypted_share": 0.9
+  },
+  "ubi": {
+    "ec_magic": "UBI#",
+    "vid_magic": "UBI!",
+    "layout_volume_id": 2147479551,
+    "vtbl_record_size": 172,
+    "rootfs_volume_names": [
+      "rootfs",
+      "ubi_rootfs"
+    ],
+    "max_volume_bytes": 536870912
+  }
+}
