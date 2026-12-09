@@ -2,63 +2,63 @@
   "schema": "triadbom.harness/1",
   "mode": "quick",
   "tool_version": "0.1.0",
-  "commit": "9472b21c0726f992798b2096f654729919ae611d",
-  "tree_clean_at_start": false,
+  "commit": "0e7f80c4a7ec2b84be333f013a020a31b643e409",
+  "tree_clean_at_start": true,
   "python": "3.12.14",
   "platform": "Linux x86_64",
-  "started_at": "2026-12-09T23:19:49Z",
-  "setup_seconds": 0.6,
+  "started_at": "2026-12-09T23:24:10Z",
+  "setup_seconds": 0.7,
   "steps": [
     {
       "device": "openwrt-25.12.6-archer-c7-v5",
       "step": "fetch",
-      "seconds": 4.89
+      "seconds": 4.88
     },
     {
       "device": "openwrt-25.12.6-archer-c7-v5",
       "step": "scan",
-      "seconds": 1.81,
+      "seconds": 1.49,
       "rc": 0
     },
     {
       "device": "openwrt-25.12.6-archer-c7-v5",
       "step": "unify",
-      "seconds": 0.39,
+      "seconds": 0.3,
       "rc": 0
     },
     {
       "device": "openwrt-25.12.6-archer-c7-v5",
       "step": "report-md",
-      "seconds": 0.06,
+      "seconds": 0.01,
       "rc": 0
     },
     {
       "device": "openwrt-25.12.6-archer-c7-v5",
       "step": "report-html",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "rc": 0
     },
     {
       "device": "openwrt-25.12.6-archer-c7-v5",
       "step": "report-sarif",
-      "seconds": 0.26,
+      "seconds": 0.21,
       "rc": 0
     },
     {
       "device": "voice-pe-26.11.0",
       "step": "fetch",
-      "seconds": 12.08
+      "seconds": 10.66
     },
     {
       "device": "voice-pe-26.11.0",
       "step": "scan",
-      "seconds": 1.15,
+      "seconds": 1.03,
       "rc": 0
     },
     {
       "device": "voice-pe-26.11.0",
       "step": "unify",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "rc": 0
     },
     {
@@ -118,5 +118,5 @@
     }
   ],
   "rc": 0,
-  "quick_seconds": 21.3
+  "quick_seconds": 19.3
 }

@@ -41,7 +41,7 @@ All figures are generated from [`results/`](results/) by `docs/gen_readme.py`, t
 | False-positive rate on unmutated controls | 0.00 |
 | Macro recall, union of 5 existing tools and 2 scripted baselines | 0.69 (best single tool 0.33) |
 | Analysis time per image, median / p95 | 1.37 s / 2.51 s |
-| `run.sh quick` from a fresh clone | 21.3 s, exit code 0 |
+| `run.sh quick` from a fresh clone | 19.3 s, exit code 0 |
 <!-- numbers:end -->
 
 ## Run in 3 commands (for judges)
