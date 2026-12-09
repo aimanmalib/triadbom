@@ -430,3 +430,18 @@ Short record of project-level decisions. Each entry states the decision, the rea
   `video/voice_script.py`). The narration voice settings and the render record of the video tool stay on the author's
   machine and are ignored by git, as is the copy of the narration under the input name that tool expects.
 - History is not rewritten. `tests/test_repo_hygiene.py` keeps the tree free of these references.
+
+## D30. Stand-alone pipeline folders, release 0.1.0 and robots.txt matching
+- The `safeiot/*/triadbom/` folders run unchanged when copied into a clone of the SafeIoT pipeline repository.
+  `pipeline_harness/triadbom/env.sh` uses the TriadBOM checkout when the folders sit inside one, and otherwise
+  installs the pinned release (`git+https://github.com/aimanmalib/triadbom@v0.1.0`, or `TRIADBOM_SPEC`) into a
+  virtual environment under the cache folder, outside the pipeline repository. The harness takes `--pipeline`, so
+  the manifest, the seeded documents and the outputs come from the copy; `--record` and `full` need the checkout.
+- The wheel carries `data/` (hatch `force-include` to `triadbom/data`), so `pip install` from git works.
+- robots.txt is matched by `triadbom/robots.py` (RFC 9309: `*` and `$`, longest match, allow wins a tie) instead
+  of `urllib.robotparser`, which ignored wildcards before Python 3.14 and so gave different answers on different
+  interpreters. Under RFC 9309, github.com's `Disallow: /*/*/download/*` covers release-asset links for generic
+  agents, so GitHub release assets are now fetched through the GitHub REST API (no robots.txt; github.com's
+  robots.txt points automated clients to it). Earlier corpus fetches used the release links with the old parser;
+  the bytes are the same (every artefact is pinned by SHA-256).
+- Undo: revert the commits; `TRIADBOM_LOCAL=0` forces the release path inside a checkout for testing.

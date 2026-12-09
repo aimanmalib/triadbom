@@ -8,8 +8,10 @@ YAML, release manifest and wake-word model manifests) and the companion files th
 **Input:** `manifest.json`. **Output:** verified files under `<cache>/harness/<device id>/`.
 `fetch.sh [--device ID] [--dest DIR]` downloads with a fixed research User-Agent, honours `robots.txt`, waits
 at least one second between requests to the same host and deletes any file whose SHA-256 does not match.
+GitHub release assets are fetched through the GitHub REST API (unauthenticated, about ten requests for the
+Voice PE release), because github.com's `robots.txt` disallows release-download links for automated clients.
 The full corpus used in the paper is locked in
-`corpus/openwrt.lock.json` and `corpus/havpe.lock.json` at the repository root.
+`corpus/openwrt.lock.json` and `corpus/havpe.lock.json` of the TriadBOM repository (https://github.com/aimanmalib/triadbom).
 
 **Triad example (seeded test documents).** The Track 2 workflow checks one device against an SBOM, a CBOM and an
 AI-BOM at once. The Voice PE vendor publishes the AI-BOM side (release manifest, device YAML, model manifests)
