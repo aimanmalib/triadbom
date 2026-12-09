@@ -122,8 +122,9 @@ Prepared answers for the HotCRP submission form of the SafeIoT Hackathon 2026. G
 | Code repository | {REPO_URL} (MIT License) |
 | Pitch video | YouTube link, unlisted; recorded with the official slide template |
 | PC conflicts | None |
+| Abstract length | {words} words (limit {ABSTRACT_MAX_WORDS}) |
 
-## Abstract ({words} words)
+## Abstract
 
 {f['abstract']}
 """

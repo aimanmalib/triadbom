@@ -43,6 +43,14 @@ class ReadmeNumbersTests(unittest.TestCase):
         self.assertLessEqual(len(abstract.split()), self.gen.ABSTRACT_MAX_WORDS)
         self.assertIsNone(re.search(r"[\\{}~]", abstract), abstract)
 
+    def test_form_abstract_section_is_paste_ready(self):
+        # The submission checker pulls the section titled exactly "## Abstract" and counts every word in it.
+        text = self.gen.form(self.v)
+        self.assertIn("\n## Abstract\n", text)
+        body = text.split("\n## Abstract\n", 1)[1].split("\n## ", 1)[0].strip()
+        self.assertEqual(body, self.gen.paper_fields(self.v)["abstract"].strip())
+        self.assertLessEqual(len(body.split()), self.gen.ABSTRACT_MAX_WORDS)
+
     def test_hero_sentence_is_short(self):
         for sentence in re.split(r"(?<=[.;])\s+", self.gen.hero(self.v)):
             self.assertLessEqual(len(sentence.split()), 40, sentence)

@@ -12,7 +12,8 @@ Prepared answers for the HotCRP submission form of the SafeIoT Hackathon 2026. G
 | Code repository | https://github.com/aimanmalib/triadbom (MIT License) |
 | Pitch video | YouTube link, unlisted; recorded with the official slide template |
 | PC conflicts | None |
+| Abstract length | 217 words (limit 250) |
 
-## Abstract (217 words)
+## Abstract
 
 Regulators and buyers increasingly ask IoT vendors for Software, Cryptographic, and AI Bills of Materials, yet existing tools either generate such documents or score their completeness; none checks whether what a document claims is true of the firmware it describes. We present TriadBOM, an open-source verifier that unpacks firmware images, extracts evidence about packages, libraries, cryptographic assets and embedded machine-learning models, and checks every SBOM, CBOM and AI-BOM claim against that evidence and against the other documents. Each finding carries file-level evidence and one of three verdicts: confirmed, needs manual review, or unverifiable. On the official SBOMs of OpenWrt 25.12.6 across 152 device images in 12 subtargets, TriadBOM finds undeclared packages in 87.5% of images, 16,826 truncated versions and 41,927 missing dependency edges; on three releases of the Home Assistant Voice PE edge-AI firmware it binds all 5 embedded wake-word models to their declared files and reports missing model metadata and an undeclared ML runtime. On a labelled mutation benchmark of 1,051 cases over 18 operators, it reaches a macro F1 of 1.00 with no false positives on unmutated controls, while the union of 7 established tools reaches a macro recall of 0.69. Analysis takes a median 1.37 s per image, and a packaged quick run reproduces the example outputs from a fresh clone in 35.9 s.
