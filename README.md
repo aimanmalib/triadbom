@@ -79,7 +79,7 @@ TriBOM-Verify is an unrelated project despite the similar name.
 | [BOMwitness](https://github.com/awinton64/bomwitness) | S C A (hash) | 14 | 900 |
 | [FirmBOM-Verify](https://github.com/ByKite/firmbom-verify) | S C A | 7 | 28 |
 | [Firmware BOM Evidence Verifier](https://github.com/Aqaboos/safeiot-firmware-bom-verifier) | S C A | -- | 25 |
-| [fwbomcheck](https://github.com/vigohan95/fwbomcheck) | A | 2 | -- |
+| [fwbomcheck](https://github.com/vigohan95/fwbomcheck) | S A | 2 | 12 |
 | [CryptoClaim](https://github.com/engr-dr-ammad/SafeIoT-Track-2) | S C A +live | -- | -- |
 | **TriadBOM (this work)** | S C A | 170 | 1,051 |
 

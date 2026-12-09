@@ -36,6 +36,23 @@ class RelatedEntriesTests(unittest.TestCase):
         for x in self.data["excluded"]:
             self.assertTrue(x["reason"])
 
+    def _load_variant(self, entry_index, **changes):
+        bad = json.loads(json.dumps(self.data))
+        bad["entries"][entry_index].update(changes)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "r.json"
+            path.write_text(json.dumps(bad))
+            return self.gen.load(path)
+
+    def test_case_count_must_match_quotes(self):
+        quoted = self.data["entries"][0]["quotes"]
+        with self.assertRaisesRegex(ValueError, "is '--' but a quote states"):
+            self._load_variant(0, labelled_cases="--")
+        with self.assertRaisesRegex(ValueError, "not a case count"):
+            self._load_variant(0, labelled_cases="99")
+        with self.assertRaisesRegex(ValueError, "is '--' but a quote states"):
+            self._load_variant(0, labelled_cases="--", quotes=quoted + ["On the fixed 12-case set, it matches"])
+
     def test_counts_are_numbers_or_not_stated(self):
         bad = json.loads(json.dumps(self.data))
         bad["entries"][0]["public_images"] = "about 12"

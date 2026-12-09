@@ -44,7 +44,7 @@ EMBA, FACT & \checkmark & & $\circ$ & & \\
 (Table~\ref{tab:entries}; values and quotes from each README in \texttt{data/related\_entries.json}). All check
 declared BOMs against firmware evidence; they differ in scale and in what serves as the claim. BOMwitness reports
 the most public images and seeded errors among them, on OpenWrt SBOMs, and checks AI-BOMs by hash;
-fwbomcheck checks Voice PE AI-BOMs only, and CryptoClaim adds live probes of a running device. \tool takes the
+fwbomcheck checks Voice PE AI-BOMs statically on 12 labelled cases and adds an OpenWrt package comparison, and CryptoClaim adds live probes of a running device. \tool takes the
 publisher's own target SBOM and per-device package list as the claim on \nImagesTotal{} OpenWrt images in
 \nOwSubtargets{} subtargets and two releases, plus \nVpeReleases{} Voice PE releases, and scores \nRqTwoCases{}
 labelled cases against \nRqThreeBaselines{} external tools. TriBOM-Verify is unrelated despite the similar name.

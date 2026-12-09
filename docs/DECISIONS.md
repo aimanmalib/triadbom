@@ -302,3 +302,10 @@ Short record of project-level decisions. Each entry states the decision, the rea
 - Wording claims no uniqueness that the READMEs contradict (BOMwitness also uses OpenWrt release metadata;
   FirmBOM-Verify also parses TFLite). TriBOM-Verify is stated to be unrelated despite the similar name.
 - Undo: `git revert`.
+
+## D21. Case counts in the entries table must match the quoted README text
+- The first table understated fwbomcheck: its README states a fixed 12-case set and an evaluation scope covering
+  software package comparison as well as static AI-BOM checks. The row is now `S A`, 2 releases, 12 cases, with both
+  sentences quoted, and the paper prose names both parts of that scope.
+- `gen_related.load` now extracts case counts ("12-case set", "24 ground-truth cases", "900 distinct seeded errors")
+  from the quotes: `--` is rejected when a quote states a count, and a stated count must appear in the quotes.

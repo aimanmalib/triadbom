@@ -26,6 +26,8 @@ TEX = HERE / "related_entries.tex"
 README = ROOT / "README.md"
 START, END = "<!-- related:start -->", "<!-- related:end -->"
 VALUE = re.compile(r"^(--|\d[\d,]*)$")
+# "12-case set", "24 ground-truth cases", "900 distinct seeded errors"
+CASES = re.compile(r"\b(\d[\d,]*)(?:[- ][\w-]+)?[- ](?:cases?|seeded errors)\b")
 
 
 def _numbers(results: Path) -> dict[str, str]:
@@ -47,6 +49,11 @@ def load(path: Path = DATA) -> dict:
                 raise ValueError(f"{e['repo']}: {key} must be a count or '--', got {e[key]!r}")
         if not e.get("quotes"):
             raise ValueError(f"{e['repo']}: every entry needs at least one README quote")
+        quoted = {m.group(1) for q in e["quotes"] for m in CASES.finditer(q)}
+        if e["labelled_cases"] == "--" and quoted:
+            raise ValueError(f"{e['repo']}: labelled_cases is '--' but a quote states {sorted(quoted)}")
+        if e["labelled_cases"] != "--" and e["labelled_cases"] not in quoted:
+            raise ValueError(f"{e['repo']}: labelled_cases {e['labelled_cases']} is not a case count in the quotes")
     return data
 
 

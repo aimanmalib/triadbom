@@ -67,12 +67,14 @@
       "repo": "vigohan95/fwbomcheck",
       "url": "https://github.com/vigohan95/fwbomcheck",
       "readme_sha256": "af8b28d159ea5ec19bb676f3c2bc7f5e94dba12f3cf03c7d1b3efb94e168dbb0",
-      "domains": "A",
+      "domains": "S A",
       "public_images": "2",
-      "labelled_cases": "--",
+      "labelled_cases": "12",
       "quotes": [
         "fwbomcheck checks whether an AI-BOM claim agrees with the bytes and model resolver registrations in a paired firmware image and ELF.",
-        "The published examples use Home Assistant Voice PE 26.9.0 and 26.5.0."
+        "The published examples use Home Assistant Voice PE 26.9.0 and 26.5.0.",
+        "On the fixed 12-case set, the full checker matches 48/48 labels",
+        "The evaluation scope covers software package comparison and static AI-BOM checks."
       ]
     },
     {
