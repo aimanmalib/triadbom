@@ -1,0 +1,256 @@
+{
+  "corpus": {
+    "lock": "corpus/openwrt.lock.json",
+    "missing": [],
+    "planned": 167
+  },
+  "findings_by_rule": {
+    "S1": {
+      "CONFIRMED": 2563,
+      "NEEDS-REVIEW": 2125
+    },
+    "S2": {
+      "CONFIRMED": 36
+    },
+    "S3a": {
+      "CONFIRMED": 18534
+    },
+    "S3b": {
+      "CONFIRMED": 448
+    },
+    "S4": {
+      "CONFIRMED": 46033
+    },
+    "S6": {
+      "CONFIRMED": 237,
+      "NEEDS-REVIEW": 167
+    },
+    "S7": {
+      "CONFIRMED": 22913
+    }
+  },
+  "generated_at": "2026-12-09T07:35:13Z",
+  "images": 167,
+  "images_with_any_s1": 144,
+  "images_with_undeclared_accuracy_gap": 1,
+  "per_image": {
+    "packages": {
+      "max": 194,
+      "median": 154,
+      "min": 107,
+      "n": 167,
+      "p95": 183,
+      "sum": 25440
+    },
+    "s1_abi_name": {
+      "max": 20,
+      "median": 12,
+      "min": 12,
+      "n": 167,
+      "p95": 19,
+      "sum": 2125
+    },
+    "s1_undeclared": {
+      "max": 78,
+      "median": 10,
+      "min": 0,
+      "n": 167,
+      "p95": 40,
+      "sum": 2563
+    },
+    "s1_undeclared_accuracy": {
+      "max": 1,
+      "median": 0,
+      "min": 0,
+      "n": 167,
+      "p95": 0,
+      "sum": 1
+    },
+    "s1_undeclared_granularity": {
+      "max": 78,
+      "median": 10,
+      "min": 0,
+      "n": 167,
+      "p95": 40,
+      "sum": 2562
+    },
+    "s3a_release_only": {
+      "max": 148,
+      "median": 112,
+      "min": 84,
+      "n": 167,
+      "p95": 148,
+      "sum": 18534
+    },
+    "s3b_version": {
+      "max": 8,
+      "median": 4,
+      "min": 0,
+      "n": 167,
+      "p95": 8,
+      "sum": 448
+    },
+    "s4_missing_edge": {
+      "max": 309,
+      "median": 276,
+      "min": 246,
+      "n": 167,
+      "p95": 309,
+      "sum": 46033
+    },
+    "s6": {
+      "max": 7,
+      "median": 2,
+      "min": 1,
+      "n": 167,
+      "p95": 5,
+      "sum": 404
+    },
+    "s7_unbound": {
+      "max": 179,
+      "median": 140,
+      "min": 107,
+      "n": 167,
+      "p95": 179,
+      "sum": 22913
+    }
+  },
+  "per_subtarget": {
+    "24.10.4 ath79/generic": {
+      "images": 15,
+      "package_db": {
+        "opkg": 15
+      },
+      "verifiable": 15
+    },
+    "25.12.6 ath79/generic": {
+      "images": 15,
+      "package_db": {
+        "apk": 15
+      },
+      "verifiable": 15
+    },
+    "25.12.6 bcm27xx/bcm2711": {
+      "images": 1,
+      "package_db": {
+        "apk": 1
+      },
+      "verifiable": 1
+    },
+    "25.12.6 bcm53xx/generic": {
+      "images": 15,
+      "package_db": {
+        "apk": 15
+      },
+      "verifiable": 15
+    },
+    "25.12.6 ipq40xx/generic": {
+      "images": 15,
+      "package_db": {
+        "apk": 15
+      },
+      "verifiable": 15
+    },
+    "25.12.6 lantiq/xrx200": {
+      "images": 15,
+      "package_db": {
+        "apk": 15
+      },
+      "verifiable": 15
+    },
+    "25.12.6 mediatek/filogic": {
+      "images": 15,
+      "package_db": {
+        "apk": 15
+      },
+      "verifiable": 15
+    },
+    "25.12.6 mvebu/cortexa9": {
+      "images": 15,
+      "package_db": {
+        "apk": 15
+      },
+      "verifiable": 15
+    },
+    "25.12.6 qualcommax/ipq807x": {
+      "images": 15,
+      "package_db": {
+        "apk": 15
+      },
+      "verifiable": 15
+    },
+    "25.12.6 ramips/mt7621": {
+      "images": 15,
+      "package_db": {
+        "apk": 15
+      },
+      "verifiable": 15
+    },
+    "25.12.6 ramips/mt76x8": {
+      "images": 15,
+      "package_db": {
+        "apk": 15
+      },
+      "verifiable": 15
+    },
+    "25.12.6 realtek/rtl838x": {
+      "images": 15,
+      "package_db": {
+        "apk": 15
+      },
+      "verifiable": 15
+    },
+    "25.12.6 x86/64": {
+      "images": 1,
+      "package_db": {
+        "apk": 1
+      },
+      "verifiable": 1
+    }
+  },
+  "releases": {
+    "24.10.4": 15,
+    "25.12.6": 152
+  },
+  "schema": "triadbom.rq1-sbom/1",
+  "subtargets": 12,
+  "timing_s": {
+    "analyse": {
+      "max": 24.097,
+      "median": 2.112,
+      "min": 0.841,
+      "n": 167,
+      "p95": 7.098,
+      "sum": 456.626
+    },
+    "download": {
+      "max": 66.676,
+      "median": 3.603,
+      "min": 1.365,
+      "n": 167,
+      "p95": 22.974,
+      "sum": 1054.999
+    },
+    "total": {
+      "max": 75.666,
+      "median": 8.291,
+      "min": 3.632,
+      "n": 167,
+      "p95": 28.598,
+      "sum": 1859.883
+    },
+    "unpack": {
+      "max": 8.104,
+      "median": 1.227,
+      "min": 0.397,
+      "n": 167,
+      "p95": 4.703,
+      "sum": 266.19
+    }
+  },
+  "tool": {
+    "name": "triadbom",
+    "version": "0.1.0"
+  },
+  "unverifiable_images": 0
+}

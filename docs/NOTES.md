@@ -47,7 +47,7 @@ Working notes that support the paper and the decisions in [DECISIONS.md](DECISIO
 ## Corpus runs (2026-12-09)
 - First pass (SBOM layer only, record format D9): every image in `corpus/openwrt.lock.json` (the 25.12.6 set and
   the 24.10.4 ath79 comparison set) scanned one at a time against the target SBOM and the device entry in
-  `profiles.json`; no image failed to unpack.
+  `profiles.json`; no image failed to unpack. Aggregate: `results/rq1_sbom_partial.json`.
 - Full pass (D17): `python experiments/rq1_audit.py` re-scanned the same images with every layer (SBOM, CBOM,
   AI), one fresh process per image, re-checking findings with Syft and openssl while the image was unpacked.
   Records are in `evidence/openwrt/`, the aggregate in `results/rq1.json`, the cost study in

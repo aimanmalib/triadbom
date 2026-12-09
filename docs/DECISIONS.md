@@ -232,7 +232,8 @@ Short record of project-level decisions. Each entry states the decision, the rea
 - The corpus records written for the SBOM layer (D9) did not carry the CBOM and AI layers. The record format
   is now `triadbom.corpus-evidence/2` and a record is reused only when schema, image SHA-256 and tool version
   all match, so `experiments/rq1_audit.py` re-scanned every image of `corpus/openwrt.lock.json` with all
-  layers. `results/rq1_sbom_partial.json` is superseded by `results/rq1.json` and removed.
+  layers. `results/rq1.json` is the result to cite; `results/rq1_sbom_partial.json` stays as the record of the
+  first, SBOM-only pass (its timings and counts predate D17).
 - Each image runs in a fresh Python process (spawn), one at a time, so `ru_maxrss` is the peak memory of that
   image's scan alone; the peak of child processes (unsquashfs, Syft, openssl) is recorded separately.
 - RQ4 re-run cost = the rules evaluated again on the already extracted evidence after one declared component
