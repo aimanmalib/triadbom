@@ -5,7 +5,8 @@ Three sources, weakest last:
 * exported symbols of a crypto library (``.dynsym`` read through the dynamic segment, so sstripped
   OpenWrt libraries still work) - the code exists;
 * constant tables (S-boxes, initial hash values, round constants) in any binary - the code exists.
-Presence is not use: only the protocol list is direct evidence. Files are read, never executed.
+Presence is not use: only the protocol list is direct evidence. Libraries compiled into another program are
+found by their data tables (``bundles``). Files are read, never executed.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from elftools.common.exceptions import ELFError
 from elftools.elf.dynamic import DynamicSegment
 from elftools.elf.elffile import ELFFile
 
+from triadbom.evidence import bundles
 from triadbom.evidence.elf import ElfInfo
 from triadbom.model import Evidence
 from triadbom.rootfs import resolve
@@ -148,6 +150,8 @@ def scan_rootfs(root: Path, elfs: list[ElfInfo], catalogue: dict) -> CryptoEvide
         out.algorithms += constants_in(data, patterns, info.path, info.sha256)
         if info.path in protocol_files:
             out.protocol += ssh_names_in(data, catalogue["ssh_names"], info.path, info.sha256)
+    known = {ev.artifact_path for ev in out.libraries}
+    out.libraries += bundles.scan_rootfs(root, elfs, catalogue["static_bundles"], known)
     for ev in out.protocol:
         out.algorithms.append(Evidence("protocol", catalogue["ssh_names"][ev.subject]["algorithm"], "compiled",
                                        ev.subject, ev.artifact_path, ev.offset, ev.sha256, PROTOCOL))

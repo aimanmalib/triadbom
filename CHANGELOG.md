@@ -14,6 +14,8 @@ First release, submitted to the SafeIoT Hackathon 2026, Track 2.
   as unverifiable with an entropy profile.
 - Evidence extraction: package databases, ELF dependencies, version strings, cryptographic libraries,
   symbols and constants, certificates and keys, embedded TFLite models.
+- Crypto libraries compiled into another program (LibTomCrypt and LibTomMath inside dropbear), found by
+  data-table markers that survive stripping; X1 reports them for review (`experiments/rq1_static_crypto.py`).
 - Rules S1-S7 (SBOM), C1-C5 (CBOM), A1-A3 and DOC1 (AI-BOM), cross-BOM checks X1-X3 and minimum-element
   compliance P1-P3 (NTIA 2021, CISA 2025 draft, BSI TR-03183-2).
 - Reports as canonical JSON, Markdown, SARIF 2.1.0 and single-file HTML (English and Malay), plus one

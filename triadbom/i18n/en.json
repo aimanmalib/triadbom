@@ -58,6 +58,7 @@
   "finding.C5.unparsed": "A private key block ({label}) is stored in {file}; it could not be parsed ({reason}).",
   "finding.X1.no_sbom": "The image links the crypto libraries {libraries}, but no SBOM was supplied to declare them.",
   "finding.X1.undeclared": "Crypto library {library} ({files} files) is in the image, but none of the {sbom_documents} SBOMs declares it.",
+  "finding.X1.static_bundle": "Crypto library {library} appears compiled into {host} ({marker}); no supplied SBOM declares it as a component. Check the program's build: a static copy needs its own SBOM entry.",
   "finding.A1.undeclared": "An AI model ({operators} operator types, {size} bytes, {size_method} size) is embedded at offset {offset} but no declaration names it.",
   "finding.A1.unparsed_file": "Model file {file} is in the image; its format was not parsed, so whether it is declared needs review.",
   "finding.A1.none_found": "No AI model evidence was found in the image ({declared} models declared).",

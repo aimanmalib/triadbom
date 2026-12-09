@@ -505,6 +505,26 @@
         "^libgcrypt"
       ],
       "binary_strings": []
+    },
+    {
+      "name": "libtomcrypt",
+      "sonames": [
+        "^libtomcrypt\\.so"
+      ],
+      "sbom_patterns": [
+        "^libtomcrypt"
+      ],
+      "binary_strings": []
+    },
+    {
+      "name": "libtommath",
+      "sonames": [
+        "^libtommath\\.so"
+      ],
+      "sbom_patterns": [
+        "^libtommath"
+      ],
+      "binary_strings": []
     }
   ],
   "files": {
@@ -528,5 +548,87 @@
     "Ed25519": "ed25519",
     "DH": "dh"
   },
-  "_comment_key_types": "Public-key type of a parsed certificate -> algorithm id (direct CBOM evidence)."
+  "_comment_key_types": "Public-key type of a parsed certificate -> algorithm id (direct CBOM evidence).",
+  "static_bundles": [
+    {
+      "library": "libtomcrypt",
+      "version_patterns": [
+        "LibTomCrypt (\\d+\\.\\d+(?:\\.\\d+)?)"
+      ],
+      "markers": [
+        {
+          "name": "LibTomCrypt hash descriptor OID (SHA-256)",
+          "words": [
+            2,
+            16,
+            840,
+            1,
+            101,
+            3,
+            4,
+            2,
+            1
+          ],
+          "pad_to": 16
+        },
+        {
+          "name": "LibTomCrypt hash descriptor OID (SHA-512)",
+          "words": [
+            2,
+            16,
+            840,
+            1,
+            101,
+            3,
+            4,
+            2,
+            3
+          ],
+          "pad_to": 16
+        },
+        {
+          "name": "LibTomCrypt hash descriptor OID (SHA-1)",
+          "words": [
+            1,
+            3,
+            14,
+            3,
+            2,
+            26
+          ],
+          "pad_to": 16
+        }
+      ]
+    },
+    {
+      "library": "libtommath",
+      "version_patterns": [
+        "LibTomMath (\\d+\\.\\d+(?:\\.\\d+)?)"
+      ],
+      "markers": [
+        {
+          "name": "LibTomMath small-prime table",
+          "words": [
+            2,
+            3,
+            5,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            29,
+            31,
+            37,
+            41,
+            43,
+            47,
+            53
+          ]
+        }
+      ]
+    }
+  ],
+  "_comment_static_bundles": "Libraries compiled into another program (no soname). A hash descriptor stores its OID as native words padded to 16 entries and followed by the OID length; the prime table is native words. Searched as 32- and 64-bit words in both byte orders. A marker alone is NEEDS-REVIEW; a version string of the library is CONFIRMED."
 }

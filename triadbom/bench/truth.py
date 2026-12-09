@@ -13,6 +13,7 @@ import copy
 from typing import Any
 
 from triadbom.declared import cyclonedx
+from triadbom.evidence import bundles
 from triadbom.declared.cbom import algorithm_id
 from triadbom.normalize import match
 from triadbom.rules import sbom
@@ -82,6 +83,8 @@ def openwrt_bom(ev, cfg: dict, catalogue: dict, base_id: str) -> dict[str, Any]:
     """Clean triad BOM of an unpacked OpenWrt image (no AI models: the clean AI-BOM is empty)."""
     found, cert_list, keys = ev.crypto
     components = [_package_component(p) for p in sorted(ev.db.packages.values(), key=lambda p: p.name)]
+    components += [{"type": "library", "bom-ref": f"lib:{name}", "name": name, "purl": f"pkg:generic/{name}"}
+                   for name in sorted({lib.subject for lib in found.libraries if lib.method == bundles.METHOD})]
     doc = _doc(base_id, components, [])
     edges = dependency_edges(ev, doc, cfg)
     doc["dependencies"] = [{"ref": package_ref(p.name), "dependsOn": edges.get(package_ref(p.name), [])}

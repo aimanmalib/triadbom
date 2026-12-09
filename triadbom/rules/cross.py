@@ -7,25 +7,36 @@ from __future__ import annotations
 import re
 
 from triadbom.declared.cyclonedx import DeclaredDoc
-from triadbom.model import CONFIRMED, UNVERIFIABLE, Evidence, Finding
+from triadbom.evidence import bundles
+from triadbom.model import CONFIRMED, NEEDS_REVIEW, UNVERIFIABLE, Evidence, Finding
 from triadbom.rules.aibom import AiInput, _finding
 
 
 def crypto_libraries(libraries: list[Evidence], sbom_docs: list[DeclaredDoc], catalogue: dict, cfg: dict) -> list[Finding]:
-    """X1: a crypto library the image links (file or linked strings) that no supplied SBOM declares."""
+    """X1: a crypto library the image links (file or linked strings) that no supplied SBOM declares.
+
+    A library seen only as an unversioned static bundle (data tables inside another program) is NEEDS-REVIEW.
+    """
     by_name: dict[str, list[Evidence]] = {}
     for ev in libraries:
         by_name.setdefault(ev.subject, []).append(ev)
-    if not by_name:
-        return []
-    if not sbom_docs:
-        evidence = [evs[0] for _, evs in sorted(by_name.items())]
-        return [_finding(cfg, "X1", CONFIRMED, "no_sbom", evidence, libraries=", ".join(sorted(by_name)))]
+    review = {lib for lib, evs in by_name.items()
+              if all(ev.method == bundles.METHOD for ev in evs) and not any(bundles.is_versioned(ev) for ev in evs)}
     names = [c.name for doc in sbom_docs for c in doc.components]
     patterns = {lib["name"]: lib["sbom_patterns"] for lib in catalogue["libraries"]}
     out = []
+    if not sbom_docs and set(by_name) - review:
+        evidence = [evs[0] for lib, evs in sorted(by_name.items()) if lib not in review]
+        out.append(_finding(cfg, "X1", CONFIRMED, "no_sbom", evidence,
+                            libraries=", ".join(sorted(set(by_name) - review))))
     for lib, evs in sorted(by_name.items()):
-        if not any(re.match(p, n) for p in patterns.get(lib, []) for n in names):
+        if any(re.match(p, n) for p in patterns.get(lib, []) for n in names):
+            continue
+        if lib in review:
+            out.append(_finding(cfg, "X1", NEEDS_REVIEW, "static_bundle", evs, library=lib,
+                                host=", ".join(sorted({ev.artifact_path for ev in evs})), marker=evs[0].value,
+                                sbom_documents=len(sbom_docs)))
+        elif sbom_docs:
             out.append(_finding(cfg, "X1", CONFIRMED, "undeclared", evs, library=lib, files=len(evs),
                                 sbom_documents=len(sbom_docs)))
     return out

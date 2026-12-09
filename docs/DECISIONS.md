@@ -401,3 +401,24 @@ Short record of project-level decisions. Each entry states the decision, the rea
   AI-BOM. `results/rq2_bench.json` is not rerun.
 - `quick` writes `triad.json` next to the device report; `quick --record` also refreshes `results/triad_example.json`.
 - Undo: revert the commits; remove `seeded_documents` from the manifest to return to the vendor-only scan.
+
+## D28. Statically bundled crypto libraries (LibTomCrypt and LibTomMath in dropbear)
+- v1 found crypto libraries by soname, exported symbols or linked strings only, so code compiled into another
+  program was invisible. A prior public report to the OpenWrt developers list (openwrt-devel, message 045320,
+  6 Dec 2026) had noted that dropbear's bundled LibTomCrypt and LibTomMath appear in no OpenWrt SBOM; the paper
+  credits it.
+- `triadbom/evidence/bundles.py` searches every ELF file (except one already identified as the library itself) for
+  data tables that survive stripping, listed in `data/algorithms.json` `static_bundles`: a LibTomCrypt hash
+  descriptor stores its OID as native words padded to 16 entries and followed by the OID length (DER-encoding
+  libraries store OIDs as bytes, so they do not match); LibTomMath keeps the first small primes as native words.
+  Both are searched as 32- and 64-bit words in both byte orders.
+- Labels: a marker alone gives X1 `static_bundle` NEEDS-REVIEW (the table could come from another library); a
+  version string of the library itself ("LibTomCrypt x.y.z") gives the usual X1 `undeclared` CONFIRMED.
+- The stored corpus evidence keeps counts, not file contents, so `experiments/rq1_static_crypto.py` fetches each
+  locked image again (published SHA-256 checked, one request per second at most), reads it and deletes it, and
+  writes `results/rq1_static_crypto.json` with one row per image. `results/rq1.json` and the other frozen results
+  are not rescanned; the new file is added to `results/FROZEN`.
+- The benchmark's clean OpenWrt SBOM now declares the bundled libraries the evidence finds, so the new finding is
+  silent on control documents. `results/rq2_bench.json` is not rerun (the held-out run uses the new rules).
+- ESP32 application images are not searched for bundles (ESP-IDF links mbedTLS, found by its strings).
+- Undo: revert the commits; removing `static_bundles` from `data/algorithms.json` disables the search.

@@ -58,6 +58,7 @@
   "finding.C5.unparsed": "Blok kunci persendirian ({label}) disimpan dalam {file}; ia tidak dapat dihurai ({reason}).",
   "finding.X1.no_sbom": "Imej memaut pustaka kripto {libraries}, tetapi tiada SBOM dibekalkan untuk mengisytiharkannya.",
   "finding.X1.undeclared": "Pustaka kripto {library} ({files} fail) ada dalam imej, tetapi tiada satu pun daripada {sbom_documents} SBOM mengisytiharkannya.",
+  "finding.X1.static_bundle": "Pustaka kripto {library} kelihatan terkompil ke dalam {host} ({marker}); tiada SBOM yang dibekalkan mengisytiharkannya sebagai komponen. Semak binaan program itu: salinan statik perlu entri SBOM sendiri.",
   "finding.A1.undeclared": "Satu model AI ({operators} jenis operator, {size} bait, saiz {size_method}) terbenam pada ofset {offset} tetapi tiada pengisytiharan menamakannya.",
   "finding.A1.unparsed_file": "Fail model {file} ada dalam imej; formatnya tidak dihurai, jadi sama ada ia diisytiharkan perlu disemak.",
   "finding.A1.none_found": "Tiada bukti model AI ditemui dalam imej ({declared} model diisytiharkan).",
