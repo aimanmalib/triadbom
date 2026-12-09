@@ -1,0 +1,15 @@
+{
+  "schema": "triadbom.frozen/1",
+  "frozen_at": "2026-12-09T12:04:18Z",
+  "code_commit": "a3521a4d1010f394020f1c07ba0e118a1cd1e5de",
+  "files": {
+    "compliance_openwrt.json": "450e2aa9fbb0e34b4298afbd3f6fcf5d1ff03b4c92981cb957776c19cb9a3529",
+    "havpe_evidence.json": "671d879f32143a2585b4d70b6a220317e1cc5e7949cd0aa6c8de5eb4bf5c9df3",
+    "rq1.json": "1361729eb70d914b0b123dfec80bbcc2e918de61bbcdf26c6da6c84dda35aec6",
+    "rq2_bench.json": "909369ec12bba6806087fa7a9938d8bf9cc11feaf5faa373a7aa9b20b2355a84",
+    "rq2_cases.json": "93695dd9be56acfaaa0f0dac92d4ab7d8dbc01c1ce3d6343f5a9d26f67ed19ec",
+    "rq3_baselines.json": "f87874c68feb5b9240132b5d33fde9305347ff97c24992ee2c0775767184c581",
+    "rq4_cost.json": "04330513db3a6520815b0502b8354174b10bb6d842735d08b59d2a130d8f2525",
+    "s5_openwrt.json": "1f1d118336bd565a9ef3a1d544c783b974fc948aa758332bddc09237957b845d"
+  }
+}
