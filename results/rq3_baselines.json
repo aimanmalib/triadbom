@@ -1,0 +1,1361 @@
+{
+  "schema": "triadbom.rq3-baselines/1",
+  "seed": 20261209,
+  "samples": 4,
+  "cases": 1051,
+  "bases": 20,
+  "classes": [
+    "A1",
+    "A2",
+    "A3",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "S1",
+    "S2",
+    "S3a",
+    "S3b",
+    "S4",
+    "S6",
+    "S7",
+    "X3"
+  ],
+  "baselines": {
+    "syft_diff": {
+      "text": "Syft SBOM of the image, diffed against the declared SBOM by package name, version and licence",
+      "mode": "label",
+      "detected": 340,
+      "macro_recall": 0.3333,
+      "classes_covered": [
+        "S1",
+        "S2",
+        "S3a",
+        "S3b",
+        "S6"
+      ],
+      "classes_missed": [
+        "A1",
+        "A2",
+        "A3",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "S4",
+        "S7",
+        "X3"
+      ],
+      "per_class": {
+        "A1": {
+          "cases": 92,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "A2": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "A3": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "C2": {
+          "cases": 80,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "C3": {
+          "cases": 80,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "C4": {
+          "cases": 207,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "C5": {
+          "cases": 80,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S1": {
+          "cases": 68,
+          "detected": 68,
+          "recall": 1.0,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 68
+        },
+        "S2": {
+          "cases": 68,
+          "detected": 68,
+          "recall": 1.0,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 68
+        },
+        "S3a": {
+          "cases": 68,
+          "detected": 68,
+          "recall": 1.0,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 68
+        },
+        "S3b": {
+          "cases": 68,
+          "detected": 68,
+          "recall": 1.0,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 68
+        },
+        "S4": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S6": {
+          "cases": 68,
+          "detected": 68,
+          "recall": 1.0,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 68
+        },
+        "S7": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "X3": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        }
+      },
+      "per_operator": {
+        "E1": 0.0,
+        "E2": 0.0,
+        "E3": 0.0,
+        "E4": 0.0,
+        "M1": 1.0,
+        "M2": 1.0,
+        "M3": 1.0,
+        "M4": 1.0,
+        "M5": 0.0,
+        "M6": 1.0,
+        "M7": 0.0,
+        "M8": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 0.0,
+        "M12": 0.0,
+        "M13": 0.0,
+        "M14": 0.0
+      },
+      "control_differences": {
+        "S1": 1032,
+        "S2": 6,
+        "S6": 49
+      }
+    },
+    "trivy_diff": {
+      "text": "Trivy filesystem scan (packages + secret scanner), diffed against the declared SBOM",
+      "mode": "label",
+      "detected": 258,
+      "macro_recall": 0.2429,
+      "classes_covered": [
+        "C5",
+        "S1",
+        "S2",
+        "S3a",
+        "S3b",
+        "S6"
+      ],
+      "classes_missed": [
+        "A1",
+        "A2",
+        "A3",
+        "C2",
+        "C3",
+        "C4",
+        "S4",
+        "S7",
+        "X3"
+      ],
+      "per_class": {
+        "A1": {
+          "cases": 92,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "A2": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "A3": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "C2": {
+          "cases": 80,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "C3": {
+          "cases": 80,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "C4": {
+          "cases": 207,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "C5": {
+          "cases": 80,
+          "detected": 68,
+          "recall": 0.85,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 68
+        },
+        "S1": {
+          "cases": 68,
+          "detected": 29,
+          "recall": 0.4265,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 29
+        },
+        "S2": {
+          "cases": 68,
+          "detected": 68,
+          "recall": 1.0,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 68
+        },
+        "S3a": {
+          "cases": 68,
+          "detected": 37,
+          "recall": 0.5441,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 37
+        },
+        "S3b": {
+          "cases": 68,
+          "detected": 29,
+          "recall": 0.4265,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 29
+        },
+        "S4": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S6": {
+          "cases": 68,
+          "detected": 27,
+          "recall": 0.3971,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 27
+        },
+        "S7": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "X3": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        }
+      },
+      "per_operator": {
+        "E1": 0.0,
+        "E2": 0.0,
+        "E3": 0.85,
+        "E4": 0.0,
+        "M1": 0.4265,
+        "M2": 1.0,
+        "M3": 0.4265,
+        "M4": 0.5441,
+        "M5": 0.0,
+        "M6": 0.3971,
+        "M7": 0.0,
+        "M8": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 0.0,
+        "M12": 0.0,
+        "M13": 0.0,
+        "M14": 0.0
+      },
+      "control_differences": {
+        "S2": 1279,
+        "S6": 234
+      }
+    },
+    "ext_search": {
+      "text": "file-extension search for model files, diffed against the declared AI-BOM",
+      "mode": "label",
+      "detected": 68,
+      "macro_recall": 0.0493,
+      "classes_covered": [
+        "A1"
+      ],
+      "classes_missed": [
+        "A2",
+        "A3",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "S1",
+        "S2",
+        "S3a",
+        "S3b",
+        "S4",
+        "S6",
+        "S7",
+        "X3"
+      ],
+      "per_class": {
+        "A1": {
+          "cases": 92,
+          "detected": 68,
+          "recall": 0.7391,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 68
+        },
+        "A2": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "A3": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "C2": {
+          "cases": 80,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "C3": {
+          "cases": 80,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "C4": {
+          "cases": 207,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "C5": {
+          "cases": 80,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S1": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S2": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S3a": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S3b": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S4": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S6": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S7": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "X3": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        }
+      },
+      "per_operator": {
+        "E1": 0.0,
+        "E2": 0.0,
+        "E3": 0.0,
+        "E4": 0.85,
+        "M1": 0.0,
+        "M2": 0.0,
+        "M3": 0.0,
+        "M4": 0.0,
+        "M5": 0.0,
+        "M6": 0.0,
+        "M7": 0.0,
+        "M8": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 0.0,
+        "M12": 0.0,
+        "M13": 0.0,
+        "M14": 0.0
+      },
+      "control_differences": {}
+    },
+    "openssl_certs": {
+      "text": "PEM certificates and keys found in every file, checked with the openssl CLI (expiry, RSA size, private key)",
+      "mode": "label",
+      "detected": 240,
+      "macro_recall": 0.2,
+      "classes_covered": [
+        "C2",
+        "C3",
+        "C5"
+      ],
+      "classes_missed": [
+        "A1",
+        "A2",
+        "A3",
+        "C4",
+        "S1",
+        "S2",
+        "S3a",
+        "S3b",
+        "S4",
+        "S6",
+        "S7",
+        "X3"
+      ],
+      "per_class": {
+        "A1": {
+          "cases": 92,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "A2": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "A3": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "C2": {
+          "cases": 80,
+          "detected": 80,
+          "recall": 1.0,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 80
+        },
+        "C3": {
+          "cases": 80,
+          "detected": 80,
+          "recall": 1.0,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 80
+        },
+        "C4": {
+          "cases": 207,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "C5": {
+          "cases": 80,
+          "detected": 80,
+          "recall": 1.0,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 80
+        },
+        "S1": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S2": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S3a": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S3b": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S4": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S6": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S7": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "X3": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        }
+      },
+      "per_operator": {
+        "E1": 1.0,
+        "E2": 1.0,
+        "E3": 1.0,
+        "E4": 0.0,
+        "M1": 0.0,
+        "M2": 0.0,
+        "M3": 0.0,
+        "M4": 0.0,
+        "M5": 0.0,
+        "M6": 0.0,
+        "M7": 0.0,
+        "M8": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 0.0,
+        "M12": 0.0,
+        "M13": 0.0,
+        "M14": 0.0
+      },
+      "control_differences": {}
+    },
+    "cbomkit": {
+      "text": "cbomkit-theia directory scan (certificates, keys, secrets)",
+      "mode": "label",
+      "detected": 204,
+      "macro_recall": 0.17,
+      "classes_covered": [
+        "C2",
+        "C3",
+        "C5"
+      ],
+      "classes_missed": [
+        "A1",
+        "A2",
+        "A3",
+        "C4",
+        "S1",
+        "S2",
+        "S3a",
+        "S3b",
+        "S4",
+        "S6",
+        "S7",
+        "X3"
+      ],
+      "per_class": {
+        "A1": {
+          "cases": 92,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "A2": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "A3": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "C2": {
+          "cases": 80,
+          "detected": 68,
+          "recall": 0.85,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 68
+        },
+        "C3": {
+          "cases": 80,
+          "detected": 68,
+          "recall": 0.85,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 68
+        },
+        "C4": {
+          "cases": 207,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "C5": {
+          "cases": 80,
+          "detected": 68,
+          "recall": 0.85,
+          "fp": 0,
+          "precision": 1.0,
+          "subject_hits": 68
+        },
+        "S1": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S2": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S3a": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S3b": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S4": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S6": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "S7": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        },
+        "X3": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "fp": 0,
+          "precision": null,
+          "subject_hits": 0
+        }
+      },
+      "per_operator": {
+        "E1": 0.85,
+        "E2": 0.85,
+        "E3": 0.85,
+        "E4": 0.0,
+        "M1": 0.0,
+        "M2": 0.0,
+        "M3": 0.0,
+        "M4": 0.0,
+        "M5": 0.0,
+        "M6": 0.0,
+        "M7": 0.0,
+        "M8": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 0.0,
+        "M12": 0.0,
+        "M13": 0.0,
+        "M14": 0.0
+      },
+      "control_differences": {
+        "C5": 34
+      }
+    },
+    "sbomqs": {
+      "text": "sbomqs quality score of the declared SBOM; flags a case when a feature score changes",
+      "mode": "flag",
+      "detected": 343,
+      "macro_recall": 0.2448,
+      "classes_covered": [
+        "C4",
+        "S1",
+        "S2",
+        "S7"
+      ],
+      "classes_missed": [
+        "A1",
+        "A2",
+        "A3",
+        "C2",
+        "C3",
+        "C5",
+        "S3a",
+        "S3b",
+        "S4",
+        "S6",
+        "X3"
+      ],
+      "per_class": {
+        "A1": {
+          "cases": 92,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "A2": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "A3": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "C2": {
+          "cases": 80,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "C3": {
+          "cases": 80,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "C4": {
+          "cases": 207,
+          "detected": 139,
+          "recall": 0.6715,
+          "subject_hits": 0
+        },
+        "C5": {
+          "cases": 80,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "S1": {
+          "cases": 68,
+          "detected": 68,
+          "recall": 1.0,
+          "subject_hits": 0
+        },
+        "S2": {
+          "cases": 68,
+          "detected": 68,
+          "recall": 1.0,
+          "subject_hits": 0
+        },
+        "S3a": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "S3b": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "S4": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "S6": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "S7": {
+          "cases": 68,
+          "detected": 68,
+          "recall": 1.0,
+          "subject_hits": 0
+        },
+        "X3": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        }
+      },
+      "per_operator": {
+        "E1": 0.0,
+        "E2": 0.0,
+        "E3": 0.0,
+        "E4": 0.0,
+        "M1": 1.0,
+        "M2": 1.0,
+        "M3": 0.0,
+        "M4": 0.0,
+        "M5": 0.0,
+        "M6": 0.0,
+        "M7": 1.0,
+        "M8": 1.0,
+        "M9": 1.0,
+        "M10": 0.0,
+        "M11": 0.0,
+        "M12": 0.0,
+        "M13": 0.0,
+        "M14": 0.0
+      },
+      "control_differences": {
+        "sbomqs": 500
+      }
+    },
+    "ntia": {
+      "text": "NTIA minimum elements (ntia-conformance-checker on the SPDX conversion of the declared SBOM)",
+      "mode": "flag",
+      "detected": 68,
+      "macro_recall": 0.0667,
+      "classes_covered": [
+        "S2"
+      ],
+      "classes_missed": [
+        "A1",
+        "A2",
+        "A3",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "S1",
+        "S3a",
+        "S3b",
+        "S4",
+        "S6",
+        "S7",
+        "X3"
+      ],
+      "per_class": {
+        "A1": {
+          "cases": 92,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "A2": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "A3": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "C2": {
+          "cases": 80,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "C3": {
+          "cases": 80,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "C4": {
+          "cases": 207,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "C5": {
+          "cases": 80,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "S1": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "S2": {
+          "cases": 68,
+          "detected": 68,
+          "recall": 1.0,
+          "subject_hits": 68
+        },
+        "S3a": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "S3b": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "S4": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "S6": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "S7": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        },
+        "X3": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0,
+          "subject_hits": 0
+        }
+      },
+      "per_operator": {
+        "E1": 0.0,
+        "E2": 0.0,
+        "E3": 0.0,
+        "E4": 0.0,
+        "M1": 0.0,
+        "M2": 1.0,
+        "M3": 0.0,
+        "M4": 0.0,
+        "M5": 0.0,
+        "M6": 0.0,
+        "M7": 0.0,
+        "M8": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 0.0,
+        "M12": 0.0,
+        "M13": 0.0,
+        "M14": 0.0
+      },
+      "control_differences": {
+        "componentConcludedLicenses": 2698,
+        "componentCopyrightTexts": 2698,
+        "componentSuppliers": 2698,
+        "componentVersions": 46
+      }
+    },
+    "any": {
+      "text": "union of the baselines",
+      "mode": "flag",
+      "detected": 855,
+      "macro_recall": 0.694,
+      "classes_covered": [
+        "A1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "S1",
+        "S2",
+        "S3a",
+        "S3b",
+        "S6",
+        "S7"
+      ],
+      "classes_missed": [
+        "A2",
+        "A3",
+        "S4",
+        "X3"
+      ],
+      "per_class": {
+        "A1": {
+          "cases": 92,
+          "detected": 68,
+          "recall": 0.7391
+        },
+        "A2": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "A3": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "C2": {
+          "cases": 80,
+          "detected": 80,
+          "recall": 1.0
+        },
+        "C3": {
+          "cases": 80,
+          "detected": 80,
+          "recall": 1.0
+        },
+        "C4": {
+          "cases": 207,
+          "detected": 139,
+          "recall": 0.6715
+        },
+        "C5": {
+          "cases": 80,
+          "detected": 80,
+          "recall": 1.0
+        },
+        "S1": {
+          "cases": 68,
+          "detected": 68,
+          "recall": 1.0
+        },
+        "S2": {
+          "cases": 68,
+          "detected": 68,
+          "recall": 1.0
+        },
+        "S3a": {
+          "cases": 68,
+          "detected": 68,
+          "recall": 1.0
+        },
+        "S3b": {
+          "cases": 68,
+          "detected": 68,
+          "recall": 1.0
+        },
+        "S4": {
+          "cases": 68,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "S6": {
+          "cases": 68,
+          "detected": 68,
+          "recall": 1.0
+        },
+        "S7": {
+          "cases": 68,
+          "detected": 68,
+          "recall": 1.0
+        },
+        "X3": {
+          "cases": 12,
+          "detected": 0,
+          "recall": 0.0
+        }
+      },
+      "per_operator": {
+        "E1": 1.0,
+        "E2": 1.0,
+        "E3": 1.0,
+        "E4": 0.85,
+        "M1": 1.0,
+        "M2": 1.0,
+        "M3": 1.0,
+        "M4": 1.0,
+        "M5": 0.0,
+        "M6": 1.0,
+        "M7": 1.0,
+        "M8": 1.0,
+        "M9": 1.0,
+        "M10": 0.0,
+        "M11": 0.0,
+        "M12": 0.0,
+        "M13": 0.0,
+        "M14": 0.0
+      },
+      "control_differences": {}
+    }
+  },
+  "errors": {},
+  "tools": {
+    "syft": "Version:       1.57.2",
+    "trivy": "Version: 0.74.0",
+    "sbomqs": "GitVersion:    v2.1.4",
+    "ntia-conformance-checker": "6.1.0",
+    "cbomkit-theia": "1.2.0"
+  },
+  "not_installed": [],
+  "triadbom": {
+    "cases": 1051,
+    "detected": 1051,
+    "macro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "per_class": {
+      "A1": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "A2": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "A3": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "C2": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "C3": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "C4": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "C5": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "S1": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "S2": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "S3a": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "S3b": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "S4": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "S6": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "S7": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "X3": {
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    }
+  }
+}

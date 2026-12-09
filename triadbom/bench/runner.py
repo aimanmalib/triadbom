@@ -142,8 +142,8 @@ def run_esp(base: str, image: Path, release_paths: list[Path], licenses: dict, b
             "total_s": round(time.monotonic() - started, 3)}
 
 
-def _record_path(cache: Path, base: str) -> Path:
-    return cache / "bench" / f"{base}.json"
+def _record_path(cache: Path, base: str, store: str = "bench") -> Path:
+    return cache / store / f"{base}.json"
 
 
 def _cached(path: Path, digest: str) -> dict | None:
@@ -159,9 +159,12 @@ def _store(path: Path, rec: dict) -> None:
 
 
 def run(bench: dict, client, cache: Path, log: Callable[[str], None] = print,
-        limit: int | None = None, only: str = "") -> list[dict]:
-    """Every base (resumable from the cache); returns the per-base records."""
-    digest = config_digest(bench)
+        limit: int | None = None, only: str = "", on_rootfs: Callable = None, on_esp: Callable = None,
+        store: str = "bench", digest: str | None = None, shard: tuple[int, int] = (0, 1)) -> list[dict]:
+    """Every base (resumable from the cache); returns the per-base records. ``on_rootfs``/``on_esp`` replace
+    the TriadBOM handlers (same arguments as ``run_rootfs``/``run_esp``): the baselines reuse the same bases."""
+    on_rootfs, on_esp = on_rootfs or run_rootfs, on_esp or run_esp
+    digest = digest or config_digest(bench)
     keys = mutate.Keys(bench)
     now = datetime.now(timezone.utc)
     records = []
@@ -171,18 +174,18 @@ def run(bench: dict, client, cache: Path, log: Callable[[str], None] = print,
     entries = json.loads((REPO / "corpus" / "havpe.lock.json").read_text(encoding="utf-8"))["releases"] \
         if bench["bases"]["havpe"] else []
     todo = [("openwrt", t, base_id(t)) for t in targets] + [("havpe", e, f"havpe-{e['tag']}") for e in entries]
-    todo = [t for t in todo if only in t[2]]
+    todo = [t for i, t in enumerate(todo) if only in t[2] and i % shard[1] == shard[0]]
     for family, item, base in todo[:limit]:
-        path = _record_path(cache, base)
+        path = _record_path(cache, base, store)
         rec = _cached(path, digest)
         if rec is None:
             if family == "openwrt":
                 out: dict[str, Any] = {}
 
-                def on_rootfs(t, result, base=base, out=out):
+                def got_rootfs(t, result, base=base, out=out):
                     if result.verifiable and result.rootfs:
-                        out.update(run_rootfs(base, Path(result.rootfs), bench, keys, now))
-                co.process(item, client, ocfg, cache / "work", on_rootfs=on_rootfs)
+                        out.update(on_rootfs(base, Path(result.rootfs), bench, keys, now))
+                co.process(item, client, ocfg, cache / "work", on_rootfs=got_rootfs)
                 body = out
             else:
                 work = cache / "havpe"
@@ -191,7 +194,7 @@ def run(bench: dict, client, cache: Path, log: Callable[[str], None] = print,
                 paths += [rel_base / "models" / m["id"] / m["manifest"]["name"] for m in item["models"]]
                 licenses = {m["manifest"]["name"]: m["license"] for m in item["models"] if m.get("license")}
                 try:
-                    body = run_esp(base, rel_base / "image" / item["image"]["name"], paths, licenses, bench, keys, now)
+                    body = on_esp(base, rel_base / "image" / item["image"]["name"], paths, licenses, bench, keys, now)
                 finally:
                     shutil.rmtree(rel_base / "image", ignore_errors=True)
             rec = {"base": base, "family": family, "config": digest, "tool": __version__, **body}

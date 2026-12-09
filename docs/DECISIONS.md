@@ -203,3 +203,27 @@ Short record of project-level decisions. Each entry states the decision, the rea
   that is the verdict split (CONFIRMED versus NEEDS-REVIEW per class), the control rate, and the common case set
   on which the baselines (RQ3) are scored.
 - Undo: `git revert`; all choices live in `data/bench.json`.
+
+## D16. Baselines on the benchmark (RQ3)
+- Seven baselines run on the same bases, seeds and cases as the benchmark (`data/baselines.json`,
+  `triadbom/bench/baselines.py`, `bench/run_baselines.py` -> `results/rq3_baselines.json`): Syft and Trivy
+  (image inventory diffed against the declared SBOM by name, version and licence; Trivy also contributes its
+  secret scanner), a file-extension search for model files, cbomkit-theia (built from the v1.2.0 source tag in
+  about two minutes; the project publishes no binary), an openssl CLI scan of every PEM block, sbomqs, and the
+  NTIA minimum-elements checker on Syft's SPDX conversion of the declared SBOM. Tools are official releases kept
+  outside the repository; versions are recorded in the result.
+- Two scoring modes. "label": the baseline names a (class, subject) and must name the case label; S3a and S3b
+  are one class for a diff (it cannot tell a release suffix from an upstream change); new signals that are not
+  the label or a side effect of the operator are false positives. "flag": sbomqs and NTIA only show that a score
+  or an element changed, so any new signal counts as a detection and precision is not defined; whether the
+  signal names the label subject is reported separately.
+- As for TriadBOM, only signals absent from the clean-BOM control count; the number of differences each
+  baseline reports on the clean BOMs themselves is reported as its noise.
+- Injected files are scanned in a directory of their own at their image path and merged with the control scan
+  (every image scanner here reads files one at a time); ESP32 cases scan the whole modified image. AI-BOM
+  mutations (M11-M14) change ESPHome release documents that no baseline reads and are scored as misses.
+- Classes a baseline never detects are reported at recall 0 and listed, as PRD 5.6 requires.
+- NTIA runs on Syft's SPDX 2.3 conversion of the declared CycloneDX document, the usual route for a CycloneDX
+  producer; that conversion does not carry the CycloneDX component supplier, so the checker reports every
+  component without a supplier on the clean BOMs as well, and a stripped supplier (M7) cannot show as new.
+- Undo: `git revert`; every choice lives in `data/baselines.json`.

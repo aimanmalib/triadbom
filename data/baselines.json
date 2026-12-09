@@ -1,0 +1,31 @@
+{
+  "_comment": "Baselines on the mutation benchmark (PRD 5.6, K11). Tool binaries are the official releases, installed outside the repository in <cache>/tools (TRIADBOM_TOOLS overrides); the wrapper scripts in bench/baselines/ are the exact commands. 'mode': 'label' = the baseline names a (class, subject) and must name the case label; 'flag' = the baseline only reports that something changed, so a case counts as detected when any new signal appears and precision is not defined.",
+  "tools": {
+    "syft": {"version": "1.57.2", "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_amd64.tar.gz",
+             "sha256": "see syft_1.57.2_checksums.txt in the same release", "path": "syft/syft"},
+    "trivy": {"version": "0.74.0", "url": "https://github.com/aquasecurity/trivy/releases/tag/v0.74.0", "path": "trivy/trivy",
+              "fallback_on_path": "trivy"},
+    "sbomqs": {"version": "2.1.4", "url": "https://github.com/interlynk-io/sbomqs/releases/download/v2.1.4/sbomqs_2.1.4_Linux_x86_64.tar.gz",
+               "sha256": "see checksums.txt in the same release", "path": "sbomqs/sbomqs"},
+    "ntia-conformance-checker": {"version": "PyPI release, recorded at run time", "url": "https://pypi.org/project/ntia-conformance-checker/",
+                                 "path": "ntia/bin/ntia-checker"},
+    "cbomkit-theia": {"version": "1.2.0", "url": "https://github.com/IBM/cbomkit-theia/releases/tag/v1.2.0",
+                      "path": "cbomkit/cbomkit-theia", "build": "go build of the v1.2.0 source tag (no binary release)"}
+  },
+  "baselines": {
+    "syft_diff": {"mode": "label", "input": "image", "text": "Syft SBOM of the image, diffed against the declared SBOM by package name, version and licence"},
+    "trivy_diff": {"mode": "label", "input": "image", "text": "Trivy filesystem scan (packages + secret scanner), diffed against the declared SBOM"},
+    "ext_search": {"mode": "label", "input": "image", "text": "file-extension search for model files, diffed against the declared AI-BOM"},
+    "openssl_certs": {"mode": "label", "input": "image", "text": "PEM certificates and keys found in every file, checked with the openssl CLI (expiry, RSA size, private key)"},
+    "cbomkit": {"mode": "label", "input": "image", "text": "cbomkit-theia directory scan (certificates, keys, secrets)"},
+    "sbomqs": {"mode": "flag", "input": "bom", "text": "sbomqs quality score of the declared SBOM; flags a case when a feature score changes"},
+    "ntia": {"mode": "flag", "input": "bom", "text": "NTIA minimum elements (ntia-conformance-checker on the SPDX conversion of the declared SBOM)"}
+  },
+  "class_map": {"_comment": "Label classes a baseline cannot tell apart are scored as one class.", "S3a": "S3", "S3b": "S3"},
+  "model_extensions": [".tflite", ".lite", ".onnx", ".pb", ".pt", ".pth", ".h5", ".keras", ".gguf", ".safetensors", ".mlmodel", ".caffemodel", ".nb", ".rknn"],
+  "secret_rules": {"_comment": "Trivy secret rule ids that report key material (class C5).", "C5": ["private-key"]},
+  "weak_rsa_bits": 2048,
+  "max_file_bytes": 33554432,
+  "timeout_s": 600,
+  "workers": 3
+}
