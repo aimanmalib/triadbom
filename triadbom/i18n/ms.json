@@ -1,0 +1,19 @@
+{
+  "_comment": "Mesej Bahasa Melayu. Kunci mesti sama dengan en.json; lihat tests/test_i18n.py.",
+  "cli.description": "Sahkan tuntutan SBOM, CBOM dan AI-BOM terhadap bukti yang diekstrak daripada firmware IoT.",
+  "cli.lang_help": "bahasa untuk mesej dan laporan",
+  "cli.version_help": "papar versi dan keluar",
+  "cli.output_help": "tulis hasil ke fail ini dan bukan ke output standard",
+  "cli.scan_help": "bongkar imej firmware, ekstrak bukti dan semak BOM yang diisytiharkan",
+  "cli.scan_image_help": "imej firmware (imej sysupgrade/factory OpenWrt atau binari OTA ESP32)",
+  "cli.scan_bom_help": "dokumen BOM yang diisytiharkan (CycloneDX JSON atau profiles.json OpenWrt); boleh diulang",
+  "cli.bench_help": "jalankan penanda aras mutasi berlabel dan beri skor kepada peraturan",
+  "cli.bench_config_help": "fail konfigurasi penanda aras",
+  "cli.unify_help": "gabungkan bukti menjadi satu BOM CycloneDX 1.6 berasaskan bukti",
+  "cli.unify_input_help": "hasil imbasan (JSON) daripada 'triadbom scan'",
+  "cli.report_help": "jana hasil imbasan sebagai Markdown, SARIF atau HTML",
+  "cli.report_input_help": "hasil imbasan (JSON) daripada 'triadbom scan'",
+  "cli.report_format_help": "format laporan",
+  "cli.not_ready": "'{command}' belum tersedia dalam binaan ini.",
+  "cli.missing_file": "Fail tidak dijumpai: {path}"
+}

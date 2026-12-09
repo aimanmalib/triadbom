@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use TriadBOM, please cite it as below."
+title: "TriadBOM: Verifying SBOM, CBOM, and AI-BOM Claims Against IoT Firmware Evidence"
+type: software
+authors:
+  - name: "The TriadBOM authors"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-11
+keywords:
+  - SBOM
+  - CBOM
+  - AI-BOM
+  - CycloneDX
+  - IoT firmware
+  - software supply chain

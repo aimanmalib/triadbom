@@ -1,0 +1,19 @@
+{
+  "_comment": "English messages (default). Keys must match ms.json; see tests/test_i18n.py.",
+  "cli.description": "Verify SBOM, CBOM and AI-BOM claims against evidence extracted from IoT firmware.",
+  "cli.lang_help": "language for messages and reports",
+  "cli.version_help": "show the version and exit",
+  "cli.output_help": "write the result to this file instead of standard output",
+  "cli.scan_help": "unpack a firmware image, extract evidence and check the declared BOMs",
+  "cli.scan_image_help": "firmware image (OpenWrt sysupgrade/factory image or ESP32 OTA binary)",
+  "cli.scan_bom_help": "declared BOM document (CycloneDX JSON or OpenWrt profiles.json); repeatable",
+  "cli.bench_help": "run the labelled mutation benchmark and score the rules",
+  "cli.bench_config_help": "benchmark configuration file",
+  "cli.unify_help": "merge evidence into one evidence-backed CycloneDX 1.6 BOM",
+  "cli.unify_input_help": "scan result (JSON) produced by 'triadbom scan'",
+  "cli.report_help": "render a scan result as Markdown, SARIF or HTML",
+  "cli.report_input_help": "scan result (JSON) produced by 'triadbom scan'",
+  "cli.report_format_help": "report format",
+  "cli.not_ready": "'{command}' is not available in this build yet.",
+  "cli.missing_file": "File not found: {path}"
+}
