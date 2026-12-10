@@ -330,7 +330,7 @@ def heldout_numbers(h: dict, m: dict) -> dict[str, str]:
          "ho control bases": _int(ctrl["bases"]), "ho control flagged": _int(ctrl["bases_with_consistency_finding"]),
          "ho control fpr hi": f"{ctrl['fpr_ci'][1]:.2f}",
          "ho manual size": _int(m["size"]), "ho manual agree": _int(m["agree"]), "ho manual pool": _int(m["pool"]),
-         "ho manual kinds": _int(len({r["finding"] for r in m["rows"]}))}
+         "ho manual kinds": _int(len({r["finding"] for r in m["samples"]}))}
     for name in ("recall", "precision"):
         n[f"ho {name}"] = f"{mi[name]:.3f}"
         n[f"ho {name} lo"] = f"{mi[name + '_ci'][0]:.3f}"

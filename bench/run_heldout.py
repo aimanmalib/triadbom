@@ -106,7 +106,7 @@ def run_manual(hcfg: dict, lock: dict, records: list[dict], client, cache: Path)
     return {"schema": "triadbom.manual-sample/1", "tool": {"name": "triadbom", "version": __version__},
             "seed": hcfg["seed"], "size": len(rows), "pool": len(candidates), "agree": agree,
             "disagree": len(rows) - agree, "method": mcfg["_comment"], "checked_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "rows": rows}
+            "samples": rows}
 
 
 def main(argv: list[str] | None = None) -> int:

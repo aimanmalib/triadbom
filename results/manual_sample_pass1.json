@@ -11,7 +11,7 @@
  "disagree": 8,
  "method": "Findings of the held-out OpenWrt images scanned against their own published documents; a seeded, rule-stratified sample is re-derived with standard command-line tools (grep, sed, jq, openssl) run inside the unpacked image. Placeholders are shell-quoted; $BOM and $PROFILES are the published documents; the package database path is relative to the image root.",
  "checked_at": "2026-12-10T02:08:52Z",
- "rows": [
+ "samples": [
   {
    "base": "openwrt-23.05.6-ath79-generic-tplink_archer-d50-v1",
    "finding": "C1/NEEDS-REVIEW/protocol_ambiguous",

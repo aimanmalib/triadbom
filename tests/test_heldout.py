@@ -129,10 +129,10 @@ class TestCommittedResult(unittest.TestCase):
         self.assertEqual(self.h["cases"] - self.h["detected"], self.h["micro"]["fn"])
 
     def test_manual_sample_rows_record_command_and_agreement(self):
-        self.assertEqual(self.m["size"], len(self.m["rows"]))
-        self.assertEqual(self.m["agree"], sum(r["agree"] for r in self.m["rows"]))
+        self.assertEqual(self.m["size"], len(self.m["samples"]))
+        self.assertEqual(self.m["agree"], sum(r["agree"] for r in self.m["samples"]))
         self.assertEqual(self.m["seed"], self.h["seed"])
-        for r in self.m["rows"]:
+        for r in self.m["samples"]:
             self.assertTrue(r["command"] or r.get("note"), r)
             self.assertIn(r["base"], self.h["base_ids"])
 

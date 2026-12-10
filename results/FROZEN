@@ -1,12 +1,12 @@
 {
   "schema": "triadbom.frozen/1",
-  "frozen_at": "2026-12-10T02:23:02Z",
-  "code_commit": "a087b0c6ce9a318298c3aaafd056f7721c98c81f",
+  "frozen_at": "2026-12-10T02:27:30Z",
+  "code_commit": "c4df0948d55be073864df69b902005d3ccec6975",
   "files": {
     "compliance_openwrt.json": "450e2aa9fbb0e34b4298afbd3f6fcf5d1ff03b4c92981cb957776c19cb9a3529",
     "havpe_evidence.json": "671d879f32143a2585b4d70b6a220317e1cc5e7949cd0aa6c8de5eb4bf5c9df3",
-    "manual_sample.json": "697e8b8535e023647ffb195fdaac52d9991d69a9d6d1ff1becd354a91ee9318c",
-    "manual_sample_pass1.json": "c7812ff071aa5ad4e8e716a9ba8d6b4a87cc08811155cf061f105a9904cdcf8d",
+    "manual_sample.json": "4a990e4bea02c44ead4b0474dc66cdb814820239e14491117d308ff3bb3ce112",
+    "manual_sample_pass1.json": "56b0e9a885e6d807d766f467e4e9234cf34f94abc8daa50c143e98cf6fef8bb7",
     "redteam.json": "3b6080eab763702e495b8e5c60430dfa4850116c55214f19d3c1edc2d8515b9a",
     "rq1.json": "ccdfd1bc3a9695b8346e61696cd15076642b116f970edc56e2a8909fb69706e2",
     "rq1_pqc.json": "8c450f3b2a66810394b224c7fe4481950e7b69bdaa814999c30c7b49bad3d606",
@@ -15,7 +15,7 @@
     "rq2_bench.json": "b3683b04e55fc0878240bc53eda2d8ee850480d76c6fd2e111868bb2458533e7",
     "rq2_cases.json": "93695dd9be56acfaaa0f0dac92d4ab7d8dbc01c1ce3d6343f5a9d26f67ed19ec",
     "rq2_collusion.json": "0a08e5496dd925661188667ff8193ab8d22d2abd9b46fbf26077113f595d452d",
-    "rq2_heldout.json": "b5880db889e5c0e5e1888701eca34a0b7f92c354a549b04dfde11e97934c13f2",
+    "rq2_heldout.json": "7bce8f23ef68791808472e1423deaab9f6c74c68de972d9900d698cbcc90a24e",
     "rq3_baselines.json": "f87874c68feb5b9240132b5d33fde9305347ff97c24992ee2c0775767184c581",
     "rq4_cost.json": "04330513db3a6520815b0502b8354174b10bb6d842735d08b59d2a130d8f2525",
     "s5_openwrt.json": "1f1d118336bd565a9ef3a1d544c783b974fc948aa758332bddc09237957b845d"

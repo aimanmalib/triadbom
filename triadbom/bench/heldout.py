@@ -111,6 +111,7 @@ def summarise(records: list[dict], bench: dict, hcfg: dict, frozen: dict, dev: d
     ctrl = agg["control"]
     return {
         "schema": SCHEMA, "frozen": frozen, "seed": hcfg["seed"], "samples": bench["samples"], "z": z,
+        "interval": {"method": "wilson", "confidence": 0.95},
         "base_ids": [r["base"] for r in records], "unusable_bases": [r["base"] for r in records if "cases" not in r],
         "cases": agg["cases"], "operators": agg["operators"], "bases": agg["bases"], "detected": agg["detected"],
         "micro": micro, "macro": agg["macro"], "per_class": with_intervals(agg["per_class"], z),

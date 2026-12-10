@@ -25,6 +25,10 @@
   "seed": 20261210,
   "samples": 4,
   "z": 1.96,
+  "interval": {
+    "method": "wilson",
+    "confidence": 0.95
+  },
   "base_ids": [
     "openwrt-23.05.6-ath79-generic-tplink_archer-d50-v1",
     "openwrt-23.05.6-ath79-generic-tplink_tl-wr1043nd-v3",
