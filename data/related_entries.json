@@ -255,6 +255,6 @@
   "signed_ref": "--",
   "held_out": "--",
   "manual_labels": "--",
-  "note": "Own row as of this commit: the SBOM rules read the package database inside the image; the held-out flag is set by paper/gen_related.py when results/rq2_heldout.json shows no rule path changed since the frozen tag; the real-image audit is cross-checked by a second tool, not labelled by hand."
+  "note": "Own row as of this commit: the signed-reference flag is set by paper/gen_related.py when every pinned feed index in corpus/openwrt-index.lock.json matches the publisher's signed packages.adb and its signature verified; the held-out flag is set by paper/gen_related.py when results/rq2_heldout.json shows no rule path changed since the frozen tag; the real-image audit is cross-checked by a second tool, not labelled by hand."
  }
 }

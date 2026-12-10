@@ -559,3 +559,25 @@ Short record of project-level decisions. Each entry states the decision, the rea
 - "Published BOM" means a release asset whose name matches the pattern in `corpus/domains.json`; documents
   published elsewhere by a vendor would not be counted.
 - Undo: revert the commits; no earlier result changes.
+
+## D37. The S11 feed index is checked against the publisher's signed package database
+
+- Context: S11 read each feed's `index.json`, pinned by SHA-256 but unsigned. apk feeds also publish
+  `packages.adb`, signed in the apk-tools v3 format, and a detached PGP `packages.adb.asc`.
+- Decision: `triadbom/adb.py` reads `packages.adb` (deflate container, blocks, index schema) and verifies its
+  embedded signature: ECDSA with SHA-512 over the schema, the 18-byte signature header and the SHA-512 of the
+  database block; the key id is the truncated SHA-512 of the uncompressed EC point. Format details were
+  confirmed on the real feeds: the signature on all 96 pinned 25.12.6 feeds verifies with
+  `data/keys/openwrt-25.12.pub`, the public key read from `/etc/apk/keys` inside the Archer C7 v5 image
+  (SHA-256 of the image in `corpus/openwrt.json`), and every `index.json` lists exactly the packages and
+  versions its `packages.adb` signs (ABI-versioned names lose their suffix, as the index does).
+- `corpus/fetch_index.py --check-signatures` writes that result per feed into `corpus/openwrt-index.lock.json`
+  (`signed`); `corpus_index.load` refuses an apk index without a verified, matching record. Releases without a
+  signed database (opkg) keep the SHA-256 pin only. The PGP signature is not checked: the apk signature is the
+  one the device itself trusts.
+- `adb.py` lives outside the frozen rule paths of `rules-frozen-1`: no rule or score changed, and S11 results
+  are unchanged because the pinned indexes are the same bytes.
+- The own "Signed reference" flag in the entries table now follows the lock (`paper/gen_related.py`).
+- Limit: the signed index carries package hashes, not per-file digests, so a database whose recorded file
+  digests were rewritten still passes S10.
+- Undo: revert the commit; the lock without `signed` records then has to be restored too.

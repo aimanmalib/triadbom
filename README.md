@@ -188,7 +188,7 @@ TriBOM-Verify is a separate project, not affiliated with this work.
 | [BomTrace](https://github.com/ssophiz/bomtrace-iot-bom-verifier) | S C A (hash) | 6 | 30 | -- | -- | -- |
 | [IoTBOMGuard](https://github.com/khanglvm/iot-bom-guard) | S C A | -- | 48 | -- | -- | -- |
 | [IoTBOM Sentinel Firmware Edition](https://github.com/Deffult/IoTBOM-Sentinel-Firmware) | S C A (meta) | -- | 14 | -- | -- | -- |
-| **TriadBOM (this work)** | S C A | 170 | 1,051 | -- | yes | -- |
+| **TriadBOM (this work)** | S C A | 170 | 1,051 | yes | yes | -- |
 
 Entries: public repositories found on 2026-12-09 by GitHub search ('safeiot', 'SafeIoT in:readme', entry names) and among pull requests to the organisers' pipeline repositories, whose README describes a Track 2 tool; each README was read on 2026-12-09. Quotes and README hashes are in [`data/related_entries.json`](data/related_entries.json). BOMs: BOM kinds the README says the tool checks: S = SBOM, C = CBOM, A = AI-BOM; 'A (hash)' = model presence or hash only; 'A (meta)' = BOM fields only; '+live' = also probes a running device. Signed reference: compares the claim with a publisher reference whose signature is checked (for OpenWrt, the usign-signed checksum file), so an edited package database in the image does not pass. Held-out set: reports a held-out set scored with rules frozen beforehand. Manual labels: reports ground truth labelled by hand on real images. `--` = not stated in the README.
 <!-- related:end -->
@@ -207,8 +207,10 @@ Entries: public repositories found on 2026-12-09 by GitHub search ('safeiot', 'S
   recorded ones (apk only; opkg records none, so that check is `UNVERIFIABLE`), and installed versions later
   than anything in the publisher's feed index for the release. Two colluding-database operators measure this
   in [`results/rq2_collusion.json`](results/rq2_collusion.json). A vendor who also rewrites the recorded digests,
-  or claims a version the feed already lists, still passes; the feed index is pinned by SHA-256, but its
-  signature is not verified.
+  or claims a version the feed already lists, still passes. Each feed index S11 reads is pinned by SHA-256 and
+  checked against the publisher's signed `packages.adb`, verified with the key the image ships in
+  `/etc/apk/keys` (`corpus/fetch_index.py --check-signatures`); the signed index records package hashes, not
+  file digests, so it does not close the digest gap.
 - Statically linked code leaves no `NEEDED` entry, so missing-dependency checks cannot see it.
 - Package-name normalisation covers OpenWrt (origin field, ABI suffixes) and ESPHome; other distributions
   need their own mapping.

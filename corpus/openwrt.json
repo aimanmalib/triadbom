@@ -44,7 +44,7 @@
   "abort_below_free_disk_gb": 10,
   "selection_rule": "Sort eligible profile ids; when n > k take ids[floor(i*n/k)] for i in 0..k-1 (k = max_devices_per_subtarget), otherwise all. Eligible = has an image matching image_preference.",
   "package_index": {
-    "_comment": "Publisher package indexes for rule S11 (paper Sec. 3.4): the target feed, its kernel-module feed and every architecture feed of the release. apk releases publish index.json next to packages.adb; opkg releases publish Packages. corpus/openwrt-index.lock.json pins each file by SHA-256.",
+    "_comment": "Publisher package indexes for rule S11 (paper Sec. 3.4): the target feed, its kernel-module feed and every architecture feed of the release. apk releases publish index.json next to packages.adb; opkg releases publish Packages. corpus/openwrt-index.lock.json pins each file by SHA-256. apk feeds also publish the signed packages.adb: corpus/fetch_index.py --check-signatures verifies it with the trusted key of the release and records in the lock whether index.json lists exactly the packages it signs; S11 refuses an apk index without that record.",
     "file_by_release": {
       "25.12": "index.json",
       "24.10": "Packages"
@@ -57,6 +57,18 @@
       "telephony",
       "video"
     ],
-    "lock": "corpus/openwrt-index.lock.json"
+    "lock": "corpus/openwrt-index.lock.json",
+    "signed_file_by_release": {
+      "25.12": "packages.adb"
+    },
+    "trusted_keys": {
+      "25.12": [
+        {
+          "file": "data/keys/openwrt-25.12.pub",
+          "source": "/etc/apk/keys/openwrt-25.12.pem inside openwrt-25.12.6-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin",
+          "image_sha256": "0ec9643bb9f43d65c689761d916a9e0c13bad5968656d74e516df010deb0be9d"
+        }
+      ]
+    }
   }
 }
