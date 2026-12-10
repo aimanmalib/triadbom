@@ -13,6 +13,11 @@
  ],
  "scale": 1.5,
  "jpeg_quality": 88,
+ "slide_motion": {
+  "zoom_end": 1.03,
+  "supersample": 2,
+  "why": "slow push-in on every slide: a still slide with only captions changing reads as a frozen frame in the first 15 s"
+ },
  "scroll_s": 0.8,
  "cursor_s": 0.45,
  "top_offset_px": 96,

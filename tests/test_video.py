@@ -175,6 +175,22 @@ class RenderPlanTest(unittest.TestCase):
         self.assertEqual(args.count("-i"), 6)
 
 
+    def test_slides_move_and_captures_do_not(self):
+        edit = dict(EDIT, slide_motion={"zoom_end": 1.03, "supersample": 2})
+        slide = compose.part_filter({"kind": "slide", "src": "s1.png", "frames": 301}, edit)
+        self.assertIn("zoompan=z='1+0.03*min(on,300)/300'", slide)
+        self.assertIn("scale=3840:2160", slide)
+        self.assertIn(":s=1920x1080:fps=30", slide)
+        frames = compose.part_filter({"kind": "frames", "src": "x", "frames": 10, "start_number": 1}, edit)
+        self.assertNotIn("zoompan", frames)
+        self.assertNotIn("zoompan", compose.part_filter({"kind": "slide", "src": "s1.png", "frames": 5}, EDIT))
+
+    def test_committed_edit_list_moves_slides(self):
+        edit = json.loads((VIDEO / "edit.json").read_text(encoding="utf-8"))
+        self.assertGreater(edit["slide_motion"]["zoom_end"], 1.0)
+        self.assertLessEqual(edit["slide_motion"]["zoom_end"], 1.06)
+
+
 class TerminalReplayTest(unittest.TestCase):
     SPEC = {"prompt": "repo $", "command": "bash run.sh quick", "after": "echo $?", "type_s": 1.0, "hold_s": 2.0}
     RUN = {"rc": 0, "seconds": 20.0, "lines": [[10.0, "first"], [19.5, "done rc 0"]]}

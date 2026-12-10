@@ -59,6 +59,18 @@ def parts(segs: list[dict], edit: dict, voices: dict) -> list[dict]:
     return out
 
 
+def part_filter(p: dict, edit: dict) -> str:
+    """Scale one input to the output size. Slides get the slow push-in from edit.json `slide_motion` (zoom 1 -> zoom_end
+    over the part, on a supersampled copy so the crop moves in sub-pixel steps); a still slide would read as a frozen frame."""
+    fps, (w, h) = edit["fps"], edit["size"]
+    motion = edit.get("slide_motion")
+    if p["kind"] != "slide" or not motion:
+        return f"scale={w}:{h},setsar=1,fps={fps}"
+    ss, dz, n = int(motion["supersample"]), float(motion["zoom_end"]) - 1, max(1, p["frames"] - 1)
+    return (f"scale={w * ss}:{h * ss},setsar=1,zoompan=z='1+{dz:g}*min(on,{n})/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2'"
+            f":d=1:s={w}x{h}:fps={fps}")
+
+
 def ffmpeg_args(vparts: list[dict], segs: list[dict], edit: dict) -> list[str]:
     fps, (w, h) = edit["fps"], edit["size"]
     args, filt = ["ffmpeg", "-hide_banner", "-nostats", "-loglevel", "warning", "-y"], []
@@ -67,7 +79,7 @@ def ffmpeg_args(vparts: list[dict], segs: list[dict], edit: dict) -> list[str]:
             args += ["-loop", "1", "-framerate", str(fps), "-i", f"slides/{p['src']}"]
         else:
             args += ["-framerate", str(fps), "-start_number", str(p["start_number"]), "-i", f"frames/{p['src']}/f%05d.jpg"]
-        filt.append(f"[{i}:v]scale={w}:{h},setsar=1,fps={fps},trim=end_frame={p['frames']},setpts=PTS-STARTPTS[v{i}]")
+        filt.append(f"[{i}:v]{part_filter(p, edit)},trim=end_frame={p['frames']},setpts=PTS-STARTPTS[v{i}]")
     n = len(vparts)
     for j, s in enumerate(segs):
         args += ["-i", f"voice/{s['id']}.mp3"]
