@@ -66,8 +66,18 @@ class ReadmeNumbersTests(unittest.TestCase):
         v = dict(self.v, **{"rq2 detected": "1,050", "rq2 cases": "1,051"})
         self.assertNotIn("detects all", self.gen.hero(v))
         self.assertIn("detects 1,050 of 1,051", self.gen.hero(v))
-        v = dict(self.v, **{"s1 granularity": "1", "s1 confirmed": "10"})
-        self.assertNotIn("one SBOM per target", self.gen.hero(v))
+
+    def test_hero_granularity_clause_follows_the_share(self):
+        def hero(granularity, confirmed):
+            return self.gen.hero(dict(self.v, **{"s1 granularity": granularity, "s1 confirmed": confirmed}))
+        low = hero("1", "10")
+        self.assertNotIn("one SBOM covers many devices", low)
+        mid = hero("6", "10")
+        self.assertIn("mostly because one SBOM covers many devices", mid)
+        self.assertNotIn("almost all", mid)
+        self.assertIn("almost all because one SBOM covers many devices", hero("2,486", "2,487"))
+        bands = [b["min_share"] for b in self.gen.LEAD["granularity_bands"]]
+        self.assertEqual(bands, sorted(bands, reverse=True), "bands must be checked from the highest share down")
 
     def test_missing_block_is_an_error(self):
         with self.assertRaises(SystemExit):

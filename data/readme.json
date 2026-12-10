@@ -1,0 +1,8 @@
+{
+  "_comment": "README lead settings read by docs/gen_readme.py. Granularity share = S1 findings explained by one SBOM per subtarget / all confirmed S1 findings; the first band whose minimum the share reaches picks the clause.",
+  "hero_max_words": 40,
+  "granularity_bands": [
+    {"min_share": 0.95, "clause": ", almost all because one SBOM covers many devices"},
+    {"min_share": 0.5, "clause": ", mostly because one SBOM covers many devices"}
+  ]
+}

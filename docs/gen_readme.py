@@ -24,7 +24,8 @@ FORM = ROOT / "docs" / "BORANG-HOTCRP.md"
 REPO_URL = "https://github.com/aimanmalib/triadbom"
 TRACK = "Track 2: IoT SBOM, CBOM, and AI-BOM Verification"
 ABSTRACT_MAX_WORDS = 250
-HERO_MAX_WORDS = 40
+LEAD = json.loads((ROOT / "data" / "readme.json").read_text(encoding="utf-8"))
+HERO_MAX_WORDS = LEAD["hero_max_words"]
 
 
 def values(results: Path = ROOT / "results") -> dict[str, str]:
@@ -43,10 +44,7 @@ def hero(v: dict[str, str]) -> str:
     s1 = f"On {v['ow images']} OpenWrt {v['ow release']} images, {v['s1 images']} ({v['s1 images pct']}%) contain " \
          "packages their official SBOM omits"
     share = _count(v["s1 granularity"]) / max(_count(v["s1 confirmed"]), 1)
-    if share >= 0.95:
-        s1 += ", almost all because one SBOM covers many devices"
-    elif share >= 0.5:
-        s1 += ", mostly because one SBOM covers many devices"
+    s1 += next((b["clause"] for b in LEAD["granularity_bands"] if share >= b["min_share"]), "")
     found = (f"TriadBOM detects all {v['rq2 cases']} seeded errors" if v["rq2 detected"] == v["rq2 cases"]
              else f"TriadBOM detects {v['rq2 detected']} of {v['rq2 cases']} seeded errors")
     return (f"{s1}. {found}; {v['rq3 tools word']} existing tools and {v['rq3 scripts word']} scripted baselines "
