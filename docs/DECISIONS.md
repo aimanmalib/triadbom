@@ -593,3 +593,12 @@ Short record of project-level decisions. Each entry states the decision, the rea
   signed feed index alone does not count. The `packages.adb` check is described in the text (README Limits,
   background section) only. `tests/test_related.py` fails if the own row sets the flag.
 - Undo: revert the commit.
+
+## D39. Slides move slowly in the pitch video
+
+- Context: a freeze check over the first 15 s of the final video read 15 s of frozen frames: a still title slide and a
+  still problem slide where only the burned captions change.
+- Decision: every slide part gets a slow push-in (zoom 1.0 to `slide_motion.zoom_end` in `video/edit.json`, rendered
+  on a 2x supersampled copy so the crop moves in sub-pixel steps). Screen captures are unchanged. The video was
+  re-rendered from the same staged material (narration, captures, slides), so length and loudness did not change.
+- Undo: remove `slide_motion` from `video/edit.json` and re-render.
