@@ -6,7 +6,7 @@
   "domains": "BOM kinds the README says the tool checks: S = SBOM, C = CBOM, A = AI-BOM; 'A (hash)' = model presence or hash only; 'A (meta)' = BOM fields only; '+live' = also probes a running device",
   "public_images": "public, unmodified firmware images or releases the README reports results on",
   "labelled_cases": "labelled benchmark cases or seeded errors the README reports",
-  "signed_ref": "compares the claim with a publisher reference whose signature is checked (for OpenWrt, the usign-signed checksum file), so an edited package database in the image does not pass",
+  "signed_ref": "compares the claim with a publisher reference whose signature is checked and that covers the image itself (for OpenWrt, the usign-signed checksum file), so an edited package database in the image does not pass; a signed feed index alone does not count",
   "held_out": "reports a held-out set scored with rules frozen beforehand",
   "manual_labels": "reports ground truth labelled by hand on real images"
  },
@@ -255,6 +255,6 @@
   "signed_ref": "--",
   "held_out": "--",
   "manual_labels": "--",
-  "note": "Own row as of this commit: the signed-reference flag is set by paper/gen_related.py when every pinned feed index in corpus/openwrt-index.lock.json matches the publisher's signed packages.adb and its signature verified; the held-out flag is set by paper/gen_related.py when results/rq2_heldout.json shows no rule path changed since the frozen tag; the real-image audit is cross-checked by a second tool, not labelled by hand."
+  "note": "Own row as of this commit: no signed-reference flag, because the image checksum is not signature-checked; the S11 feed indexes are checked against the publisher's signed packages.adb, but an edited package database that claims versions the feed lists, or rewrites file digests, still passes; the held-out flag is set by paper/gen_related.py when results/rq2_heldout.json shows no rule path changed since the frozen tag; the real-image audit is cross-checked by a second tool, not labelled by hand."
  }
 }

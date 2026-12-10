@@ -72,14 +72,6 @@ def _check_flags(who: str, row: dict, quotes: list[str]) -> None:
             raise ValueError(f"{who}: {flag} is 'yes' but flag_quotes[{flag!r}] is not one of its quotes")
 
 
-def signed_reference(lock: Path = ROOT / "corpus" / "openwrt-index.lock.json") -> bool:
-    """The own signed-reference flag follows the index lock: every pinned feed index matches a signed database
-    whose signature verified (corpus/fetch_index.py --check-signatures)."""
-    entries = [e for es in json.loads(lock.read_text(encoding="utf-8"))["indexes"].values() for e in es]
-    return bool(entries) and all((e.get("signed") or {}).get("status") == "verified"
-                                 and (e.get("signed") or {}).get("matches") is True for e in entries)
-
-
 def own_row(results: Path) -> dict[str, str]:
     n = _numbers(results)
     images = _int(n["images total"]) + _int(n["vpe releases"])
@@ -88,7 +80,6 @@ def own_row(results: Path) -> dict[str, str]:
     if held.exists():  # the own held-out flag follows the result file, not a hand-set value
         frozen = json.loads(held.read_text(encoding="utf-8"))["frozen"]
         flags["held_out"] = "yes" if frozen["commit"] and frozen["changed_since_tag"] == [] else "--"
-    flags["signed_ref"] = "yes" if signed_reference() else "--"
     return {"name": "TriadBOM (this work)", "domains": "S C A",
             "public_images": f"{images:,}", "labelled_cases": f"{_int(n['rq2 cases']):,}",
             **{f: flags[f] for f in FLAGS}}

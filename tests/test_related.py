@@ -90,19 +90,11 @@ class RelatedEntriesTests(unittest.TestCase):
         want = "yes" if frozen["commit"] and frozen["changed_since_tag"] == [] else "--"
         self.assertEqual(self.own["held_out"], want)
 
-    def test_own_signed_reference_flag_follows_the_index_lock(self):
-        want = "yes" if self.gen.signed_reference() else "--"
-        self.assertEqual(self.own["signed_ref"], want)
-        with tempfile.TemporaryDirectory() as tmp:
-            lock = Path(tmp) / "lock.json"
-            entry = {"feed": "base", "signed": {"status": "verified", "matches": True}}
-            lock.write_text(json.dumps({"indexes": {"r/a": [entry]}}))
-            self.assertTrue(self.gen.signed_reference(lock))
-            entry["signed"]["matches"] = False
-            lock.write_text(json.dumps({"indexes": {"r/a": [entry]}}))
-            self.assertFalse(self.gen.signed_reference(lock))
-            lock.write_text(json.dumps({"indexes": {}}))
-            self.assertFalse(self.gen.signed_reference(lock))
+    def test_own_row_claims_no_signed_reference(self):
+        # The signed packages.adb checks only the S11 feed index; an edited package database in the image
+        # still passes, so the own row must not meet the column's definition.
+        self.assertEqual(self.own["signed_ref"], "--")
+        self.assertIn("covers the image itself", self.data["columns"]["signed_ref"])
 
     def test_committed_outputs_are_current(self):
         self.assertEqual((PAPER / "related_entries.tex").read_text(encoding="utf-8"),

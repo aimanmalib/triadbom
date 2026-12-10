@@ -581,3 +581,15 @@ Short record of project-level decisions. Each entry states the decision, the rea
 - Limit: the signed index carries package hashes, not per-file digests, so a database whose recorded file
   digests were rewritten still passes S10.
 - Undo: revert the commit; the lock without `signed` records then has to be restored too.
+
+## D38. The own row claims no signed reference
+
+- Overrides: D37 (its line on the own "Signed reference" flag only).
+- Context: the column means a signed publisher reference that covers the image itself, so an edited package
+  database fails (bomcheck-iot and BOMwitness check OpenWrt's usign-signed checksum file). The signed
+  `packages.adb` checks only the feed index S11 reads; a database edited to versions the feed lists, or with
+  rewritten file digests, still passes.
+- Decision: the own cell stays `--`; the column text now says the reference must cover the image and that a
+  signed feed index alone does not count. The `packages.adb` check is described in the text (README Limits,
+  background section) only. `tests/test_related.py` fails if the own row sets the flag.
+- Undo: revert the commit.
