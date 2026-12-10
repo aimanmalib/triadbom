@@ -130,6 +130,21 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(rel["unlisted"], ["fw-blob", "jansson4", "libfoo1"])
         self.assertEqual(self.findings("S11"), [])  # no index, no S11
 
+    def test_s11_needs_to_be_ahead_of_every_listed_version(self):
+        """Merged feeds can list a package more than once: ahead of one version but behind another is 'older', and a
+        version that cannot be ordered against one of them is 'unordered'; neither is reported."""
+        def relation(*versions):
+            paths = [index_file(self.tmp / f"index{i}.json", {"dnsmasq": v}) for i, v in enumerate(versions)]
+            idx = publisher.load(paths)
+            rel = sbom_db.publisher_comparison(packages.read(self.root), idx)
+            return [k for k, names in rel.items() if "dnsmasq" in names], self.findings("S11", index=idx)
+
+        self.assertEqual(relation("2.90-r1", "2.94-r1"), (["older"], []))  # installed 2.93-r1
+        self.assertEqual(relation("2.90-r1", "2.93~abcd-r1"), (["unordered"], []))
+        self.assertEqual(relation("2.93~abcd-r1"), (["unordered"], []))
+        [f] = relation("2.90-r1", "2.92-r4")[1]
+        self.assertEqual((f.verdict, f.params["published"]), (CONFIRMED, "2.90-r1, 2.92-r4"))
+
     def test_s11_finds_abi_versioned_names_through_provides(self):
         """Regression: the feed lists 'libfoo', the image installs 'libfoo1' (provides libfoo): it was unlisted."""
         idx = publisher.load([index_file(self.tmp / "index.json", {"libfoo": "1.0-r1"})])
