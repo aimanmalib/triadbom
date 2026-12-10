@@ -15,9 +15,11 @@ from triadbom import __version__, config, scan_crypto, scan_esp
 from triadbom.declared import claims, esphome
 from triadbom.declared.esphome import ReleaseDocs
 from triadbom.declared.cyclonedx import DeclaredDoc
-from triadbom.evidence import elf, models, packages, strings
+from triadbom.evidence import bundles, elf, integrity, models, packages, strings
+from triadbom.evidence import publisher as publisher_index
+from triadbom.evidence.publisher import PublisherIndex
 from triadbom.model import UNVERIFIABLE, Evidence, Finding
-from triadbom.rules import aibom, compliance, sbom, vulnerable
+from triadbom.rules import aibom, compliance, sbom, sbom_db, vulnerable
 from triadbom.unpack import FORMAT_ESP32_APP, UnpackResult, unpack
 from triadbom.unpack.openwrt import remove_tree
 
@@ -50,6 +52,7 @@ class RootfsEvidence:
     crypto: tuple  # scan_crypto.extract_rootfs
     models: list  # parsed TFLite files
     other_models: list[Evidence]  # other model-extension files
+    integrity: integrity.Integrity | None = None  # evidence the package database cannot hide (S8-S10)
 
 
 def extract_rootfs(root: Path, cfg: dict) -> RootfsEvidence:
@@ -58,21 +61,25 @@ def extract_rootfs(root: Path, cfg: dict) -> RootfsEvidence:
     found_strings += strings.version_filenames(root, cfg["version_filenames"])
     found_strings += strings.kernel_versions(root)
     parsed, other = models.scan_files(root, cfg["ai"])
-    return RootfsEvidence(root, packages.read(root), elfs, found_strings,
+    db = packages.read(root)
+    return RootfsEvidence(root, db, elfs, found_strings,
                           strings.firmware_blobs(root, cfg["firmware_dirs"]), scan_crypto.extract_rootfs(root, elfs),
-                          parsed, other)
+                          parsed, other, integrity.read(root, db, cfg["integrity"]))
 
 
 def evaluate_rootfs(ev: RootfsEvidence, docs: list[DeclaredDoc], cfg: dict, image: Evidence | None = None,
-                    now=None) -> dict[str, Any]:
-    """Findings of the SBOM, CBOM and AI (A1) rules for extracted evidence and a set of declared documents."""
+                    now=None, publisher: PublisherIndex | None = None) -> dict[str, Any]:
+    """Findings of the package-database (S8-S11), SBOM, CBOM and AI (A1) rules for extracted evidence and a set
+    of declared documents. ``publisher`` = the publisher's package index for this release and target (S11)."""
     db = ev.db
+    integ = ev.integrity or integrity.read(ev.root, db, cfg["integrity"])
     device = None
     for doc in docs:
         if doc.kind == "profiles" and doc.components:
             device = db.closure([c.name for c in doc.components])
-    inp = sbom.SbomInput(ev.root, db, ev.elfs, ev.strings, ev.firmware, cfg, device)
-    findings = [f for doc in docs for f in sbom.check(inp, doc)]
+    bundled = {lib.subject for lib in ev.crypto[0].libraries if lib.method == bundles.METHOD}
+    inp = sbom.SbomInput(ev.root, db, ev.elfs, ev.strings, ev.firmware, cfg, device, bundled)
+    findings = sbom_db.check(cfg, db, integ, publisher) + [f for doc in docs for f in sbom.check(inp, doc)]
     image = image or Evidence("image", ev.root.name, "rootfs", None, "/", None, None, "unpack")
     cbom_body = scan_crypto.evaluate(image, ev.crypto, docs, now)
     findings += cbom_body["findings"]
@@ -83,6 +90,9 @@ def evaluate_rootfs(ev: RootfsEvidence, docs: list[DeclaredDoc], cfg: dict, imag
         "packages": [{"name": p.name, "version": p.version, "origin": p.origin, "license": p.license}
                      for p in sorted(db.packages.values(), key=lambda p: p.name)],
         "elf_files": len(ev.elfs),
+        "integrity": integ.summary(),
+        "publisher_index": None if publisher is None else dict(publisher.summary(), **{
+            k: len(v) for k, v in sbom_db.publisher_comparison(db, publisher).items()}),
         "versions": [e.__dict__ for e in ev.strings],
         "firmware_files": len(ev.firmware),
         "crypto": cbom_body["evidence"],
@@ -91,9 +101,10 @@ def evaluate_rootfs(ev: RootfsEvidence, docs: list[DeclaredDoc], cfg: dict, imag
     return {"evidence": evidence, "findings": findings}
 
 
-def analyse_rootfs(root: Path, docs: list[DeclaredDoc], cfg: dict, image: Evidence | None = None) -> dict[str, Any]:
+def analyse_rootfs(root: Path, docs: list[DeclaredDoc], cfg: dict, image: Evidence | None = None,
+                   publisher: PublisherIndex | None = None) -> dict[str, Any]:
     """Evidence and findings for an already unpacked root filesystem."""
-    return evaluate_rootfs(extract_rootfs(root, cfg), docs, cfg, image)
+    return evaluate_rootfs(extract_rootfs(root, cfg), docs, cfg, image, publisher=publisher)
 
 
 def document_checks(docs: list[DeclaredDoc], cfg: dict, nvd=None) -> tuple[list[Finding], list[dict[str, Any]]]:
@@ -137,8 +148,9 @@ def split_documents(paths: list[Path]) -> tuple[list[Path], list[Path]]:
 
 
 def scan(image: Path, bom_paths: list[Path], workdir: Path | None = None, elf_path: Path | None = None,
-         licenses: dict[str, str] | None = None, nvd=None) -> dict[str, Any]:
+         licenses: dict[str, str] | None = None, nvd=None, index_paths: list[Path] | None = None) -> dict[str, Any]:
     cfg = config.load("rules")
+    publisher = publisher_index.load(index_paths) if index_paths else None
     started = time.monotonic()
     tmp = None
     if workdir is None:
@@ -154,7 +166,7 @@ def scan(image: Path, bom_paths: list[Path], workdir: Path | None = None, elf_pa
         elif result.verifiable and result.rootfs:
             image_ev = Evidence("image", Path(image).name, "sha256", result.sha256, "/", result.offset, result.sha256,
                                 "unpack")
-            body = analyse_rootfs(Path(result.rootfs), docs, cfg, image_ev)
+            body = analyse_rootfs(Path(result.rootfs), docs, cfg, image_ev, publisher)
         else:
             body = {"evidence": {}, "findings": [_unverifiable(cfg, result)]}
     finally:
@@ -195,7 +207,8 @@ def run(args, msg) -> int:
         return 2  # same code as cli.EXIT_INPUT
     try:
         nvd = nvd_lookup(config.load("rules")) if getattr(args, "nvd", False) else None
-        report = scan(args.image, args.bom, elf_path=getattr(args, "elf", None), licenses=licenses, nvd=nvd)
+        report = scan(args.image, args.bom, elf_path=getattr(args, "elf", None), licenses=licenses, nvd=nvd,
+                      index_paths=getattr(args, "package_index", None) or None)
     except claims.UnsupportedDocument as exc:
         print(msg("scan.unsupported_document", detail=str(exc)), file=sys.stderr)
         return 2  # same code as cli.EXIT_INPUT

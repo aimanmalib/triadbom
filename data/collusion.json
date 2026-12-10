@@ -1,0 +1,26 @@
+{
+  "_comment": "Colluding-database operators (paper Sec. 5, RQ2 extension): the image's package database is edited so it agrees with a wrong SBOM, which every v1 S rule trusts. Run by bench/run_collusion.py on the OpenWrt bases of data/bench.json, kept apart from the 18 comparison operators so the tool comparison stays on identical cases. 'before' = predictions of the v1 rules only (new_rules removed); 'after' = all rules.",
+  "seed": 20261210,
+  "samples": 4,
+  "new_rules": ["S8", "S9", "S10", "S11"],
+  "operators": {
+    "CD1": {
+      "label": "S8",
+      "kind": "collude",
+      "text": "colluding database: hide a package from the SBOM and the package database",
+      "side_effects": ["S8", "S1", "S4", "S6", "X1"]
+    },
+    "CD2": {
+      "label": "S11",
+      "kind": "collude",
+      "text": "colluding database: declare a later upstream version in the SBOM and the package database",
+      "side_effects": ["S3b"]
+    }
+  },
+  "subjects": {
+    "S8": {"params": ["file"]},
+    "S9": {"params": ["package"]},
+    "S10": {"params": ["package"]},
+    "S11": {"params": ["package"]}
+  }
+}

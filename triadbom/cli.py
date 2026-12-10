@@ -36,6 +36,8 @@ def build_parser(msg: Messages) -> argparse.ArgumentParser:
     scan.add_argument("--bom", type=Path, action="append", default=[], help=msg("cli.scan_bom_help"))
     scan.add_argument("--elf", type=Path, help=msg("cli.scan_elf_help"))
     scan.add_argument("--nvd", action="store_true", help=msg("cli.scan_nvd_help"))
+    scan.add_argument("--package-index", type=Path, action="append", default=[], metavar="INDEX",
+                      help=msg("cli.scan_index_help"))
     scan.add_argument("--model-license", action="append", default=[], metavar="MANIFEST=SPDX",
                       help=msg("cli.scan_model_license_help"))
     scan.add_argument("-o", "--output", type=Path, help=msg("cli.output_help"))

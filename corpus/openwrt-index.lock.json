@@ -1,0 +1,606 @@
+{
+  "_comment": "Written by corpus/fetch_index.py: publisher package indexes per release and sub-target (rule S11). A feed listed under 'absent' answered 404.",
+  "indexes": {
+    "25.12.6/ath79/generic": [
+      {
+        "feed": "target",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/ath79/generic/packages/index.json",
+        "sha256": "3b28f223a56d0a2d72ca928ab6cbf7ecf7f562064ac3f37b65f5238e53b8b8a0",
+        "packages": 171
+      },
+      {
+        "feed": "kmods",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/ath79/generic/kmods/6.12.112-1-7f15b2e770f44b07009c08f8e8971baf/index.json",
+        "sha256": "23017ad21e1828cfba6913b0750f155147bfe864422019a25a46ac1ab72b5585",
+        "packages": 1093
+      },
+      {
+        "feed": "base",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/base/index.json",
+        "sha256": "7b45e66a6ef487494efc051bae48e8fb0e28d2258e1cef2f91eb22165dac4793",
+        "packages": 740
+      },
+      {
+        "feed": "luci",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/luci/index.json",
+        "sha256": "4179a97425ea208de000744aa39ee4bd7ad64c8baf097410d703c8984b32d4ab",
+        "packages": 3560
+      },
+      {
+        "feed": "packages",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/packages/index.json",
+        "sha256": "722c9e311f6c38c866741c0907164cc1289582b6f8190ac8763d54fe5453b55f",
+        "packages": 4542
+      },
+      {
+        "feed": "routing",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/routing/index.json",
+        "sha256": "1c18a607ed9e7a747a2dbdb6b79ae69147555ee9a7e6afdc51544caac71ef301",
+        "packages": 56
+      },
+      {
+        "feed": "telephony",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/telephony/index.json",
+        "sha256": "fd03295f5a7ac52ce8582b10afbfa95252a7147165dab40755987ecd8b972d71",
+        "packages": 877
+      },
+      {
+        "feed": "video",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/video/index.json",
+        "sha256": "45d5a174fd9e0708f91021506995c0d9efc3869096e090cb45a3b7422e50df11",
+        "packages": 48
+      }
+    ],
+    "25.12.6/bcm27xx/bcm2711": [
+      {
+        "feed": "target",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/bcm27xx/bcm2711/packages/index.json",
+        "sha256": "825f404d74f8df5c4f767e3ff9531ce0c769e87acaeb41d738fff9a15abdbcc5",
+        "packages": 89
+      },
+      {
+        "feed": "kmods",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/bcm27xx/bcm2711/kmods/6.12.112-1-46807ee337a11df7be7d383dc0872b8e/index.json",
+        "sha256": "6ebe0ae1c0b7bcadae1a5075d7ba8661109d15dc7b60502a5995760f1c7e4951",
+        "packages": 1188
+      },
+      {
+        "feed": "base",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a72/base/index.json",
+        "sha256": "686a8ad68449070837dbebc633e8f0ad3949029bb1baaa541055c9f00672df1e",
+        "packages": 742
+      },
+      {
+        "feed": "luci",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a72/luci/index.json",
+        "sha256": "f196ba074baf3e9facaa00d18fdb92ee110aa4d2b96d8e54e5ac07ac1afdb4d9",
+        "packages": 3600
+      },
+      {
+        "feed": "packages",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a72/packages/index.json",
+        "sha256": "0d92a08ca30c21c60bc574bc443760201d51ef1bc42e596536a4e95cf718ced6",
+        "packages": 4565
+      },
+      {
+        "feed": "routing",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a72/routing/index.json",
+        "sha256": "dc0329df7ce460860414a1c8819257bc46aa9921ed97d17de799862298b47789",
+        "packages": 56
+      },
+      {
+        "feed": "telephony",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a72/telephony/index.json",
+        "sha256": "03350749dea7c50c889bf6caaa3a2960a5b260b0ece144401d01acb4201a7c71",
+        "packages": 873
+      },
+      {
+        "feed": "video",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a72/video/index.json",
+        "sha256": "3a1941ba9c79c9bd15de117129d2e113880dae6ade0e7438cbfd669da627bc5d",
+        "packages": 60
+      }
+    ],
+    "25.12.6/bcm53xx/generic": [
+      {
+        "feed": "target",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/bcm53xx/generic/packages/index.json",
+        "sha256": "12802012ebbcbd877b5e7906f7044ca4c74b6069a04ddeff6049bb8e0ac2d942",
+        "packages": 95
+      },
+      {
+        "feed": "kmods",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/bcm53xx/generic/kmods/6.12.112-1-cc5644d4f08749407cb44d307b9ee372/index.json",
+        "sha256": "d97ae9b00a58d2b0b24831e65e9e375c748f3250d065d60a9b3202df3ef25f45",
+        "packages": 1082
+      },
+      {
+        "feed": "base",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a9/base/index.json",
+        "sha256": "be4164252e14018a23ac1aca28293e49f42c96f7ba39cf4d03fd898d4a6a981e",
+        "packages": 740
+      },
+      {
+        "feed": "luci",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a9/luci/index.json",
+        "sha256": "7b00588c5302b8e5e76f30488aa4f2ac333e5cb1806cb119ee98cd4bc2b56dfc",
+        "packages": 3600
+      },
+      {
+        "feed": "packages",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a9/packages/index.json",
+        "sha256": "e380a1a4a4e4a63bd4f21fcb5e1c97fb1ed03cd6ec775a6789bc5932411be93e",
+        "packages": 4553
+      },
+      {
+        "feed": "routing",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a9/routing/index.json",
+        "sha256": "3b075470c158edc125187a6fdfeb940fe2944547146c6c74190fdc180c2fbe0c",
+        "packages": 56
+      },
+      {
+        "feed": "telephony",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a9/telephony/index.json",
+        "sha256": "9a66e817c2caf923e1f44ec6a6f392d3b7649f450d6cf2c5a8f5394deccd5fc7",
+        "packages": 877
+      },
+      {
+        "feed": "video",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a9/video/index.json",
+        "sha256": "4ab3b7dbaff288676fa8f7b02cc40c22745b54bb32898cb7facf48beb8c7c431",
+        "packages": 52
+      }
+    ],
+    "25.12.6/ipq40xx/generic": [
+      {
+        "feed": "target",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/ipq40xx/generic/packages/index.json",
+        "sha256": "f8a4af54cc38a05c698f9af7c29d0daed26a2c140f2bb928041b3eacbfa99bd7",
+        "packages": 179
+      },
+      {
+        "feed": "kmods",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/ipq40xx/generic/kmods/6.12.112-1-1ef2780854971e23a655b05e5b5c3630/index.json",
+        "sha256": "d89ec416fd9ad40f7c0b38d8bc2a273a39ef2abba01d65db2eeb8afa4ef836ec",
+        "packages": 1099
+      },
+      {
+        "feed": "base",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a7_neon-vfpv4/base/index.json",
+        "sha256": "14d259dc02681ec57b16f0db9b032d2fc76ddeb6df4e94bcf35a7fa1585d1a46",
+        "packages": 744
+      },
+      {
+        "feed": "luci",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a7_neon-vfpv4/luci/index.json",
+        "sha256": "da826f386a2f3a6c50c509aaa87c99fb461b3c95ef51622e29a9270fdd117a5f",
+        "packages": 3600
+      },
+      {
+        "feed": "packages",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a7_neon-vfpv4/packages/index.json",
+        "sha256": "0eac7e80e52b86e2f937da4e9c306732f8271a361659493731bceff48165d823",
+        "packages": 4559
+      },
+      {
+        "feed": "routing",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a7_neon-vfpv4/routing/index.json",
+        "sha256": "a5cc79813f8968806c2c232b6c0452687ea548e58b617b98ef464d15807022f8",
+        "packages": 56
+      },
+      {
+        "feed": "telephony",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a7_neon-vfpv4/telephony/index.json",
+        "sha256": "d63913d34bf225e9031732c4bcd5df84081df4af9a273ea23510d917e309a7e4",
+        "packages": 880
+      },
+      {
+        "feed": "video",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a7_neon-vfpv4/video/index.json",
+        "sha256": "1fff2ba080470bc5b58800938fcaec4adb8a8f96ccc86961bd9e56bae97273ba",
+        "packages": 59
+      }
+    ],
+    "25.12.6/lantiq/xrx200": [
+      {
+        "feed": "target",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/lantiq/xrx200/packages/index.json",
+        "sha256": "68f6acbb0de82fc035009a79baa604d3d93337a692676359d1458ed4ca3c973b",
+        "packages": 103
+      },
+      {
+        "feed": "kmods",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/lantiq/xrx200/kmods/6.12.112-1-5c65a31299697b7da22bc96909a8a26f/index.json",
+        "sha256": "cc6019fb35a676048dd556cbf51adb07ba69bae809d5dfd6715e98f1ef70f996",
+        "packages": 1088
+      },
+      {
+        "feed": "base",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/base/index.json",
+        "sha256": "7b45e66a6ef487494efc051bae48e8fb0e28d2258e1cef2f91eb22165dac4793",
+        "packages": 740
+      },
+      {
+        "feed": "luci",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/luci/index.json",
+        "sha256": "4179a97425ea208de000744aa39ee4bd7ad64c8baf097410d703c8984b32d4ab",
+        "packages": 3560
+      },
+      {
+        "feed": "packages",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/packages/index.json",
+        "sha256": "722c9e311f6c38c866741c0907164cc1289582b6f8190ac8763d54fe5453b55f",
+        "packages": 4542
+      },
+      {
+        "feed": "routing",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/routing/index.json",
+        "sha256": "1c18a607ed9e7a747a2dbdb6b79ae69147555ee9a7e6afdc51544caac71ef301",
+        "packages": 56
+      },
+      {
+        "feed": "telephony",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/telephony/index.json",
+        "sha256": "fd03295f5a7ac52ce8582b10afbfa95252a7147165dab40755987ecd8b972d71",
+        "packages": 877
+      },
+      {
+        "feed": "video",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/video/index.json",
+        "sha256": "45d5a174fd9e0708f91021506995c0d9efc3869096e090cb45a3b7422e50df11",
+        "packages": 48
+      }
+    ],
+    "25.12.6/mediatek/filogic": [
+      {
+        "feed": "target",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/mediatek/filogic/packages/index.json",
+        "sha256": "7fa5a793c9d912162d398a755e1d8495bb0e1c42f29904a6c3d44c4d89334be2",
+        "packages": 91
+      },
+      {
+        "feed": "kmods",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/mediatek/filogic/kmods/6.12.112-1-f0a7348f9cb959e1bf4d0447669b031e/index.json",
+        "sha256": "20ccd4b9b14effacd9bd6cbae8f8ae879706cf8e00715d4e5a1359edb00a755f",
+        "packages": 1106
+      },
+      {
+        "feed": "base",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a53/base/index.json",
+        "sha256": "346f6611aff816b679403bbb3895418fc5a027392b7dfd2cec0c325c57561bed",
+        "packages": 742
+      },
+      {
+        "feed": "luci",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a53/luci/index.json",
+        "sha256": "7b8bc58a09242cfbe13153ae48662aba1b23b17d510fd4bcd01a1d2f6a5dfef9",
+        "packages": 3600
+      },
+      {
+        "feed": "packages",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a53/packages/index.json",
+        "sha256": "7559f0e3c439af559629337fda7287bd5eb3e038f6a4de8e6d637acaef8918dc",
+        "packages": 4565
+      },
+      {
+        "feed": "routing",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a53/routing/index.json",
+        "sha256": "7db06bcb174fb8c033a64e285b4ac016fecaf48f5c5270a6c7c38c72e6ce94a7",
+        "packages": 56
+      },
+      {
+        "feed": "telephony",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a53/telephony/index.json",
+        "sha256": "d1e97e5cea13bfbf1d992b10c5b7b45d0376f2d0cfe3d19e0adaefa1de700361",
+        "packages": 873
+      },
+      {
+        "feed": "video",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a53/video/index.json",
+        "sha256": "7bba2856dc1e639e46d962d3040042d0606996c7bef7dc98d740441543028c17",
+        "packages": 60
+      }
+    ],
+    "25.12.6/mvebu/cortexa9": [
+      {
+        "feed": "target",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/mvebu/cortexa9/packages/index.json",
+        "sha256": "3a429644d3fc94de5d21c73bfa56bfdb318c290629230dd44a8dc8c6ff9fcbaf",
+        "packages": 95
+      },
+      {
+        "feed": "kmods",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/mvebu/cortexa9/kmods/6.12.112-1-037a86ef8b52fd32f0b29c89287a0a9e/index.json",
+        "sha256": "852d4475d60551cec56b4f6ddf1726160841698b50822d9ea469ddece19ff8a6",
+        "packages": 1100
+      },
+      {
+        "feed": "base",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a9_vfpv3-d16/base/index.json",
+        "sha256": "7990d1fda42ac4ea2204041c4cd02224b8793b47977e3063ad7bc54a6a058450",
+        "packages": 740
+      },
+      {
+        "feed": "luci",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a9_vfpv3-d16/luci/index.json",
+        "sha256": "1546f5e863f660c8e8de5756f84848f08bb3b791fb6fbe3bfe99f4c304ee576d",
+        "packages": 3600
+      },
+      {
+        "feed": "packages",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a9_vfpv3-d16/packages/index.json",
+        "sha256": "094264577c316742fa4ce03d68503aec182739c7e6184db70c1bd6af54c0d2e5",
+        "packages": 4557
+      },
+      {
+        "feed": "routing",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a9_vfpv3-d16/routing/index.json",
+        "sha256": "47266529d2fadff3827d0adaee5b268fc4c168557ac0c4a91a43cdfa3e8d68dc",
+        "packages": 56
+      },
+      {
+        "feed": "telephony",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a9_vfpv3-d16/telephony/index.json",
+        "sha256": "d6d53e73dee96757731acd8e9aee9dcb72c270ea1f63c46d20153f7466f02310",
+        "packages": 879
+      },
+      {
+        "feed": "video",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/arm_cortex-a9_vfpv3-d16/video/index.json",
+        "sha256": "0ac2afe0b7e04763bccacf29b2ade8f9689be0f6a67e81f1cb6bdcd895ab8c27",
+        "packages": 59
+      }
+    ],
+    "25.12.6/qualcommax/ipq807x": [
+      {
+        "feed": "target",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/qualcommax/ipq807x/packages/index.json",
+        "sha256": "e0c815c318584d2d45958a6f4a9a8d712c400a68a8db57c4ee91c5c89d3871ed",
+        "packages": 174
+      },
+      {
+        "feed": "kmods",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/qualcommax/ipq807x/kmods/6.12.112-1-327ce20fe883782ba8374bd7e0ba8fc0/index.json",
+        "sha256": "579553541ca87cea3d59b564a7f7b919cce41b9a6a420224520d62cee50968fe",
+        "packages": 1101
+      },
+      {
+        "feed": "base",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a53/base/index.json",
+        "sha256": "346f6611aff816b679403bbb3895418fc5a027392b7dfd2cec0c325c57561bed",
+        "packages": 742
+      },
+      {
+        "feed": "luci",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a53/luci/index.json",
+        "sha256": "7b8bc58a09242cfbe13153ae48662aba1b23b17d510fd4bcd01a1d2f6a5dfef9",
+        "packages": 3600
+      },
+      {
+        "feed": "packages",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a53/packages/index.json",
+        "sha256": "7559f0e3c439af559629337fda7287bd5eb3e038f6a4de8e6d637acaef8918dc",
+        "packages": 4565
+      },
+      {
+        "feed": "routing",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a53/routing/index.json",
+        "sha256": "7db06bcb174fb8c033a64e285b4ac016fecaf48f5c5270a6c7c38c72e6ce94a7",
+        "packages": 56
+      },
+      {
+        "feed": "telephony",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a53/telephony/index.json",
+        "sha256": "d1e97e5cea13bfbf1d992b10c5b7b45d0376f2d0cfe3d19e0adaefa1de700361",
+        "packages": 873
+      },
+      {
+        "feed": "video",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a53/video/index.json",
+        "sha256": "7bba2856dc1e639e46d962d3040042d0606996c7bef7dc98d740441543028c17",
+        "packages": 60
+      }
+    ],
+    "25.12.6/ramips/mt7621": [
+      {
+        "feed": "target",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/ramips/mt7621/packages/index.json",
+        "sha256": "1719072854f863ca8573434cf28c5c85fb0ab9aafb2f58d7e01e56be482d6cc1",
+        "packages": 91
+      },
+      {
+        "feed": "kmods",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/index.json",
+        "sha256": "bc7ed175550e10a8e3ca3823958c46bb7c87433d72d1f4dd261e65830854e6ea",
+        "packages": 1099
+      },
+      {
+        "feed": "base",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mipsel_24kc/base/index.json",
+        "sha256": "05f3a2d5fdf60b7563f1086241ee6286f356eab32ddb813cd65940d7e0a311a9",
+        "packages": 737
+      },
+      {
+        "feed": "luci",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mipsel_24kc/luci/index.json",
+        "sha256": "3b79ca86c071c37113fb6f3663e2910b8a654b5778002d41d78bf765a0485c5d",
+        "packages": 3560
+      },
+      {
+        "feed": "packages",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mipsel_24kc/packages/index.json",
+        "sha256": "19fd8884245dff9726e0dd841bb3871aa43e22c362ad891cfa0d5ef200fd8523",
+        "packages": 4541
+      },
+      {
+        "feed": "routing",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mipsel_24kc/routing/index.json",
+        "sha256": "ec85a84d56502242cc16b40617e99afe75dee77158fa4216de3990d4c98101ae",
+        "packages": 56
+      },
+      {
+        "feed": "telephony",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mipsel_24kc/telephony/index.json",
+        "sha256": "95f53980750f3d11515c70d5aa6f4c4e5bfe53f7025910bfe4bf52cc04477f21",
+        "packages": 877
+      },
+      {
+        "feed": "video",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mipsel_24kc/video/index.json",
+        "sha256": "bbb286b08b102bdfb45cc55b4e6999f95d63c5fbf052eb7bb10a65179ef80b21",
+        "packages": 48
+      }
+    ],
+    "25.12.6/ramips/mt76x8": [
+      {
+        "feed": "target",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/ramips/mt76x8/packages/index.json",
+        "sha256": "3dccfc05d5e813e7e375dfe8ae4ed92e5c5ba81558eb19d263324c78f029757a",
+        "packages": 88
+      },
+      {
+        "feed": "kmods",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/ramips/mt76x8/kmods/6.12.112-1-a846a534ded0ac8aee22713ce7931f3e/index.json",
+        "sha256": "0f73719498021e020080a3a6dd1ad93b0bc0318d0ed38c723424cd85602daeb6",
+        "packages": 1089
+      },
+      {
+        "feed": "base",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mipsel_24kc/base/index.json",
+        "sha256": "05f3a2d5fdf60b7563f1086241ee6286f356eab32ddb813cd65940d7e0a311a9",
+        "packages": 737
+      },
+      {
+        "feed": "luci",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mipsel_24kc/luci/index.json",
+        "sha256": "3b79ca86c071c37113fb6f3663e2910b8a654b5778002d41d78bf765a0485c5d",
+        "packages": 3560
+      },
+      {
+        "feed": "packages",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mipsel_24kc/packages/index.json",
+        "sha256": "19fd8884245dff9726e0dd841bb3871aa43e22c362ad891cfa0d5ef200fd8523",
+        "packages": 4541
+      },
+      {
+        "feed": "routing",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mipsel_24kc/routing/index.json",
+        "sha256": "ec85a84d56502242cc16b40617e99afe75dee77158fa4216de3990d4c98101ae",
+        "packages": 56
+      },
+      {
+        "feed": "telephony",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mipsel_24kc/telephony/index.json",
+        "sha256": "95f53980750f3d11515c70d5aa6f4c4e5bfe53f7025910bfe4bf52cc04477f21",
+        "packages": 877
+      },
+      {
+        "feed": "video",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mipsel_24kc/video/index.json",
+        "sha256": "bbb286b08b102bdfb45cc55b4e6999f95d63c5fbf052eb7bb10a65179ef80b21",
+        "packages": 48
+      }
+    ],
+    "25.12.6/realtek/rtl838x": [
+      {
+        "feed": "target",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/realtek/rtl838x/packages/index.json",
+        "sha256": "a3f6ebe1ebd1f89d8af06325489925fe84ecbf229e362d8c8875f44ca013c556",
+        "packages": 83
+      },
+      {
+        "feed": "kmods",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/realtek/rtl838x/kmods/6.12.112-1-5792b860fd6765fc3ca738e0f5a4c793/index.json",
+        "sha256": "361e5e34a9b1ab369be0f7eab79f6314d97a009288acc23527ef326a33ddf9c6",
+        "packages": 686
+      },
+      {
+        "feed": "base",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/base/index.json",
+        "sha256": "7b45e66a6ef487494efc051bae48e8fb0e28d2258e1cef2f91eb22165dac4793",
+        "packages": 740
+      },
+      {
+        "feed": "luci",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/luci/index.json",
+        "sha256": "4179a97425ea208de000744aa39ee4bd7ad64c8baf097410d703c8984b32d4ab",
+        "packages": 3560
+      },
+      {
+        "feed": "packages",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/packages/index.json",
+        "sha256": "722c9e311f6c38c866741c0907164cc1289582b6f8190ac8763d54fe5453b55f",
+        "packages": 4542
+      },
+      {
+        "feed": "routing",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/routing/index.json",
+        "sha256": "1c18a607ed9e7a747a2dbdb6b79ae69147555ee9a7e6afdc51544caac71ef301",
+        "packages": 56
+      },
+      {
+        "feed": "telephony",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/telephony/index.json",
+        "sha256": "fd03295f5a7ac52ce8582b10afbfa95252a7147165dab40755987ecd8b972d71",
+        "packages": 877
+      },
+      {
+        "feed": "video",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/mips_24kc/video/index.json",
+        "sha256": "45d5a174fd9e0708f91021506995c0d9efc3869096e090cb45a3b7422e50df11",
+        "packages": 48
+      }
+    ],
+    "25.12.6/x86/64": [
+      {
+        "feed": "target",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/packages/index.json",
+        "sha256": "03b378b431835f1111aabde712285309ebac341163895cd62e6f9d374b7bca79",
+        "packages": 95
+      },
+      {
+        "feed": "kmods",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/kmods/6.12.112-1-b4125196ecec75391093e1e2edeba490/index.json",
+        "sha256": "9e5f1611cafaf34d9ef9958f99371dab28c98cc2e7f6b03f7a8cd57008bbbd10",
+        "packages": 1184
+      },
+      {
+        "feed": "base",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/x86_64/base/index.json",
+        "sha256": "33db16949d8842570cca780792cd65400dccd3cd51bb303da36b42cb1d267aa7",
+        "packages": 743
+      },
+      {
+        "feed": "luci",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/x86_64/luci/index.json",
+        "sha256": "811140439ec1188e970f9778c0109a796c69e117f73510e0fdbf6ee7823dd494",
+        "packages": 3600
+      },
+      {
+        "feed": "packages",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/x86_64/packages/index.json",
+        "sha256": "4ad8157b08961b4a842209fd3b8076969d9300be8462ef376e8bcfbbd284a39f",
+        "packages": 4587
+      },
+      {
+        "feed": "routing",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/x86_64/routing/index.json",
+        "sha256": "68accd7a1319676956bef4da20d51c5510f4ae92115e68cdebaa5e9267911f02",
+        "packages": 56
+      },
+      {
+        "feed": "telephony",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/x86_64/telephony/index.json",
+        "sha256": "305880c624b05a49c30e23fed7fd781ce7c96fe5ca7aedacc030cf25235abb94",
+        "packages": 885
+      },
+      {
+        "feed": "video",
+        "url": "https://downloads.openwrt.org/releases/25.12.6/packages/x86_64/video/index.json",
+        "sha256": "0e9546e3fa6f46b59fe8bd6df5560fa541a7acd629b411d83c3425be0293a8d5",
+        "packages": 55
+      }
+    ]
+  },
+  "absent": {}
+}

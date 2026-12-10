@@ -33,6 +33,22 @@
       "taxonomy": "unverifiable provenance claim",
       "bom": "sbom"
     },
+    "S8": {
+      "taxonomy": "software on disk outside every installed package",
+      "bom": "sbom"
+    },
+    "S9": {
+      "taxonomy": "package database lists a file the image does not contain",
+      "bom": "sbom"
+    },
+    "S10": {
+      "taxonomy": "file content differs from the digest the package database records",
+      "bom": "sbom"
+    },
+    "S11": {
+      "taxonomy": "installed version later than anything published for this release and target",
+      "bom": "sbom"
+    },
     "C1": {
       "taxonomy": "deprecated cryptographic primitive",
       "bom": "cbom"
@@ -296,5 +312,36 @@
         "subject": "esphome"
       }
     ]
+  },
+  "integrity": {
+    "_comment": "Package-database checks S8-S10 (paper Sec. 3.4). Code = a regular file with an execute bit, a library or kernel-module suffix, or ELF magic. apk-tools 2 records SHA-1 and apk-tools 3 SHA-256 cut to 160 bits, both under 'Q1' (measured on OpenWrt 25.12.6: 860 of 863 file digests match SHA-256/160; the other 3 are configuration files).",
+    "metadata_dirs": [
+      "lib/apk",
+      "usr/lib/opkg"
+    ],
+    "suffixes": [
+      ".so",
+      ".ko"
+    ],
+    "infixes": [
+      ".so."
+    ],
+    "conffile_lists": [
+      "lib/apk/packages/{name}.conffiles",
+      "usr/lib/opkg/info/{name}.conffiles"
+    ],
+    "apk_digests": {
+      "Q1": [
+        "sha256-160",
+        "sha1"
+      ],
+      "Q2": [
+        "sha256"
+      ]
+    },
+    "no_digest_reason": {
+      "opkg": "opkg records no per-file digest; only the package archive is hashed in the feed index"
+    },
+    "evidence_per_finding": 3
   }
 }

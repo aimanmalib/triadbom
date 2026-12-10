@@ -42,5 +42,21 @@
     "devices": "same_as_primary"
   },
   "abort_below_free_disk_gb": 10,
-  "selection_rule": "Sort eligible profile ids; when n > k take ids[floor(i*n/k)] for i in 0..k-1 (k = max_devices_per_subtarget), otherwise all. Eligible = has an image matching image_preference."
+  "selection_rule": "Sort eligible profile ids; when n > k take ids[floor(i*n/k)] for i in 0..k-1 (k = max_devices_per_subtarget), otherwise all. Eligible = has an image matching image_preference.",
+  "package_index": {
+    "_comment": "Publisher package indexes for rule S11 (paper Sec. 3.4): the target feed, its kernel-module feed and every architecture feed of the release. apk releases publish index.json next to packages.adb; opkg releases publish Packages. corpus/openwrt-index.lock.json pins each file by SHA-256.",
+    "file_by_release": {
+      "25.12": "index.json",
+      "24.10": "Packages"
+    },
+    "arch_feeds": [
+      "base",
+      "luci",
+      "packages",
+      "routing",
+      "telephony",
+      "video"
+    ],
+    "lock": "corpus/openwrt-index.lock.json"
+  }
 }

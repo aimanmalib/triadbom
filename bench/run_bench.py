@@ -17,7 +17,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 from triadbom import config  # noqa: E402
-from triadbom.bench import runner  # noqa: E402
+from triadbom.bench import collude, runner  # noqa: E402
 from triadbom.fetch import PoliteClient, cache_dir  # noqa: E402
 
 
@@ -30,6 +30,9 @@ def main(argv: list[str] | None = None) -> int:
     records = runner.run(bench, PoliteClient(), cache_dir(), only=args.only)
     out = runner.result(records, bench)
     print(json.dumps({k: out[k] for k in ("cases", "operators", "bases", "detected", "macro")}), file=sys.stderr)
+    coll_path = REPO / "results" / "rq2_collusion.json"
+    if coll_path.exists():  # bench/run_collusion.py result: keep its summary attached
+        out = collude.attach(out, json.loads(coll_path.read_text(encoding="utf-8")), bench, config.load("collusion"))
     if not args.dry_run and not args.only:
         (REPO / "results" / "rq2_bench.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
         rows = runner.case_rows(records)

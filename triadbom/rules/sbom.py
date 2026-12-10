@@ -28,6 +28,7 @@ class SbomInput:
     firmware: list[Evidence]
     cfg: dict
     device_packages: set[str] | None = None  # closure of the profiles.json composition, when given
+    bundled: set[str] = field(default_factory=set)  # libraries found compiled into another binary (static-bundle)
     owners: dict[str, str] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -71,7 +72,8 @@ def missing_components(inp: SbomInput, doc: DeclaredDoc, m: normalize.Matching) 
 
 
 def phantom_components(inp: SbomInput, doc: DeclaredDoc, m: normalize.Matching) -> list[Finding]:
-    """S2: declared but absent from the package database (NEEDS-REVIEW when there is no database)."""
+    """S2: declared but absent from the package database (NEEDS-REVIEW when there is no database). A library
+    found compiled into another binary is present without a package of its own, so it is not phantom."""
     if inp.db.present:
         verdict, key = CONFIRMED, "phantom"
         evidence = lambda c: [inp.db.absence(c.name)]  # noqa: E731
@@ -83,7 +85,7 @@ def phantom_components(inp: SbomInput, doc: DeclaredDoc, m: normalize.Matching) 
     return [_finding(inp.cfg, "S2", verdict, key, evidence(c), c.claim("present"), component=c.name,
                      document=doc.source_file, gap=GRANULARITY if doc.kind == "cyclonedx" and inp.device_packages is not None
                      and c.name not in inp.device_packages else ACCURACY)
-            for c in m.unmatched_components if c.name not in index]
+            for c in m.unmatched_components if c.name not in index and c.name not in inp.bundled]
 
 
 def wrong_versions(inp: SbomInput, doc: DeclaredDoc, m: normalize.Matching) -> list[Finding]:

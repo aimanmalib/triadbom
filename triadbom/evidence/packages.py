@@ -22,6 +22,7 @@ class Package:
     provides: list[str] = field(default_factory=list)
     depends: list[str] = field(default_factory=list)
     files: list[str] = field(default_factory=list)  # "/"-rooted paths
+    digests: dict[str, str] = field(default_factory=dict)  # "/"-rooted path -> apk "Z:" checksum ("Q1...")
     abi_version: str = ""
     cpe: str = ""
     db_path: str = ""
@@ -98,7 +99,7 @@ def parse_apk(data: bytes, db_path: str = "/" + APK_DB) -> dict[str, Package]:
         start = offset
         offset += len(record) + 2
         pkg = Package("", "", db_path=db_path, offset=start, db_sha256=digest, method="apk-db")
-        directory = ""
+        directory, last = "", ""
         for line in record.decode("utf-8", "replace").splitlines():
             key, _, value = line.partition(":")
             if key == "P":
@@ -114,9 +115,12 @@ def parse_apk(data: bytes, db_path: str = "/" + APK_DB) -> dict[str, Package]:
             elif key == "D":
                 pkg.depends = _dep_names(value, " ")
             elif key == "F":
-                directory = value
+                directory, last = value, ""
             elif key == "R":
-                pkg.files.append("/" + (f"{directory}/{value}" if directory else value))
+                last = "/" + (f"{directory}/{value}" if directory else value)
+                pkg.files.append(last)
+            elif key == "Z" and last:
+                pkg.digests[last] = value
         if pkg.name:
             packages[pkg.name] = pkg
     return packages
