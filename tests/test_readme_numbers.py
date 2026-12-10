@@ -59,13 +59,16 @@ class ReadmeNumbersTests(unittest.TestCase):
         hero = self.gen.hero(self.v)
         self.assertNotRegex(hero, r"(?i)macro F1|(7|seven) existing tools")
         self.assertIn(f"{self.v['s1 images']} ({self.v['s1 images pct']}%)", hero)
-        self.assertIn(f"{self.v['rq3 tools word']} existing tools and {self.v['rq3 scripts word']} scripted", hero)
+        self.assertIn(f"on {self.v['ho bases']} images never used in development", hero)
+        table = self.gen.numbers_table(self.v)
+        self.assertIn(f"union of {self.v['rq3 tools']} existing tools and {self.v['rq3 scripts']} scripted", table)
         self.assertLessEqual(len(hero.split()), self.gen.HERO_MAX_WORDS, hero)
 
     def test_hero_claims_every_case_only_when_all_detected(self):
-        v = dict(self.v, **{"rq2 detected": "1,050", "rq2 cases": "1,051"})
+        v = dict(self.v, **{"ho detected": "1,050", "ho cases": "1,051"})
         self.assertNotIn("detects all", self.gen.hero(v))
         self.assertIn("detects 1,050 of 1,051", self.gen.hero(v))
+        self.assertIn("detects all 7 seeded", self.gen.hero(dict(self.v, **{"ho detected": "7", "ho cases": "7"})))
 
     def test_hero_granularity_clause_follows_the_share(self):
         def hero(granularity, confirmed):

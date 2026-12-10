@@ -253,6 +253,10 @@ def collect(results: Path, root: Path | None = None) -> dict[str, str]:
 
     n.update(pqc_numbers(_load(results, "rq1_pqc.json")))
     n.update(collusion_numbers(_load(results, "rq2_collusion.json")))
+    n.update(heldout_numbers(_load(results, "rq2_heldout.json"), _load(results, "manual_sample.json")))
+    first = _load(results, "manual_sample_pass1.json")
+    n["ho manual first agree"] = _int(first["agree"])
+    n["ho manual first disagree"] = _int(first["disagree"])
 
     n["harness s"] = _num(harness["quick_seconds"])
     n["harness rc"] = str(harness["rc"])
@@ -309,6 +313,38 @@ def collusion_numbers(coll: dict) -> dict[str, str]:
     n["coll older pct"] = _pct(total("publisher", "older"), installed)
     n["coll unlisted"] = _int(total("publisher", "unlisted"))
     n["coll ahead"] = _int(total("publisher", "ahead"))
+    return n
+
+
+def heldout_numbers(h: dict, m: dict) -> dict[str, str]:
+    """Held-out run of the frozen rules (rq2_heldout.json) and the manual re-check of real findings."""
+    ow = [b for b in h["base_ids"] if b.startswith("openwrt-")]
+    vpe = [b.split("-", 1)[1] for b in h["base_ids"] if b.startswith("havpe-")]
+    mi, ctrl = h["micro"], h["control"]
+    n = {"ho tag": h["frozen"]["tag"], "ho commit": (h["frozen"]["commit"] or "")[:7],
+         "ho release": ow[0].split("-")[1] if ow else "", "ho ow bases": _int(len(ow)),
+         "ho vpe": ", ".join(vpe), "ho bases": _int(h["bases"]), "ho seed": str(h["seed"]),
+         "ho cases": _int(h["cases"]), "ho detected": _int(h["detected"]), "ho operators": _int(h["operators"]),
+         "ho classes": _int(len(h["per_class"])), "ho missed": _int(len(h["errors"]["missed"])),
+         "ho fps": _int(len(h["errors"]["false_positives"])),
+         "ho control bases": _int(ctrl["bases"]), "ho control flagged": _int(ctrl["bases_with_consistency_finding"]),
+         "ho control fpr hi": f"{ctrl['fpr_ci'][1]:.2f}",
+         "ho manual size": _int(m["size"]), "ho manual agree": _int(m["agree"]), "ho manual pool": _int(m["pool"]),
+         "ho manual kinds": _int(len({r["finding"] for r in m["rows"]}))}
+    for name in ("recall", "precision"):
+        n[f"ho {name}"] = f"{mi[name]:.3f}"
+        n[f"ho {name} lo"] = f"{mi[name + '_ci'][0]:.3f}"
+        n[f"ho {name} hi"] = f"{mi[name + '_ci'][1]:.3f}"
+    n["ho f"] = f"{mi['f1']:.3f}"
+    dev = h["development"]
+    for name in ("recall", "precision"):
+        n[f"dev {name} lo"] = f"{dev[name + '_ci'][0]:.3f}"
+        n[f"dev {name} hi"] = f"{dev[name + '_ci'][1]:.3f}"
+    n["dev control flagged"] = _int(dev["control_flagged"])
+    n["dev recall"] = f"{dev['detected'] / dev['cases']:.3f}"
+    n["dev precision"] = f"{dev['detected'] / (dev['detected'] + dev['fp']):.3f}"
+    n["ho macro f"] = f"{h['macro']['f1']:.2f}"
+    n["ho ow bases word"] = _word(n["ho ow bases"])
     return n
 
 

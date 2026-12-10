@@ -1,0 +1,57 @@
+{
+  "_comment": "Held-out evaluation (paper Sec. 5, RQ2). One run of the frozen rules (git tag rules-frozen-1) on bases never used while the rules were written: OpenWrt 23.05.x (opkg) and one Voice PE release outside corpus/havpe.json, with a new seed. Operators, samples and scoring come from data/bench.json; only the seed and the bases change.",
+  "frozen_tag": "rules-frozen-1",
+  "frozen_paths": [
+    "triadbom/rules",
+    "triadbom/evidence",
+    "triadbom/declared",
+    "triadbom/normalize.py",
+    "triadbom/scan.py",
+    "triadbom/scan_esp.py",
+    "triadbom/scan_crypto.py",
+    "triadbom/static_crypto.py",
+    "data/rules.json",
+    "data/algorithms.json",
+    "data/policy.json",
+    "data/bench.json",
+    "triadbom/bench/score.py",
+    "triadbom/bench/mutate.py",
+    "triadbom/bench/truth.py"
+  ],
+  "seed": 20261210,
+  "z": 1.96,
+  "openwrt": {
+    "_comment": "Two devices per sub-target of corpus/openwrt.json, chosen by the seed among the eligible profiles not used in the development corpus (any release). OpenWrt serves 23.05.x from its archive host; downloads.openwrt.org answered 503 for every 23.05 file on 10 Dec 2026.",
+    "release": "23.05.6",
+    "per_subtarget": 2,
+    "base_url": "https://archive.openwrt.org/releases"
+  },
+  "havpe": {
+    "_comment": "Newest release of the device repository that is not in corpus/havpe.json at the time the lock was written.",
+    "releases": [
+      "26.5.0"
+    ]
+  },
+  "manual": {
+    "_comment": "Findings of the held-out OpenWrt images scanned against their own published documents; a seeded, rule-stratified sample is re-derived with standard command-line tools (grep, sed, jq, openssl) run inside the unpacked image. Placeholders are shell-quoted; $BOM and $PROFILES are the published documents; the package database path is relative to the image root.",
+    "size": 30,
+    "package_db": "usr/lib/opkg/status",
+    "checks": {
+      "S1/CONFIRMED/undeclared": "grep -c -x -F {line} {db}; jq --arg p {package} '[.components[]? | select(.name == $p)] | length' \"$BOM\"; jq --arg p {package} --arg d {profile} '[.default_packages[]?, .profiles[$d].device_packages[]?] | index($p)' \"$PROFILES\"",
+      "S1/NEEDS-REVIEW/abi_name": "grep -c -x -F {line} {db}; jq --arg p {declared} '[.components[]? | select(.name == $p)] | length' \"$BOM\"",
+      "S2/CONFIRMED/phantom": "grep -c -x -F {line} {db}; jq --arg p {component} '[.components[]? | select(.name == $p)] | length' \"$BOM\"; jq --arg p {component} --arg d {profile} '[.default_packages[]?, .profiles[$d].device_packages[]?] | index($p)' \"$PROFILES\"",
+      "S3a/CONFIRMED/version": "sed -n {block} {db} | sed -n 's/^Version: //p'; jq -r --arg c {component} '.components[]? | select(.name == $c) | .version' \"$BOM\"",
+      "S3b/CONFIRMED/version": "sed -n {block} {db} | sed -n 's/^Version: //p'; jq -r --arg c {component} '.components[]? | select(.name == $c) | .version' \"$BOM\"",
+      "S4/CONFIRMED/missing_edge": "for f in $(cat usr/lib/opkg/info/{component}.list usr/lib/opkg/info/{component}[0-9]*.list 2>/dev/null); do [ -L \".$f\" ] && continue; readelf -d \".$f\" 2>/dev/null | grep -F -e {needed} && break; done; grep -l -E {libpath} usr/lib/opkg/info/*.list; jq '[.dependencies[]?.dependsOn[]?] | length' \"$BOM\"",
+      "S6/NEEDS-REVIEW/spelling": "sed -n 's/^License: //p' usr/lib/opkg/info/{component}.control; jq -r --arg c {component} '.components[]? | select(.name == $c) | [.licenses[]? | .license.id // .license.name // .expression] | join(\",\")' \"$BOM\"",
+      "S7/CONFIRMED/unbound": "jq -c --arg c {component} '.components[]? | select(.name == $c) | [.hashes, .supplier, .purl]' \"$BOM\"",
+      "C1/NEEDS-REVIEW/protocol_ambiguous": "grep -c -a -F {name} {file}",
+      "C3/CONFIRMED/expired": "openssl storeutl -noout -text -certs {file} | grep -E 'Not After|Subject:'",
+      "C4/CONFIRMED/no_cbom": "jq '[.components[]? | select(.type == \"cryptographic-asset\")] | length' \"$BOM\""
+    },
+    "first_pass": {
+      "_comment": "results/manual_sample_pass1.json is the first run of the checks. Its disagreements were all errors of the check commands: C3 was judged on output cut to its last 2,000 characters; S6 read the licence from the opkg status file, which in 23.05 does not carry it (the package control file does); S4 compared the opkg Depends line, while the rule's evidence is the ELF NEEDED entry. The commands above are the corrected ones; the sample and the seed are unchanged.",
+      "file": "results/manual_sample_pass1.json"
+    }
+  }
+}

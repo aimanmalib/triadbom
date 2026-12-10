@@ -8,6 +8,12 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- Held-out evaluation (`bench/run_heldout.py`, `data/heldout.json`, `corpus/heldout.lock.json`): the rules were
+  frozen at tag `rules-frozen-1`, then one run with a new seed on OpenWrt 23.05.6 devices and a Voice PE release
+  that development never used; `results/rq2_heldout.json` gives Wilson 95% intervals and lists every miss and
+  false positive, and `results/manual_sample.json` records a seeded sample of real findings re-derived with
+  grep, sed, jq, readelf or openssl (command and output per finding; the first pass is kept). Paper Sec. 5,
+  Table "RQ2 on development and unseen bases". `GITHUB_TOKEN`, when set, is sent to the GitHub API only.
 - Package-database checks S8-S11 (`triadbom/rules/sbom_db.py`): code files no installed package owns, listed
   files absent from the image, file digests that differ from the apk database (opkg: `UNVERIFIABLE`, it records
   none), and installed versions later than the publisher's feed index (`scan --package-index`; OpenWrt indexes

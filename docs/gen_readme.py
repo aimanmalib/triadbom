@@ -38,17 +38,18 @@ def _count(text: str) -> int:
 
 
 def hero(v: dict[str, str]) -> str:
-    """The README lead: raw counts first, no headline F1 (the benchmark is built on our own extractors).
+    """The README lead: raw counts first, then the held-out run of the frozen rules; no headline F1 (the benchmark
+    is built on our own extractors). The baseline comparison is in the numbers table.
 
     Kept within HERO_MAX_WORDS so the lead reads as one short paragraph above the screenshot."""
     s1 = f"On {v['ow images']} OpenWrt {v['ow release']} images, {v['s1 images']} ({v['s1 images pct']}%) contain " \
          "packages their official SBOM omits"
     share = _count(v["s1 granularity"]) / max(_count(v["s1 confirmed"]), 1)
     s1 += next((b["clause"] for b in LEAD["granularity_bands"] if share >= b["min_share"]), "")
-    found = (f"TriadBOM detects all {v['rq2 cases']} seeded errors" if v["rq2 detected"] == v["rq2 cases"]
-             else f"TriadBOM detects {v['rq2 detected']} of {v['rq2 cases']} seeded errors")
-    return (f"{s1}. {found}; {v['rq3 tools word']} existing tools and {v['rq3 scripts word']} scripted baselines "
-            f"together reach recall {v['rq3 any recall']}.")
+    count = "all" if v["ho detected"] == v["ho cases"] else f"{v['ho detected']} of"
+    found = f"With frozen rules, TriadBOM detects {count} {v['ho cases']} seeded errors on {v['ho bases']} " \
+            "images never used in development"
+    return f"{s1}. {found}."
 
 
 def numbers_table(v: dict[str, str]) -> str:
@@ -64,9 +65,16 @@ def numbers_table(v: dict[str, str]) -> str:
          f"{v['vpe matched']} of {v['vpe models']}"),
         ("Image-side findings re-derived by a second tool (Syft, openssl)",
          f"{v['val agree']} of {v['val checked']} agree"),
-        ("Labelled benchmark", f"{v['rq2 cases']} cases, {v['rq2 operators']} operators, "
-                               f"{v['rq2 bases']} base images"),
-        ("Macro precision / recall / F1", f"{v['rq2 macro p']} / {v['rq2 macro r']} / {v['rq2 macro f']}"),
+        (f"Held-out run, rules frozen at tag `{v['ho tag']}`", f"{v['ho detected']} of {v['ho cases']} seeded errors "
+         f"detected on {v['ho bases']} unseen images (OpenWrt {v['ho release']}, Voice PE {v['ho vpe']}); recall "
+         f"{v['ho recall']} (95% CI {v['ho recall lo']} to {v['ho recall hi']}), precision {v['ho precision']}"),
+        ("Real findings on unseen images re-derived with grep, sed, jq, openssl",
+         f"{v['ho manual agree']} of {v['ho manual size']} agree (seeded sample; first pass {v['ho manual first agree']}, "
+         "its disagreements were faults of our check commands)"),
+        ("Development benchmark", f"{v['rq2 cases']} cases, {v['rq2 operators']} operators, "
+                                  f"{v['rq2 bases']} base images"),
+        ("Development macro precision / recall / F1",
+         f"{v['rq2 macro p']} / {v['rq2 macro r']} / {v['rq2 macro f']}"),
         ("False-positive rate on unmutated controls", v["rq2 control fpr"]),
         (f"Macro recall, union of {v['rq3 tools']} existing tools and {v['rq3 scripts']} scripted baselines",
          f"{v['rq3 any recall']} (best single tool {v['rq3 best single']})"),

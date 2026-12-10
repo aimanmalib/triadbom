@@ -510,3 +510,31 @@ Short record of project-level decisions. Each entry states the decision, the rea
   18 comparison operators so RQ3 still compares every tool on identical cases; `results/rq2_bench.json` carries
   their summary (`collusion`) and the names of all 20 operators. `results/FROZEN` is rewritten.
 - Undo: revert the commit; the 18-operator results do not change.
+
+## D35. A held-out run of frozen rules, and a manual check of real findings
+
+- Context: every RQ2 number so far came from bases the rules were written against; reviewers of other Track 2
+  entries report a held-out set scored with rules frozen beforehand.
+- Decision: tag `rules-frozen-1` (pushed before any held-out image was scored) freezes the rules, extractors and
+  scoring files listed in `data/heldout.json` (`frozen_paths`); `bench/run_heldout.py` records `git diff` of
+  those paths against the tag in `results/rq2_heldout.json` (`frozen.changed_since_tag`, must be empty).
+- Bases: OpenWrt 23.05.6 (opkg; never used in development), two devices per development subtarget picked by a
+  seeded hash among profiles that no development release used; subtargets with no such device (x86/64,
+  bcm27xx/bcm2711: one profile each, already used) or no 23.05 build (qualcommax/ipq807x) are listed as missing.
+  downloads.openwrt.org answered HTTP 503 for every 23.05 file on 10 Dec 2026, so the lock uses OpenWrt's own
+  archive host (`archive.openwrt.org`, same paths, SHA-256 from its `profiles.json`). Voice PE: the newest
+  release outside `corpus/havpe.json` (26.5.0). New seed; operators, samples and scoring unchanged.
+- Reported: micro precision and recall with Wilson 95% intervals, per class, the control rate, and every miss and
+  false positive. The development numbers stay in the paper, labelled as such.
+- Manual sample: each held-out OpenWrt image is also scanned against its own published SBOM and profile list; a
+  seeded, rule-stratified sample of 30 findings is re-derived with grep, sed, jq, readelf or openssl inside the unpacked
+  image (templates in `data/heldout.json`, absolute symlinks re-rooted, nothing from the image executed); the
+  command, output and agreement are stored per finding in `results/manual_sample.json`. Finding kinds without a
+  file-level command (C1 code-only, A1 none-found) are not sampled. The first pass
+  (`results/manual_sample_pass1.json`) agreed on 22 of 30; every disagreement was a fault of the check command
+  (output cut before judging, licence read from the opkg status file instead of the package control file, opkg
+  Depends compared instead of the ELF NEEDED entry the rule uses). The corrected commands ran on the same seed and
+  the same 30 findings; both passes are kept and reported.
+- The GitHub API allows 60 unauthenticated requests an hour per IP address; `GITHUB_TOKEN`, when set, is sent to
+  `api.github.com` only, as an unredirected header.
+- Undo: revert the commit; development results do not change.

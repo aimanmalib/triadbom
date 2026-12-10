@@ -160,19 +160,23 @@ def _store(path: Path, rec: dict) -> None:
 
 def run(bench: dict, client, cache: Path, log: Callable[[str], None] = print,
         limit: int | None = None, only: str = "", on_rootfs: Callable = None, on_esp: Callable = None,
-        store: str = "bench", digest: str | None = None, shard: tuple[int, int] = (0, 1)) -> list[dict]:
+        store: str = "bench", digest: str | None = None, shard: tuple[int, int] = (0, 1),
+        targets: list[dict] | None = None, entries: list[dict] | None = None) -> list[dict]:
     """Every base (resumable from the cache); returns the per-base records. ``on_rootfs``/``on_esp`` replace
-    the TriadBOM handlers (same arguments as ``run_rootfs``/``run_esp``): the baselines reuse the same bases."""
+    the TriadBOM handlers (same arguments as ``run_rootfs``/``run_esp``): the baselines reuse the same bases.
+    ``targets``/``entries`` replace the development OpenWrt targets and Voice PE releases (held-out run)."""
     on_rootfs, on_esp = on_rootfs or run_rootfs, on_esp or run_esp
     digest = digest or config_digest(bench)
     keys = mutate.Keys(bench)
     now = datetime.now(timezone.utc)
     records = []
     ocfg = co.load_config()
-    lock = json.loads((REPO / "corpus" / "openwrt.lock.json").read_text(encoding="utf-8"))
-    targets = openwrt_bases(bench, lock)
-    entries = json.loads((REPO / "corpus" / "havpe.lock.json").read_text(encoding="utf-8"))["releases"] \
-        if bench["bases"]["havpe"] else []
+    if targets is None:
+        lock = json.loads((REPO / "corpus" / "openwrt.lock.json").read_text(encoding="utf-8"))
+        targets = openwrt_bases(bench, lock)
+    if entries is None:
+        entries = json.loads((REPO / "corpus" / "havpe.lock.json").read_text(encoding="utf-8"))["releases"] \
+            if bench["bases"]["havpe"] else []
     todo = [("openwrt", t, base_id(t)) for t in targets] + [("havpe", e, f"havpe-{e['tag']}") for e in entries]
     todo = [t for i, t in enumerate(todo) if only in t[2] and i % shard[1] == shard[0]]
     for family, item, base in todo[:limit]:

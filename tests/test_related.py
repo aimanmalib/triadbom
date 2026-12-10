@@ -85,6 +85,11 @@ class RelatedEntriesTests(unittest.TestCase):
         self.assertEqual(self.own["labelled_cases"], f"{bench['cases']:,}")
         self.assertGreater(int(self.own["public_images"].replace(",", "")), rq1["images"])
 
+    def test_own_held_out_flag_follows_the_result_file(self):
+        frozen = json.loads((ROOT / "results" / "rq2_heldout.json").read_text())["frozen"]
+        want = "yes" if frozen["commit"] and frozen["changed_since_tag"] == [] else "--"
+        self.assertEqual(self.own["held_out"], want)
+
     def test_committed_outputs_are_current(self):
         self.assertEqual((PAPER / "related_entries.tex").read_text(encoding="utf-8"),
                          self.gen.render_tex(self.data, self.own))

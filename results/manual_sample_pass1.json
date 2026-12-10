@@ -1,0 +1,393 @@
+{
+ "schema": "triadbom.manual-sample/1",
+ "tool": {
+  "name": "triadbom",
+  "version": "0.1.0"
+ },
+ "seed": 20261210,
+ "size": 30,
+ "pool": 9320,
+ "agree": 22,
+ "disagree": 8,
+ "method": "Findings of the held-out OpenWrt images scanned against their own published documents; a seeded, rule-stratified sample is re-derived with standard command-line tools (grep, sed, jq, openssl) run inside the unpacked image. Placeholders are shell-quoted; $BOM and $PROFILES are the published documents; the package database path is relative to the image root.",
+ "checked_at": "2026-12-10T02:08:52Z",
+ "rows": [
+  {
+   "base": "openwrt-23.05.6-ath79-generic-tplink_archer-d50-v1",
+   "finding": "C1/NEEDS-REVIEW/protocol_ambiguous",
+   "item": {
+    "file": "/usr/sbin/dropbear",
+    "name": "ssh-rsa",
+    "note": "SHA-1 for digital signature generation is disallowed",
+    "source": "SP800-131A-r2",
+    "status": "disallowed"
+   },
+   "command": "grep -c -a -F ssh-rsa usr/sbin/dropbear",
+   "output": "1\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-ath79-generic-tplink_archer-d50-v1",
+   "finding": "S7/CONFIRMED/unbound",
+   "item": {
+    "component": "rpcd-mod-file",
+    "fields": "hashes, supplier, purl"
+   },
+   "command": "jq -c --arg c rpcd-mod-file '.components[]? | select(.name == $c) | [.hashes, .supplier, .purl]' \"$BOM\"",
+   "output": "[null,null,null]\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-bcm53xx-generic-linksys_ea6500-v2",
+   "finding": "C3/CONFIRMED/expired",
+   "item": {
+    "copies": 1,
+    "file": "/etc/ssl/certs/ca-certificates.crt",
+    "not_after": "2026-11-27",
+    "role": "trust-anchor",
+    "subject": "CN=Entrust Root Certification Authority,OU=(c) 2006 Entrust\\, Inc.,OU=www.entrust.net/CPS is incorporated by reference,O=Entrust\\, Inc.,C=US"
+   },
+   "command": "openssl storeutl -noout -text -certs etc/ssl/certs/ca-certificates.crt | grep -E 'Not After|Subject:'",
+   "output": "t After : Dec 31 00:00:00 2038 GMT\n        Subject: C=CN, O=UniTrust, CN=UCA Extended Validation Root\n            Not After : Dec 31 00:00:00 2040 GMT\n        Subject: C=CN, O=UniTrust, CN=UCA Global G2 Root\n            Not After : Jan 18 23:59:59 2038 GMT\n        Subject: C=US, ST=New Jersey, L=Jersey City, O=The USERTRUST Network, CN=USERTrust ECC Certification Authority\n            Not After : Jan 18 23:59:59 2038 GMT\n        Subject: C=US, ST=New Jersey, L=Jersey City, O=The USERTRUST Network, CN=USERTrust RSA Certification Authority\n            Not After : Jan  1 05:37:19 2035 GMT\n        Subject: C=US, OU=www.xrampsecurity.com, O=XRamp Security Services Inc, CN=XRamp Global Certification Authority\n            Not After : Jul  4 17:20:04 2031 GMT\n        Subject: C=RO, O=certSIGN, OU=certSIGN ROOT CA\n            Not After : Feb  6 09:27:35 2042 GMT\n        Subject: C=RO, O=CERTSIGN SA, OU=certSIGN ROOT CA G2\n            Not After : Aug 22 12:07:06 2042 GMT\n        Subject: C=HU, L=Budapest, O=Microsec Ltd./organizationIdentifier=VATHU-23584497, CN=e-Szigno Root CA 2017\n            Not After : Dec 20 02:31:27 2034 GMT\n        Subject: C=TW, O=Chunghwa Telecom Co., Ltd., OU=ePKI Root Certification Authority\n            Not After : Feb 18 18:30:00 2043 GMT\n        Subject: C=US, OU=emSign PKI, O=eMudhra Inc, CN=emSign ECC Root CA - C3\n            Not After : Feb 18 18:30:00 2043 GMT\n        Subject: C=IN, OU=emSign PKI, O=eMudhra Technologies Limited, CN=emSign ECC Root CA - G3\n            Not After : Feb 18 18:30:00 2043 GMT\n        Subject: C=US, OU=emSign PKI, O=eMudhra Inc, CN=emSign Root CA - C1\n            Not After : Feb 18 18:30:00 2043 GMT\n        Subject: C=IN, OU=emSign PKI, O=eMudhra Technologies Limited, CN=emSign Root CA - G1\n            Not After : Jul 31 07:26:44 2043 GMT\n        Subject: C=CN, O=iTrusChina Co.,Ltd., CN=vTrus ECC Root CA\n            Not After : Jul 31 07:24:05 2043 GMT\n        Subject: C=CN, O=iTrusChina Co.,Ltd., CN=vTrus Root CA\n",
+   "agree": false
+  },
+  {
+   "base": "openwrt-23.05.6-bcm53xx-generic-linksys_ea6500-v2",
+   "finding": "S7/CONFIRMED/unbound",
+   "item": {
+    "component": "luci-mod-status",
+    "fields": "hashes, supplier, purl"
+   },
+   "command": "jq -c --arg c luci-mod-status '.components[]? | select(.name == $c) | [.hashes, .supplier, .purl]' \"$BOM\"",
+   "output": "[null,null,null]\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-bcm53xx-generic-linksys_ea6500-v2",
+   "finding": "S3b/CONFIRMED/version",
+   "item": {
+    "component": "kmod-nf-reject6",
+    "declared": "5.15.189",
+    "found": "5.15.189-1"
+   },
+   "command": "sed -n '/^Package: kmod\\-nf\\-reject6$/,/^$/p' usr/lib/opkg/status | sed -n 's/^Version: //p'; jq -r --arg c kmod-nf-reject6 '.components[]? | select(.name == $c) | .version' \"$BOM\"",
+   "output": "5.15.189-1\n5.15.189\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-ipq40xx-generic-p2w_r619ac-128m",
+   "finding": "C4/CONFIRMED/no_cbom",
+   "item": {
+    "algorithms": 16,
+    "certificates": 152,
+    "direct": 8,
+    "documents": 2,
+    "keys": 0
+   },
+   "command": "jq '[.components[]? | select(.type == \"cryptographic-asset\")] | length' \"$BOM\"",
+   "output": "0\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-ath79-generic-tplink_tl-wr1043nd-v3",
+   "finding": "S1/CONFIRMED/undeclared",
+   "item": {
+    "document": "ath79-generic.bom.cdx.json",
+    "gap": "granularity",
+    "package": "kmod-usb-core",
+    "version": "5.15.189-1"
+   },
+   "command": "grep -c -x -F 'Package: kmod-usb-core' usr/lib/opkg/status; jq --arg p kmod-usb-core '[.components[]? | select(.name == $p)] | length' \"$BOM\"; jq --arg p kmod-usb-core --arg d tplink_tl-wr1043nd-v3 '[.default_packages[]?, .profiles[$d].device_packages[]?] | index($p)' \"$PROFILES\"",
+   "output": "1\n0\nnull\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-ath79-generic-tplink_tl-wr1043nd-v3",
+   "finding": "C1/NEEDS-REVIEW/protocol_ambiguous",
+   "item": {
+    "file": "/usr/sbin/dropbear",
+    "name": "ssh-rsa",
+    "note": "SHA-1 for digital signature generation is disallowed",
+    "source": "SP800-131A-r2",
+    "status": "disallowed"
+   },
+   "command": "grep -c -a -F ssh-rsa usr/sbin/dropbear",
+   "output": "1\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-ramips-mt7621-elecom_wrc-1167gs2-b",
+   "finding": "S1/NEEDS-REVIEW/abi_name",
+   "item": {
+    "declared": "libjson-script",
+    "package": "libjson-script20230523"
+   },
+   "command": "grep -c -x -F 'Package: libjson-script20230523' usr/lib/opkg/status; jq --arg p libjson-script '[.components[]? | select(.name == $p)] | length' \"$BOM\"",
+   "output": "1\n1\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-ramips-mt7621-elecom_wrc-1167gs2-b",
+   "finding": "S2/CONFIRMED/phantom",
+   "item": {
+    "component": "uboot-envtools",
+    "document": "ramips-mt7621.bom.cdx.json",
+    "gap": "granularity"
+   },
+   "command": "grep -c -x -F 'Package: uboot-envtools' usr/lib/opkg/status; jq --arg p uboot-envtools '[.components[]? | select(.name == $p)] | length' \"$BOM\"; jq --arg p uboot-envtools --arg d elecom_wrc-1167gs2-b '[.default_packages[]?, .profiles[$d].device_packages[]?] | index($p)' \"$PROFILES\"",
+   "output": "0\n1\n25\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-ramips-mt7621-tplink_re650-v2",
+   "finding": "S2/CONFIRMED/phantom",
+   "item": {
+    "component": "uboot-envtools",
+    "document": "ramips-mt7621.bom.cdx.json",
+    "gap": "granularity"
+   },
+   "command": "grep -c -x -F 'Package: uboot-envtools' usr/lib/opkg/status; jq --arg p uboot-envtools '[.components[]? | select(.name == $p)] | length' \"$BOM\"; jq --arg p uboot-envtools --arg d tplink_re650-v2 '[.default_packages[]?, .profiles[$d].device_packages[]?] | index($p)' \"$PROFILES\"",
+   "output": "0\n1\n25\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-ramips-mt7621-tplink_re650-v2",
+   "finding": "S1/CONFIRMED/undeclared",
+   "item": {
+    "document": "ramips-mt7621.bom.cdx.json",
+    "gap": "granularity",
+    "package": "kmod-mt76-connac",
+    "version": "5.15.189+2024-04-03-1e336a85-1"
+   },
+   "command": "grep -c -x -F 'Package: kmod-mt76-connac' usr/lib/opkg/status; jq --arg p kmod-mt76-connac '[.components[]? | select(.name == $p)] | length' \"$BOM\"; jq --arg p kmod-mt76-connac --arg d tplink_re650-v2 '[.default_packages[]?, .profiles[$d].device_packages[]?] | index($p)' \"$PROFILES\"",
+   "output": "1\n0\nnull\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-mediatek-filogic-zyxel_ex5700-telenor",
+   "finding": "S3b/CONFIRMED/version",
+   "item": {
+    "component": "wireless-regdb",
+    "declared": "2025.07.10",
+    "found": "2025.07.10-1"
+   },
+   "command": "sed -n '/^Package: wireless\\-regdb$/,/^$/p' usr/lib/opkg/status | sed -n 's/^Version: //p'; jq -r --arg c wireless-regdb '.components[]? | select(.name == $c) | .version' \"$BOM\"",
+   "output": "2025.07.10-1\n2025.07.10\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-mediatek-filogic-zyxel_ex5700-telenor",
+   "finding": "C4/CONFIRMED/no_cbom",
+   "item": {
+    "algorithms": 16,
+    "certificates": 152,
+    "direct": 8,
+    "documents": 2,
+    "keys": 0
+   },
+   "command": "jq '[.components[]? | select(.type == \"cryptographic-asset\")] | length' \"$BOM\"",
+   "output": "0\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-mediatek-filogic-zyxel_ex5700-telenor",
+   "finding": "S6/NEEDS-REVIEW/spelling",
+   "item": {
+    "component": "kernel",
+    "declared": "GPL-2.0",
+    "found": "GPL-2.0-only"
+   },
+   "command": "sed -n '/^Package: kernel$/,/^$/p' usr/lib/opkg/status | sed -n 's/^License: //p'; jq -r --arg c kernel '.components[]? | select(.name == $c) | [.licenses[]? | .license.id // .license.name // .expression] | join(\",\")' \"$BOM\"",
+   "output": "GPL-2.0\n",
+   "agree": false
+  },
+  {
+   "base": "openwrt-23.05.6-lantiq-xrx200-tplink_tdw8970",
+   "finding": "S4/CONFIRMED/missing_edge",
+   "item": {
+    "component": "libiwinfo",
+    "library": "libuci.so",
+    "provider": "libuci"
+   },
+   "command": "sed -n '/^Package: libiwinfo$/,/^$/p' usr/lib/opkg/status | sed -n 's/^Depends: //p'; jq '[.dependencies[]?.dependsOn[]?] | length' \"$BOM\"",
+   "output": "0\n",
+   "agree": false
+  },
+  {
+   "base": "openwrt-23.05.6-lantiq-xrx200-tplink_tdw8970",
+   "finding": "S4/CONFIRMED/missing_edge",
+   "item": {
+    "component": "dnsmasq",
+    "library": "libc.so",
+    "provider": "libc"
+   },
+   "command": "sed -n '/^Package: dnsmasq$/,/^$/p' usr/lib/opkg/status | sed -n 's/^Depends: //p'; jq '[.dependencies[]?.dependsOn[]?] | length' \"$BOM\"",
+   "output": "libc, libubus20230605\n0\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-bcm53xx-generic-dlink_dwl-8610ap",
+   "finding": "S6/NEEDS-REVIEW/spelling",
+   "item": {
+    "component": "kernel",
+    "declared": "GPL-2.0",
+    "found": "GPL-2.0-only"
+   },
+   "command": "sed -n '/^Package: kernel$/,/^$/p' usr/lib/opkg/status | sed -n 's/^License: //p'; jq -r --arg c kernel '.components[]? | select(.name == $c) | [.licenses[]? | .license.id // .license.name // .expression] | join(\",\")' \"$BOM\"",
+   "output": "GPL-2.0\n",
+   "agree": false
+  },
+  {
+   "base": "openwrt-23.05.6-mediatek-filogic-comfast_cf-e393ax",
+   "finding": "S7/CONFIRMED/unbound",
+   "item": {
+    "component": "dnsmasq",
+    "fields": "hashes, supplier, purl"
+   },
+   "command": "jq -c --arg c dnsmasq '.components[]? | select(.name == $c) | [.hashes, .supplier, .purl]' \"$BOM\"",
+   "output": "[null,null,null]\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-mediatek-filogic-comfast_cf-e393ax",
+   "finding": "S1/NEEDS-REVIEW/abi_name",
+   "item": {
+    "declared": "libblobmsg-json",
+    "package": "libblobmsg-json20230523"
+   },
+   "command": "grep -c -x -F 'Package: libblobmsg-json20230523' usr/lib/opkg/status; jq --arg p libblobmsg-json '[.components[]? | select(.name == $p)] | length' \"$BOM\"",
+   "output": "1\n1\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-mvebu-cortexa9-linksys_wrt1900ac-v2",
+   "finding": "C1/NEEDS-REVIEW/protocol_ambiguous",
+   "item": {
+    "file": "/usr/sbin/dropbear",
+    "name": "ssh-rsa",
+    "note": "SHA-1 for digital signature generation is disallowed",
+    "source": "SP800-131A-r2",
+    "status": "disallowed"
+   },
+   "command": "grep -c -a -F ssh-rsa usr/sbin/dropbear",
+   "output": "1\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-mvebu-cortexa9-linksys_wrt1900ac-v2",
+   "finding": "S3b/CONFIRMED/version",
+   "item": {
+    "component": "kmod-ppp",
+    "declared": "5.15.189",
+    "found": "5.15.189-1"
+   },
+   "command": "sed -n '/^Package: kmod\\-ppp$/,/^$/p' usr/lib/opkg/status | sed -n 's/^Version: //p'; jq -r --arg c kmod-ppp '.components[]? | select(.name == $c) | .version' \"$BOM\"",
+   "output": "5.15.189-1\n5.15.189\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-mvebu-cortexa9-linksys_wrt1900ac-v2",
+   "finding": "S1/NEEDS-REVIEW/abi_name",
+   "item": {
+    "declared": "liblucihttp",
+    "package": "liblucihttp0"
+   },
+   "command": "grep -c -x -F 'Package: liblucihttp0' usr/lib/opkg/status; jq --arg p liblucihttp '[.components[]? | select(.name == $p)] | length' \"$BOM\"",
+   "output": "1\n1\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-lantiq-xrx200-lantiq_easy80920-nor",
+   "finding": "C3/CONFIRMED/expired",
+   "item": {
+    "copies": 1,
+    "file": "/etc/ssl/certs/ca-certificates.crt",
+    "not_after": "2026-11-27",
+    "role": "trust-anchor",
+    "subject": "CN=Entrust Root Certification Authority,OU=(c) 2006 Entrust\\, Inc.,OU=www.entrust.net/CPS is incorporated by reference,O=Entrust\\, Inc.,C=US"
+   },
+   "command": "openssl storeutl -noout -text -certs etc/ssl/certs/ca-certificates.crt | grep -E 'Not After|Subject:'",
+   "output": "t After : Dec 31 00:00:00 2038 GMT\n        Subject: C=CN, O=UniTrust, CN=UCA Extended Validation Root\n            Not After : Dec 31 00:00:00 2040 GMT\n        Subject: C=CN, O=UniTrust, CN=UCA Global G2 Root\n            Not After : Jan 18 23:59:59 2038 GMT\n        Subject: C=US, ST=New Jersey, L=Jersey City, O=The USERTRUST Network, CN=USERTrust ECC Certification Authority\n            Not After : Jan 18 23:59:59 2038 GMT\n        Subject: C=US, ST=New Jersey, L=Jersey City, O=The USERTRUST Network, CN=USERTrust RSA Certification Authority\n            Not After : Jan  1 05:37:19 2035 GMT\n        Subject: C=US, OU=www.xrampsecurity.com, O=XRamp Security Services Inc, CN=XRamp Global Certification Authority\n            Not After : Jul  4 17:20:04 2031 GMT\n        Subject: C=RO, O=certSIGN, OU=certSIGN ROOT CA\n            Not After : Feb  6 09:27:35 2042 GMT\n        Subject: C=RO, O=CERTSIGN SA, OU=certSIGN ROOT CA G2\n            Not After : Aug 22 12:07:06 2042 GMT\n        Subject: C=HU, L=Budapest, O=Microsec Ltd./organizationIdentifier=VATHU-23584497, CN=e-Szigno Root CA 2017\n            Not After : Dec 20 02:31:27 2034 GMT\n        Subject: C=TW, O=Chunghwa Telecom Co., Ltd., OU=ePKI Root Certification Authority\n            Not After : Feb 18 18:30:00 2043 GMT\n        Subject: C=US, OU=emSign PKI, O=eMudhra Inc, CN=emSign ECC Root CA - C3\n            Not After : Feb 18 18:30:00 2043 GMT\n        Subject: C=IN, OU=emSign PKI, O=eMudhra Technologies Limited, CN=emSign ECC Root CA - G3\n            Not After : Feb 18 18:30:00 2043 GMT\n        Subject: C=US, OU=emSign PKI, O=eMudhra Inc, CN=emSign Root CA - C1\n            Not After : Feb 18 18:30:00 2043 GMT\n        Subject: C=IN, OU=emSign PKI, O=eMudhra Technologies Limited, CN=emSign Root CA - G1\n            Not After : Jul 31 07:26:44 2043 GMT\n        Subject: C=CN, O=iTrusChina Co.,Ltd., CN=vTrus ECC Root CA\n            Not After : Jul 31 07:24:05 2043 GMT\n        Subject: C=CN, O=iTrusChina Co.,Ltd., CN=vTrus Root CA\n",
+   "agree": false
+  },
+  {
+   "base": "openwrt-23.05.6-lantiq-xrx200-lantiq_easy80920-nor",
+   "finding": "S1/CONFIRMED/undeclared",
+   "item": {
+    "document": "lantiq-xrx200.bom.cdx.json",
+    "gap": "granularity",
+    "package": "kmod-crypto-hmac",
+    "version": "5.15.189-1"
+   },
+   "command": "grep -c -x -F 'Package: kmod-crypto-hmac' usr/lib/opkg/status; jq --arg p kmod-crypto-hmac '[.components[]? | select(.name == $p)] | length' \"$BOM\"; jq --arg p kmod-crypto-hmac --arg d lantiq_easy80920-nor '[.default_packages[]?, .profiles[$d].device_packages[]?] | index($p)' \"$PROFILES\"",
+   "output": "1\n0\nnull\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-ramips-mt76x8-totolink_lr1200",
+   "finding": "C4/CONFIRMED/no_cbom",
+   "item": {
+    "algorithms": 16,
+    "certificates": 152,
+    "direct": 8,
+    "documents": 2,
+    "keys": 0
+   },
+   "command": "jq '[.components[]? | select(.type == \"cryptographic-asset\")] | length' \"$BOM\"",
+   "output": "0\n",
+   "agree": true
+  },
+  {
+   "base": "openwrt-23.05.6-ramips-mt76x8-totolink_lr1200",
+   "finding": "C3/CONFIRMED/expired",
+   "item": {
+    "copies": 1,
+    "file": "/etc/ssl/certs/ca-certificates.crt",
+    "not_after": "2026-11-27",
+    "role": "trust-anchor",
+    "subject": "CN=Entrust Root Certification Authority,OU=(c) 2006 Entrust\\, Inc.,OU=www.entrust.net/CPS is incorporated by reference,O=Entrust\\, Inc.,C=US"
+   },
+   "command": "openssl storeutl -noout -text -certs etc/ssl/certs/ca-certificates.crt | grep -E 'Not After|Subject:'",
+   "output": "t After : Dec 31 00:00:00 2038 GMT\n        Subject: C=CN, O=UniTrust, CN=UCA Extended Validation Root\n            Not After : Dec 31 00:00:00 2040 GMT\n        Subject: C=CN, O=UniTrust, CN=UCA Global G2 Root\n            Not After : Jan 18 23:59:59 2038 GMT\n        Subject: C=US, ST=New Jersey, L=Jersey City, O=The USERTRUST Network, CN=USERTrust ECC Certification Authority\n            Not After : Jan 18 23:59:59 2038 GMT\n        Subject: C=US, ST=New Jersey, L=Jersey City, O=The USERTRUST Network, CN=USERTrust RSA Certification Authority\n            Not After : Jan  1 05:37:19 2035 GMT\n        Subject: C=US, OU=www.xrampsecurity.com, O=XRamp Security Services Inc, CN=XRamp Global Certification Authority\n            Not After : Jul  4 17:20:04 2031 GMT\n        Subject: C=RO, O=certSIGN, OU=certSIGN ROOT CA\n            Not After : Feb  6 09:27:35 2042 GMT\n        Subject: C=RO, O=CERTSIGN SA, OU=certSIGN ROOT CA G2\n            Not After : Aug 22 12:07:06 2042 GMT\n        Subject: C=HU, L=Budapest, O=Microsec Ltd./organizationIdentifier=VATHU-23584497, CN=e-Szigno Root CA 2017\n            Not After : Dec 20 02:31:27 2034 GMT\n        Subject: C=TW, O=Chunghwa Telecom Co., Ltd., OU=ePKI Root Certification Authority\n            Not After : Feb 18 18:30:00 2043 GMT\n        Subject: C=US, OU=emSign PKI, O=eMudhra Inc, CN=emSign ECC Root CA - C3\n            Not After : Feb 18 18:30:00 2043 GMT\n        Subject: C=IN, OU=emSign PKI, O=eMudhra Technologies Limited, CN=emSign ECC Root CA - G3\n            Not After : Feb 18 18:30:00 2043 GMT\n        Subject: C=US, OU=emSign PKI, O=eMudhra Inc, CN=emSign Root CA - C1\n            Not After : Feb 18 18:30:00 2043 GMT\n        Subject: C=IN, OU=emSign PKI, O=eMudhra Technologies Limited, CN=emSign Root CA - G1\n            Not After : Jul 31 07:26:44 2043 GMT\n        Subject: C=CN, O=iTrusChina Co.,Ltd., CN=vTrus ECC Root CA\n            Not After : Jul 31 07:24:05 2043 GMT\n        Subject: C=CN, O=iTrusChina Co.,Ltd., CN=vTrus Root CA\n",
+   "agree": false
+  },
+  {
+   "base": "openwrt-23.05.6-realtek-rtl838x-zyxel_gs1900-8",
+   "finding": "S4/CONFIRMED/missing_edge",
+   "item": {
+    "component": "dropbear",
+    "library": "libgcc_s.so.1",
+    "provider": "libgcc"
+   },
+   "command": "sed -n '/^Package: dropbear$/,/^$/p' usr/lib/opkg/status | sed -n 's/^Depends: //p'; jq '[.dependencies[]?.dependsOn[]?] | length' \"$BOM\"",
+   "output": "libc\n0\n",
+   "agree": false
+  },
+  {
+   "base": "openwrt-23.05.6-realtek-rtl838x-zyxel_gs1900-8",
+   "finding": "S6/NEEDS-REVIEW/spelling",
+   "item": {
+    "component": "kernel",
+    "declared": "GPL-2.0",
+    "found": "GPL-2.0-only"
+   },
+   "command": "sed -n '/^Package: kernel$/,/^$/p' usr/lib/opkg/status | sed -n 's/^License: //p'; jq -r --arg c kernel '.components[]? | select(.name == $c) | [.licenses[]? | .license.id // .license.name // .expression] | join(\",\")' \"$BOM\"",
+   "output": "GPL-2.0\n",
+   "agree": false
+  },
+  {
+   "base": "openwrt-23.05.6-realtek-rtl838x-zyxel_gs1900-8",
+   "finding": "C1/NEEDS-REVIEW/protocol_ambiguous",
+   "item": {
+    "file": "/usr/sbin/dropbear",
+    "name": "ssh-rsa",
+    "note": "SHA-1 for digital signature generation is disallowed",
+    "source": "SP800-131A-r2",
+    "status": "disallowed"
+   },
+   "command": "grep -c -a -F ssh-rsa usr/sbin/dropbear",
+   "output": "1\n",
+   "agree": true
+  }
+ ]
+}

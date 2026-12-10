@@ -255,6 +255,6 @@
   "signed_ref": "--",
   "held_out": "--",
   "manual_labels": "--",
-  "note": "Own row as of this commit: the SBOM rules read the package database inside the image; the benchmark is generated, not held out; the real-image audit is cross-checked by a second tool, not labelled by hand."
+  "note": "Own row as of this commit: the SBOM rules read the package database inside the image; the held-out flag is set by paper/gen_related.py when results/rq2_heldout.json shows no rule path changed since the frozen tag; the real-image audit is cross-checked by a second tool, not labelled by hand."
  }
 }

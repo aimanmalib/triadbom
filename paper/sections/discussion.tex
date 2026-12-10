@@ -8,28 +8,23 @@ Package names are a convention: our normalisation handles OpenWrt's origin field
 distributions need their own mapping. Components that run in the cloud, and models downloaded at run time, are
 outside a firmware image by definition.
 
-\paragraph{What our first version missed.} It found crypto libraries only by soname, exported symbols or strings, so it missed
-the LibTomCrypt and LibTomMath copies compiled into dropbear, first reported for 24 images by the authors of a concurrent entry~\cite{owdevel045320}.
-Two data tables that survive stripping (hash OIDs stored as native words; a small-prime
-table) now find both inside \texttt{dropbear} in \nScTomcrypt{} of \nScImages{} images (\nScBinaries{} distinct
+\paragraph{What our first version missed.} It missed the LibTomCrypt and LibTomMath copies compiled into dropbear, first reported
+for 24 images by the authors of a concurrent entry~\cite{owdevel045320}. Two data tables that survive stripping
+(hash OIDs as native words; a small-prime table) now find both inside \texttt{dropbear} in \nScTomcrypt{} of \nScImages{} images (\nScBinaries{} distinct
 binaries); \nScDeclaredPhrase, and the first version had \nScVOneXOneWord{} confirmed X1 finding. Without a version string they
 stay \REV.
 
-\paragraph{Threats to validity.} The benchmark is built from the same evidence extractors that \tool uses and
-its operators target classes the rules implement, so RQ2 shows that each check works on real data and does not
-fire on clean documents; it does not bound recall on contradictions no operator models. RQ1 is therefore the
-stronger signal: its findings come from documents we did not write, and the image side of every confirmed
-S1, S3a, S3b and expired-certificate finding was re-derived by Syft or OpenSSL. The baselines were not designed for this task;
-each gets its most favourable scoring (class-only for score-based tools). Timings come from a shared host and vary with its load.
+\paragraph{Threats to validity.} The benchmark uses \tool's own extractors and its operators target classes the
+rules implement, so RQ2 shows that each check works on real data and stays quiet on clean documents; it does not
+bound recall on contradictions no operator models. The held-out run removes tuning to the development bases, not
+this circularity. RQ1 is the stronger signal: its findings come from documents we did not write, re-derived by
+Syft or OpenSSL. The baselines were not designed for this task and get their most favourable scoring.
 
 \paragraph{Fairness.} The OpenWrt findings describe a \emph{granularity gap}: one SBOM per target is published
 for many devices, and it records upstream versions without the packaging release or a dependency graph. That is
 a design choice of the build system, not a fault or an intent to mislead, and the project's per-device profile
-already closes most of the S1 gap.
-
-\paragraph{Ethics.} We analysed only public artifacts from official mirrors, verified by their published
+already closes most of the S1 gap. We analysed only public artifacts from official mirrors, verified by their published
 hashes; we did not interact with any device, run firmware code or log in to any vendor portal.
 
-\paragraph{Impact.} Manufacturers can run \tool before publishing BOMs, auditors can attach its evidence to a
-conformance report, regulators can check declared SBOMs by binary analysis as the CISA draft
-suggests~\cite{cisa2025}, and buyers can gate procurement on its SARIF output.
+\paragraph{Impact.} Vendors can run \tool before publishing BOMs, regulators can check SBOMs by binary analysis
+as CISA suggests~\cite{cisa2025}, and buyers can gate procurement on its SARIF.

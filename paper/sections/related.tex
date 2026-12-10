@@ -39,20 +39,17 @@ EMBA, FACT & \checkmark & & $\circ$ & & \\
 \end{table}
 
 \paragraph{Concurrent Track 2 entries.} Table~\ref{tab:entries} lists the other public repositories for the
-track (inclusion rule, values and README quotes in \texttt{data/related\_entries.json}, read on 9 December 2026).
-Columns: BOM kinds checked (S/C/A; ``hash'' = AI-BOM by model hash only, ``meta'' = BOM fields only),
-public images or releases with results, labelled cases or seeded errors, and three practices we lack. bomcheck-iot and BOMwitness compare SBOM claims with OpenWrt's
-usign-signed checksum files, so an edited package database in the image does not pass; bomcheck-iot, BOMwitness
-and UniBOM-Verify score a held-out set with rules frozen beforehand; and bomcheck-iot labels cryptographic
-findings by hand on real images. CryptoClaim adds live probes of a running device. \tool differs in scale
-(\nImagesTotal{} OpenWrt images in \nOwSubtargets{} subtargets and two releases, plus \nVpeReleases{} Voice PE
-releases) and in measuring \nRqThreeToolsWord{} existing tools and \nRqThreeScriptsWord{} scripts on its
-labelled cases. TriBOM-Verify is a separate project, not affiliated with this work.
+track (README quotes in \texttt{data/related\_entries.json}, read 9 December 2026).
+bomcheck-iot and BOMwitness check SBOM claims against OpenWrt's usign-signed checksum files; bomcheck-iot,
+BOMwitness and UniBOM-Verify score a held-out set with frozen rules, as \tool now also does; bomcheck-iot labels
+cryptographic findings by hand; CryptoClaim probes a running device. \tool differs in scale (\nImagesTotal{}
+OpenWrt images, \nVpeReleases{} Voice PE releases) and in measuring \nRqThreeToolsWord{} existing tools and
+\nRqThreeScriptsWord{} scripts on its labelled cases. TriBOM-Verify is a separate project, not affiliated with this work.
 
 \input{related_entries}
 \begin{table}[!b]
-\caption{Concurrent Track 2 entries as their READMEs describe them (columns in Section~\ref{sec:related};
--- = not stated).}
+\caption{Concurrent Track 2 entries as their READMEs describe them: BOM kinds (S/C/A; hash = AI-BOM by model hash,
+meta = fields only), public images, labelled cases, signed reference, held-out set, hand labels (-- = not stated).}
 \label{tab:entries}
 \footnotesize
 \setlength{\tabcolsep}{3pt}

@@ -24,20 +24,18 @@
 \input{authors}
 
 \begin{abstract}
-Regulators and buyers now ask IoT vendors for software, cryptographic and AI bills of materials. Existing
-tools generate these documents or score their fields; we found none that checks a vendor's SBOM, CBOM and
+Regulators now ask IoT vendors for software, cryptographic and AI bills of materials. Existing
+tools generate these documents or score their fields; none we found checks a vendor's SBOM, CBOM and
 AI-BOM together against the shipped firmware. \tool unpacks an image, extracts evidence about packages,
 libraries, cryptographic assets and embedded machine-learning models, and checks each declared claim against
 that evidence and against the other two documents. Every finding carries file-level evidence and one of three
 verdicts: confirmed, needs manual review, or unverifiable. On the official OpenWrt~\nOwRelease{} SBOMs and
 \nOwImages{} device images, it found undeclared packages in \nSOneImages{} images (\nSOneImagesPct\%),
 \nSThreeAConfirmed{} versions that omit the packaging release and \nSFourConfirmed{} library dependencies the
-SBOM does not record. Nearly all the undeclared packages follow from publishing one SBOM per target for many
-devices, and we say so. On three releases of the Home Assistant Voice PE firmware it matched all \nVpeModels{}
-embedded TFLite models byte for byte to their declared files, and reported missing model metadata and an ML
-runtime that no SBOM declares. On a benchmark of \nRqTwoCases{} seeded errors from \nRqTwoOperators{} mutation
-operators it detected every case and raised no consistency finding on the unmutated controls. Because the benchmark
-is built with the tool's own extractors, it shows that each check works, not that the rule set is complete.
+SBOM does not record, nearly all undeclared packages because one SBOM per target covers many devices. On three releases of the Home Assistant Voice PE firmware it matched all \nVpeModels{}
+embedded TFLite models byte for byte to their declared files, and reported an ML runtime no SBOM declares. With the rules frozen, mutation operators on
+\nHoBases{} images never used in development detected \nHoDetected{} of \nHoCases{} seeded errors (recall
+\nHoRecall, 95\% CI \nHoRecallLo--\nHoRecallHi; \nRqTwoDetected{} of \nRqTwoCases{} on the development bases),; the benchmark uses the tool's own extractors, so it shows that each check works, not that the rules are complete.
 \nRqThreeToolsWordCap{} existing tools and \nRqThreeScriptsWord{} scripted baselines together reached a macro
 recall of \nRqThreeAnyRecall{} on the same cases. Analysis takes a median of \nRqFourMedianS{}~s per image.
 \end{abstract}

@@ -75,7 +75,11 @@ def _check_flags(who: str, row: dict, quotes: list[str]) -> None:
 def own_row(results: Path) -> dict[str, str]:
     n = _numbers(results)
     images = _int(n["images total"]) + _int(n["vpe releases"])
-    flags = load()["own"]
+    flags = dict(load()["own"])
+    held = results / "rq2_heldout.json"
+    if held.exists():  # the own held-out flag follows the result file, not a hand-set value
+        frozen = json.loads(held.read_text(encoding="utf-8"))["frozen"]
+        flags["held_out"] = "yes" if frozen["commit"] and frozen["changed_since_tag"] == [] else "--"
     return {"name": "TriadBOM (this work)", "domains": "S C A",
             "public_images": f"{images:,}", "labelled_cases": f"{_int(n['rq2 cases']):,}",
             **{f: flags[f] for f in FLAGS}}

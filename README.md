@@ -9,7 +9,7 @@
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · Sasa Teguh</p>
 
 <!-- hero:start -->
-On 152 OpenWrt 25.12.6 images, 133 (87.5%) contain packages their official SBOM omits, almost all because one SBOM covers many devices. TriadBOM detects all 1,051 seeded errors; five existing tools and two scripted baselines together reach recall 0.69.
+On 152 OpenWrt 25.12.6 images, 133 (87.5%) contain packages their official SBOM omits, almost all because one SBOM covers many devices. With frozen rules, TriadBOM detects all 938 seeded errors on 19 images never used in development.
 <!-- hero:end -->
 
 <p align="center"><img src="docs/images/report-desktop.png" width="640" alt="TriadBOM HTML report for an OpenWrt Archer C7 v5 image: summary of confirmed and needs-review findings by layer"> <img src="docs/images/report-mobile.png" width="180" alt="The Voice PE report on a phone: CBOM and AI-BOM findings with evidence offsets"></p>
@@ -36,8 +36,10 @@ All figures are generated from [`results/`](results/) by `docs/gen_readme.py`, t
 | Library dependencies the SBOM does not record (S4) | 41,927 |
 | Voice PE wake-word models bound to their declared files | 5 of 5 |
 | Image-side findings re-derived by a second tool (Syft, openssl) | 21,575 of 21,575 agree |
-| Labelled benchmark | 1,051 cases, 18 operators, 20 base images |
-| Macro precision / recall / F1 | 1.00 / 1.00 / 1.00 |
+| Held-out run, rules frozen at tag `rules-frozen-1` | 938 of 938 seeded errors detected on 19 unseen images (OpenWrt 23.05.6, Voice PE 26.5.0); recall 1.000 (95% CI 0.996 to 1.000), precision 1.000 |
+| Real findings on unseen images re-derived with grep, sed, jq, openssl | 30 of 30 agree (seeded sample; first pass 22, its disagreements were faults of our check commands) |
+| Development benchmark | 1,051 cases, 18 operators, 20 base images |
+| Development macro precision / recall / F1 | 1.00 / 1.00 / 1.00 |
 | False-positive rate on unmutated controls | 0.00 |
 | Macro recall, union of 5 existing tools and 2 scripted baselines | 0.69 (best single tool 0.33) |
 | Analysis time per image, median / p95 | 1.37 s / 2.51 s |
@@ -185,7 +187,7 @@ TriBOM-Verify is a separate project, not affiliated with this work.
 | [BomTrace](https://github.com/ssophiz/bomtrace-iot-bom-verifier) | S C A (hash) | 6 | 30 | -- | -- | -- |
 | [IoTBOMGuard](https://github.com/khanglvm/iot-bom-guard) | S C A | -- | 48 | -- | -- | -- |
 | [IoTBOM Sentinel Firmware Edition](https://github.com/Deffult/IoTBOM-Sentinel-Firmware) | S C A (meta) | -- | 14 | -- | -- | -- |
-| **TriadBOM (this work)** | S C A | 170 | 1,051 | -- | -- | -- |
+| **TriadBOM (this work)** | S C A | 170 | 1,051 | -- | yes | -- |
 
 Entries: public repositories found on 2026-12-09 by GitHub search ('safeiot', 'SafeIoT in:readme', entry names) and among pull requests to the organisers' pipeline repositories, whose README describes a Track 2 tool; each README was read on 2026-12-09. Quotes and README hashes are in [`data/related_entries.json`](data/related_entries.json). BOMs: BOM kinds the README says the tool checks: S = SBOM, C = CBOM, A = AI-BOM; 'A (hash)' = model presence or hash only; 'A (meta)' = BOM fields only; '+live' = also probes a running device. Signed reference: compares the claim with a publisher reference whose signature is checked (for OpenWrt, the usign-signed checksum file), so an edited package database in the image does not pass. Held-out set: reports a held-out set scored with rules frozen beforehand. Manual labels: reports ground truth labelled by hand on real images. `--` = not stated in the README.
 <!-- related:end -->

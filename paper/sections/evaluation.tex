@@ -98,6 +98,30 @@ numbers must be read with the benchmark's construction in mind (Section~\ref{sec
 the classes the rules implement, so RQ2 measures whether each check is implemented and robust on real data, not
 whether the taxonomy is complete.
 
+\paragraph{Held-out run.} With the rules frozen (tag \texttt{\nHoTag}) we ran the operators once, with a new
+seed, on \nHoBases{} unseen bases: \nHoOwBases{} OpenWrt~\nHoRelease{} devices and Voice PE~\nHoVpe{}
+(Table~\ref{tab:heldout}; misses and false positives are listed in \texttt{results/}). A seeded sample of
+\nHoManualSize{} real findings on these images, re-derived with \texttt{grep}, \texttt{jq}, \texttt{readelf} or
+\texttt{openssl}, agreed in \nHoManualAgree{} cases (a first pass: \nHoManualFirstAgree; every disagreement was a fault of our
+check commands).
+
+\begin{table}[t]
+\caption{RQ2 on development and unseen bases (95\% Wilson intervals).}
+\label{tab:heldout}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Development & Held-out (frozen) \\
+\midrule
+Bases / cases / detected & \nRqTwoBases{} / \nRqTwoCases{} / \nRqTwoDetected & \nHoBases{} / \nHoCases{} / \nHoDetected \\
+Recall & \nDevRecall{} [\nDevRecallLo, \nDevRecallHi] & \nHoRecall{} [\nHoRecallLo, \nHoRecallHi] \\
+Precision & \nDevPrecision{} [\nDevPrecisionLo, \nDevPrecisionHi] & \nHoPrecision{} [\nHoPrecisionLo, \nHoPrecisionHi] \\
+Controls flagged & \nDevControlFlagged{} of \nRqTwoControlBases & \nHoControlFlagged{} of \nHoControlBases \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{RQ3: Baselines}
 
 We ran \nRqThreeToolsWord{} existing tools and \nRqThreeScriptsWord{} scripted baselines on the same \nRqTwoCases{} cases: Syft~\nVerSyft{} and

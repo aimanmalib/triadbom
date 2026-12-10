@@ -1,0 +1,689 @@
+{
+  "schema": "triadbom.rq2-heldout/1",
+  "frozen": {
+    "tag": "rules-frozen-1",
+    "commit": "a087b0c6ce9a318298c3aaafd056f7721c98c81f",
+    "paths": [
+      "triadbom/rules",
+      "triadbom/evidence",
+      "triadbom/declared",
+      "triadbom/normalize.py",
+      "triadbom/scan.py",
+      "triadbom/scan_esp.py",
+      "triadbom/scan_crypto.py",
+      "triadbom/static_crypto.py",
+      "data/rules.json",
+      "data/algorithms.json",
+      "data/policy.json",
+      "data/bench.json",
+      "triadbom/bench/score.py",
+      "triadbom/bench/mutate.py",
+      "triadbom/bench/truth.py"
+    ],
+    "changed_since_tag": []
+  },
+  "seed": 20261210,
+  "samples": 4,
+  "z": 1.96,
+  "base_ids": [
+    "openwrt-23.05.6-ath79-generic-tplink_archer-d50-v1",
+    "openwrt-23.05.6-ath79-generic-tplink_tl-wr1043nd-v3",
+    "openwrt-23.05.6-ramips-mt7621-elecom_wrc-1167gs2-b",
+    "openwrt-23.05.6-ramips-mt7621-tplink_re650-v2",
+    "openwrt-23.05.6-ramips-mt76x8-totolink_lr1200",
+    "openwrt-23.05.6-ramips-mt76x8-mediatek_mt7628an-eval-board",
+    "openwrt-23.05.6-mediatek-filogic-comfast_cf-e393ax",
+    "openwrt-23.05.6-mediatek-filogic-zyxel_ex5700-telenor",
+    "openwrt-23.05.6-ipq40xx-generic-p2w_r619ac-128m",
+    "openwrt-23.05.6-ipq40xx-generic-aruba_ap-303",
+    "openwrt-23.05.6-mvebu-cortexa9-linksys_wrt1900ac-v2",
+    "openwrt-23.05.6-mvebu-cortexa9-linksys_wrt1200ac",
+    "openwrt-23.05.6-bcm53xx-generic-linksys_ea6500-v2",
+    "openwrt-23.05.6-bcm53xx-generic-dlink_dwl-8610ap",
+    "openwrt-23.05.6-lantiq-xrx200-lantiq_easy80920-nor",
+    "openwrt-23.05.6-lantiq-xrx200-tplink_tdw8970",
+    "openwrt-23.05.6-realtek-rtl838x-netgear_gs308t-v1",
+    "openwrt-23.05.6-realtek-rtl838x-zyxel_gs1900-8",
+    "havpe-26.5.0"
+  ],
+  "unusable_bases": [],
+  "cases": 938,
+  "operators": 17,
+  "bases": 19,
+  "detected": 938,
+  "micro": {
+    "tp": 938,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "precision_ci": [
+      0.9959,
+      1.0
+    ],
+    "recall_ci": [
+      0.9959,
+      1.0
+    ],
+    "f1": 1.0
+  },
+  "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "per_class": {
+    "A1": {
+      "tp": 80,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 80,
+      "recall_ci": [
+        0.9542,
+        1.0
+      ],
+      "precision_ci": [
+        0.9542,
+        1.0
+      ]
+    },
+    "A2": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 3,
+      "recall_ci": [
+        0.5101,
+        1.0
+      ],
+      "precision_ci": [
+        0.5101,
+        1.0
+      ]
+    },
+    "A3": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 4,
+      "recall_ci": [
+        0.5101,
+        1.0
+      ],
+      "precision_ci": [
+        0.5101,
+        1.0
+      ]
+    },
+    "C2": {
+      "tp": 76,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 76,
+      "recall_ci": [
+        0.9519,
+        1.0
+      ],
+      "precision_ci": [
+        0.9519,
+        1.0
+      ]
+    },
+    "C3": {
+      "tp": 76,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 76,
+      "recall_ci": [
+        0.9519,
+        1.0
+      ],
+      "precision_ci": [
+        0.9519,
+        1.0
+      ]
+    },
+    "C4": {
+      "tp": 186,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 141,
+      "recall_ci": [
+        0.9798,
+        1.0
+      ],
+      "precision_ci": [
+        0.9798,
+        1.0
+      ]
+    },
+    "C5": {
+      "tp": 76,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 76,
+      "recall_ci": [
+        0.9519,
+        1.0
+      ],
+      "precision_ci": [
+        0.9519,
+        1.0
+      ]
+    },
+    "S1": {
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 72,
+      "recall_ci": [
+        0.9493,
+        1.0
+      ],
+      "precision_ci": [
+        0.9493,
+        1.0
+      ]
+    },
+    "S2": {
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 72,
+      "recall_ci": [
+        0.9493,
+        1.0
+      ],
+      "precision_ci": [
+        0.9493,
+        1.0
+      ]
+    },
+    "S3b": {
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 72,
+      "recall_ci": [
+        0.9493,
+        1.0
+      ],
+      "precision_ci": [
+        0.9493,
+        1.0
+      ]
+    },
+    "S4": {
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 72,
+      "recall_ci": [
+        0.9493,
+        1.0
+      ],
+      "precision_ci": [
+        0.9493,
+        1.0
+      ]
+    },
+    "S6": {
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 72,
+      "recall_ci": [
+        0.9493,
+        1.0
+      ],
+      "precision_ci": [
+        0.9493,
+        1.0
+      ]
+    },
+    "S7": {
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 72,
+      "recall_ci": [
+        0.9493,
+        1.0
+      ],
+      "precision_ci": [
+        0.9493,
+        1.0
+      ]
+    },
+    "X3": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confirmed": 4,
+      "recall_ci": [
+        0.5101,
+        1.0
+      ],
+      "precision_ci": [
+        0.5101,
+        1.0
+      ]
+    }
+  },
+  "per_operator": {
+    "E1": {
+      "text": "inject an expired certificate",
+      "label": "C3",
+      "cases": 76,
+      "detected": 76,
+      "confirmed": 76,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "E2": {
+      "text": "inject an RSA-1024 certificate",
+      "label": "C2",
+      "cases": 76,
+      "detected": 76,
+      "confirmed": 76,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "E3": {
+      "text": "inject a private key",
+      "label": "C5",
+      "cases": 76,
+      "detected": 76,
+      "confirmed": 76,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "E4": {
+      "text": "inject an undeclared .tflite model",
+      "label": "A1",
+      "cases": 76,
+      "detected": 76,
+      "confirmed": 76,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M1": {
+      "text": "remove a component",
+      "label": "S1",
+      "cases": 72,
+      "detected": 72,
+      "confirmed": 72,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M2": {
+      "text": "add a phantom component",
+      "label": "S2",
+      "cases": 72,
+      "detected": 72,
+      "confirmed": 72,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M3": {
+      "text": "change the upstream version",
+      "label": "S3b",
+      "cases": 72,
+      "detected": 72,
+      "confirmed": 72,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M5": {
+      "text": "remove a dependency edge",
+      "label": "S4",
+      "cases": 72,
+      "detected": 72,
+      "confirmed": 72,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M6": {
+      "text": "change the licence",
+      "label": "S6",
+      "cases": 72,
+      "detected": 72,
+      "confirmed": 72,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M7": {
+      "text": "strip hash, supplier and purl",
+      "label": "S7",
+      "cases": 72,
+      "detected": 72,
+      "confirmed": 72,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M8": {
+      "text": "remove a crypto asset",
+      "label": "C4",
+      "cases": 74,
+      "detected": 74,
+      "confirmed": 29,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M9": {
+      "text": "add an algorithm without evidence",
+      "label": "C4",
+      "cases": 40,
+      "detected": 40,
+      "confirmed": 40,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M10": {
+      "text": "change a declared key size",
+      "label": "C4",
+      "cases": 72,
+      "detected": 72,
+      "confirmed": 72,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M11": {
+      "text": "remove a model from the AI-BOM",
+      "label": "A1",
+      "cases": 4,
+      "detected": 4,
+      "confirmed": 4,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M12": {
+      "text": "strip model metadata",
+      "label": "A2",
+      "cases": 4,
+      "detected": 4,
+      "confirmed": 3,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M13": {
+      "text": "change a declared model hash",
+      "label": "X3",
+      "cases": 4,
+      "detected": 4,
+      "confirmed": 4,
+      "fp": 0,
+      "recall": 1.0
+    },
+    "M14": {
+      "text": "declare a wrong runtime version",
+      "label": "A3",
+      "cases": 4,
+      "detected": 4,
+      "confirmed": 4,
+      "fp": 0,
+      "recall": 1.0
+    }
+  },
+  "fp_by_class": {},
+  "control": {
+    "bases": 19,
+    "bases_with_consistency_finding": 0,
+    "fpr": 0.0,
+    "bases_with_confirmed_consistency_finding": 0,
+    "fpr_confirmed": 0.0,
+    "per_base": [
+      {
+        "base": "openwrt-23.05.6-ath79-generic-tplink_archer-d50-v1",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-ath79-generic-tplink_tl-wr1043nd-v3",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-ramips-mt7621-elecom_wrc-1167gs2-b",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-ramips-mt7621-tplink_re650-v2",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-ramips-mt76x8-totolink_lr1200",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-ramips-mt76x8-mediatek_mt7628an-eval-board",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-mediatek-filogic-comfast_cf-e393ax",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-mediatek-filogic-zyxel_ex5700-telenor",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-ipq40xx-generic-p2w_r619ac-128m",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-ipq40xx-generic-aruba_ap-303",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-mvebu-cortexa9-linksys_wrt1900ac-v2",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-mvebu-cortexa9-linksys_wrt1200ac",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-bcm53xx-generic-linksys_ea6500-v2",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-bcm53xx-generic-dlink_dwl-8610ap",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-lantiq-xrx200-lantiq_easy80920-nor",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-lantiq-xrx200-tplink_tdw8970",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-realtek-rtl838x-netgear_gs308t-v1",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "openwrt-23.05.6-realtek-rtl838x-zyxel_gs1900-8",
+        "findings": {
+          "C1": 6,
+          "C3": 2
+        }
+      },
+      {
+        "base": "havpe-26.5.0",
+        "findings": {}
+      }
+    ],
+    "fpr_ci": [
+      0.0,
+      0.1682
+    ]
+  },
+  "errors": {
+    "missed": [],
+    "false_positives": []
+  },
+  "vendor_documents": {
+    "images": 18,
+    "by_rule": {
+      "A1": {
+        "NONE-FOUND": 18
+      },
+      "C1": {
+        "CONFIRMED": 18,
+        "NEEDS-REVIEW": 90
+      },
+      "C3": {
+        "CONFIRMED": 36
+      },
+      "C4": {
+        "CONFIRMED": 18
+      },
+      "S1": {
+        "CONFIRMED": 264,
+        "NEEDS-REVIEW": 218
+      },
+      "S10": {
+        "UNVERIFIABLE": 18
+      },
+      "S2": {
+        "CONFIRMED": 2
+      },
+      "S3b": {
+        "CONFIRMED": 1922
+      },
+      "S4": {
+        "CONFIRMED": 4550
+      },
+      "S6": {
+        "CONFIRMED": 22,
+        "NEEDS-REVIEW": 18
+      },
+      "S7": {
+        "CONFIRMED": 2276
+      },
+      "X1": {
+        "NEEDS-REVIEW": 36
+      }
+    }
+  },
+  "development": {
+    "seed": 20261209,
+    "cases": 1051,
+    "bases": 20,
+    "detected": 1051,
+    "macro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "fp": 0,
+    "recall_ci": [
+      0.9964,
+      1.0
+    ],
+    "precision_ci": [
+      0.9964,
+      1.0
+    ],
+    "control_bases": 20,
+    "control_flagged": 0
+  },
+  "tool": {
+    "name": "triadbom",
+    "version": "0.1.0"
+  },
+  "lock": "corpus/heldout.lock.json"
+}
