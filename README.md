@@ -166,7 +166,7 @@ silently. Figures and `paper/numbers.tex` are regenerated from `results/`.
 Other public repositories address the same track. The table summarises what each README reports (a further
 repository holds only the organisers' README). `uv run python paper/gen_related.py` regenerates it and the
 matching table in the paper, taking the TriadBOM row from `results/`.
-TriBOM-Verify is an unrelated project despite the similar name.
+TriBOM-Verify is a separate project, not affiliated with this work.
 
 <!-- related:start -->
 | Entry | BOMs checked | Public images | Labelled cases | Signed reference | Held-out set | Manual labels |
@@ -193,6 +193,10 @@ Entries: public repositories found on 2026-12-09 by GitHub search ('safeiot', 'S
   with the payload's entropy; we do not bypass encryption.
 - Stripped binaries lose symbols, so algorithm evidence falls back to constant tables and is labelled
   `NEEDS-REVIEW`. A symbol or constant shows that code is present, not that it is used.
+- The SBOM rules take the package database inside the image (`apk` or `opkg`) as evidence of what is
+  installed. A vendor who edits that database to agree with a wrong SBOM passes the confirmed S1 to S3 checks;
+  only file-level evidence (`NEEDED` entries, version strings, the crypto and model rules) still sees the
+  shipped files. Checking against the publisher's signed package index would close this gap.
 - Statically linked code leaves no `NEEDED` entry, so missing-dependency checks cannot see it.
 - Package-name normalisation covers OpenWrt (origin field, ABI suffixes) and ESPHome; other distributions
   need their own mapping.

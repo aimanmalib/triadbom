@@ -1,0 +1,132 @@
+{
+  "checks": {
+    "broken_relative_links": [],
+    "external_links": {
+      "checked_on": "2026-12-10",
+      "not_ok": {
+        "https://github.com/aimanmalib/triadbom": "404 (repository not yet public)"
+      },
+      "note": "Every URL cited in README.md, paper (source and PDF annotations), docs/BORANG-HOTCRP.md, video/narration.md and safeiot/ READMEs was requested. All resolve except the project's own repository links, which return 404 until the repository is made public. cisa.gov returns 403 and eur-lex.europa.eu 202 to automated clients from this network; both documents were confirmed through a fetch service on the same day.",
+      "urls": 40
+    },
+    "placeholders": []
+  },
+  "counts": {
+    "fixed": 7,
+    "kept": 5,
+    "material": 5,
+    "minor": 7
+  },
+  "findings": [
+    {
+      "claim": "Introduction gave the benchmark class count (15) as the number of verification rules; data/rules.json defines 24 verification rules plus two unverifiable markers.",
+      "id": "RT1",
+      "location": "paper/sections/intro.tex",
+      "resolution": "Sentence now names the five rule families instead of a count.",
+      "severity": "material",
+      "status": "fixed"
+    },
+    {
+      "claim": "'every confirmed package and certificate finding re-derived by a second tool' overstated the scope: results/rq1.json validation covers S1, S3a, S3b and expired-certificate (C3) findings only.",
+      "id": "RT2",
+      "location": "paper/sections/intro.tex, paper/sections/discussion.tex",
+      "resolution": "Both sentences now say 'every confirmed S1, S3a, S3b and expired-certificate finding re-derived by Syft or OpenSSL', matching the Evaluation section.",
+      "severity": "material",
+      "status": "fixed"
+    },
+    {
+      "claim": "README omitted the threat-model limit stated in the paper: the SBOM rules trust the package database inside the image, so an edited database passes S1 to S3.",
+      "id": "RT3",
+      "location": "README.md Limitations",
+      "resolution": "Limitations bullet added with the same wording as the paper's threat model.",
+      "severity": "material",
+      "status": "fixed"
+    },
+    {
+      "claim": "The statically bundled LibTomCrypt/LibTomMath finding was first reported on openwrt-devel (message 045320) by the authors of a concurrent entry; the paper cited it without saying so.",
+      "id": "RT4",
+      "location": "paper/sections/discussion.tex, video/narration.md",
+      "resolution": "Paper now says 'first reported for 24 images by the authors of a concurrent entry' with the citation. The rendered video says no published SBOM lists these libraries, which is accurate and claims no first discovery; the final video is not re-rendered in this review.",
+      "severity": "material",
+      "status": "fixed"
+    },
+    {
+      "claim": "README states 'demo video (4:33)' while the final render is 4:24.",
+      "id": "RT5",
+      "location": "README.md header",
+      "resolution": "The README links the uploaded first video, which is 4:33 long. The link and duration are replaced together when the final 4:24 render is uploaded.",
+      "severity": "material",
+      "status": "kept"
+    },
+    {
+      "claim": "rq1.json validation sample has 40 rows but 35 distinct rows.",
+      "id": "RT6",
+      "location": "paper/sections/evaluation.tex",
+      "resolution": "All repeated rows are C3 findings on /etc/ssl/certs/ca-certificates.crt: each expired certificate in the bundle is a separate finding and the sample row records the file, not the certificate. The 40 findings are 40 findings.",
+      "severity": "minor",
+      "status": "kept"
+    },
+    {
+      "claim": "Narration says 'a second tool re-derived'; the method uses Syft for package rules and OpenSSL for certificates.",
+      "id": "RT7",
+      "location": "video/narration.md",
+      "resolution": "Paper and README name both tools; the final video is not re-rendered in this review.",
+      "severity": "minor",
+      "status": "kept"
+    },
+    {
+      "claim": "'all of them combined 0.69' includes two scripted baselines.",
+      "id": "RT8",
+      "location": "video/narration.md",
+      "resolution": "The same narration names 'five existing tools and two scripted baselines'; paper and README state the union precisely.",
+      "severity": "minor",
+      "status": "kept"
+    },
+    {
+      "claim": "'TriBOM-Verify is unrelated despite the similar name' could read as dismissing a same-track entry.",
+      "id": "RT9",
+      "location": "paper/sections/related.tex, README.md",
+      "resolution": "Now 'a separate project, not affiliated with this work'.",
+      "severity": "minor",
+      "status": "fixed"
+    },
+    {
+      "claim": "'raised no false positive on the unmutated controls' while controls carry C1 needs-review findings; the zero rate counts consistency findings.",
+      "id": "RT10",
+      "location": "paper/main.tex abstract, docs/BORANG-HOTCRP.md",
+      "resolution": "Abstract now says 'raised no consistency finding on the unmutated controls' (same word count); form regenerated.",
+      "severity": "minor",
+      "status": "fixed"
+    },
+    {
+      "claim": "Byline names a studio that is not an author of the paper.",
+      "id": "RT11",
+      "location": "README.md header",
+      "resolution": "Owner's byline, set by the owner; not a claim about the work.",
+      "severity": "minor",
+      "status": "kept"
+    },
+    {
+      "claim": "'generated from the frozen result files' while rq1_static_crypto.json, harness.json and triad_example.json are not listed in results/FROZEN.",
+      "id": "RT12",
+      "location": "paper/sections/evaluation.tex",
+      "resolution": "Sentence now says 'generated from the result files in the repository'; the paper's undefined 'v1' became 'the first version'.",
+      "severity": "minor",
+      "status": "fixed"
+    }
+  ],
+  "open_material": 0,
+  "open_material_ids": [],
+  "reviewed": {
+    "date": "2026-12-10",
+    "method": "Independent reviewer read each claim against results/*.json, data/*.json and the code; numbers.tex regenerated and compared (146 macros identical); CLI commands and flags in README and paper checked against triadbom/cli.py.",
+    "scope": [
+      "paper/main.tex and sections",
+      "paper/numbers.tex",
+      "README.md",
+      "video/narration.md",
+      "docs/BORANG-HOTCRP.md"
+    ]
+  },
+  "schema": "triadbom.redteam/1"
+}

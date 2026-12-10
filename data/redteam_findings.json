@@ -1,0 +1,120 @@
+{
+  "schema": "triadbom.redteam-findings/1",
+  "reviewed": {
+    "date": "2026-12-10",
+    "scope": [
+      "paper/main.tex and sections",
+      "paper/numbers.tex",
+      "README.md",
+      "video/narration.md",
+      "docs/BORANG-HOTCRP.md"
+    ],
+    "method": "Independent reviewer read each claim against results/*.json, data/*.json and the code; numbers.tex regenerated and compared (146 macros identical); CLI commands and flags in README and paper checked against triadbom/cli.py."
+  },
+  "external_links": {
+    "checked_on": "2026-12-10",
+    "urls": 40,
+    "note": "Every URL cited in README.md, paper (source and PDF annotations), docs/BORANG-HOTCRP.md, video/narration.md and safeiot/ READMEs was requested. All resolve except the project's own repository links, which return 404 until the repository is made public. cisa.gov returns 403 and eur-lex.europa.eu 202 to automated clients from this network; both documents were confirmed through a fetch service on the same day.",
+    "not_ok": {
+      "https://github.com/aimanmalib/triadbom": "404 (repository not yet public)"
+    }
+  },
+  "findings": [
+    {
+      "id": "RT1",
+      "severity": "material",
+      "location": "paper/sections/intro.tex",
+      "claim": "Introduction gave the benchmark class count (15) as the number of verification rules; data/rules.json defines 24 verification rules plus two unverifiable markers.",
+      "status": "fixed",
+      "resolution": "Sentence now names the five rule families instead of a count."
+    },
+    {
+      "id": "RT2",
+      "severity": "material",
+      "location": "paper/sections/intro.tex, paper/sections/discussion.tex",
+      "claim": "'every confirmed package and certificate finding re-derived by a second tool' overstated the scope: results/rq1.json validation covers S1, S3a, S3b and expired-certificate (C3) findings only.",
+      "status": "fixed",
+      "resolution": "Both sentences now say 'every confirmed S1, S3a, S3b and expired-certificate finding re-derived by Syft or OpenSSL', matching the Evaluation section."
+    },
+    {
+      "id": "RT3",
+      "severity": "material",
+      "location": "README.md Limitations",
+      "claim": "README omitted the threat-model limit stated in the paper: the SBOM rules trust the package database inside the image, so an edited database passes S1 to S3.",
+      "status": "fixed",
+      "resolution": "Limitations bullet added with the same wording as the paper's threat model."
+    },
+    {
+      "id": "RT4",
+      "severity": "material",
+      "location": "paper/sections/discussion.tex, video/narration.md",
+      "claim": "The statically bundled LibTomCrypt/LibTomMath finding was first reported on openwrt-devel (message 045320) by the authors of a concurrent entry; the paper cited it without saying so.",
+      "status": "fixed",
+      "resolution": "Paper now says 'first reported for 24 images by the authors of a concurrent entry' with the citation. The rendered video says no published SBOM lists these libraries, which is accurate and claims no first discovery; the final video is not re-rendered in this review."
+    },
+    {
+      "id": "RT5",
+      "severity": "material",
+      "location": "README.md header",
+      "claim": "README states 'demo video (4:33)' while the final render is 4:24.",
+      "status": "kept",
+      "resolution": "The README links the uploaded first video, which is 4:33 long. The link and duration are replaced together when the final 4:24 render is uploaded."
+    },
+    {
+      "id": "RT6",
+      "severity": "minor",
+      "location": "paper/sections/evaluation.tex",
+      "claim": "rq1.json validation sample has 40 rows but 35 distinct rows.",
+      "status": "kept",
+      "resolution": "All repeated rows are C3 findings on /etc/ssl/certs/ca-certificates.crt: each expired certificate in the bundle is a separate finding and the sample row records the file, not the certificate. The 40 findings are 40 findings."
+    },
+    {
+      "id": "RT7",
+      "severity": "minor",
+      "location": "video/narration.md",
+      "claim": "Narration says 'a second tool re-derived'; the method uses Syft for package rules and OpenSSL for certificates.",
+      "status": "kept",
+      "resolution": "Paper and README name both tools; the final video is not re-rendered in this review."
+    },
+    {
+      "id": "RT8",
+      "severity": "minor",
+      "location": "video/narration.md",
+      "claim": "'all of them combined 0.69' includes two scripted baselines.",
+      "status": "kept",
+      "resolution": "The same narration names 'five existing tools and two scripted baselines'; paper and README state the union precisely."
+    },
+    {
+      "id": "RT9",
+      "severity": "minor",
+      "location": "paper/sections/related.tex, README.md",
+      "claim": "'TriBOM-Verify is unrelated despite the similar name' could read as dismissing a same-track entry.",
+      "status": "fixed",
+      "resolution": "Now 'a separate project, not affiliated with this work'."
+    },
+    {
+      "id": "RT10",
+      "severity": "minor",
+      "location": "paper/main.tex abstract, docs/BORANG-HOTCRP.md",
+      "claim": "'raised no false positive on the unmutated controls' while controls carry C1 needs-review findings; the zero rate counts consistency findings.",
+      "status": "fixed",
+      "resolution": "Abstract now says 'raised no consistency finding on the unmutated controls' (same word count); form regenerated."
+    },
+    {
+      "id": "RT11",
+      "severity": "minor",
+      "location": "README.md header",
+      "claim": "Byline names a studio that is not an author of the paper.",
+      "status": "kept",
+      "resolution": "Owner's byline, set by the owner; not a claim about the work."
+    },
+    {
+      "id": "RT12",
+      "severity": "minor",
+      "location": "paper/sections/evaluation.tex",
+      "claim": "'generated from the frozen result files' while rq1_static_crypto.json, harness.json and triad_example.json are not listed in results/FROZEN.",
+      "status": "fixed",
+      "resolution": "Sentence now says 'generated from the result files in the repository'; the paper's undefined 'v1' became 'the first version'."
+    }
+  ]
+}

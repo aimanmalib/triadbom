@@ -460,3 +460,16 @@ Short record of project-level decisions. Each entry states the decision, the rea
 - `video/narration.srt` is written by `video/compose.py stage` from the same caption cards as the burned captions,
   and a test checks it speaks the current narration.
 - Undo: revert the commit; the previous slides and narration come back with it.
+
+## D32. Red-team review of the submission text
+- An independent reviewer read the paper, README, narration and submission form against `results/`, `data/` and
+  the code. Twelve findings (five material) are recorded in `data/redteam_findings.json`;
+  `experiments/redteam.py` adds offline checks (relative README links, placeholders) and writes
+  `results/redteam.json`, whose `open_material` must be 0.
+- Fixed in text: the rule count in the introduction, the scope of the second-tool check, the package-database
+  limit in the README, credit for the statically bundled LibTomCrypt report, the wording about TriBOM-Verify,
+  and the abstract's claim about the unmutated controls. The paper body stays within five pages (the conclusion
+  no longer repeats the abstract's numbers).
+- Kept with a reason: the README video duration matches the video it links until the final upload replaces both;
+  the rendered video is not re-rendered for wording that the paper and README already state precisely.
+- Undo: revert the commit; `paper/main.pdf` and the form text come back with it.

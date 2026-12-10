@@ -18,8 +18,8 @@ declared BOM. The question a buyer, auditor or regulator actually asks, ``is thi
 description of the firmware it ships?'', falls between them; among the published tools we know of, none asks it jointly for
 software, cryptography and AI (concurrent hackathon entries are compared in Section~\ref{sec:related}).
 
-We built \tool to answer it. \tool unpacks an image, extracts evidence, and evaluates \nRqTwoClasses{}
-verification rules that map onto the Track~2 taxonomy, each yielding a verdict with the file, offset and hash
+We built \tool to answer it. \tool unpacks an image, extracts evidence, and evaluates
+verification rules in five families (S, C, A, X, P) that map onto the Track~2 taxonomy, each yielding a verdict with the file, offset and hash
 that support it. Our contributions are:
 \begin{enumerate}
 \item A \textbf{claim-versus-evidence verifier} for SBOM, CBOM and AI-BOM in one pass, including
@@ -28,8 +28,8 @@ that support it. Our contributions are:
   heuristic evidence apart from proof.
 \item A \textbf{real-world audit} of the official OpenWrt~\nOwRelease{} SBOMs against \nOwImages{} device
   images in \nOwSubtargets{} subtargets, a release-to-release comparison (\nRcOld{} vs.\ \nRcNew), and three
-  releases of a commercial edge-AI voice assistant firmware, with every confirmed package and certificate
-  finding re-derived by a second tool (\nValAgree{} of \nValChecked{} agree).
+  releases of a commercial edge-AI voice assistant firmware, with every confirmed S1, S3a, S3b and expired-certificate
+  finding re-derived by Syft or OpenSSL (\nValAgree{} of \nValChecked{} agree).
 \item A \textbf{labelled mutation benchmark} of \nRqTwoCases{} cases built from \nRqTwoOperators{} operators over
   \nRqTwoBases{} real bases, with \nRqThreeToolsWord{} existing tools and \nRqThreeScriptsWord{} scripted baselines on the same cases.
 \item A \textbf{SafeIoT pipeline contribution}: stage folders, a SHA-256 manifest, and a
