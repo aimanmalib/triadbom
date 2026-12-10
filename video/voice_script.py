@@ -29,6 +29,9 @@ PRONOUNCE = {
     "SBOM": "S-BOM",
     "CBOM": "C-BOM",
     "F1": "F one",
+    "ESP-IDF": "E S P I D F",
+    "LibTomCrypt": "Lib Tom Crypt",
+    "LibTomMath": "Lib Tom Math",
 }
 
 # Per-line spoken overrides, they take precedence over PRONOUNCE (the opening line was misheard as another word).

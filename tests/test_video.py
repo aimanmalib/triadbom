@@ -93,6 +93,12 @@ class TimelineTest(unittest.TestCase):
         self.assertEqual(text.count("Dialogue:"), len(cards))
         self.assertIsNone(re.search(r"[{}\\]", "".join(c["text"] for c in cards)))
 
+    def test_srt_numbers_cards_and_uses_comma_milliseconds(self):
+        cards = [{"text": "One two.", "a": 0.5, "b": 1.25}, {"text": "Three.", "a": 61.0, "b": 61.1}]
+        text = timeline.srt(cards)
+        self.assertEqual(text.split("\n\n")[0], "1\n00:00:00,500 --> 00:00:01,250\nOne two.")
+        self.assertIn("2\n00:01:01,000 --> 00:01:01,400\nThree.", text)
+
 
 class RepoVideoTest(unittest.TestCase):
     """The committed narration and edit list agree with slides/content.json."""
@@ -107,6 +113,11 @@ class RepoVideoTest(unittest.TestCase):
         bs = voice_script._slides()
         values = bs.token_values(self.content, ROOT / "results", ROOT)
         self.assertEqual(voice_script.build(self.content, values, bs.fill), self.skrip)
+
+    def test_committed_srt_speaks_the_current_narration(self):
+        blocks = (VIDEO / "narration.srt").read_text(encoding="utf-8").strip().split("\n\n")
+        said = " ".join(b.split("\n", 2)[2] for b in blocks)
+        self.assertEqual(said.split(), " ".join(b["sari"] for b in self.skrip["baris"]).split())
 
     def test_every_screen_segment_has_an_edit_entry(self):
         screens = [s["id"] for s in self.content["segments"] if "screen" in s]

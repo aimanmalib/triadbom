@@ -41,10 +41,17 @@ def presenter(authors_tex: Path) -> str:
     return m.group(1).strip()
 
 
+def triad_values(results: Path) -> dict[str, str]:
+    """Seeded errors in the triad example (results/triad_example.json): planted and caught."""
+    seeds = json.loads((results / "triad_example.json").read_text(encoding="utf-8"))["seeds"]
+    return {"nTriadSeeds": str(len(seeds)), "nTriadSeedsDetected": str(sum(1 for s in seeds if s["detected"]))}
+
+
 def token_values(content: dict, results: Path, root: Path) -> dict[str, str]:
     """{nMacro} -> plain-text number (LaTeX thousands separator removed), plus content values and presenter."""
     gen = _gen_numbers()
     values = {gen.macro_name(k): v.replace("{,}", ",") for k, v in gen.collect(results, root).items()}
+    values.update(triad_values(results))
     values["presenter"] = presenter(root / "paper" / "authors.tex")
     values.update(content.get("values", {}))
     return values

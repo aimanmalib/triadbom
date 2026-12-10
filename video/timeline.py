@@ -110,6 +110,18 @@ def ass(cards: list[dict], edit: dict) -> str:
     return "\n".join(head + lines) + "\n"
 
 
+def _srt_ts(s: float) -> str:
+    ms = round(s * 1000)
+    return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+
+
+def srt(cards: list[dict]) -> str:
+    """SubRip captions with the same cards and timings as the burned ASS captions (for players and uploads)."""
+    blocks = [f"{i}\n{_srt_ts(k['a'])} --> {_srt_ts(max(k['b'], k['a'] + 0.4))}\n{k['text']}\n"
+              for i, k in enumerate(cards, 1)]
+    return "\n".join(blocks)
+
+
 def captions(segs: list[dict], lines: dict[str, str], voices: dict[str, dict], spoken: dict[str, dict[str, str]],
              edit: dict) -> list[dict]:
     """Caption cards for the whole video, on the video clock; each card ends before the next one starts."""

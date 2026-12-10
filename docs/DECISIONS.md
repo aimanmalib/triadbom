@@ -445,3 +445,18 @@ Short record of project-level decisions. Each entry states the decision, the rea
   robots.txt points automated clients to it). Earlier corpus fetches used the release links with the old parser;
   the bytes are the same (every artefact is pinned by SHA-256).
 - Undo: revert the commits; `TRIADBOM_LOCAL=0` forces the release path inside a checkout for testing.
+
+## D31. Final pitch video follows a revised storyboard
+- Order: title, problem (existing tools and their recall), the pipeline slide built in three steps (unpack,
+  extract evidence, verify), then the real `run.sh quick` run and the Voice PE report with all three documents:
+  the vendor's AI-BOM and the seeded test SBOM and CBOM, labelled as such on screen and in the narration. One
+  finding from each of the S, C, A and X families is opened by a real click. The audit slide cuts to the
+  statically bundled LibTomCrypt/LibTomMath finding in the Archer C7 report; the benchmark slide says plainly that
+  it was built with our own extractors, so the audit of real images is the stronger evidence.
+- The seeded-error counts in the narration come from `results/triad_example.json` (`slides/build_slides.py`
+  `triad_values`), like every other number.
+- The terminal segment replays a new recording from a fresh clone with an empty cache (the earlier recording showed
+  finding counts from before the example was re-recorded).
+- `video/narration.srt` is written by `video/compose.py stage` from the same caption cards as the burned captions,
+  and a test checks it speaks the current narration.
+- Undo: revert the commit; the previous slides and narration come back with it.

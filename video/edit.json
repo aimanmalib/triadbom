@@ -26,49 +26,32 @@
    "hold_s": 2.6,
    "note": "Recorded run from a fresh clone with an empty download cache, replayed at {speed}x speed"
   },
-  "demo-archer": {
-   "kind": "report",
-   "report": "safeiot/4_analysis_output/triadbom/example/openwrt-25.12.6-archer-c7-v5/report.html",
-   "steps": [
-    {
-     "at": "Each one names",
-     "scroll": "#h-find"
-    },
-    {
-     "at": "Here an undeclared",
-     "open": "#r-S1"
-    },
-    {
-     "at": "Here, a version",
-     "open": "#r-S3a"
-    },
-    {
-     "at": "In the crypto",
-     "open": "#r-C4"
-    }
-   ]
-  },
-  "demo-vpe": {
+  "demo-triad": {
    "kind": "report",
    "report": "safeiot/4_analysis_output/triadbom/example/voice-pe-26.11.0/report.html",
    "steps": [
     {
-     "at": "and matches",
+     "at": "are seeded test documents",
+     "scroll": "#h-sum"
+    },
+    {
+     "at": "version disagrees",
+     "open": "#r-S3b"
+    },
+    {
+     "at": "triple DES is declared",
+     "open": "#r-C4"
+    },
+    {
+     "at": "the vendor's model files",
      "open": "#r-A2"
     },
     {
-     "at": "But the model cards",
-     "scroll": "#r-A2 .finding"
-    },
-    {
-     "at": "and the firmware embeds",
-     "open": "#r-X2"
-    },
-    {
-     "at": "Those are cross",
+     "at": "across documents",
      "open": "#r-X2"
     }
-   ]
+   ],
+   "why": "one device with all three documents (Track 2 asks for it); one finding from each of the S, C, A and X families"
   }
  },
  "captions": {
@@ -82,17 +65,17 @@
   "why": "one line in the empty centre of the template's footer band, clear of the logo, the event name and slide content"
  },
  "inserts": {
-  "title": {
+  "audit": {
    "kind": "report",
-   "at": "and checks every claim",
+   "at": "one thing no published",
    "report": "safeiot/4_analysis_output/triadbom/example/openwrt-25.12.6-archer-c7-v5/report.html",
    "steps": [
     {
-     "at": "evidence pulled",
-     "scroll": "#h-find"
+     "at": "appear compiled into Dropbear",
+     "open": "#r-X1"
     }
    ],
-   "why": "the real report is on screen within the first seconds, over the title narration"
+   "why": "the statically bundled crypto finding, shown in the real Archer C7 report"
   }
  }
 }

@@ -1,0 +1,351 @@
+1
+00:00:00,300 --> 00:00:02,060
+A bill of materials is a claim.
+
+2
+00:00:02,060 --> 00:00:05,630
+TriadBOM, our Track 2 entry, checks those claims
+
+3
+00:00:05,630 --> 00:00:07,190
+against the firmware itself.
+
+4
+00:00:08,000 --> 00:00:10,773
+Regulators and buyers now ask IoT vendors for
+
+5
+00:00:10,773 --> 00:00:14,170
+software, cryptographic and AI bills of materials.
+
+6
+00:00:14,320 --> 00:00:16,667
+Existing tools generate these documents or score
+
+7
+00:00:16,667 --> 00:00:19,500
+their fields; we found none that checks all three
+
+8
+00:00:19,500 --> 00:00:21,013
+against the shipped firmware.
+
+9
+00:00:21,013 --> 00:00:23,810
+On planted contradictions, the best existing tool
+
+10
+00:00:23,810 --> 00:00:27,840
+reached a recall of 0.33, and all of them combined
+
+11
+00:00:27,840 --> 00:00:29,210
+0.69.
+
+12
+00:00:30,000 --> 00:00:32,160
+TriadBOM works evidence first.
+
+13
+00:00:32,160 --> 00:00:33,880
+Step one unpacks the image.
+
+14
+00:00:33,880 --> 00:00:37,093
+A format it cannot open is labelled unverifiable,
+
+15
+00:00:37,093 --> 00:00:38,010
+never guessed.
+
+16
+00:00:38,833 --> 00:00:41,083
+Step two extracts evidence:
+
+17
+00:00:41,185 --> 00:00:43,937
+installed packages, linked libraries, cryptographic
+
+18
+00:00:43,937 --> 00:00:46,731
+constants, certificates and keys, and embedded
+
+19
+00:00:46,731 --> 00:00:48,443
+TensorFlow Lite models.
+
+20
+00:00:49,233 --> 00:00:52,313
+Step three checks every claim against that evidence
+
+21
+00:00:52,313 --> 00:00:55,053
+and across the three documents, and labels each
+
+22
+00:00:55,053 --> 00:00:58,625
+finding confirmed, needs review, or unverifiable,
+
+23
+00:00:58,625 --> 00:00:59,803
+with its evidence.
+
+24
+00:01:00,600 --> 00:01:02,290
+Here it is, running for real.
+
+25
+00:01:03,167 --> 00:01:05,867
+From a fresh clone, one harness command downloads
+
+26
+00:01:05,867 --> 00:01:08,780
+two public images, checks their published hashes and
+
+27
+00:01:08,780 --> 00:01:12,297
+scans both, in well under a minute, exit code 0.
+
+28
+00:01:13,000 --> 00:01:15,550
+This is the report for the Home Assistant Voice PE
+
+29
+00:01:15,550 --> 00:01:18,733
+speaker, firmware 26.11.0.
+
+30
+00:01:18,733 --> 00:01:20,780
+At the top are its three documents.
+
+31
+00:01:20,780 --> 00:01:22,780
+The AI-BOM is the vendor's own:
+
+32
+00:01:22,780 --> 00:01:24,984
+the release manifest and the model files it
+
+33
+00:01:24,984 --> 00:01:28,024
+publishes. The SBOM and CBOM are seeded test
+
+34
+00:01:28,024 --> 00:01:30,952
+documents. The vendor publishes neither, so we wrote
+
+35
+00:01:30,952 --> 00:01:34,486
+them and planted 6 errors on purpose, and 6 of 6 are
+
+36
+00:01:34,486 --> 00:01:37,712
+caught. In the SBOM, the declared ESP-IDF version
+
+37
+00:01:37,712 --> 00:01:40,440
+disagrees with the one the image header records.
+
+38
+00:01:40,440 --> 00:01:43,373
+In the CBOM, triple DES is declared, but the image
+
+39
+00:01:43,373 --> 00:01:44,787
+shows no evidence of it.
+
+40
+00:01:44,787 --> 00:01:48,013
+In the AI-BOM, the vendor's model files match the 5
+
+41
+00:01:48,013 --> 00:01:50,800
+embedded models byte for byte, but the model cards
+
+42
+00:01:50,800 --> 00:01:52,910
+leave out training data and a hash.
+
+43
+00:01:52,910 --> 00:01:55,848
+And across documents, the image carries a TensorFlow
+
+44
+00:01:55,848 --> 00:01:58,240
+Lite runtime that no SBOM declares.
+
+45
+00:01:58,240 --> 00:02:01,260
+Every finding names its claim, its rule, its label
+
+46
+00:02:01,260 --> 00:02:03,650
+and where its evidence sits in the image.
+
+47
+00:02:04,433 --> 00:02:06,973
+On real firmware, the documents are the vendors'
+
+48
+00:02:06,973 --> 00:02:12,033
+own. Against the official SBOMs of OpenWrt 25.12.6,
+
+49
+00:02:12,033 --> 00:02:17,073
+87.5 percent of 152 images ship packages their SBOM
+
+50
+00:02:17,073 --> 00:02:23,841
+does not list. 2,486 of those 2,487 packages follow
+
+51
+00:02:23,841 --> 00:02:26,553
+from publishing one SBOM per target:
+
+52
+00:02:26,553 --> 00:02:29,853
+a granularity gap, not a mistake, but a buyer cannot
+
+53
+00:02:29,853 --> 00:02:33,580
+see it. Across all 167 images, a second tool
+
+54
+00:02:33,580 --> 00:02:41,003
+re-derived 21,575 of 21,575 confirmed checks.
+
+55
+00:02:41,013 --> 00:02:43,953
+And one thing no published SBOM mentions:
+
+56
+00:02:43,953 --> 00:02:47,377
+LibTomCrypt and LibTomMath appear compiled into
+
+57
+00:02:47,377 --> 00:02:51,563
+Dropbear in 167 of 167 images.
+
+58
+00:02:52,433 --> 00:02:55,660
+To compare with existing tools, we injected 18 kinds
+
+59
+00:02:55,660 --> 00:02:59,003
+of contradiction into copies of 20 real images:
+
+60
+00:02:59,273 --> 00:03:03,062
+1,051 labelled cases, plus clean controls for false
+
+61
+00:03:03,062 --> 00:03:06,253
+alarms. Five existing tools and two scripted
+
+62
+00:03:06,253 --> 00:03:10,283
+baselines, taken together, reach a recall of 0.69,
+
+63
+00:03:10,313 --> 00:03:13,433
+and 4 classes of error are missed by all of them.
+
+64
+00:03:13,433 --> 00:03:18,561
+TriadBOM detects 1,051 of 1,051, but we built that
+
+65
+00:03:18,561 --> 00:03:21,201
+benchmark with our own extractors, so the audit of
+
+66
+00:03:21,201 --> 00:03:23,403
+real images is the stronger evidence.
+
+67
+00:03:24,133 --> 00:03:27,433
+TriadBOM is built to sit in the SafeIoT pipeline.
+
+68
+00:03:27,433 --> 00:03:30,035
+The repository ships a safeiot folder in the
+
+69
+00:03:30,035 --> 00:03:32,824
+pipeline's own layout, with the analysis object,
+
+70
+00:03:32,824 --> 00:03:36,213
+preprocessing, security analysis and output stages
+
+71
+00:03:36,213 --> 00:03:39,306
+and a harness script, tested in a fresh clone of the
+
+72
+00:03:39,306 --> 00:03:41,183
+official pipeline repository.
+
+73
+00:03:41,221 --> 00:03:44,280
+Once evidence is stored, re-checking a changed BOM
+
+74
+00:03:44,280 --> 00:03:47,653
+takes a median of 13 milliseconds, so it can gate
+
+75
+00:03:47,653 --> 00:03:49,722
+every firmware release in CI.
+
+76
+00:03:49,722 --> 00:03:52,593
+Manufacturers can run it before they publish, and
+
+77
+00:03:52,593 --> 00:03:55,070
+auditors and buyers can check the claims they are
+
+78
+00:03:55,070 --> 00:03:55,663
+handed.
+
+79
+00:03:56,533 --> 00:03:58,173
+The limits are honest ones.
+
+80
+00:03:58,173 --> 00:04:00,733
+The software rules trust the package database inside
+
+81
+00:04:00,733 --> 00:04:03,613
+the image, so a database edited to agree with a
+
+82
+00:04:03,613 --> 00:04:05,133
+wrong SBOM would pass.
+
+83
+00:04:05,133 --> 00:04:08,430
+Encrypted images stay unverifiable, stripped or
+
+84
+00:04:08,430 --> 00:04:11,310
+static binaries give weaker evidence labelled for
+
+85
+00:04:11,310 --> 00:04:15,473
+review, and we evaluated OpenWrt and one ESP32
+
+86
+00:04:15,473 --> 00:04:18,523
+product. TriadBOM is open source under the MIT
+
+87
+00:04:18,523 --> 00:04:21,478
+licence; the code, data and paper are in the
+
+88
+00:04:21,478 --> 00:04:23,103
+repository on screen.

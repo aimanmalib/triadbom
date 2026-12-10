@@ -93,6 +93,8 @@ def stage(args, edit: dict, content: dict) -> int:
     spoken = {s["id"]: voice_script.spoken_forms(s["id"]) for s in segs}
     cards = timeline.captions(segs, lines, voices, spoken, edit)
     (work / "captions.ass").write_text(timeline.ass(cards, edit), encoding="utf-8")
+    (work / "captions.srt").write_text(timeline.srt(cards), encoding="utf-8")
+    (HERE / "narration.srt").write_text(timeline.srt(cards), encoding="utf-8")  # tracked copy next to the script
     for sub in ("slides", "voice", "fonts"):
         (work / sub).mkdir(parents=True, exist_ok=True)
     for s in segs:
