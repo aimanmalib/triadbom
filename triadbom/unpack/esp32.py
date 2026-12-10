@@ -84,8 +84,32 @@ def find_app_desc(data: bytes, segments: list[dict]) -> dict | None:
     return None
 
 
+def esp8266_header(data: bytes) -> dict | None:
+    """The ESP8266 layout (8-byte header, entry point in instruction RAM, segments that fit), else None."""
+    cfg = config.load("unpack")["esp8266"]
+    if len(data) < cfg["header_bytes"]:
+        return None
+    count, entry = data[1], struct.unpack_from("<I", data, 4)[0]
+    if not any(lo <= entry < hi for lo, hi in cfg["entry_ranges"]):
+        return None
+    pos, segments = cfg["header_bytes"], []
+    for _ in range(count):
+        if pos + SEGMENT.size > len(data):
+            return None
+        load_addr, length = SEGMENT.unpack_from(data, pos)
+        pos += SEGMENT.size + length
+        if pos > len(data):
+            return None
+        segments.append({"load_addr": load_addr, "length": length})
+    return {"entry_addr": entry, "segments": segments}
+
+
 def parse(path: Path) -> UnpackResult:
     data = Path(path).read_bytes()
+    legacy = esp8266_header(data)
+    if legacy is not None:
+        cfg = config.load("unpack")["esp8266"]
+        return UnpackResult("", "", 0, cfg["format"], False, offset=0, details={"header": legacy}, reason=cfg["reason"])
     h = HEADER.unpack_from(data, 0)
     header = {
         "segment_count": h[1], "spi_mode": h[2], "spi_speed_size": h[3], "entry_addr": h[4],

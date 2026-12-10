@@ -1,0 +1,624 @@
+{
+  "schema": "triadbom.scan/1",
+  "tool": {
+    "name": "triadbom",
+    "version": "0.1.0"
+  },
+  "image": {
+    "image": "romfs0.img",
+    "sha256": "f5dd7a04155fa819aab39d9b8d20528f8dd5669c2f9b41bc9dcc751277857e9b",
+    "size": 1006372,
+    "format": "micropython-romfs",
+    "verifiable": true,
+    "offset": 0,
+    "layers": [],
+    "details": {
+      "files": 14,
+      "bytes": 1005812
+    },
+    "reason": null
+  },
+  "documents": [],
+  "evidence": {
+    "package_db": {
+      "kind": "none",
+      "path": "",
+      "sha256": "",
+      "packages": 0
+    },
+    "packages": [],
+    "elf_files": 0,
+    "integrity": {
+      "kind": "none",
+      "executables": 0,
+      "unowned": 0,
+      "packages_with_missing_files": 0,
+      "digests_checked": 0,
+      "digests_skipped": 0,
+      "packages_with_digest_mismatch": 0,
+      "digest_reason": ""
+    },
+    "publisher_index": null,
+    "versions": [],
+    "firmware_files": 0,
+    "crypto": {
+      "libraries": [],
+      "algorithms": {},
+      "algorithm_locations": {},
+      "protocol": [],
+      "scanned_at": "2026-12-10T02:47:54+00:00",
+      "certificates": [],
+      "private_keys": []
+    },
+    "models": [
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 7760,
+        "size_method": "file",
+        "sha256": "684c7e4727409e26759cbb13e587fe25345a2cca163616e22a83d9265ea11644",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "CAST",
+          "CONCATENATION",
+          "CUSTOM:SignalEnergy",
+          "CUSTOM:SignalFftAutoScale",
+          "CUSTOM:SignalFilterBank",
+          "CUSTOM:SignalFilterBankLog",
+          "CUSTOM:SignalFilterBankSpectralSubtraction",
+          "CUSTOM:SignalFilterBankSquareRoot",
+          "CUSTOM:SignalPCAN",
+          "CUSTOM:SignalRfft",
+          "CUSTOM:SignalWindow",
+          "MUL",
+          "RESHAPE",
+          "STRIDED_SLICE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              480
+            ],
+            "dtype": "INT16",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              40
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "description": "MLIR Converted.",
+        "container": "/audio_preprocessor.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 189816,
+        "size_method": "file",
+        "sha256": "e803bb4e93b10f7a19d4243bcc39698599a723f3128e19d3f90e0b1c0bc88dd8",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "ADD",
+          "CONV_2D",
+          "DEPTHWISE_CONV_2D",
+          "DEQUANTIZE",
+          "MAX_POOL_2D",
+          "PAD",
+          "QUANTIZE",
+          "RESHAPE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              128,
+              128,
+              3
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              512,
+              16
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          },
+          {
+            "shape": [
+              1,
+              512,
+              1
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          },
+          {
+            "shape": [
+              1,
+              384,
+              1
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          },
+          {
+            "shape": [
+              1,
+              384,
+              16
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "description": "MLIR Converted.",
+        "container": "/blazeface_front_128.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 57040,
+        "size_method": "file",
+        "sha256": "fc3aec94b4b02dc6819db3e2d63bfd8055c9757fb350008538d4c1604aea4cb4",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "ADD",
+          "CONV_2D",
+          "DEPTHWISE_CONV_2D",
+          "PAD",
+          "SOFTMAX"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              96,
+              96,
+              3
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.003921569
+            ],
+            "zero_point": [
+              -128
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              12,
+              12,
+              2
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.00390625
+            ],
+            "zero_point": [
+              -128
+            ]
+          }
+        ],
+        "description": "MLIR Converted.",
+        "container": "/fomo_face_detection.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 10600,
+        "size_method": "file",
+        "sha256": "8a4d02e8fd6de85a02b28b7aa5f38da87873e05b5fac4f4f1ecec291285f1000",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "DEQUANTIZE",
+          "FULLY_CONNECTED",
+          "QUANTIZE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              36
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "description": "MLIR Converted.",
+        "container": "/force_int_quant.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 18800,
+        "size_method": "file",
+        "sha256": "09e5e2a9dfb2d8ed78802bf18ce297bff54281a66ca18e0c23d69ca14f822a83",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "DEPTHWISE_CONV_2D",
+          "FULLY_CONNECTED",
+          "RESHAPE",
+          "SOFTMAX"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              1960
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.101715684
+            ],
+            "zero_point": [
+              -128
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              4
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.00390625
+            ],
+            "zero_point": [
+              -128
+            ]
+          }
+        ],
+        "description": "TOCO Converted.",
+        "container": "/micro_speech.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 300568,
+        "size_method": "file",
+        "sha256": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "AVERAGE_POOL_2D",
+          "CONV_2D",
+          "DEPTHWISE_CONV_2D",
+          "RESHAPE",
+          "SOFTMAX"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              96,
+              96,
+              1
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.007843138
+            ],
+            "zero_point": [
+              -1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              2
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.00390625
+            ],
+            "zero_point": [
+              -128
+            ]
+          }
+        ],
+        "description": "TOCO Converted.",
+        "container": "/person_detect.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 339448,
+        "size_method": "file",
+        "sha256": "49ab539e32a4337a6d9fd379ee348c64c9724806a4b71296dd7df76941192403",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "CONV_2D",
+          "DEPTHWISE_CONV_2D",
+          "DEQUANTIZE",
+          "MAX_POOL_2D",
+          "QUANTIZE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              192,
+              192,
+              3
+            ],
+            "dtype": "UINT8",
+            "scale": [
+              0.003921569
+            ],
+            "zero_point": [
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              12,
+              12,
+              30
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "description": "MLIR Converted.",
+        "container": "/yolo_lc_192.tflite"
+      }
+    ]
+  },
+  "compliance": [],
+  "summary": {
+    "findings": 7,
+    "by_verdict": {
+      "CONFIRMED": 7
+    },
+    "by_rule": {
+      "A1": {
+        "CONFIRMED": 7
+      }
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "684c7e4727409e26759cbb13e587fe25345a2cca163616e22a83d9265ea11644",
+          "attribute": "present",
+          "value": "684c7e4727409e26759cbb13e587fe25345a2cca163616e22a83d9265ea11644",
+          "artifact_path": "/audio_preprocessor.tflite",
+          "offset": 0,
+          "sha256": "684c7e4727409e26759cbb13e587fe25345a2cca163616e22a83d9265ea11644",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "684c7e4727409e26",
+        "offset": 0,
+        "size": 7760,
+        "size_method": "file",
+        "operators": 14
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "e803bb4e93b10f7a19d4243bcc39698599a723f3128e19d3f90e0b1c0bc88dd8",
+          "attribute": "present",
+          "value": "e803bb4e93b10f7a19d4243bcc39698599a723f3128e19d3f90e0b1c0bc88dd8",
+          "artifact_path": "/blazeface_front_128.tflite",
+          "offset": 0,
+          "sha256": "e803bb4e93b10f7a19d4243bcc39698599a723f3128e19d3f90e0b1c0bc88dd8",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "e803bb4e93b10f7a",
+        "offset": 0,
+        "size": 189816,
+        "size_method": "file",
+        "operators": 8
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "fc3aec94b4b02dc6819db3e2d63bfd8055c9757fb350008538d4c1604aea4cb4",
+          "attribute": "present",
+          "value": "fc3aec94b4b02dc6819db3e2d63bfd8055c9757fb350008538d4c1604aea4cb4",
+          "artifact_path": "/fomo_face_detection.tflite",
+          "offset": 0,
+          "sha256": "fc3aec94b4b02dc6819db3e2d63bfd8055c9757fb350008538d4c1604aea4cb4",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "fc3aec94b4b02dc6",
+        "offset": 0,
+        "size": 57040,
+        "size_method": "file",
+        "operators": 5
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "8a4d02e8fd6de85a02b28b7aa5f38da87873e05b5fac4f4f1ecec291285f1000",
+          "attribute": "present",
+          "value": "8a4d02e8fd6de85a02b28b7aa5f38da87873e05b5fac4f4f1ecec291285f1000",
+          "artifact_path": "/force_int_quant.tflite",
+          "offset": 0,
+          "sha256": "8a4d02e8fd6de85a02b28b7aa5f38da87873e05b5fac4f4f1ecec291285f1000",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "8a4d02e8fd6de85a",
+        "offset": 0,
+        "size": 10600,
+        "size_method": "file",
+        "operators": 3
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "09e5e2a9dfb2d8ed78802bf18ce297bff54281a66ca18e0c23d69ca14f822a83",
+          "attribute": "present",
+          "value": "09e5e2a9dfb2d8ed78802bf18ce297bff54281a66ca18e0c23d69ca14f822a83",
+          "artifact_path": "/micro_speech.tflite",
+          "offset": 0,
+          "sha256": "09e5e2a9dfb2d8ed78802bf18ce297bff54281a66ca18e0c23d69ca14f822a83",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "09e5e2a9dfb2d8ed",
+        "offset": 0,
+        "size": 18800,
+        "size_method": "file",
+        "operators": 4
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d",
+          "attribute": "present",
+          "value": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d",
+          "artifact_path": "/person_detect.tflite",
+          "offset": 0,
+          "sha256": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "808cfdfc0cf3a6fa",
+        "offset": 0,
+        "size": 300568,
+        "size_method": "file",
+        "operators": 5
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "49ab539e32a4337a6d9fd379ee348c64c9724806a4b71296dd7df76941192403",
+          "attribute": "present",
+          "value": "49ab539e32a4337a6d9fd379ee348c64c9724806a4b71296dd7df76941192403",
+          "artifact_path": "/yolo_lc_192.tflite",
+          "offset": 0,
+          "sha256": "49ab539e32a4337a6d9fd379ee348c64c9724806a4b71296dd7df76941192403",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "49ab539e32a4337a",
+        "offset": 0,
+        "size": 339448,
+        "size_method": "file",
+        "operators": 5
+      }
+    }
+  ],
+  "elapsed_s": 0.07,
+  "byte_evidence": {
+    "ml_runtime": null,
+    "tflite_by_signature": 7
+  },
+  "fetch_s": 3.025
+}

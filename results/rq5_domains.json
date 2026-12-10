@@ -1,0 +1,464 @@
+{
+  "schema": "triadbom.rq5-domains/1",
+  "images": [
+    {
+      "id": "openipc-t31",
+      "name": "OpenIPC T31",
+      "device_class": "ip-camera",
+      "class_label": "IP camera",
+      "project": "OpenIPC",
+      "edge_ai_family": null,
+      "release": "openipc/firmware@nightly-20261209-d6290e3",
+      "member": {
+        "name": "firmware.bin.t31",
+        "sha256": "668aa5ada8a482aa03ad2c28be8d81c7457f6b2dea642320c31b86b66eb55470",
+        "size": 7012352
+      },
+      "format": "squashfs",
+      "label": "UNPACKED",
+      "reason": null,
+      "evidence": {
+        "build_descriptor": null,
+        "package_db": "none",
+        "packages": 0,
+        "elf_files": 83,
+        "version_strings": 6,
+        "crypto_libraries": 4,
+        "algorithms": 13,
+        "certificates": 53,
+        "models": 0,
+        "tflite_by_signature": 0,
+        "ml_runtime": false
+      },
+      "published_boms": [],
+      "release_assets": 165,
+      "summary": {
+        "findings": 8,
+        "by_verdict": {
+          "CONFIRMED": 3,
+          "NEEDS-REVIEW": 4,
+          "NONE-FOUND": 1
+        },
+        "by_rule": {
+          "A1": {
+            "NONE-FOUND": 1
+          },
+          "C1": {
+            "CONFIRMED": 1,
+            "NEEDS-REVIEW": 2
+          },
+          "C4": {
+            "CONFIRMED": 1
+          },
+          "X1": {
+            "CONFIRMED": 1,
+            "NEEDS-REVIEW": 2
+          }
+        }
+      },
+      "elapsed_s": 2.206
+    },
+    {
+      "id": "tasmota-esp8266",
+      "name": "Tasmota ESP8266",
+      "device_class": "smart-plug",
+      "class_label": "smart plug",
+      "project": "Tasmota",
+      "edge_ai_family": null,
+      "release": "arendst/Tasmota@v16.0.0",
+      "member": {
+        "name": "tasmota.bin",
+        "sha256": "f928bbcd8cec62156a6165828844ff40c406b358c4dba9a4d445bd60056c9b14",
+        "size": 667056
+      },
+      "format": "esp8266-app",
+      "label": "UNVERIFIABLE",
+      "reason": "esp8266_no_build_descriptor",
+      "evidence": {
+        "build_descriptor": null,
+        "package_db": null,
+        "packages": 0,
+        "elf_files": 0,
+        "version_strings": 0,
+        "crypto_libraries": 0,
+        "algorithms": 0,
+        "certificates": 0,
+        "models": 0,
+        "tflite_by_signature": 0,
+        "ml_runtime": false
+      },
+      "published_boms": [],
+      "release_assets": 287,
+      "summary": {
+        "findings": 1,
+        "by_verdict": {
+          "UNVERIFIABLE": 1
+        },
+        "by_rule": {
+          "U0": {
+            "UNVERIFIABLE": 1
+          }
+        }
+      },
+      "elapsed_s": 0.002
+    },
+    {
+      "id": "tasmota-esp32",
+      "name": "Tasmota ESP32",
+      "device_class": "smart-plug",
+      "class_label": "smart plug",
+      "project": "Tasmota",
+      "edge_ai_family": null,
+      "release": "arendst/Tasmota@v16.0.0",
+      "member": {
+        "name": "tasmota32.bin",
+        "sha256": "977fd69e58cbae01b8298dade7e7a30eefa5ac5c58b06e021ee63618bfc9add6",
+        "size": 2234912
+      },
+      "format": "esp32-app",
+      "label": "UNPACKED",
+      "reason": null,
+      "evidence": {
+        "build_descriptor": null,
+        "package_db": null,
+        "packages": 0,
+        "elf_files": 0,
+        "version_strings": 0,
+        "crypto_libraries": 0,
+        "algorithms": 4,
+        "certificates": 0,
+        "models": 0,
+        "tflite_by_signature": 0,
+        "ml_runtime": false
+      },
+      "published_boms": [],
+      "release_assets": 287,
+      "summary": {
+        "findings": 3,
+        "by_verdict": {
+          "NONE-FOUND": 1,
+          "NEEDS-REVIEW": 2
+        },
+        "by_rule": {
+          "A1": {
+            "NONE-FOUND": 1
+          },
+          "C1": {
+            "NEEDS-REVIEW": 1
+          },
+          "C4": {
+            "NEEDS-REVIEW": 1
+          }
+        }
+      },
+      "elapsed_s": 0.159
+    },
+    {
+      "id": "meshtastic-tbeam",
+      "name": "Meshtastic T-Beam",
+      "device_class": "lora-sensor-node",
+      "class_label": "LoRa node",
+      "project": "Meshtastic",
+      "edge_ai_family": null,
+      "release": "meshtastic/firmware@v2.8.3.65961e2",
+      "member": {
+        "name": "firmware-tbeam-2.8.3.65961e2.bin",
+        "sha256": "12c7b4c73ecbe92fe54984269bc015938c37e09c3c03baccf04cafb0f6335083",
+        "size": 2082352
+      },
+      "format": "esp32-app",
+      "label": "UNPACKED",
+      "reason": null,
+      "evidence": {
+        "build_descriptor": "workspace 65961e2",
+        "package_db": null,
+        "packages": 0,
+        "elf_files": 0,
+        "version_strings": 0,
+        "crypto_libraries": 1,
+        "algorithms": 3,
+        "certificates": 0,
+        "models": 0,
+        "tflite_by_signature": 0,
+        "ml_runtime": false
+      },
+      "published_boms": [],
+      "release_assets": 20,
+      "summary": {
+        "findings": 3,
+        "by_verdict": {
+          "NONE-FOUND": 1,
+          "NEEDS-REVIEW": 1,
+          "CONFIRMED": 1
+        },
+        "by_rule": {
+          "A1": {
+            "NONE-FOUND": 1
+          },
+          "C4": {
+            "NEEDS-REVIEW": 1
+          },
+          "X1": {
+            "CONFIRMED": 1
+          }
+        }
+      },
+      "elapsed_s": 0.166
+    },
+    {
+      "id": "sensecap-a1102",
+      "name": "SenseCAP A1102",
+      "device_class": "vision-ai-sensor",
+      "class_label": "vision sensor",
+      "project": "Seeed SSCMA (Himax WE2)",
+      "edge_ai_family": "SSCMA / TFLite Micro",
+      "release": "Seeed-Studio/sscma-example-we2@20250102",
+      "member": {
+        "name": "sensecap_a1102_20250102.img",
+        "sha256": "e35bdec320d9455c919bb26321fa73a1a26ff019467f23ce469ad4d8860aebb3",
+        "size": 626688
+      },
+      "format": "unknown",
+      "label": "UNVERIFIABLE",
+      "reason": "unknown_format",
+      "evidence": {
+        "build_descriptor": null,
+        "package_db": null,
+        "packages": 0,
+        "elf_files": 0,
+        "version_strings": 0,
+        "crypto_libraries": 0,
+        "algorithms": 0,
+        "certificates": 0,
+        "models": 0,
+        "tflite_by_signature": 0,
+        "ml_runtime": true
+      },
+      "published_boms": [],
+      "release_assets": 3,
+      "summary": {
+        "findings": 1,
+        "by_verdict": {
+          "UNVERIFIABLE": 1
+        },
+        "by_rule": {
+          "U0": {
+            "UNVERIFIABLE": 1
+          }
+        }
+      },
+      "elapsed_s": 0.089
+    },
+    {
+      "id": "sensecap-watcher",
+      "name": "SenseCAP Watcher",
+      "device_class": "ai-camera-assistant",
+      "class_label": "AI camera",
+      "project": "SenseCAP Watcher",
+      "edge_ai_family": "ESP-SR",
+      "release": "Seeed-Studio/SenseCAP-Watcher-Firmware@fw-v1.1.7",
+      "member": {
+        "name": "V1.1.7/factory_firmware.bin",
+        "sha256": "520526ff477e64db859040f332ac43b2950a51ba6415c185140d2872354ad29f",
+        "size": 7447904
+      },
+      "format": "esp32-app",
+      "label": "UNPACKED",
+      "reason": null,
+      "evidence": {
+        "build_descriptor": "factory_firmware 1.1.7",
+        "package_db": null,
+        "packages": 0,
+        "elf_files": 0,
+        "version_strings": 0,
+        "crypto_libraries": 1,
+        "algorithms": 1,
+        "certificates": 0,
+        "models": 0,
+        "tflite_by_signature": 0,
+        "ml_runtime": false
+      },
+      "published_boms": [],
+      "release_assets": 1,
+      "summary": {
+        "findings": 3,
+        "by_verdict": {
+          "NONE-FOUND": 1,
+          "NEEDS-REVIEW": 1,
+          "CONFIRMED": 1
+        },
+        "by_rule": {
+          "A1": {
+            "NONE-FOUND": 1
+          },
+          "C4": {
+            "NEEDS-REVIEW": 1
+          },
+          "X1": {
+            "CONFIRMED": 1
+          }
+        }
+      },
+      "elapsed_s": 0.605
+    },
+    {
+      "id": "openmv-nicla-vision",
+      "name": "OpenMV Nicla Vision",
+      "device_class": "edge-ai-camera",
+      "class_label": "edge-AI camera",
+      "project": "OpenMV",
+      "edge_ai_family": "OpenMV / TFLite Micro",
+      "release": "openmv/openmv@v5.0.1",
+      "member": {
+        "name": "ARDUINO_NICLA_VISION/romfs0.img",
+        "sha256": "f5dd7a04155fa819aab39d9b8d20528f8dd5669c2f9b41bc9dcc751277857e9b",
+        "size": 1006372
+      },
+      "format": "micropython-romfs",
+      "label": "UNPACKED",
+      "reason": null,
+      "evidence": {
+        "build_descriptor": null,
+        "package_db": "none",
+        "packages": 0,
+        "elf_files": 0,
+        "version_strings": 0,
+        "crypto_libraries": 0,
+        "algorithms": 0,
+        "certificates": 0,
+        "models": 7,
+        "tflite_by_signature": 7,
+        "ml_runtime": false
+      },
+      "published_boms": [],
+      "release_assets": 1,
+      "summary": {
+        "findings": 7,
+        "by_verdict": {
+          "CONFIRMED": 7
+        },
+        "by_rule": {
+          "A1": {
+            "CONFIRMED": 7
+          }
+        }
+      },
+      "elapsed_s": 0.07
+    },
+    {
+      "id": "openmv-ae3",
+      "name": "OpenMV AE3",
+      "device_class": "edge-ai-camera",
+      "class_label": "edge-AI camera",
+      "project": "OpenMV",
+      "edge_ai_family": "OpenMV / TFLite Micro",
+      "release": "openmv/openmv@v5.0.1",
+      "member": {
+        "name": "OPENMV_AE3/romfs0.img",
+        "sha256": "a9a823c30736bd10523238d44c738e57ad13b6262f4bade615797782168126d3",
+        "size": 9269404
+      },
+      "format": "micropython-romfs",
+      "label": "UNPACKED",
+      "reason": null,
+      "evidence": {
+        "build_descriptor": null,
+        "package_db": "none",
+        "packages": 0,
+        "elf_files": 0,
+        "version_strings": 0,
+        "crypto_libraries": 0,
+        "algorithms": 0,
+        "certificates": 0,
+        "models": 12,
+        "tflite_by_signature": 12,
+        "ml_runtime": false
+      },
+      "published_boms": [],
+      "release_assets": 1,
+      "summary": {
+        "findings": 12,
+        "by_verdict": {
+          "CONFIRMED": 12
+        },
+        "by_rule": {
+          "A1": {
+            "CONFIRMED": 12
+          }
+        }
+      },
+      "elapsed_s": 0.204
+    },
+    {
+      "id": "esphome-s3-box-3",
+      "name": "ESPHome S3-Box-3",
+      "device_class": "voice-assistant",
+      "class_label": "voice satellite",
+      "project": "ESPHome",
+      "edge_ai_family": "ESPHome microWakeWord",
+      "release": "esphome/wake-word-voice-assistants@26.6.1",
+      "member": {
+        "name": "esp32-s3-box-3-esp32s3.ota.bin",
+        "sha256": "68b0a9f000b00bf85ebc0fee0b441ac600dd313ff0ea4392aefc603f5408417a",
+        "size": 4775408
+      },
+      "format": "esp32-app",
+      "label": "UNPACKED",
+      "reason": null,
+      "evidence": {
+        "build_descriptor": "esp32-s3-box-3 2026.5.3",
+        "package_db": null,
+        "packages": 0,
+        "elf_files": 0,
+        "version_strings": 2,
+        "crypto_libraries": 1,
+        "algorithms": 1,
+        "certificates": 0,
+        "models": 3,
+        "tflite_by_signature": 3,
+        "ml_runtime": true
+      },
+      "published_boms": [],
+      "release_assets": 42,
+      "summary": {
+        "findings": 7,
+        "by_verdict": {
+          "CONFIRMED": 5,
+          "NEEDS-REVIEW": 2
+        },
+        "by_rule": {
+          "A1": {
+            "CONFIRMED": 3
+          },
+          "A3": {
+            "NEEDS-REVIEW": 1
+          },
+          "C4": {
+            "NEEDS-REVIEW": 1
+          },
+          "X1": {
+            "CONFIRMED": 1
+          },
+          "X2": {
+            "CONFIRMED": 1
+          }
+        }
+      },
+      "elapsed_s": 0.415
+    }
+  ],
+  "totals": {
+    "images": 9,
+    "device_classes": 7,
+    "projects": 7,
+    "unpacked": 7,
+    "unverifiable": 2,
+    "edge_ai_families": 4,
+    "edge_ai_families_with_embedded_models": 2,
+    "embedded_models": 22,
+    "runtime_without_model": 1,
+    "releases_with_published_bom": 0,
+    "releases": 7,
+    "findings": 45
+  }
+}

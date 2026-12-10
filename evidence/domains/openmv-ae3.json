@@ -1,0 +1,1006 @@
+{
+  "schema": "triadbom.scan/1",
+  "tool": {
+    "name": "triadbom",
+    "version": "0.1.0"
+  },
+  "image": {
+    "image": "romfs0.img",
+    "sha256": "a9a823c30736bd10523238d44c738e57ad13b6262f4bade615797782168126d3",
+    "size": 9269404,
+    "format": "micropython-romfs",
+    "verifiable": true,
+    "offset": 0,
+    "layers": [],
+    "details": {
+      "files": 20,
+      "bytes": 9268604
+    },
+    "reason": null
+  },
+  "documents": [],
+  "evidence": {
+    "package_db": {
+      "kind": "none",
+      "path": "",
+      "sha256": "",
+      "packages": 0
+    },
+    "packages": [],
+    "elf_files": 0,
+    "integrity": {
+      "kind": "none",
+      "executables": 0,
+      "unowned": 0,
+      "packages_with_missing_files": 0,
+      "digests_checked": 0,
+      "digests_skipped": 0,
+      "packages_with_digest_mismatch": 0,
+      "digest_reason": ""
+    },
+    "publisher_index": null,
+    "versions": [],
+    "firmware_files": 0,
+    "crypto": {
+      "libraries": [],
+      "algorithms": {},
+      "algorithm_locations": {},
+      "protocol": [],
+      "scanned_at": "2026-12-10T02:47:55+00:00",
+      "certificates": [],
+      "private_keys": []
+    },
+    "models": [
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 7888,
+        "size_method": "file",
+        "sha256": "d76d885ec6556fe4c63b95abb9e5af208df384d270ff6dfad91ef11c35fcdf3d",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "CAST",
+          "CONCATENATION",
+          "CUSTOM:SignalEnergy",
+          "CUSTOM:SignalFftAutoScale",
+          "CUSTOM:SignalFilterBank",
+          "CUSTOM:SignalFilterBankLog",
+          "CUSTOM:SignalFilterBankSpectralSubtraction",
+          "CUSTOM:SignalFilterBankSquareRoot",
+          "CUSTOM:SignalPCAN",
+          "CUSTOM:SignalRfft",
+          "CUSTOM:SignalWindow",
+          "MUL",
+          "RESHAPE",
+          "STRIDED_SLICE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              480
+            ],
+            "dtype": "INT16",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              40
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "description": "Vela Optimised",
+        "container": "/audio_preprocessor.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 166624,
+        "size_method": "file",
+        "sha256": "75d9c76be0b67ff8706a034e2303fc87afccda2bb56bce0742788a2b278115ab",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "CUSTOM:ethos-u",
+          "DEQUANTIZE",
+          "QUANTIZE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              128,
+              128,
+              3
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              512,
+              16
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          },
+          {
+            "shape": [
+              1,
+              512,
+              1
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          },
+          {
+            "shape": [
+              1,
+              384,
+              1
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          },
+          {
+            "shape": [
+              1,
+              384,
+              16
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "description": "Vela Optimised",
+        "container": "/blazeface_front_128.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 710832,
+        "size_method": "file",
+        "sha256": "7d6b9d98b6db7523d153b72e92cf08bd1d5dff1f6d9d06748a92781c4e117e66",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "CUSTOM:ethos-u",
+          "DEQUANTIZE",
+          "QUANTIZE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              192,
+              192,
+              3
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              1,
+              1,
+              1404
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          },
+          {
+            "shape": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "description": "Vela Optimised",
+        "container": "/face_landmarks_192.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 37680,
+        "size_method": "file",
+        "sha256": "56f1e721cfa20566773ded457f8fc9d03ef938c17006552c7097970b2ac6b50d",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "CUSTOM:ethos-u"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              96,
+              96,
+              3
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.003921569
+            ],
+            "zero_point": [
+              -128
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              12,
+              12,
+              2
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.00390625
+            ],
+            "zero_point": [
+              -128
+            ]
+          }
+        ],
+        "description": "Vela Optimised",
+        "container": "/fomo_face_detection.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 10560,
+        "size_method": "file",
+        "sha256": "535ba745007b1a1ba026096b1c0b5fcdeaf984565f08447a4c05f16c050a37ac",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "CUSTOM:ethos-u",
+          "DEQUANTIZE",
+          "QUANTIZE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              36
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "description": "Vela Optimised",
+        "container": "/force_int_quant.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 2038448,
+        "size_method": "file",
+        "sha256": "6f41ac9bf8bcca256ddb1776159dd379a7356aade901b30fb88054fff1ae240a",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "CUSTOM:ethos-u",
+          "DEQUANTIZE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              224,
+              224,
+              3
+            ],
+            "dtype": "UINT8",
+            "scale": [
+              0.003921568
+            ],
+            "zero_point": [
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          },
+          {
+            "shape": [
+              1,
+              63
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          },
+          {
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          },
+          {
+            "shape": [
+              1,
+              63
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "description": "Vela Optimised",
+        "container": "/hand_landmarks_full_224.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 23696,
+        "size_method": "file",
+        "sha256": "653a1e0ab1d0598ba4abcc5ee6e3896b62dd3b070b4ac11a2b4adda55f1e7ae2",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "CUSTOM:ethos-u"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              1960
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.101715684
+            ],
+            "zero_point": [
+              -128
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              4
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.00390625
+            ],
+            "zero_point": [
+              -128
+            ]
+          }
+        ],
+        "description": "Vela Optimised",
+        "container": "/micro_speech.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 2356016,
+        "size_method": "file",
+        "sha256": "8dfc60adca428d5b6ec97ff124a1bcb29cd213bbea0ef6d9fd9f8b6dcf14c6d9",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "CUSTOM:ethos-u",
+          "DEQUANTIZE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              192,
+              192,
+              3
+            ],
+            "dtype": "UINT8",
+            "scale": [
+              0.007843138
+            ],
+            "zero_point": [
+              127
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              48,
+              48,
+              17
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "description": "Vela Optimised",
+        "container": "/movenet_singlepose_192.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 1320976,
+        "size_method": "file",
+        "sha256": "5265f5b8a0f7fee6073f77c7f0a2a6f73b5b80a34c41e1e52e539fae224c377d",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "CUSTOM:ethos-u",
+          "DEQUANTIZE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              192,
+              192,
+              3
+            ],
+            "dtype": "UINT8",
+            "scale": [
+              0.003921568
+            ],
+            "zero_point": [
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              2016,
+              1
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          },
+          {
+            "shape": [
+              1,
+              2016,
+              18
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "description": "Vela Optimised",
+        "container": "/palm_detection_full_192.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 244256,
+        "size_method": "file",
+        "sha256": "bba01b63cf9d3b5ea1be1af7eba92258325b740ed8a8a73e478456a834463d3f",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "CUSTOM:ethos-u"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              96,
+              96,
+              1
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.007843138
+            ],
+            "zero_point": [
+              -1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              2
+            ],
+            "dtype": "INT8",
+            "scale": [
+              0.00390625
+            ],
+            "zero_point": [
+              -128
+            ]
+          }
+        ],
+        "description": "Vela Optimised",
+        "container": "/person_detect.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 274864,
+        "size_method": "file",
+        "sha256": "d7cf08311373981e84b6b1462dad467bc4b4112dae6e2cb8c287721b8a58d2a2",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "CUSTOM:ethos-u",
+          "DEQUANTIZE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              192,
+              192,
+              3
+            ],
+            "dtype": "UINT8",
+            "scale": [
+              0.003921569
+            ],
+            "zero_point": [
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              12,
+              12,
+              30
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "description": "Vela Optimised",
+        "container": "/yolo_lc_192.tflite"
+      },
+      {
+        "format": "tflite",
+        "offset": 0,
+        "size": 1994976,
+        "size_method": "file",
+        "sha256": "13b15eb4cdd84e8591a335d2879ace025dedcb2ece91ddb0fb88dafbdd8f22f3",
+        "schema_version": 3,
+        "subgraphs": 1,
+        "operators": [
+          "CUSTOM:ethos-u",
+          "DEQUANTIZE"
+        ],
+        "inputs": [
+          {
+            "shape": [
+              1,
+              192,
+              192,
+              3
+            ],
+            "dtype": "UINT8",
+            "scale": [
+              0.003921569
+            ],
+            "zero_point": [
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "shape": [
+              1,
+              5,
+              756
+            ],
+            "dtype": "FLOAT32",
+            "scale": [],
+            "zero_point": []
+          }
+        ],
+        "description": "Vela Optimised",
+        "container": "/yolov8n_192.tflite"
+      }
+    ]
+  },
+  "compliance": [],
+  "summary": {
+    "findings": 12,
+    "by_verdict": {
+      "CONFIRMED": 12
+    },
+    "by_rule": {
+      "A1": {
+        "CONFIRMED": 12
+      }
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "d76d885ec6556fe4c63b95abb9e5af208df384d270ff6dfad91ef11c35fcdf3d",
+          "attribute": "present",
+          "value": "d76d885ec6556fe4c63b95abb9e5af208df384d270ff6dfad91ef11c35fcdf3d",
+          "artifact_path": "/audio_preprocessor.tflite",
+          "offset": 0,
+          "sha256": "d76d885ec6556fe4c63b95abb9e5af208df384d270ff6dfad91ef11c35fcdf3d",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "d76d885ec6556fe4",
+        "offset": 0,
+        "size": 7888,
+        "size_method": "file",
+        "operators": 14
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "75d9c76be0b67ff8706a034e2303fc87afccda2bb56bce0742788a2b278115ab",
+          "attribute": "present",
+          "value": "75d9c76be0b67ff8706a034e2303fc87afccda2bb56bce0742788a2b278115ab",
+          "artifact_path": "/blazeface_front_128.tflite",
+          "offset": 0,
+          "sha256": "75d9c76be0b67ff8706a034e2303fc87afccda2bb56bce0742788a2b278115ab",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "75d9c76be0b67ff8",
+        "offset": 0,
+        "size": 166624,
+        "size_method": "file",
+        "operators": 3
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "7d6b9d98b6db7523d153b72e92cf08bd1d5dff1f6d9d06748a92781c4e117e66",
+          "attribute": "present",
+          "value": "7d6b9d98b6db7523d153b72e92cf08bd1d5dff1f6d9d06748a92781c4e117e66",
+          "artifact_path": "/face_landmarks_192.tflite",
+          "offset": 0,
+          "sha256": "7d6b9d98b6db7523d153b72e92cf08bd1d5dff1f6d9d06748a92781c4e117e66",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "7d6b9d98b6db7523",
+        "offset": 0,
+        "size": 710832,
+        "size_method": "file",
+        "operators": 3
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "56f1e721cfa20566773ded457f8fc9d03ef938c17006552c7097970b2ac6b50d",
+          "attribute": "present",
+          "value": "56f1e721cfa20566773ded457f8fc9d03ef938c17006552c7097970b2ac6b50d",
+          "artifact_path": "/fomo_face_detection.tflite",
+          "offset": 0,
+          "sha256": "56f1e721cfa20566773ded457f8fc9d03ef938c17006552c7097970b2ac6b50d",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "56f1e721cfa20566",
+        "offset": 0,
+        "size": 37680,
+        "size_method": "file",
+        "operators": 1
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "535ba745007b1a1ba026096b1c0b5fcdeaf984565f08447a4c05f16c050a37ac",
+          "attribute": "present",
+          "value": "535ba745007b1a1ba026096b1c0b5fcdeaf984565f08447a4c05f16c050a37ac",
+          "artifact_path": "/force_int_quant.tflite",
+          "offset": 0,
+          "sha256": "535ba745007b1a1ba026096b1c0b5fcdeaf984565f08447a4c05f16c050a37ac",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "535ba745007b1a1b",
+        "offset": 0,
+        "size": 10560,
+        "size_method": "file",
+        "operators": 3
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "6f41ac9bf8bcca256ddb1776159dd379a7356aade901b30fb88054fff1ae240a",
+          "attribute": "present",
+          "value": "6f41ac9bf8bcca256ddb1776159dd379a7356aade901b30fb88054fff1ae240a",
+          "artifact_path": "/hand_landmarks_full_224.tflite",
+          "offset": 0,
+          "sha256": "6f41ac9bf8bcca256ddb1776159dd379a7356aade901b30fb88054fff1ae240a",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "6f41ac9bf8bcca25",
+        "offset": 0,
+        "size": 2038448,
+        "size_method": "file",
+        "operators": 2
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "653a1e0ab1d0598ba4abcc5ee6e3896b62dd3b070b4ac11a2b4adda55f1e7ae2",
+          "attribute": "present",
+          "value": "653a1e0ab1d0598ba4abcc5ee6e3896b62dd3b070b4ac11a2b4adda55f1e7ae2",
+          "artifact_path": "/micro_speech.tflite",
+          "offset": 0,
+          "sha256": "653a1e0ab1d0598ba4abcc5ee6e3896b62dd3b070b4ac11a2b4adda55f1e7ae2",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "653a1e0ab1d0598b",
+        "offset": 0,
+        "size": 23696,
+        "size_method": "file",
+        "operators": 1
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "8dfc60adca428d5b6ec97ff124a1bcb29cd213bbea0ef6d9fd9f8b6dcf14c6d9",
+          "attribute": "present",
+          "value": "8dfc60adca428d5b6ec97ff124a1bcb29cd213bbea0ef6d9fd9f8b6dcf14c6d9",
+          "artifact_path": "/movenet_singlepose_192.tflite",
+          "offset": 0,
+          "sha256": "8dfc60adca428d5b6ec97ff124a1bcb29cd213bbea0ef6d9fd9f8b6dcf14c6d9",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "8dfc60adca428d5b",
+        "offset": 0,
+        "size": 2356016,
+        "size_method": "file",
+        "operators": 2
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "5265f5b8a0f7fee6073f77c7f0a2a6f73b5b80a34c41e1e52e539fae224c377d",
+          "attribute": "present",
+          "value": "5265f5b8a0f7fee6073f77c7f0a2a6f73b5b80a34c41e1e52e539fae224c377d",
+          "artifact_path": "/palm_detection_full_192.tflite",
+          "offset": 0,
+          "sha256": "5265f5b8a0f7fee6073f77c7f0a2a6f73b5b80a34c41e1e52e539fae224c377d",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "5265f5b8a0f7fee6",
+        "offset": 0,
+        "size": 1320976,
+        "size_method": "file",
+        "operators": 2
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "bba01b63cf9d3b5ea1be1af7eba92258325b740ed8a8a73e478456a834463d3f",
+          "attribute": "present",
+          "value": "bba01b63cf9d3b5ea1be1af7eba92258325b740ed8a8a73e478456a834463d3f",
+          "artifact_path": "/person_detect.tflite",
+          "offset": 0,
+          "sha256": "bba01b63cf9d3b5ea1be1af7eba92258325b740ed8a8a73e478456a834463d3f",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "bba01b63cf9d3b5e",
+        "offset": 0,
+        "size": 244256,
+        "size_method": "file",
+        "operators": 1
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "d7cf08311373981e84b6b1462dad467bc4b4112dae6e2cb8c287721b8a58d2a2",
+          "attribute": "present",
+          "value": "d7cf08311373981e84b6b1462dad467bc4b4112dae6e2cb8c287721b8a58d2a2",
+          "artifact_path": "/yolo_lc_192.tflite",
+          "offset": 0,
+          "sha256": "d7cf08311373981e84b6b1462dad467bc4b4112dae6e2cb8c287721b8a58d2a2",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "d7cf08311373981e",
+        "offset": 0,
+        "size": 274864,
+        "size_method": "file",
+        "operators": 2
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.A1.undeclared",
+      "evidence": [
+        {
+          "kind": "model",
+          "subject": "13b15eb4cdd84e8591a335d2879ace025dedcb2ece91ddb0fb88dafbdd8f22f3",
+          "attribute": "present",
+          "value": "13b15eb4cdd84e8591a335d2879ace025dedcb2ece91ddb0fb88dafbdd8f22f3",
+          "artifact_path": "/yolov8n_192.tflite",
+          "offset": 0,
+          "sha256": "13b15eb4cdd84e8591a335d2879ace025dedcb2ece91ddb0fb88dafbdd8f22f3",
+          "method": "tflite-file"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "model": "13b15eb4cdd84e85",
+        "offset": 0,
+        "size": 1994976,
+        "size_method": "file",
+        "operators": 2
+      }
+    }
+  ],
+  "elapsed_s": 0.204,
+  "byte_evidence": {
+    "ml_runtime": null,
+    "tflite_by_signature": 12
+  },
+  "fetch_s": 1.002
+}

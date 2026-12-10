@@ -1,0 +1,73 @@
+{
+  "schema": "triadbom.scan/1",
+  "tool": {
+    "name": "triadbom",
+    "version": "0.1.0"
+  },
+  "image": {
+    "image": "tasmota.bin",
+    "sha256": "f928bbcd8cec62156a6165828844ff40c406b358c4dba9a4d445bd60056c9b14",
+    "size": 667056,
+    "format": "esp8266-app",
+    "verifiable": false,
+    "offset": 0,
+    "layers": [],
+    "details": {
+      "header": {
+        "entry_addr": 1074852956,
+        "segments": [
+          {
+            "load_addr": 1074851840,
+            "length": 3584
+          }
+        ]
+      }
+    },
+    "reason": "esp8266_no_build_descriptor"
+  },
+  "documents": [],
+  "evidence": {},
+  "compliance": [],
+  "summary": {
+    "findings": 1,
+    "by_verdict": {
+      "UNVERIFIABLE": 1
+    },
+    "by_rule": {
+      "U0": {
+        "UNVERIFIABLE": 1
+      }
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "U0",
+      "taxonomy": "unverifiable image",
+      "verdict": "UNVERIFIABLE",
+      "message_key": "finding.U0.unverifiable",
+      "evidence": [
+        {
+          "kind": "image",
+          "subject": "tasmota.bin",
+          "attribute": "format",
+          "value": "esp8266-app",
+          "artifact_path": "/",
+          "offset": 0,
+          "sha256": "f928bbcd8cec62156a6165828844ff40c406b358c4dba9a4d445bd60056c9b14",
+          "method": "unpack"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "reason": "esp8266_no_build_descriptor"
+      }
+    }
+  ],
+  "elapsed_s": 0.002,
+  "byte_evidence": {
+    "ml_runtime": null,
+    "tflite_by_signature": 0
+  },
+  "fetch_s": 1.398
+}

@@ -1,0 +1,290 @@
+{
+  "schema": "triadbom.scan/1",
+  "tool": {
+    "name": "triadbom",
+    "version": "0.1.0"
+  },
+  "image": {
+    "image": "tasmota32.bin",
+    "sha256": "977fd69e58cbae01b8298dade7e7a30eefa5ac5c58b06e021ee63618bfc9add6",
+    "size": 2234912,
+    "format": "esp32-app",
+    "verifiable": true,
+    "offset": 0,
+    "layers": [],
+    "details": {
+      "header": {
+        "segment_count": 6,
+        "spi_mode": 2,
+        "spi_speed_size": 32,
+        "entry_addr": 1074276996,
+        "chip_id": 0,
+        "chip": "esp32",
+        "min_chip_rev": 0,
+        "hash_appended": true
+      },
+      "segments": [
+        {
+          "index": 0,
+          "load_addr": 1061158944,
+          "length": 674308,
+          "file_offset": 32
+        },
+        {
+          "index": 1,
+          "load_addr": 1073470304,
+          "length": 23920,
+          "file_offset": 674348
+        },
+        {
+          "index": 2,
+          "load_addr": 1074266112,
+          "length": 22644,
+          "file_offset": 698276
+        },
+        {
+          "index": 3,
+          "load_addr": 1074593824,
+          "length": 1445124,
+          "file_offset": 720928
+        },
+        {
+          "index": 4,
+          "load_addr": 1074288756,
+          "length": 68676,
+          "file_offset": 2166060
+        },
+        {
+          "index": 5,
+          "load_addr": 1342181844,
+          "length": 132,
+          "file_offset": 2234744
+        }
+      ],
+      "checksum_ok": true,
+      "image_end": 2234912,
+      "app_desc": {
+        "offset": 32,
+        "secure_version": 0,
+        "version": "",
+        "project_name": "",
+        "time": "",
+        "date": "",
+        "idf_version": "5.5.5",
+        "app_elf_sha256": "6b0703a88ba75914a9e937f29916756733fa086b3f7fdee40c570b78ff2f71b7"
+      },
+      "sha256_ok": true
+    },
+    "reason": null
+  },
+  "documents": [],
+  "evidence": {
+    "app_desc": {
+      "offset": 32,
+      "secure_version": 0,
+      "version": "",
+      "project_name": "",
+      "time": "",
+      "date": "",
+      "idf_version": "5.5.5",
+      "app_elf_sha256": "6b0703a88ba75914a9e937f29916756733fa086b3f7fdee40c570b78ff2f71b7"
+    },
+    "binary_strings": [],
+    "runtime": null,
+    "elf": {
+      "supplied": false
+    },
+    "models": [],
+    "crypto": {
+      "libraries": [],
+      "algorithms": {
+        "aes": [
+          "constant"
+        ],
+        "md5": [
+          "constant"
+        ],
+        "sha1": [
+          "constant"
+        ],
+        "sha256": [
+          "constant"
+        ]
+      },
+      "algorithm_locations": {
+        "aes": [
+          {
+            "method": "constant",
+            "file": "/tasmota32.bin",
+            "offset": 67288
+          }
+        ],
+        "md5": [
+          {
+            "method": "constant",
+            "file": "/tasmota32.bin",
+            "offset": 1717620
+          }
+        ],
+        "sha1": [
+          {
+            "method": "constant",
+            "file": "/tasmota32.bin",
+            "offset": 513936
+          }
+        ],
+        "sha256": [
+          {
+            "method": "constant",
+            "file": "/tasmota32.bin",
+            "offset": 67644
+          },
+          {
+            "method": "constant",
+            "file": "/tasmota32.bin",
+            "offset": 67612
+          }
+        ]
+      },
+      "protocol": [],
+      "scanned_at": "2026-12-10T02:47:44+00:00",
+      "certificates": [],
+      "private_keys": []
+    }
+  },
+  "compliance": [],
+  "summary": {
+    "findings": 3,
+    "by_verdict": {
+      "NONE-FOUND": 1,
+      "NEEDS-REVIEW": 2
+    },
+    "by_rule": {
+      "A1": {
+        "NONE-FOUND": 1
+      },
+      "C1": {
+        "NEEDS-REVIEW": 1
+      },
+      "C4": {
+        "NEEDS-REVIEW": 1
+      }
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "NONE-FOUND",
+      "message_key": "finding.A1.none_found",
+      "evidence": [
+        {
+          "kind": "image",
+          "subject": "tasmota32.bin",
+          "attribute": "sha256",
+          "value": "977fd69e58cbae01b8298dade7e7a30eefa5ac5c58b06e021ee63618bfc9add6",
+          "artifact_path": "/tasmota32.bin",
+          "offset": 0,
+          "sha256": "977fd69e58cbae01b8298dade7e7a30eefa5ac5c58b06e021ee63618bfc9add6",
+          "method": "unpack"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "declared": 0
+      }
+    },
+    {
+      "rule_id": "C1",
+      "taxonomy": "deprecated cryptographic primitive",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.C1.code_only",
+      "evidence": [
+        {
+          "kind": "crypto-constant",
+          "subject": "md5",
+          "attribute": "present",
+          "value": "MD5 sine table",
+          "artifact_path": "/tasmota32.bin",
+          "offset": 1717620,
+          "sha256": "977fd69e58cbae01b8298dade7e7a30eefa5ac5c58b06e021ee63618bfc9add6",
+          "method": "constant"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "algorithm": "md5",
+        "files": 1,
+        "methods": "constant",
+        "status": "not-approved",
+        "note": "MD5 is not an approved hash function",
+        "source": "SP800-131A-r2"
+      }
+    },
+    {
+      "rule_id": "C4",
+      "taxonomy": "declared CBOM contradicted by evidence",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.C4.no_cbom",
+      "evidence": [
+        {
+          "kind": "crypto-constant",
+          "subject": "aes",
+          "attribute": "present",
+          "value": "AES S-box",
+          "artifact_path": "/tasmota32.bin",
+          "offset": 67288,
+          "sha256": "977fd69e58cbae01b8298dade7e7a30eefa5ac5c58b06e021ee63618bfc9add6",
+          "method": "constant"
+        },
+        {
+          "kind": "crypto-constant",
+          "subject": "md5",
+          "attribute": "present",
+          "value": "MD5 sine table",
+          "artifact_path": "/tasmota32.bin",
+          "offset": 1717620,
+          "sha256": "977fd69e58cbae01b8298dade7e7a30eefa5ac5c58b06e021ee63618bfc9add6",
+          "method": "constant"
+        },
+        {
+          "kind": "crypto-constant",
+          "subject": "sha1",
+          "attribute": "present",
+          "value": "SHA-1 initial hash",
+          "artifact_path": "/tasmota32.bin",
+          "offset": 513936,
+          "sha256": "977fd69e58cbae01b8298dade7e7a30eefa5ac5c58b06e021ee63618bfc9add6",
+          "method": "constant"
+        },
+        {
+          "kind": "crypto-constant",
+          "subject": "sha256",
+          "attribute": "present",
+          "value": "SHA-256 round constants",
+          "artifact_path": "/tasmota32.bin",
+          "offset": 67644,
+          "sha256": "977fd69e58cbae01b8298dade7e7a30eefa5ac5c58b06e021ee63618bfc9add6",
+          "method": "constant"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "algorithms": 4,
+        "direct": 0,
+        "certificates": 0,
+        "keys": 0,
+        "documents": 0
+      }
+    }
+  ],
+  "elapsed_s": 0.159,
+  "byte_evidence": {
+    "ml_runtime": null,
+    "tflite_by_signature": 0
+  },
+  "fetch_s": 1.041
+}

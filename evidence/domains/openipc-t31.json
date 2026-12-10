@@ -1,0 +1,1666 @@
+{
+  "schema": "triadbom.scan/1",
+  "tool": {
+    "name": "triadbom",
+    "version": "0.1.0"
+  },
+  "image": {
+    "image": "firmware.bin.t31",
+    "sha256": "668aa5ada8a482aa03ad2c28be8d81c7457f6b2dea642320c31b86b66eb55470",
+    "size": 7012352,
+    "format": "squashfs",
+    "verifiable": true,
+    "offset": 1835008,
+    "layers": [],
+    "details": {
+      "superblock": {
+        "offset": 1835008,
+        "inodes": 820,
+        "mod_time": 1796840441,
+        "block_size": 131072,
+        "compression": "xz",
+        "bytes_used": 5142734,
+        "major": 4,
+        "minor": 0
+      },
+      "tool": "unsquashfs",
+      "unsquashfs_rc": 0
+    },
+    "reason": null
+  },
+  "documents": [],
+  "evidence": {
+    "package_db": {
+      "kind": "none",
+      "path": "",
+      "sha256": "",
+      "packages": 0
+    },
+    "packages": [],
+    "elf_files": 83,
+    "integrity": {
+      "kind": "none",
+      "executables": 0,
+      "unowned": 0,
+      "packages_with_missing_files": 0,
+      "digests_checked": 0,
+      "digests_skipped": 0,
+      "packages_with_digest_mismatch": 0,
+      "digest_reason": ""
+    },
+    "publisher_index": null,
+    "versions": [
+      {
+        "kind": "string",
+        "subject": "busybox",
+        "attribute": "version",
+        "value": "1.36.1",
+        "artifact_path": "/bin/busybox",
+        "offset": 823897,
+        "sha256": "c1d8a6b3ff89d858734147a6aa841306cd0f65d52b3ba72d98de063d27a15105",
+        "method": "version-string"
+      },
+      {
+        "kind": "string",
+        "subject": "dropbear",
+        "attribute": "version",
+        "value": "2022.82",
+        "artifact_path": "/usr/sbin/dropbear",
+        "offset": 265815,
+        "sha256": "beb2ab4b972ccbd074b9a62f2d6e8079dfaa7ff292911f4e5c66db47dfcc2db4",
+        "method": "version-string"
+      },
+      {
+        "kind": "string",
+        "subject": "wpa_supplicant",
+        "attribute": "version",
+        "value": "2.10",
+        "artifact_path": "/usr/sbin/wpa_supplicant",
+        "offset": 669616,
+        "sha256": "3e1b967e490e71ca11aea4d4fe08fd8ee2b2fbfc691f97a3fee625a55b159bf9",
+        "method": "version-string"
+      },
+      {
+        "kind": "file",
+        "subject": "mbedtls",
+        "attribute": "version",
+        "value": "3.6.4",
+        "artifact_path": "/usr/lib/libmbedcrypto.so.3.6.4",
+        "offset": null,
+        "sha256": null,
+        "method": "file-name"
+      },
+      {
+        "kind": "file",
+        "subject": "zlib",
+        "attribute": "version",
+        "value": "1.3.1",
+        "artifact_path": "/usr/lib/libz.so.1.3.1",
+        "offset": null,
+        "sha256": null,
+        "method": "file-name"
+      },
+      {
+        "kind": "file",
+        "subject": "kernel",
+        "attribute": "version",
+        "value": "3.10.14__isvp_swan_1.0__",
+        "artifact_path": "/lib/modules/3.10.14__isvp_swan_1.0__",
+        "offset": null,
+        "sha256": null,
+        "method": "modules-dir"
+      }
+    ],
+    "firmware_files": 1,
+    "crypto": {
+      "libraries": [
+        {
+          "kind": "elf",
+          "subject": "mbedtls",
+          "attribute": "soname",
+          "value": "libmbedcrypto.so.16",
+          "artifact_path": "/usr/lib/libmbedcrypto.so.3.6.4",
+          "offset": null,
+          "sha256": "cafbe8d60f82bf06f0e25772e73651ce8bebe426321d5ef9ec066d0f2fd0dfbd",
+          "method": "elf-dynamic"
+        },
+        {
+          "kind": "elf",
+          "subject": "mbedtls",
+          "attribute": "soname",
+          "value": "libmbedtls.so.21",
+          "artifact_path": "/usr/lib/libmbedtls.so.3.6.4",
+          "offset": null,
+          "sha256": "10e84f279261d03df35ff273431082f1ab79483001762e93d77a6f3c76ee0a20",
+          "method": "elf-dynamic"
+        },
+        {
+          "kind": "static-bundle",
+          "subject": "libtomcrypt",
+          "attribute": "marker",
+          "value": "LibTomCrypt hash descriptor OID (SHA-256)",
+          "artifact_path": "/usr/sbin/dropbear",
+          "offset": 326384,
+          "sha256": "beb2ab4b972ccbd074b9a62f2d6e8079dfaa7ff292911f4e5c66db47dfcc2db4",
+          "method": "static-bundle"
+        },
+        {
+          "kind": "static-bundle",
+          "subject": "libtommath",
+          "attribute": "marker",
+          "value": "LibTomMath small-prime table",
+          "artifact_path": "/usr/sbin/dropbear",
+          "offset": 298701,
+          "sha256": "beb2ab4b972ccbd074b9a62f2d6e8079dfaa7ff292911f4e5c66db47dfcc2db4",
+          "method": "static-bundle"
+        }
+      ],
+      "algorithms": {
+        "aes": [
+          "export-symbol",
+          "protocol-list"
+        ],
+        "chacha20": [
+          "protocol-list"
+        ],
+        "dh": [
+          "protocol-list"
+        ],
+        "ecdh": [
+          "export-symbol",
+          "protocol-list"
+        ],
+        "ecdsa": [
+          "export-symbol",
+          "protocol-list"
+        ],
+        "ed25519": [
+          "protocol-list"
+        ],
+        "hmac": [
+          "export-symbol",
+          "protocol-list"
+        ],
+        "md5": [
+          "constant",
+          "export-symbol"
+        ],
+        "rsa": [
+          "export-symbol",
+          "protocol-list"
+        ],
+        "sha1": [
+          "export-symbol"
+        ],
+        "sha256": [
+          "constant",
+          "export-symbol"
+        ],
+        "sha512": [
+          "export-symbol"
+        ],
+        "x25519": [
+          "protocol-list"
+        ]
+      },
+      "algorithm_locations": {
+        "aes": [
+          {
+            "method": "export-symbol",
+            "file": "/usr/lib/libmbedcrypto.so.3.6.4",
+            "offset": null
+          },
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 271908
+          },
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 271920
+          }
+        ],
+        "chacha20": [
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 271876
+          }
+        ],
+        "dh": [
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 271644
+          },
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 271612
+          }
+        ],
+        "ecdh": [
+          {
+            "method": "export-symbol",
+            "file": "/usr/lib/libmbedcrypto.so.3.6.4",
+            "offset": null
+          },
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 271592
+          },
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 271572
+          },
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 271552
+          }
+        ],
+        "ecdsa": [
+          {
+            "method": "export-symbol",
+            "file": "/usr/lib/libmbedcrypto.so.3.6.4",
+            "offset": null
+          },
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 271752
+          },
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 271772
+          },
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 271792
+          }
+        ],
+        "ed25519": [
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 271712
+          }
+        ],
+        "hmac": [
+          {
+            "method": "export-symbol",
+            "file": "/usr/lib/libmbedcrypto.so.3.6.4",
+            "offset": null
+          },
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 271848
+          },
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 271860
+          }
+        ],
+        "md5": [
+          {
+            "method": "constant",
+            "file": "/bin/busybox",
+            "offset": 849208
+          },
+          {
+            "method": "constant",
+            "file": "/lib/libc.so",
+            "offset": 555440
+          },
+          {
+            "method": "export-symbol",
+            "file": "/usr/lib/libmbedcrypto.so.3.6.4",
+            "offset": null
+          }
+        ],
+        "rsa": [
+          {
+            "method": "export-symbol",
+            "file": "/usr/lib/libmbedcrypto.so.3.6.4",
+            "offset": null
+          },
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 267460
+          },
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 267476
+          }
+        ],
+        "sha1": [
+          {
+            "method": "export-symbol",
+            "file": "/usr/lib/libmbedcrypto.so.3.6.4",
+            "offset": null
+          }
+        ],
+        "sha256": [
+          {
+            "method": "constant",
+            "file": "/bin/busybox",
+            "offset": 849512
+          },
+          {
+            "method": "constant",
+            "file": "/lib/libc.so",
+            "offset": 555960
+          },
+          {
+            "method": "constant",
+            "file": "/usr/bin/majestic",
+            "offset": 1929092
+          },
+          {
+            "method": "constant",
+            "file": "/usr/bin/majestic",
+            "offset": 1929060
+          },
+          {
+            "method": "export-symbol",
+            "file": "/usr/lib/libmbedcrypto.so.3.6.4",
+            "offset": null
+          },
+          {
+            "method": "constant",
+            "file": "/usr/lib/libmbedcrypto.so.3.6.4",
+            "offset": 191408
+          },
+          {
+            "method": "constant",
+            "file": "/usr/sbin/dropbear",
+            "offset": 292896
+          },
+          {
+            "method": "constant",
+            "file": "/usr/sbin/wpa_passphrase",
+            "offset": 47488
+          },
+          {
+            "method": "constant",
+            "file": "/usr/sbin/wpa_supplicant",
+            "offset": 625472
+          }
+        ],
+        "sha512": [
+          {
+            "method": "export-symbol",
+            "file": "/usr/lib/libmbedcrypto.so.3.6.4",
+            "offset": null
+          }
+        ],
+        "x25519": [
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 271500
+          },
+          {
+            "method": "protocol-list",
+            "file": "/usr/sbin/dropbear",
+            "offset": 271520
+          }
+        ]
+      },
+      "protocol": [
+        {
+          "name": "aes128-ctr",
+          "file": "/usr/sbin/dropbear",
+          "offset": 271908
+        },
+        {
+          "name": "aes256-ctr",
+          "file": "/usr/sbin/dropbear",
+          "offset": 271920
+        },
+        {
+          "name": "chacha20-poly1305@openssh.com",
+          "file": "/usr/sbin/dropbear",
+          "offset": 271876
+        },
+        {
+          "name": "curve25519-sha256",
+          "file": "/usr/sbin/dropbear",
+          "offset": 271500
+        },
+        {
+          "name": "curve25519-sha256@libssh.org",
+          "file": "/usr/sbin/dropbear",
+          "offset": 271520
+        },
+        {
+          "name": "diffie-hellman-group14-sha1",
+          "file": "/usr/sbin/dropbear",
+          "offset": 271644
+        },
+        {
+          "name": "diffie-hellman-group14-sha256",
+          "file": "/usr/sbin/dropbear",
+          "offset": 271612
+        },
+        {
+          "name": "ecdh-sha2-nistp256",
+          "file": "/usr/sbin/dropbear",
+          "offset": 271592
+        },
+        {
+          "name": "ecdh-sha2-nistp384",
+          "file": "/usr/sbin/dropbear",
+          "offset": 271572
+        },
+        {
+          "name": "ecdh-sha2-nistp521",
+          "file": "/usr/sbin/dropbear",
+          "offset": 271552
+        },
+        {
+          "name": "ecdsa-sha2-nistp256",
+          "file": "/usr/sbin/dropbear",
+          "offset": 271752
+        },
+        {
+          "name": "ecdsa-sha2-nistp384",
+          "file": "/usr/sbin/dropbear",
+          "offset": 271772
+        },
+        {
+          "name": "ecdsa-sha2-nistp521",
+          "file": "/usr/sbin/dropbear",
+          "offset": 271792
+        },
+        {
+          "name": "hmac-sha1",
+          "file": "/usr/sbin/dropbear",
+          "offset": 271848
+        },
+        {
+          "name": "hmac-sha2-256",
+          "file": "/usr/sbin/dropbear",
+          "offset": 271860
+        },
+        {
+          "name": "rsa-sha2-256",
+          "file": "/usr/sbin/dropbear",
+          "offset": 267460
+        },
+        {
+          "name": "ssh-ed25519",
+          "file": "/usr/sbin/dropbear",
+          "offset": 271712
+        },
+        {
+          "name": "ssh-rsa",
+          "file": "/usr/sbin/dropbear",
+          "offset": 267476
+        }
+      ],
+      "scanned_at": "2026-12-10T02:47:41+00:00",
+      "certificates": [
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 0,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=COMODO ECC Certification Authority,O=COMODO CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+          "issuer": "CN=COMODO ECC Certification Authority,O=COMODO CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+          "serial": "1f47afaa62007050544c019e9b63992a",
+          "not_before": "2008-03-06T00:00:00+00:00",
+          "not_after": "2038-01-18T23:59:59+00:00",
+          "signature_hash": "sha384",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "1793927a0614549789adce2f8f34f7f0b66d0f3ae3a3b84d21ec15dbba4fadc7"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 938,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign Root CA - R3",
+          "issuer": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign Root CA - R3",
+          "serial": "4000000000121585308a2",
+          "not_before": "2009-03-18T10:00:00+00:00",
+          "not_after": "2029-03-18T10:00:00+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 2164,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Go Daddy Root Certificate Authority - G2,O=GoDaddy.com\\, Inc.,L=Scottsdale,ST=Arizona,C=US",
+          "issuer": "CN=Go Daddy Root Certificate Authority - G2,O=GoDaddy.com\\, Inc.,L=Scottsdale,ST=Arizona,C=US",
+          "serial": "0",
+          "not_before": "2009-09-01T00:00:00+00:00",
+          "not_after": "2037-12-31T23:59:59+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "45140b3247eb9cc8c5b4f0d7b53091f73292089e6e5a63e2749dd3aca9198eda"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 3527,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Starfield Root Certificate Authority - G2,O=Starfield Technologies\\, Inc.,L=Scottsdale,ST=Arizona,C=US",
+          "issuer": "CN=Starfield Root Certificate Authority - G2,O=Starfield Technologies\\, Inc.,L=Scottsdale,ST=Arizona,C=US",
+          "serial": "0",
+          "not_before": "2009-09-01T00:00:00+00:00",
+          "not_after": "2037-12-31T23:59:59+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "2ce1cb0bf9d2f9e102993fbe215152c3b2dd0cabde1c68e5319b839154dbb7f5"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 4923,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Starfield Services Root Certificate Authority - G2,O=Starfield Technologies\\, Inc.,L=Scottsdale,ST=Arizona,C=US",
+          "issuer": "CN=Starfield Services Root Certificate Authority - G2,O=Starfield Technologies\\, Inc.,L=Scottsdale,ST=Arizona,C=US",
+          "serial": "0",
+          "not_before": "2009-09-01T00:00:00+00:00",
+          "not_after": "2037-12-31T23:59:59+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "568d6905a2c88708a4b3025190edcfedb1974a606a13c6e5290fcb2ae63edab5"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 6343,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Actalis Authentication Root CA,O=Actalis S.p.A./03358520967,L=Milan,C=IT",
+          "issuer": "CN=Actalis Authentication Root CA,O=Actalis S.p.A./03358520967,L=Milan,C=IT",
+          "serial": "570a119742c4e3cc",
+          "not_before": "2011-09-22T11:22:02+00:00",
+          "not_after": "2030-09-22T11:22:02+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "55926084ec963a64b96e2abe01ce0ba86a64fbfebcc7aab5afc155b37fd76066"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 8387,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Buypass Class 2 Root CA,O=Buypass AS-983163327,C=NO",
+          "issuer": "CN=Buypass Class 2 Root CA,O=Buypass AS-983163327,C=NO",
+          "serial": "2",
+          "not_before": "2010-10-26T08:38:03+00:00",
+          "not_after": "2040-10-26T08:38:03+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "9a114025197c5bb95d94e63d55cd43790847b646b23cdf11ada4a00eff15fb48"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 10298,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Buypass Class 3 Root CA,O=Buypass AS-983163327,C=NO",
+          "issuer": "CN=Buypass Class 3 Root CA,O=Buypass AS-983163327,C=NO",
+          "serial": "2",
+          "not_before": "2010-10-26T08:28:58+00:00",
+          "not_after": "2040-10-26T08:28:58+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "edf7ebbca27a2a384d387b7d4010c666e2edb4843e4c29b4ae1d5b9332e6b24d"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 12209,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=QuoVadis Root CA 1 G3,O=QuoVadis Limited,C=BM",
+          "issuer": "CN=QuoVadis Root CA 1 G3,O=QuoVadis Limited,C=BM",
+          "serial": "78585f2ead2c194be3370735341328b596d46593",
+          "not_before": "2012-01-12T17:27:44+00:00",
+          "not_after": "2042-01-12T17:27:44+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "8a866fd1b276b57e578e921c65828a2bed58e9f2f288054134b7f1f4bfc9cc74"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 14128,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=QuoVadis Root CA 2 G3,O=QuoVadis Limited,C=BM",
+          "issuer": "CN=QuoVadis Root CA 2 G3,O=QuoVadis Limited,C=BM",
+          "serial": "445734245b81899b35f2ceb82b3b5ba726f07528",
+          "not_before": "2012-01-12T18:59:32+00:00",
+          "not_after": "2042-01-12T18:59:32+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "8fe4fb0af93a4d0d67db0bebb23e37c71bf325dcbcdd240ea04daf58b47e1840"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 16047,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=QuoVadis Root CA 3 G3,O=QuoVadis Limited,C=BM",
+          "issuer": "CN=QuoVadis Root CA 3 G3,O=QuoVadis Limited,C=BM",
+          "serial": "2ef59b0228a7db7affd5a3a9eebd03a0cf126a1d",
+          "not_before": "2012-01-12T20:26:32+00:00",
+          "not_after": "2042-01-12T20:26:32+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "88ef81de202eb018452e43f864725cea5fbd1fc2d9d205730709c5d8b8690f46"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 17966,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=DigiCert Assured ID Root G2,OU=www.digicert.com,O=DigiCert Inc,C=US",
+          "issuer": "CN=DigiCert Assured ID Root G2,OU=www.digicert.com,O=DigiCert Inc,C=US",
+          "serial": "b931c3ad63967ea6723bfc3af9af44b",
+          "not_before": "2013-08-01T12:00:00+00:00",
+          "not_after": "2038-01-15T12:00:00+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "7d05ebb682339f8c9451ee094eebfefa7953a114edb2f44949452fab7d2fc185"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 19269,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=DigiCert Assured ID Root G3,OU=www.digicert.com,O=DigiCert Inc,C=US",
+          "issuer": "CN=DigiCert Assured ID Root G3,OU=www.digicert.com,O=DigiCert Inc,C=US",
+          "serial": "ba15afa1ddfa0b54944afcd24a06cec",
+          "not_before": "2013-08-01T12:00:00+00:00",
+          "not_after": "2038-01-15T12:00:00+00:00",
+          "signature_hash": "sha384",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "7e37cb8b4c47090cab36551ba6f45db840680fba166a952db100717f43053fc2"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 20118,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=DigiCert Global Root G2,OU=www.digicert.com,O=DigiCert Inc,C=US",
+          "issuer": "CN=DigiCert Global Root G2,OU=www.digicert.com,O=DigiCert Inc,C=US",
+          "serial": "33af1e6a711a9a0bb2864b11d09fae5",
+          "not_before": "2013-08-01T12:00:00+00:00",
+          "not_after": "2038-01-15T12:00:00+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 21409,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=DigiCert Global Root G3,OU=www.digicert.com,O=DigiCert Inc,C=US",
+          "issuer": "CN=DigiCert Global Root G3,OU=www.digicert.com,O=DigiCert Inc,C=US",
+          "serial": "55556bcf25ea43535c3a40fd5ab4572",
+          "not_before": "2013-08-01T12:00:00+00:00",
+          "not_after": "2038-01-15T12:00:00+00:00",
+          "signature_hash": "sha384",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "31ad6648f8104138c738f39ea4320133393e3a18cc02296ef97c2ac9ef6731d0"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 22246,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=DigiCert Trusted Root G4,OU=www.digicert.com,O=DigiCert Inc,C=US",
+          "issuer": "CN=DigiCert Trusted Root G4,OU=www.digicert.com,O=DigiCert Inc,C=US",
+          "serial": "59b1b579e8e2132e23907bda777755c",
+          "not_before": "2013-08-01T12:00:00+00:00",
+          "not_after": "2038-01-15T12:00:00+00:00",
+          "signature_hash": "sha384",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 24230,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=COMODO RSA Certification Authority,O=COMODO CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+          "issuer": "CN=COMODO RSA Certification Authority,O=COMODO CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+          "serial": "4caaf9cadb636fe01ff74ed85b03869d",
+          "not_before": "2010-01-19T00:00:00+00:00",
+          "not_after": "2038-01-18T23:59:59+00:00",
+          "signature_hash": "sha384",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "52f0e1c4e58ec629291b60317f074671b85d7ea80d5b07273463534b32b40234"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 26311,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=USERTrust RSA Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+          "issuer": "CN=USERTrust RSA Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+          "serial": "1fd6d30fca3ca51a81bbc640e35032d",
+          "not_before": "2010-02-01T00:00:00+00:00",
+          "not_after": "2038-01-18T23:59:59+00:00",
+          "signature_hash": "sha384",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 28400,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=USERTrust ECC Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+          "issuer": "CN=USERTrust ECC Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+          "serial": "5c8b99c55a94c5d27156decd8980cc26",
+          "not_before": "2010-02-01T00:00:00+00:00",
+          "not_after": "2038-01-18T23:59:59+00:00",
+          "signature_hash": "sha384",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "4ff460d54b9c86dabfbcfc5712e0400d2bed3fbc4d4fbdaa86e06adcd2a9ad7a"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 29346,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign ECC Root CA - R5",
+          "issuer": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign ECC Root CA - R5",
+          "serial": "605949e0262ebb55f90a778a71f94ad86c",
+          "not_before": "2012-11-13T00:00:00+00:00",
+          "not_after": "2038-01-19T03:14:07+00:00",
+          "signature_hash": "sha384",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "179fbc148a3dd00fd24ea13458cc43bfa7f59c8182d783a513f6ebec100c8924"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 30138,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=IdenTrust Commercial Root CA 1,O=IdenTrust,C=US",
+          "issuer": "CN=IdenTrust Commercial Root CA 1,O=IdenTrust,C=US",
+          "serial": "a0142800000014523c844b500000002",
+          "not_before": "2014-01-16T18:12:23+00:00",
+          "not_after": "2034-01-16T18:12:23+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "5d56499be4d2e08bcfcad08a3e38723d50503bde706948e42f55603019e528ae"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 32057,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=IdenTrust Public Sector Root CA 1,O=IdenTrust,C=US",
+          "issuer": "CN=IdenTrust Public Sector Root CA 1,O=IdenTrust,C=US",
+          "serial": "a0142800000014523cf467c00000002",
+          "not_before": "2014-01-16T17:53:32+00:00",
+          "not_after": "2034-01-16T17:53:32+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "30d0895a9a448a262091635522d1f52010b5867acae12c78ef958fd4f4389f2f"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 33984,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Hellenic Academic and Research Institutions RootCA 2015,O=Hellenic Academic and Research Institutions Cert. Authority,L=Athens,C=GR",
+          "issuer": "CN=Hellenic Academic and Research Institutions RootCA 2015,O=Hellenic Academic and Research Institutions Cert. Authority,L=Athens,C=GR",
+          "serial": "0",
+          "not_before": "2015-07-07T10:11:21+00:00",
+          "not_after": "2040-06-30T10:11:21+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "a040929a02ce53b4acf4f2ffc6981ce4496f755e6d45fe0b2a692bcd52523f36"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 36134,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Hellenic Academic and Research Institutions ECC RootCA 2015,O=Hellenic Academic and Research Institutions Cert. Authority,L=Athens,C=GR",
+          "issuer": "CN=Hellenic Academic and Research Institutions ECC RootCA 2015,O=Hellenic Academic and Research Institutions Cert. Authority,L=Athens,C=GR",
+          "serial": "0",
+          "not_before": "2015-07-07T10:37:12+00:00",
+          "not_after": "2040-06-30T10:37:12+00:00",
+          "signature_hash": "sha256",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "44b545aa8a25e65a73ca15dc27fc36d24c1cb9953a066539b11582dc487b4833"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 37149,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=ISRG Root X1,O=Internet Security Research Group,C=US",
+          "issuer": "CN=ISRG Root X1,O=Internet Security Research Group,C=US",
+          "serial": "8210cfb0d240e3594463e0bb63828b00",
+          "not_before": "2015-06-04T11:04:38+00:00",
+          "not_after": "2035-06-04T11:04:38+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 39084,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Amazon Root CA 1,O=Amazon,C=US",
+          "issuer": "CN=Amazon Root CA 1,O=Amazon,C=US",
+          "serial": "66c9fcf99bf8c0a39e2f0788a43e696365bca",
+          "not_before": "2015-05-26T00:00:00+00:00",
+          "not_after": "2038-01-17T00:00:00+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "8ecde6884f3d87b1125ba31ac3fcb13d7016de7f57cc904fe1cb97c6ae98196e"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 40269,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Amazon Root CA 2,O=Amazon,C=US",
+          "issuer": "CN=Amazon Root CA 2,O=Amazon,C=US",
+          "serial": "66c9fd29635869f0a0fe58678f85b26bb8a37",
+          "not_before": "2015-05-26T00:00:00+00:00",
+          "not_after": "2040-05-26T00:00:00+00:00",
+          "signature_hash": "sha384",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "1ba5b2aa8c65401a82960118f80bec4f62304d83cec4713a19c39c011ea46db4"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 42147,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Amazon Root CA 3,O=Amazon,C=US",
+          "issuer": "CN=Amazon Root CA 3,O=Amazon,C=US",
+          "serial": "66c9fd5749736663f3b0b9ad9e89e7603f24a",
+          "not_before": "2015-05-26T00:00:00+00:00",
+          "not_after": "2040-05-26T00:00:00+00:00",
+          "signature_hash": "sha256",
+          "key_type": "EC",
+          "key_bits": 256,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "18ce6cfe7bf14e60b2e347b8dfe868cb31d02ebb3ada271569f50343b46db3a4"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 42801,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Amazon Root CA 4,O=Amazon,C=US",
+          "issuer": "CN=Amazon Root CA 4,O=Amazon,C=US",
+          "serial": "66c9fd7c1bb104c2943e5717b7b2cc81ac10e",
+          "not_before": "2015-05-26T00:00:00+00:00",
+          "not_after": "2040-05-26T00:00:00+00:00",
+          "signature_hash": "sha384",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "e35d28419ed02025cfa69038cd623962458da5c695fbdea3c22b0bfb25897092"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 43536,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=SSL.com Root Certification Authority RSA,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+          "issuer": "CN=SSL.com Root Certification Authority RSA,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+          "serial": "7b2c9bd316803299",
+          "not_before": "2016-02-12T17:39:39+00:00",
+          "not_after": "2041-02-12T17:39:39+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "85666a562ee0be5ce925c1d8890a6f76a87ec16d4d7d5f29ea7419cf20123b69"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 45625,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=SSL.com Root Certification Authority ECC,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+          "issuer": "CN=SSL.com Root Certification Authority ECC,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+          "serial": "75e6dfcbc1685ba8",
+          "not_before": "2016-02-12T18:14:03+00:00",
+          "not_after": "2041-02-12T18:14:03+00:00",
+          "signature_hash": "sha256",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "3417bb06cc6007da1b961c920b8ab4ce3fad820e4aa30b9acbc4a74ebdcebc65"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 46567,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=SSL.com EV Root Certification Authority RSA R2,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+          "issuer": "CN=SSL.com EV Root Certification Authority RSA R2,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+          "serial": "56b629cd34bc78f6",
+          "not_before": "2017-05-31T18:14:37+00:00",
+          "not_after": "2042-05-30T18:14:37+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "2e7bf16cc22485a7bbe2aa8696750761b0ae39be3b2fe9d0cc6d4ef73491425c"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 48676,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=SSL.com EV Root Certification Authority ECC,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+          "issuer": "CN=SSL.com EV Root Certification Authority ECC,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+          "serial": "2c299c5b16ed0595",
+          "not_before": "2016-02-12T18:15:23+00:00",
+          "not_after": "2041-02-12T18:15:23+00:00",
+          "signature_hash": "sha256",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "22a2c1f7bded704cc1e701b5f408c310880fe956b5de2a4a44f99c873a25a7c8"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 49630,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign Root CA - R6",
+          "issuer": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign Root CA - R6",
+          "serial": "45e6bb038333c3856548e6ff4551",
+          "not_before": "2014-12-10T00:00:00+00:00",
+          "not_after": "2034-12-10T00:00:00+00:00",
+          "signature_hash": "sha384",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 51597,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Microsoft ECC Root Certificate Authority 2017,O=Microsoft Corporation,C=US",
+          "issuer": "CN=Microsoft ECC Root Certificate Authority 2017,O=Microsoft Corporation,C=US",
+          "serial": "66f23daf87de8bb14aea0c573101c2ec",
+          "not_before": "2019-12-18T23:06:45+00:00",
+          "not_after": "2042-07-18T23:16:04+00:00",
+          "signature_hash": "sha384",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "358df39d764af9e1b766e9c972df352ee15cfac227af6ad1d70e8e4a6edcba02"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 52470,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Microsoft RSA Root Certificate Authority 2017,O=Microsoft Corporation,C=US",
+          "issuer": "CN=Microsoft RSA Root Certificate Authority 2017,O=Microsoft Corporation,C=US",
+          "serial": "1ed397095fd8b4b347701eaabe7f45b3",
+          "not_before": "2019-12-18T22:51:22+00:00",
+          "not_after": "2042-07-18T23:00:23+00:00",
+          "signature_hash": "sha384",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "c741f70f4b2a8d88bf2e71c14122ef53ef10eba0cfa5e64cfa20f418853073e0"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 54486,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=GlobalSign Root R46,O=GlobalSign nv-sa,C=BE",
+          "issuer": "CN=GlobalSign Root R46,O=GlobalSign nv-sa,C=BE",
+          "serial": "11d2bbb9d723189e405f0a9d2dd0df2567d1",
+          "not_before": "2019-03-20T00:00:00+00:00",
+          "not_after": "2046-03-20T00:00:00+00:00",
+          "signature_hash": "sha384",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "4fa3126d8d3a11d1c4855a4f807cbad6cf919d3a5a88b03bea2c6372d93c40c9"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 56397,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=GlobalSign Root E46,O=GlobalSign nv-sa,C=BE",
+          "issuer": "CN=GlobalSign Root E46,O=GlobalSign nv-sa,C=BE",
+          "serial": "11d2bbba336ed4bce62468c50d841d98e843",
+          "not_before": "2019-03-20T00:00:00+00:00",
+          "not_after": "2046-03-20T00:00:00+00:00",
+          "signature_hash": "sha384",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "cbb9c44d84b8043e1050ea31a69f514955d7bfd2e2c6b49301019ad61d9f5058"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 57165,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=HARICA TLS RSA Root CA 2021,O=Hellenic Academic and Research Institutions CA,C=GR",
+          "issuer": "CN=HARICA TLS RSA Root CA 2021,O=Hellenic Academic and Research Institutions CA,C=GR",
+          "serial": "39ca931cef43f3c68e93c7f46489387e",
+          "not_before": "2021-02-19T10:55:38+00:00",
+          "not_after": "2045-02-13T10:55:37+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "d95d0e8eda79525bf9beb11b14d2100d3294985f0c62d9fabd9cd999eccb7b1d"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 59177,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=HARICA TLS ECC Root CA 2021,O=Hellenic Academic and Research Institutions CA,C=GR",
+          "issuer": "CN=HARICA TLS ECC Root CA 2021,O=Hellenic Academic and Research Institutions CA,C=GR",
+          "serial": "67749d8d77d83b6adb22f4ff59e2bfce",
+          "not_before": "2021-02-19T11:01:10+00:00",
+          "not_after": "2045-02-13T11:01:09+00:00",
+          "signature_hash": "sha384",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "3f99cc474acfce4dfed58794665e478d1547739f2e780f1bb4ca9b133097d401"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 60042,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=ISRG Root X2,O=Internet Security Research Group,C=US",
+          "issuer": "CN=ISRG Root X2,O=Internet Security Research Group,C=US",
+          "serial": "41d29dd172eaeea780c12c6ce92f8752",
+          "not_before": "2020-09-04T00:00:00+00:00",
+          "not_after": "2040-09-17T16:00:00+00:00",
+          "signature_hash": "sha384",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "69729b8e15a86efc177a57afb7171dfc64add28c2fca8cf1507e34453ccb1470"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 60830,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign ECC Root CA - R4",
+          "issuer": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign ECC Root CA - R4",
+          "serial": "203e57ef53f93fda50921b2a6",
+          "not_before": "2012-11-13T00:00:00+00:00",
+          "not_after": "2038-01-19T03:14:07+00:00",
+          "signature_hash": "sha256",
+          "key_type": "EC",
+          "key_bits": 256,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "b085d70b964f191a73e4af0d54ae7a0e07aafdaf9b71dd0862138ab7325a24a2"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 61533,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=GTS Root R1,O=Google Trust Services LLC,C=US",
+          "issuer": "CN=GTS Root R1,O=Google Trust Services LLC,C=US",
+          "serial": "203e5936f31b01349886ba217",
+          "not_before": "2016-06-22T00:00:00+00:00",
+          "not_after": "2036-06-22T00:00:00+00:00",
+          "signature_hash": "sha384",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "d947432abde7b7fa90fc2e6b59101b1280e0e1c7e4e40fa3c6887fff57a7f4cf"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 63440,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=GTS Root R3,O=Google Trust Services LLC,C=US",
+          "issuer": "CN=GTS Root R3,O=Google Trust Services LLC,C=US",
+          "serial": "203e5b882eb20f825276d3d66",
+          "not_before": "2016-06-22T00:00:00+00:00",
+          "not_after": "2036-06-22T00:00:00+00:00",
+          "signature_hash": "sha384",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "34d8a73ee208d9bcdb0d956520934b4e40e69482596e8b6f73c8426b010a6f48"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 64204,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+          "issuer": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+          "serial": "203e5c068ef631a9c72905052",
+          "not_before": "2016-06-22T00:00:00+00:00",
+          "not_after": "2036-06-22T00:00:00+00:00",
+          "signature_hash": "sha384",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "349dfa4058c5e263123b398ae795573c4e1313c83fe68f93556cd5e8031b3c7d"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 64968,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=DigiCert TLS ECC P384 Root G5,O=DigiCert\\, Inc.,C=US",
+          "issuer": "CN=DigiCert TLS ECC P384 Root G5,O=DigiCert\\, Inc.,C=US",
+          "serial": "9e09365acf7d9c8b93e1c0b042a2ef3",
+          "not_before": "2021-01-15T00:00:00+00:00",
+          "not_after": "2046-01-14T23:59:59+00:00",
+          "signature_hash": "sha384",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "018e13f0772532cf809bd1b17281867283fc48c6e13be9c69812854a490c1b05"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 65756,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=DigiCert TLS RSA4096 Root G5,O=DigiCert\\, Inc.,C=US",
+          "issuer": "CN=DigiCert TLS RSA4096 Root G5,O=DigiCert\\, Inc.,C=US",
+          "serial": "8f9b478a8fa7eda6a333789de7ccf8a",
+          "not_before": "2021-01-15T00:00:00+00:00",
+          "not_after": "2046-01-14T23:59:59+00:00",
+          "signature_hash": "sha384",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 67683,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Certainly Root R1,O=Certainly,C=US",
+          "issuer": "CN=Certainly Root R1,O=Certainly,C=US",
+          "serial": "8e0ff94b907168653354f4d44439b7e0",
+          "not_before": "2021-04-01T00:00:00+00:00",
+          "not_after": "2046-04-01T00:00:00+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "77b82cd8644c4305f7acc5cb156b45675004033d51c60c6202a8e0c33467d3a0"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 69569,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Certainly Root E1,O=Certainly,C=US",
+          "issuer": "CN=Certainly Root E1,O=Certainly,C=US",
+          "serial": "62533b1470333275cf98d9ab9bfccf8",
+          "not_before": "2021-04-01T00:00:00+00:00",
+          "not_after": "2046-04-01T00:00:00+00:00",
+          "signature_hash": "sha384",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "b4585f22e4ac756a4e8612a1361c5d9d031a93fd84febb778fa3068b0fc42dc2"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 70308,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
+          "issuer": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
+          "serial": "42f2ccda1b6937445f15fe752810b8f4",
+          "not_before": "2021-03-22T00:00:00+00:00",
+          "not_after": "2046-03-21T23:59:59+00:00",
+          "signature_hash": "sha384",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "c90f26f0fb1b4018b22227519b5ca2b53e2ca5b3be5cf18efe1bef47380c5383"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 71141,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=Sectigo Public Server Authentication Root R46,O=Sectigo Limited,C=GB",
+          "issuer": "CN=Sectigo Public Server Authentication Root R46,O=Sectigo Limited,C=GB",
+          "serial": "758dfd8bae7c0700faa925a7e1c7ad14",
+          "not_before": "2021-03-22T00:00:00+00:00",
+          "not_after": "2046-03-21T23:59:59+00:00",
+          "signature_hash": "sha384",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "7bb647a62aeeac88bf257aa522d01ffea395e0ab45c73f93f65654ec38f25a06"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 73116,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=SSL.com TLS RSA Root CA 2022,O=SSL Corporation,C=US",
+          "issuer": "CN=SSL.com TLS RSA Root CA 2022,O=SSL Corporation,C=US",
+          "serial": "6fbedaad73bd0840e28b4dbed4f75b91",
+          "not_before": "2022-08-25T16:34:22+00:00",
+          "not_after": "2046-08-19T16:34:21+00:00",
+          "signature_hash": "sha256",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "8faf7d2e2cb4709bb8e0b33666bf75a5dd45b5de480f8ea8d4bfe6bebc17f2ed"
+        },
+        {
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "offset": 75091,
+          "file_sha256": "215d5246b6263799fbce4a61f8f055ae261a47a9223b52db1b5b83257bffe141",
+          "subject": "CN=SSL.com TLS ECC Root CA 2022,O=SSL Corporation,C=US",
+          "issuer": "CN=SSL.com TLS ECC Root CA 2022,O=SSL Corporation,C=US",
+          "serial": "1403f5abfb378b17405be243b2a5d1c4",
+          "not_before": "2022-08-25T16:33:48+00:00",
+          "not_after": "2046-08-19T16:33:47+00:00",
+          "signature_hash": "sha384",
+          "key_type": "EC",
+          "key_bits": 384,
+          "self_signed": true,
+          "is_ca": true,
+          "fingerprint": "c32ffd9f46f936d16c3673990959434b9ad60aafbb9e7cf33654f144cc1ba143"
+        }
+      ],
+      "private_keys": []
+    },
+    "models": []
+  },
+  "compliance": [],
+  "summary": {
+    "findings": 8,
+    "by_verdict": {
+      "CONFIRMED": 3,
+      "NEEDS-REVIEW": 4,
+      "NONE-FOUND": 1
+    },
+    "by_rule": {
+      "A1": {
+        "NONE-FOUND": 1
+      },
+      "C1": {
+        "CONFIRMED": 1,
+        "NEEDS-REVIEW": 2
+      },
+      "C4": {
+        "CONFIRMED": 1
+      },
+      "X1": {
+        "CONFIRMED": 1,
+        "NEEDS-REVIEW": 2
+      }
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "C1",
+      "taxonomy": "deprecated cryptographic primitive",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.C1.protocol",
+      "evidence": [
+        {
+          "kind": "protocol",
+          "subject": "diffie-hellman-group14-sha1",
+          "attribute": "compiled",
+          "value": "dh",
+          "artifact_path": "/usr/sbin/dropbear",
+          "offset": 271644,
+          "sha256": "beb2ab4b972ccbd074b9a62f2d6e8079dfaa7ff292911f4e5c66db47dfcc2db4",
+          "method": "protocol-list"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "name": "diffie-hellman-group14-sha1",
+        "file": "/usr/sbin/dropbear",
+        "status": "disallowed",
+        "note": "SHA-1 for digital signature generation is disallowed",
+        "source": "SP800-131A-r2"
+      }
+    },
+    {
+      "rule_id": "C1",
+      "taxonomy": "deprecated cryptographic primitive",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.C1.protocol_ambiguous",
+      "evidence": [
+        {
+          "kind": "protocol",
+          "subject": "ssh-rsa",
+          "attribute": "compiled",
+          "value": "rsa",
+          "artifact_path": "/usr/sbin/dropbear",
+          "offset": 267476,
+          "sha256": "beb2ab4b972ccbd074b9a62f2d6e8079dfaa7ff292911f4e5c66db47dfcc2db4",
+          "method": "protocol-list"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "name": "ssh-rsa",
+        "file": "/usr/sbin/dropbear",
+        "status": "disallowed",
+        "note": "SHA-1 for digital signature generation is disallowed",
+        "source": "SP800-131A-r2"
+      }
+    },
+    {
+      "rule_id": "C1",
+      "taxonomy": "deprecated cryptographic primitive",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.C1.code_only",
+      "evidence": [
+        {
+          "kind": "crypto-constant",
+          "subject": "md5",
+          "attribute": "present",
+          "value": "MD5 sine table",
+          "artifact_path": "/bin/busybox",
+          "offset": 849208,
+          "sha256": "c1d8a6b3ff89d858734147a6aa841306cd0f65d52b3ba72d98de063d27a15105",
+          "method": "constant"
+        },
+        {
+          "kind": "crypto-constant",
+          "subject": "md5",
+          "attribute": "present",
+          "value": "MD5 sine table",
+          "artifact_path": "/lib/libc.so",
+          "offset": 555440,
+          "sha256": "cbbe89c21871d6358af7e1fb9f4e30d823edcc743dd869e73c56d7d9e1f3746e",
+          "method": "constant"
+        },
+        {
+          "kind": "crypto-symbol",
+          "subject": "md5",
+          "attribute": "exported",
+          "value": "mbedtls_md5_init",
+          "artifact_path": "/usr/lib/libmbedcrypto.so.3.6.4",
+          "offset": null,
+          "sha256": "cafbe8d60f82bf06f0e25772e73651ce8bebe426321d5ef9ec066d0f2fd0dfbd",
+          "method": "export-symbol"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "algorithm": "md5",
+        "files": 3,
+        "methods": "constant, export-symbol",
+        "status": "not-approved",
+        "note": "MD5 is not an approved hash function",
+        "source": "SP800-131A-r2"
+      }
+    },
+    {
+      "rule_id": "C4",
+      "taxonomy": "declared CBOM contradicted by evidence",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.C4.no_cbom",
+      "evidence": [
+        {
+          "kind": "crypto-symbol",
+          "subject": "aes",
+          "attribute": "exported",
+          "value": "mbedtls_aes_setkey_enc",
+          "artifact_path": "/usr/lib/libmbedcrypto.so.3.6.4",
+          "offset": null,
+          "sha256": "cafbe8d60f82bf06f0e25772e73651ce8bebe426321d5ef9ec066d0f2fd0dfbd",
+          "method": "export-symbol"
+        },
+        {
+          "kind": "protocol",
+          "subject": "chacha20",
+          "attribute": "compiled",
+          "value": "chacha20-poly1305@openssh.com",
+          "artifact_path": "/usr/sbin/dropbear",
+          "offset": 271876,
+          "sha256": "beb2ab4b972ccbd074b9a62f2d6e8079dfaa7ff292911f4e5c66db47dfcc2db4",
+          "method": "protocol-list"
+        },
+        {
+          "kind": "protocol",
+          "subject": "dh",
+          "attribute": "compiled",
+          "value": "diffie-hellman-group14-sha1",
+          "artifact_path": "/usr/sbin/dropbear",
+          "offset": 271644,
+          "sha256": "beb2ab4b972ccbd074b9a62f2d6e8079dfaa7ff292911f4e5c66db47dfcc2db4",
+          "method": "protocol-list"
+        },
+        {
+          "kind": "crypto-symbol",
+          "subject": "ecdh",
+          "attribute": "exported",
+          "value": "mbedtls_ecdh_compute_shared",
+          "artifact_path": "/usr/lib/libmbedcrypto.so.3.6.4",
+          "offset": null,
+          "sha256": "cafbe8d60f82bf06f0e25772e73651ce8bebe426321d5ef9ec066d0f2fd0dfbd",
+          "method": "export-symbol"
+        },
+        {
+          "kind": "crypto-symbol",
+          "subject": "ecdsa",
+          "attribute": "exported",
+          "value": "mbedtls_ecdsa_sign",
+          "artifact_path": "/usr/lib/libmbedcrypto.so.3.6.4",
+          "offset": null,
+          "sha256": "cafbe8d60f82bf06f0e25772e73651ce8bebe426321d5ef9ec066d0f2fd0dfbd",
+          "method": "export-symbol"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "algorithms": 13,
+        "direct": 9,
+        "certificates": 53,
+        "keys": 0,
+        "documents": 0
+      }
+    },
+    {
+      "rule_id": "X1",
+      "taxonomy": "cross-BOM consistency",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.X1.no_sbom",
+      "evidence": [
+        {
+          "kind": "elf",
+          "subject": "mbedtls",
+          "attribute": "soname",
+          "value": "libmbedcrypto.so.16",
+          "artifact_path": "/usr/lib/libmbedcrypto.so.3.6.4",
+          "offset": null,
+          "sha256": "cafbe8d60f82bf06f0e25772e73651ce8bebe426321d5ef9ec066d0f2fd0dfbd",
+          "method": "elf-dynamic"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "libraries": "mbedtls"
+      }
+    },
+    {
+      "rule_id": "X1",
+      "taxonomy": "cross-BOM consistency",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.X1.static_bundle",
+      "evidence": [
+        {
+          "kind": "static-bundle",
+          "subject": "libtomcrypt",
+          "attribute": "marker",
+          "value": "LibTomCrypt hash descriptor OID (SHA-256)",
+          "artifact_path": "/usr/sbin/dropbear",
+          "offset": 326384,
+          "sha256": "beb2ab4b972ccbd074b9a62f2d6e8079dfaa7ff292911f4e5c66db47dfcc2db4",
+          "method": "static-bundle"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "library": "libtomcrypt",
+        "host": "/usr/sbin/dropbear",
+        "marker": "LibTomCrypt hash descriptor OID (SHA-256)",
+        "sbom_documents": 0
+      }
+    },
+    {
+      "rule_id": "X1",
+      "taxonomy": "cross-BOM consistency",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.X1.static_bundle",
+      "evidence": [
+        {
+          "kind": "static-bundle",
+          "subject": "libtommath",
+          "attribute": "marker",
+          "value": "LibTomMath small-prime table",
+          "artifact_path": "/usr/sbin/dropbear",
+          "offset": 298701,
+          "sha256": "beb2ab4b972ccbd074b9a62f2d6e8079dfaa7ff292911f4e5c66db47dfcc2db4",
+          "method": "static-bundle"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "library": "libtommath",
+        "host": "/usr/sbin/dropbear",
+        "marker": "LibTomMath small-prime table",
+        "sbom_documents": 0
+      }
+    },
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "NONE-FOUND",
+      "message_key": "finding.A1.none_found",
+      "evidence": [
+        {
+          "kind": "image",
+          "subject": "firmware.bin.t31",
+          "attribute": "sha256",
+          "value": "668aa5ada8a482aa03ad2c28be8d81c7457f6b2dea642320c31b86b66eb55470",
+          "artifact_path": "/",
+          "offset": 1835008,
+          "sha256": "668aa5ada8a482aa03ad2c28be8d81c7457f6b2dea642320c31b86b66eb55470",
+          "method": "unpack"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "declared": 0
+      }
+    }
+  ],
+  "elapsed_s": 2.206,
+  "byte_evidence": {
+    "ml_runtime": null,
+    "tflite_by_signature": 0
+  },
+  "fetch_s": 2.69
+}

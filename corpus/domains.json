@@ -1,0 +1,33 @@
+{
+  "_comment": "IoT domain corpus (paper Sec. 5, RQ5): public firmware from device classes other than home routers, each from the project's or vendor's own GitHub releases. The lock pins every artefact and archive member by SHA-256; images are deleted after the scan.",
+  "api_release": "https://api.github.com/repos/{repo}/releases/tags/{tag}",
+  "asset_url": "https://github.com/{repo}/releases/download/{tag}/{name}",
+  "published_bom_pattern": "(?i)(\\.(cdx|spdx)(\\.json|\\.xml)?$|(^|[^a-z])(s|c|ai-?|ml-?)?bom([^a-z]|$))",
+  "images": [
+    {"id": "openipc-t31", "name": "OpenIPC T31", "device_class": "ip-camera", "class_label": "IP camera", "project": "OpenIPC", "edge_ai_family": null,
+     "repo": "openipc/firmware", "tag": "nightly-20261209-d6290e3", "asset": "openipc.t31-nor-lite-split.tgz",
+     "archive": "tar.gz", "member": "firmware.bin.t31"},
+    {"id": "tasmota-esp8266", "name": "Tasmota ESP8266", "device_class": "smart-plug", "class_label": "smart plug", "project": "Tasmota", "edge_ai_family": null,
+     "repo": "arendst/Tasmota", "tag": "v16.0.0", "asset": "tasmota.bin", "archive": null, "member": null},
+    {"id": "tasmota-esp32", "name": "Tasmota ESP32", "device_class": "smart-plug", "class_label": "smart plug", "project": "Tasmota", "edge_ai_family": null,
+     "repo": "arendst/Tasmota", "tag": "v16.0.0", "asset": "tasmota32.bin", "archive": null, "member": null},
+    {"id": "meshtastic-tbeam", "name": "Meshtastic T-Beam", "device_class": "lora-sensor-node", "class_label": "LoRa node", "project": "Meshtastic", "edge_ai_family": null,
+     "repo": "meshtastic/firmware", "tag": "v2.8.3.65961e2", "asset": "firmware-esp32-2.8.3.65961e2.zip",
+     "archive": "zip", "member": "firmware-tbeam-2.8.3.65961e2.bin"},
+    {"id": "sensecap-a1102", "name": "SenseCAP A1102", "device_class": "vision-ai-sensor", "class_label": "vision sensor", "project": "Seeed SSCMA (Himax WE2)",
+     "edge_ai_family": "SSCMA / TFLite Micro", "repo": "Seeed-Studio/sscma-example-we2", "tag": "20250102",
+     "asset": "sensecap_a1102_20250102.img", "archive": null, "member": null},
+    {"id": "sensecap-watcher", "name": "SenseCAP Watcher", "device_class": "ai-camera-assistant", "class_label": "AI camera", "project": "SenseCAP Watcher",
+     "edge_ai_family": "ESP-SR", "repo": "Seeed-Studio/SenseCAP-Watcher-Firmware", "tag": "fw-v1.1.7",
+     "asset": "V1.1.7.zip", "archive": "zip", "member": "V1.1.7/factory_firmware.bin"},
+    {"id": "openmv-nicla-vision", "name": "OpenMV Nicla Vision", "device_class": "edge-ai-camera", "class_label": "edge-AI camera", "project": "OpenMV", "edge_ai_family": "OpenMV / TFLite Micro",
+     "repo": "openmv/openmv", "tag": "v5.0.1", "asset": "firmware_v5.0.1.zip", "archive": "zip",
+     "member": "ARDUINO_NICLA_VISION/romfs0.img"},
+    {"id": "openmv-ae3", "name": "OpenMV AE3", "device_class": "edge-ai-camera", "class_label": "edge-AI camera", "project": "OpenMV", "edge_ai_family": "OpenMV / TFLite Micro",
+     "repo": "openmv/openmv", "tag": "v5.0.1", "asset": "firmware_v5.0.1.zip", "archive": "zip",
+     "member": "OPENMV_AE3/romfs0.img"},
+    {"id": "esphome-s3-box-3", "name": "ESPHome S3-Box-3", "device_class": "voice-assistant", "class_label": "voice satellite", "project": "ESPHome", "edge_ai_family": "ESPHome microWakeWord",
+     "repo": "esphome/wake-word-voice-assistants", "tag": "26.6.1", "asset": "esp32-s3-box-3-esp32s3.ota.bin",
+     "archive": null, "member": null}
+  ]
+}

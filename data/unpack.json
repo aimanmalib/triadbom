@@ -53,5 +53,29 @@
       "ubi_rootfs"
     ],
     "max_volume_bytes": 536870912
+  },
+  "esp8266": {
+    "_comment": "ESP8266 images share the 0xE9 magic but use an 8-byte header and no build descriptor; recognised by the entry point in instruction RAM.",
+    "header_bytes": 8,
+    "entry_ranges": [
+      [
+        1074790400,
+        1074855936
+      ]
+    ],
+    "format": "esp8266-app",
+    "reason": "esp8266_no_build_descriptor"
+  },
+  "romfs": {
+    "_comment": "MicroPython ROMFS (extmod/vfs_rom.c) record kinds.",
+    "filesystem_kind": 1353393,
+    "kinds": {
+      "padding": 1,
+      "verbatim": 2,
+      "pointer": 3,
+      "directory": 4,
+      "file": 5
+    },
+    "max_depth": 16
   }
 }

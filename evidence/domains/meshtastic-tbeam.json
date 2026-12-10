@@ -1,0 +1,277 @@
+{
+  "schema": "triadbom.scan/1",
+  "tool": {
+    "name": "triadbom",
+    "version": "0.1.0"
+  },
+  "image": {
+    "image": "firmware-tbeam-2.8.3.65961e2.bin",
+    "sha256": "12c7b4c73ecbe92fe54984269bc015938c37e09c3c03baccf04cafb0f6335083",
+    "size": 2082352,
+    "format": "esp32-app",
+    "verifiable": true,
+    "offset": 0,
+    "layers": [],
+    "details": {
+      "header": {
+        "segment_count": 6,
+        "spi_mode": 2,
+        "spi_speed_size": 32,
+        "entry_addr": 1074270552,
+        "chip_id": 0,
+        "chip": "esp32",
+        "min_chip_rev": 0,
+        "hash_appended": true
+      },
+      "segments": [
+        {
+          "index": 0,
+          "load_addr": 1061158944,
+          "length": 333624,
+          "file_offset": 32
+        },
+        {
+          "index": 1,
+          "load_addr": 1073470304,
+          "length": 25132,
+          "file_offset": 333664
+        },
+        {
+          "index": 2,
+          "load_addr": 1074266112,
+          "length": 34436,
+          "file_offset": 358804
+        },
+        {
+          "index": 3,
+          "load_addr": 1074593824,
+          "length": 1635068,
+          "file_offset": 393248
+        },
+        {
+          "index": 4,
+          "load_addr": 1074300548,
+          "length": 53848,
+          "file_offset": 2028324
+        },
+        {
+          "index": 5,
+          "load_addr": 1342177792,
+          "length": 132,
+          "file_offset": 2082180
+        }
+      ],
+      "checksum_ok": true,
+      "image_end": 2082352,
+      "app_desc": {
+        "offset": 32,
+        "secure_version": 0,
+        "version": "65961e2",
+        "project_name": "workspace",
+        "time": "21:33:38",
+        "date": "Nov 29 2026",
+        "idf_version": "5.5.5",
+        "app_elf_sha256": "4e10dd86c7262a996bbf3ecb5ec4a8ada2097fcc1f9140e4f38cfdbb2df9cceb"
+      },
+      "sha256_ok": true
+    },
+    "reason": null
+  },
+  "documents": [],
+  "evidence": {
+    "app_desc": {
+      "offset": 32,
+      "secure_version": 0,
+      "version": "65961e2",
+      "project_name": "workspace",
+      "time": "21:33:38",
+      "date": "Nov 29 2026",
+      "idf_version": "5.5.5",
+      "app_elf_sha256": "4e10dd86c7262a996bbf3ecb5ec4a8ada2097fcc1f9140e4f38cfdbb2df9cceb"
+    },
+    "binary_strings": [],
+    "runtime": null,
+    "elf": {
+      "supplied": false
+    },
+    "models": [],
+    "crypto": {
+      "libraries": [
+        {
+          "kind": "string",
+          "subject": "mbedtls",
+          "attribute": "linked",
+          "value": "mbedtls_ssl_",
+          "artifact_path": "/firmware-tbeam-2.8.3.65961e2.bin",
+          "offset": 133781,
+          "sha256": "12c7b4c73ecbe92fe54984269bc015938c37e09c3c03baccf04cafb0f6335083",
+          "method": "binary-string"
+        }
+      ],
+      "algorithms": {
+        "aes": [
+          "constant"
+        ],
+        "sha1": [
+          "constant"
+        ],
+        "sha256": [
+          "constant"
+        ]
+      },
+      "algorithm_locations": {
+        "aes": [
+          {
+            "method": "constant",
+            "file": "/firmware-tbeam-2.8.3.65961e2.bin",
+            "offset": 294104
+          }
+        ],
+        "sha1": [
+          {
+            "method": "constant",
+            "file": "/firmware-tbeam-2.8.3.65961e2.bin",
+            "offset": 1607744
+          }
+        ],
+        "sha256": [
+          {
+            "method": "constant",
+            "file": "/firmware-tbeam-2.8.3.65961e2.bin",
+            "offset": 4680
+          },
+          {
+            "method": "constant",
+            "file": "/firmware-tbeam-2.8.3.65961e2.bin",
+            "offset": 454680
+          }
+        ]
+      },
+      "protocol": [],
+      "scanned_at": "2026-12-10T02:47:46+00:00",
+      "certificates": [],
+      "private_keys": []
+    }
+  },
+  "compliance": [],
+  "summary": {
+    "findings": 3,
+    "by_verdict": {
+      "NONE-FOUND": 1,
+      "NEEDS-REVIEW": 1,
+      "CONFIRMED": 1
+    },
+    "by_rule": {
+      "A1": {
+        "NONE-FOUND": 1
+      },
+      "C4": {
+        "NEEDS-REVIEW": 1
+      },
+      "X1": {
+        "CONFIRMED": 1
+      }
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "A1",
+      "taxonomy": "AI model without declaration",
+      "verdict": "NONE-FOUND",
+      "message_key": "finding.A1.none_found",
+      "evidence": [
+        {
+          "kind": "image",
+          "subject": "firmware-tbeam-2.8.3.65961e2.bin",
+          "attribute": "sha256",
+          "value": "12c7b4c73ecbe92fe54984269bc015938c37e09c3c03baccf04cafb0f6335083",
+          "artifact_path": "/firmware-tbeam-2.8.3.65961e2.bin",
+          "offset": 0,
+          "sha256": "12c7b4c73ecbe92fe54984269bc015938c37e09c3c03baccf04cafb0f6335083",
+          "method": "unpack"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "declared": 0
+      }
+    },
+    {
+      "rule_id": "C4",
+      "taxonomy": "declared CBOM contradicted by evidence",
+      "verdict": "NEEDS-REVIEW",
+      "message_key": "finding.C4.no_cbom",
+      "evidence": [
+        {
+          "kind": "crypto-constant",
+          "subject": "aes",
+          "attribute": "present",
+          "value": "AES S-box",
+          "artifact_path": "/firmware-tbeam-2.8.3.65961e2.bin",
+          "offset": 294104,
+          "sha256": "12c7b4c73ecbe92fe54984269bc015938c37e09c3c03baccf04cafb0f6335083",
+          "method": "constant"
+        },
+        {
+          "kind": "crypto-constant",
+          "subject": "sha1",
+          "attribute": "present",
+          "value": "SHA-1 initial hash",
+          "artifact_path": "/firmware-tbeam-2.8.3.65961e2.bin",
+          "offset": 1607744,
+          "sha256": "12c7b4c73ecbe92fe54984269bc015938c37e09c3c03baccf04cafb0f6335083",
+          "method": "constant"
+        },
+        {
+          "kind": "crypto-constant",
+          "subject": "sha256",
+          "attribute": "present",
+          "value": "SHA-256 round constants",
+          "artifact_path": "/firmware-tbeam-2.8.3.65961e2.bin",
+          "offset": 4680,
+          "sha256": "12c7b4c73ecbe92fe54984269bc015938c37e09c3c03baccf04cafb0f6335083",
+          "method": "constant"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "algorithms": 3,
+        "direct": 0,
+        "certificates": 0,
+        "keys": 0,
+        "documents": 0
+      }
+    },
+    {
+      "rule_id": "X1",
+      "taxonomy": "cross-BOM consistency",
+      "verdict": "CONFIRMED",
+      "message_key": "finding.X1.no_sbom",
+      "evidence": [
+        {
+          "kind": "string",
+          "subject": "mbedtls",
+          "attribute": "linked",
+          "value": "mbedtls_ssl_",
+          "artifact_path": "/firmware-tbeam-2.8.3.65961e2.bin",
+          "offset": 133781,
+          "sha256": "12c7b4c73ecbe92fe54984269bc015938c37e09c3c03baccf04cafb0f6335083",
+          "method": "binary-string"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "libraries": "mbedtls"
+      }
+    }
+  ],
+  "elapsed_s": 0.166,
+  "byte_evidence": {
+    "ml_runtime": null,
+    "tflite_by_signature": 0
+  },
+  "fetch_s": 2.444
+}

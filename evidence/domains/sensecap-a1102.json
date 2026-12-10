@@ -1,0 +1,80 @@
+{
+  "schema": "triadbom.scan/1",
+  "tool": {
+    "name": "triadbom",
+    "version": "0.1.0"
+  },
+  "image": {
+    "image": "sensecap_a1102_20250102.img",
+    "sha256": "e35bdec320d9455c919bb26321fa73a1a26ff019467f23ce469ad4d8860aebb3",
+    "size": 626688,
+    "format": "unknown",
+    "verifiable": false,
+    "offset": null,
+    "layers": [],
+    "details": {
+      "entropy": {
+        "entropy_bits_per_byte": 7.1693,
+        "window_bytes": 65536,
+        "windows": 10,
+        "high_entropy_share": 0.0,
+        "high_threshold": 7.5
+      }
+    },
+    "reason": "unknown_format"
+  },
+  "documents": [],
+  "evidence": {},
+  "compliance": [],
+  "summary": {
+    "findings": 1,
+    "by_verdict": {
+      "UNVERIFIABLE": 1
+    },
+    "by_rule": {
+      "U0": {
+        "UNVERIFIABLE": 1
+      }
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "U0",
+      "taxonomy": "unverifiable image",
+      "verdict": "UNVERIFIABLE",
+      "message_key": "finding.U0.unverifiable",
+      "evidence": [
+        {
+          "kind": "image",
+          "subject": "sensecap_a1102_20250102.img",
+          "attribute": "format",
+          "value": "unknown",
+          "artifact_path": "/",
+          "offset": null,
+          "sha256": "e35bdec320d9455c919bb26321fa73a1a26ff019467f23ce469ad4d8860aebb3",
+          "method": "unpack"
+        }
+      ],
+      "claim": null,
+      "impact_note": "",
+      "params": {
+        "reason": "unknown_format"
+      }
+    }
+  ],
+  "elapsed_s": 0.089,
+  "byte_evidence": {
+    "ml_runtime": {
+      "kind": "string",
+      "subject": "tflite-micro",
+      "attribute": "present",
+      "value": "tflite::Operator",
+      "artifact_path": "/sensecap_a1102_20250102.img",
+      "offset": 600721,
+      "sha256": "e35bdec320d9455c919bb26321fa73a1a26ff019467f23ce469ad4d8860aebb3",
+      "method": "binary-string"
+    },
+    "tflite_by_signature": 0
+  },
+  "fetch_s": 1.416
+}

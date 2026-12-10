@@ -1,8 +1,8 @@
 """Format-specific firmware unpackers (no generic carving: unknown formats are UNVERIFIABLE).
 
 ``unpack(image, workdir)`` detects the container and returns an :class:`UnpackResult` that later
-evidence extractors consume. Detection order: gzip wrapper, ESP32 app image, squashfs anywhere in
-the file, otherwise an unknown blob with an entropy profile.
+evidence extractors consume. Detection order: gzip wrapper, ESP32 (or ESP8266) app image, MicroPython
+ROMFS, squashfs anywhere in the file, otherwise an unknown blob with an entropy profile.
 """
 
 from __future__ import annotations
@@ -44,7 +44,7 @@ def sha256_file(path: Path, chunk: int = 1 << 20) -> str:
 
 def unpack(image: Path, workdir: Path) -> UnpackResult:
     """Unpack ``image`` into ``workdir`` (created if needed) and describe what was found."""
-    from triadbom.unpack import blob, esp32, openwrt, ubi
+    from triadbom.unpack import blob, esp32, openwrt, romfs, ubi
 
     image = Path(image)
     workdir = Path(workdir)
@@ -59,6 +59,8 @@ def unpack(image: Path, workdir: Path) -> UnpackResult:
     layout = None if esp32.is_app_image(payload) else ubi.find_layout(payload)
     if esp32.is_app_image(payload):
         result = esp32.parse(payload)
+    elif romfs.is_romfs(payload):
+        result = romfs.extract(payload, workdir / "rootfs")
     elif layout is not None:
         result = _unpack_ubi(payload, layout, workdir)
     else:

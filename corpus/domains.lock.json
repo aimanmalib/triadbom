@@ -1,0 +1,203 @@
+{
+  "schema": "triadbom.domains-lock/1",
+  "images": [
+    {
+      "id": "openipc-t31",
+      "artefact": {
+        "name": "openipc.t31-nor-lite-split.tgz",
+        "url": "https://github.com/openipc/firmware/releases/download/nightly-20261209-d6290e3/openipc.t31-nor-lite-split.tgz",
+        "sha256": "20b8512c6f275c1e35f572380a23a5b11fe1444d75bdb5e6bb6ae4497deb228c",
+        "size": 6973177,
+        "sha256_source": "github-asset-digest"
+      },
+      "member": {
+        "name": "firmware.bin.t31",
+        "sha256": "668aa5ada8a482aa03ad2c28be8d81c7457f6b2dea642320c31b86b66eb55470",
+        "size": 7012352
+      },
+      "release": {
+        "repo": "openipc/firmware",
+        "tag": "nightly-20261209-d6290e3",
+        "published_at": "2026-12-09T20:00:16Z",
+        "assets": 165,
+        "published_boms": []
+      }
+    },
+    {
+      "id": "tasmota-esp8266",
+      "artefact": {
+        "name": "tasmota.bin",
+        "url": "https://github.com/arendst/Tasmota/releases/download/v16.0.0/tasmota.bin",
+        "sha256": "f928bbcd8cec62156a6165828844ff40c406b358c4dba9a4d445bd60056c9b14",
+        "size": 667056,
+        "sha256_source": "github-asset-digest"
+      },
+      "member": {
+        "name": "tasmota.bin",
+        "sha256": "f928bbcd8cec62156a6165828844ff40c406b358c4dba9a4d445bd60056c9b14",
+        "size": 667056
+      },
+      "release": {
+        "repo": "arendst/Tasmota",
+        "tag": "v16.0.0",
+        "published_at": "2026-10-16T07:53:42Z",
+        "assets": 287,
+        "published_boms": []
+      }
+    },
+    {
+      "id": "tasmota-esp32",
+      "artefact": {
+        "name": "tasmota32.bin",
+        "url": "https://github.com/arendst/Tasmota/releases/download/v16.0.0/tasmota32.bin",
+        "sha256": "977fd69e58cbae01b8298dade7e7a30eefa5ac5c58b06e021ee63618bfc9add6",
+        "size": 2234912,
+        "sha256_source": "github-asset-digest"
+      },
+      "member": {
+        "name": "tasmota32.bin",
+        "sha256": "977fd69e58cbae01b8298dade7e7a30eefa5ac5c58b06e021ee63618bfc9add6",
+        "size": 2234912
+      },
+      "release": {
+        "repo": "arendst/Tasmota",
+        "tag": "v16.0.0",
+        "published_at": "2026-10-16T07:53:42Z",
+        "assets": 287,
+        "published_boms": []
+      }
+    },
+    {
+      "id": "meshtastic-tbeam",
+      "artefact": {
+        "name": "firmware-esp32-2.8.3.65961e2.zip",
+        "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.3.65961e2/firmware-esp32-2.8.3.65961e2.zip",
+        "sha256": "94835cc168cdb98a769d469ba6834df9329386c16a1b4eab3be6958e30321175",
+        "size": 40616620,
+        "sha256_source": "github-asset-digest"
+      },
+      "member": {
+        "name": "firmware-tbeam-2.8.3.65961e2.bin",
+        "sha256": "12c7b4c73ecbe92fe54984269bc015938c37e09c3c03baccf04cafb0f6335083",
+        "size": 2082352
+      },
+      "release": {
+        "repo": "meshtastic/firmware",
+        "tag": "v2.8.3.65961e2",
+        "published_at": "2026-11-30T00:54:48Z",
+        "assets": 20,
+        "published_boms": []
+      }
+    },
+    {
+      "id": "sensecap-a1102",
+      "artefact": {
+        "name": "sensecap_a1102_20250102.img",
+        "url": "https://github.com/Seeed-Studio/sscma-example-we2/releases/download/20250102/sensecap_a1102_20250102.img",
+        "sha256": "e35bdec320d9455c919bb26321fa73a1a26ff019467f23ce469ad4d8860aebb3",
+        "size": 626688,
+        "sha256_source": "first-download"
+      },
+      "member": {
+        "name": "sensecap_a1102_20250102.img",
+        "sha256": "e35bdec320d9455c919bb26321fa73a1a26ff019467f23ce469ad4d8860aebb3",
+        "size": 626688
+      },
+      "release": {
+        "repo": "Seeed-Studio/sscma-example-we2",
+        "tag": "20250102",
+        "published_at": "2025-01-02T06:43:55Z",
+        "assets": 3,
+        "published_boms": []
+      }
+    },
+    {
+      "id": "sensecap-watcher",
+      "artefact": {
+        "name": "V1.1.7.zip",
+        "url": "https://github.com/Seeed-Studio/SenseCAP-Watcher-Firmware/releases/download/fw-v1.1.7/V1.1.7.zip",
+        "sha256": "a34f1d381b2923a559d4b3ff3e0ade6425c7bc3c4960b8eff0719043db88f349",
+        "size": 3521052,
+        "sha256_source": "first-download"
+      },
+      "member": {
+        "name": "V1.1.7/factory_firmware.bin",
+        "sha256": "520526ff477e64db859040f332ac43b2950a51ba6415c185140d2872354ad29f",
+        "size": 7447904
+      },
+      "release": {
+        "repo": "Seeed-Studio/SenseCAP-Watcher-Firmware",
+        "tag": "fw-v1.1.7",
+        "published_at": "2024-10-24T06:53:30Z",
+        "assets": 1,
+        "published_boms": []
+      }
+    },
+    {
+      "id": "openmv-nicla-vision",
+      "artefact": {
+        "name": "firmware_v5.0.1.zip",
+        "url": "https://github.com/openmv/openmv/releases/download/v5.0.1/firmware_v5.0.1.zip",
+        "sha256": "1338b9607b57d88cf1de5aee115ea0e18cb17d06ff4d8dc55d6c022dba66dbc8",
+        "size": 90999894,
+        "sha256_source": "github-asset-digest"
+      },
+      "member": {
+        "name": "ARDUINO_NICLA_VISION/romfs0.img",
+        "sha256": "f5dd7a04155fa819aab39d9b8d20528f8dd5669c2f9b41bc9dcc751277857e9b",
+        "size": 1006372
+      },
+      "release": {
+        "repo": "openmv/openmv",
+        "tag": "v5.0.1",
+        "published_at": "2026-09-05T15:48:08Z",
+        "assets": 1,
+        "published_boms": []
+      }
+    },
+    {
+      "id": "openmv-ae3",
+      "artefact": {
+        "name": "firmware_v5.0.1.zip",
+        "url": "https://github.com/openmv/openmv/releases/download/v5.0.1/firmware_v5.0.1.zip",
+        "sha256": "1338b9607b57d88cf1de5aee115ea0e18cb17d06ff4d8dc55d6c022dba66dbc8",
+        "size": 90999894,
+        "sha256_source": "github-asset-digest"
+      },
+      "member": {
+        "name": "OPENMV_AE3/romfs0.img",
+        "sha256": "a9a823c30736bd10523238d44c738e57ad13b6262f4bade615797782168126d3",
+        "size": 9269404
+      },
+      "release": {
+        "repo": "openmv/openmv",
+        "tag": "v5.0.1",
+        "published_at": "2026-09-05T15:48:08Z",
+        "assets": 1,
+        "published_boms": []
+      }
+    },
+    {
+      "id": "esphome-s3-box-3",
+      "artefact": {
+        "name": "esp32-s3-box-3-esp32s3.ota.bin",
+        "url": "https://github.com/esphome/wake-word-voice-assistants/releases/download/26.6.1/esp32-s3-box-3-esp32s3.ota.bin",
+        "sha256": "68b0a9f000b00bf85ebc0fee0b441ac600dd313ff0ea4392aefc603f5408417a",
+        "size": 4775408,
+        "sha256_source": "github-asset-digest"
+      },
+      "member": {
+        "name": "esp32-s3-box-3-esp32s3.ota.bin",
+        "sha256": "68b0a9f000b00bf85ebc0fee0b441ac600dd313ff0ea4392aefc603f5408417a",
+        "size": 4775408
+      },
+      "release": {
+        "repo": "esphome/wake-word-voice-assistants",
+        "tag": "26.6.1",
+        "published_at": "2026-06-09T04:36:19Z",
+        "assets": 42,
+        "published_boms": []
+      }
+    }
+  ]
+}
