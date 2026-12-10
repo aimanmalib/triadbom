@@ -6,6 +6,8 @@ an expected SHA-256 before use and deleted on mismatch.
 GitHub release assets (``https://github.com/<owner>/<repo>/releases/download/<tag>/<name>``) are fetched through the
 GitHub REST API: github.com's robots.txt disallows ``/*/*/download/*`` for generic agents and points automated
 clients to the API, which publishes no robots.txt. The URL in a manifest stays the human-readable release link.
+The unauthenticated API allows 60 requests an hour per IP address; when ``GITHUB_TOKEN`` is set it is sent to
+``api.github.com`` only, as an unredirected header (never forwarded to the asset host a download redirects to).
 """
 
 from __future__ import annotations
@@ -67,6 +69,9 @@ class PoliteClient:
         if accept:
             headers["Accept"] = accept
         req = urllib.request.Request(url, headers=headers)
+        token = os.environ.get("GITHUB_TOKEN", "")
+        if token and f"https://{host}" == GITHUB_API:
+            req.add_unredirected_header("Authorization", f"Bearer {token}")
         return self._open(req, timeout=self.timeout_s)
 
     def allowed(self, url: str) -> bool:

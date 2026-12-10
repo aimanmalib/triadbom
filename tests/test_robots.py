@@ -3,8 +3,10 @@
 import hashlib
 import io
 import json
+import os
 import tempfile
 import unittest
+from unittest import mock
 import urllib.error
 from pathlib import Path
 
@@ -64,6 +66,8 @@ class FakeGitHub:
     def open(self, req, timeout=None):
         url = req.full_url
         self.requests.append((url, req.get_header("Accept")))
+        self.auth = getattr(self, "auth", []) + [(url, req.unredirected_hdrs.get("Authorization"),
+                                                  req.headers.get("Authorization"))]
         if url == "https://github.com/robots.txt":
             return io.BytesIO(GITHUB_LIKE.encode())
         if url.endswith("/robots.txt"):
@@ -94,6 +98,18 @@ class GitHubReleaseTests(unittest.TestCase):
         web = FakeGitHub(b"x", ["other.bin"])
         with tempfile.TemporaryDirectory() as tmp, self.assertRaises(FetchError):
             self.client(web).download(RELEASE, Path(tmp) / "fw.bin", "0" * 64)
+
+    def test_token_goes_to_the_api_host_only_and_is_not_redirected(self):
+        web = FakeGitHub(b"firmware", ["fw.bin"])
+        with mock.patch.dict(os.environ, {"GITHUB_TOKEN": "t0k"}), tempfile.TemporaryDirectory() as tmp:
+            self.client(web).download(RELEASE, Path(tmp) / "fw.bin", hashlib.sha256(b"firmware").hexdigest())
+            client = self.client(web)
+            with self.assertRaises(urllib.error.HTTPError):
+                client._request("https://downloads.example/x.bin")
+        for url, unredirected, forwarded in web.auth:
+            self.assertIsNone(forwarded, url)
+            self.assertEqual(unredirected, "Bearer t0k" if url.startswith("https://api.github.com/") else None, url)
+        self.assertTrue(any(u.startswith("https://api.github.com/") for u, _, _ in web.auth))
 
     def test_other_urls_are_left_alone(self):
         client = self.client(FakeGitHub(b"", []))
