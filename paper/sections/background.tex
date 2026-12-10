@@ -13,11 +13,12 @@ component, a weak key or a model to pass procurement or a regulator's check. We 
 same image that is deployed (for example, from the vendor's public download or an OTA endpoint), and that
 images may be stripped, statically linked or partly encrypted. We do not assume the adversary can make the
 image lie about its own contents (for example, a rootkit that hides files), which would require dynamic
-analysis. The SBOM rules take the package database inside the image (\texttt{apk} or \texttt{opkg}) as
-evidence of what is installed. A vendor who edits that database to agree with a wrong SBOM therefore passes
-the confirmed S1--S3 checks; only file-level evidence (\texttt{NEEDED} entries for S4, version strings at review
-level, the crypto and model rules) still sees the shipped files. Comparing against the publisher's signed package
-index would close this gap; two concurrent entries do so (Section~\ref{sec:related}). Our goal is to detect every contradiction between a claim and the evidence, label how strong the
+analysis. Rules S1--S7 take the package database inside the image (\texttt{apk} or \texttt{opkg}) as
+evidence of what is installed, so a vendor who edits it to agree with a wrong SBOM passes them. S8--S11 check
+that database against what it cannot hide: code files no package owns, listed files that are absent, file
+digests (\texttt{apk} only) and versions later than the publisher's feed index (Appendix~\ref{app:collusion}).
+A vendor who also rewrites the digests still passes; verifying the signed index, as two concurrent entries do
+(Section~\ref{sec:related}), would close that gap. Our goal is to detect every contradiction between a claim and the evidence, label how strong the
 evidence is, and say explicitly when a claim cannot be checked.
 
 \paragraph{Why this matters for IoT.} Routers, smart speakers and appliances run for years on firmware their

@@ -71,6 +71,8 @@ uv run triadbom --lang ms --help                                # messages and r
 
 `--bom` may be given several times (SBOM, CBOM, AI-BOM, OpenWrt `profiles.json`, ESPHome manifests).
 `scan --nvd` adds known-vulnerability lookups (S5) through the NVD API.
+`scan --package-index <index.json|Packages>` (repeatable) adds the publisher-index check S11; the pinned
+OpenWrt indexes are listed in [`corpus/openwrt-index.lock.json`](corpus/openwrt-index.lock.json).
 
 ## Example report
 
@@ -133,8 +135,9 @@ for something, such as an AI model, and found no evidence of it):
 | `NEEDS-REVIEW` | heuristic evidence that a person should check | a crypto symbol or constant table that shows an algorithm is present, not that it is used |
 | `UNVERIFIABLE` | the evidence cannot be obtained from the image | an encrypted or unknown container format |
 
-Rules: S1-S7 (SBOM), C1-C5 (CBOM), A1-A3 and DOC1 (AI-BOM), X1-X3 (across BOMs) and P1-P3 (minimum
-elements of NTIA 2021, CISA 2025 draft, BSI TR-03183-2). IDs, taxonomy classes and thresholds are in
+Rules: S1-S11 (SBOM; S8-S11 check the package database against the files and the publisher's index),
+C1-C5 (CBOM), A1-A3 and DOC1 (AI-BOM), X1-X3 (across BOMs) and P1-P3 (minimum elements of NTIA 2021, CISA 2025
+draft, BSI TR-03183-2). IDs, taxonomy classes and thresholds are in
 [`data/rules.json`](data/rules.json) and [`data/policy.json`](data/policy.json).
 
 ## Adding a device, format or rule
@@ -193,10 +196,14 @@ Entries: public repositories found on 2026-12-09 by GitHub search ('safeiot', 'S
   with the payload's entropy; we do not bypass encryption.
 - Stripped binaries lose symbols, so algorithm evidence falls back to constant tables and is labelled
   `NEEDS-REVIEW`. A symbol or constant shows that code is present, not that it is used.
-- The SBOM rules take the package database inside the image (`apk` or `opkg`) as evidence of what is
-  installed. A vendor who edits that database to agree with a wrong SBOM passes the confirmed S1 to S3 checks;
-  only file-level evidence (`NEEDED` entries, version strings, the crypto and model rules) still sees the
-  shipped files. Checking against the publisher's signed package index would close this gap.
+- The S1 to S7 rules take the package database inside the image (`apk` or `opkg`) as evidence of what is
+  installed, so a vendor who edits that database to agree with a wrong SBOM passes them. S8 to S11 check the
+  database itself: code files no package owns, listed files that are absent, file digests that differ from the
+  recorded ones (apk only; opkg records none, so that check is `UNVERIFIABLE`), and installed versions later
+  than anything in the publisher's feed index for the release. Two colluding-database operators measure this
+  in [`results/rq2_collusion.json`](results/rq2_collusion.json). A vendor who also rewrites the recorded digests,
+  or claims a version the feed already lists, still passes; the feed index is pinned by SHA-256, but its
+  signature is not verified.
 - Statically linked code leaves no `NEEDED` entry, so missing-dependency checks cannot see it.
 - Package-name normalisation covers OpenWrt (origin field, ABI suffixes) and ESPHome; other distributions
   need their own mapping.

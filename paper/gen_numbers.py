@@ -252,6 +252,7 @@ def collect(results: Path, root: Path | None = None) -> dict[str, str]:
     n["sc v1 x1 word"] = _word(n["sc v1 x1"])
 
     n.update(pqc_numbers(_load(results, "rq1_pqc.json")))
+    n.update(collusion_numbers(_load(results, "rq2_collusion.json")))
 
     n["harness s"] = _num(harness["quick_seconds"])
     n["harness rc"] = str(harness["rc"])
@@ -285,6 +286,29 @@ def pqc_numbers(pqc: dict) -> dict[str, str]:
                  " / ".join(f"{k} {_int(v)}" for k, v in sorted(kinds.items())),
                  _int(ref["ca_by_class"].get("post-quantum", 0))]
         n[f"pqc row {NUMBER_WORDS[i + 1]}"] = " & ".join(cells) + r" \\"
+    return n
+
+
+def collusion_numbers(coll: dict) -> dict[str, str]:
+    """Colluding-database operators and the package-database checks on the unmodified bases (rq2_collusion.json)."""
+    n = {"coll cases": _int(coll["cases"]), "coll bases": _int(coll["bases"]),
+         "coll before": _int(coll["before_alerted"]), "coll after": _int(coll["after_detected"]),
+         "coll control flagged": _int(coll["control"]["bases_with_confirmed_new_rule_finding"])}
+    for op, v in coll["per_operator"].items():
+        word = op.lower()  # CD1 -> nCdOneCases
+        n[f"{word} cases"] = _int(v["cases"])
+        n[f"{word} before"] = _int(v["before_alerted"])
+        n[f"{word} after"] = _int(v["after_detected"])
+    bases = [b for b in coll["per_base"] if b.get("integrity")]
+    total = lambda part, key: sum((b.get(part) or {}).get(key, 0) for b in bases)  # noqa: E731
+    installed = sum(total("publisher", k) for k in ("equal", "older", "ahead", "unordered", "unlisted"))
+    n["coll executables"] = _int(total("integrity", "executables"))
+    n["coll digests"] = _int(total("integrity", "digests_checked"))
+    n["coll installed"] = _int(installed)
+    n["coll older"] = _int(total("publisher", "older"))
+    n["coll older pct"] = _pct(total("publisher", "older"), installed)
+    n["coll unlisted"] = _int(total("publisher", "unlisted"))
+    n["coll ahead"] = _int(total("publisher", "ahead"))
     return n
 
 

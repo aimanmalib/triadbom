@@ -468,5 +468,64 @@
     "bases": 20,
     "sum": 620.097,
     "median_per_base": 32.532
+  },
+  "operator_names": [
+    "M1 remove a component",
+    "M2 add a phantom component",
+    "M3 change the upstream version",
+    "M4 drop the packaging release suffix",
+    "M5 remove a dependency edge",
+    "M6 change the licence",
+    "M7 strip hash, supplier and purl",
+    "M8 remove a crypto asset",
+    "M9 add an algorithm without evidence",
+    "M10 change a declared key size",
+    "M11 remove a model from the AI-BOM",
+    "M12 strip model metadata",
+    "M13 change a declared model hash",
+    "M14 declare a wrong runtime version",
+    "E1 inject an expired certificate",
+    "E2 inject an RSA-1024 certificate",
+    "E3 inject a private key",
+    "E4 inject an undeclared .tflite model",
+    "CD1 colluding database: hide a package from the SBOM and the package database",
+    "CD2 colluding database: declare a later upstream version in the SBOM and the package database"
+  ],
+  "collusion": {
+    "cases": 136,
+    "bases": 17,
+    "per_operator": {
+      "CD1": {
+        "text": "colluding database: hide a package from the SBOM and the package database",
+        "label": "S8",
+        "cases": 68,
+        "before_alerted": 61,
+        "after_detected": 68,
+        "after_confirmed": 68,
+        "fp": 0
+      },
+      "CD2": {
+        "text": "colluding database: declare a later upstream version in the SBOM and the package database",
+        "label": "S11",
+        "cases": 68,
+        "before_alerted": 2,
+        "after_detected": 66,
+        "after_confirmed": 66,
+        "fp": 0
+      }
+    },
+    "before_alerted": 63,
+    "after_detected": 134,
+    "control": {
+      "bases": 17,
+      "bases_with_confirmed_new_rule_finding": 1
+    },
+    "new_rules": [
+      "S8",
+      "S9",
+      "S10",
+      "S11"
+    ],
+    "config": "c68d2065c6133d34"
   }
 }

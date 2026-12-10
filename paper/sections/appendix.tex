@@ -23,6 +23,7 @@ C5 & private key in image & -- \\
 A1 & AI model without declaration & model size estimated \\
 A2 & missing AI model metadata & licence only at repository level \\
 A3 & inconsistent model/runtime dependency & symbols missing (stripped) \\
+S8--S11 & package database vs.\ files and publisher index & -- (opkg: no file digests, \UNV) \\
 X1--X3 & cross-BOM consistency & -- \\
 P1--P3 & NTIA / CISA / BSI compliance & -- \\
 DOC1 & documentation vs.\ binary & always \\
@@ -56,6 +57,8 @@ E1 & C3 & inject an expired certificate (root file system copy) \\
 E2 & C2 & inject an RSA-1024 certificate \\
 E3 & C5 & inject a private key \\
 E4 & A1 & inject an undeclared \texttt{.tflite} model \\
+CD1 & S8 & hide a package in the SBOM \emph{and} the package database \\
+CD2 & S11 & declare a later version in the SBOM \emph{and} the package database \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -78,3 +81,18 @@ Release & Images & Basis & Hybrid & SSH names & CA anchors & PQ \\
 
 \noindent Basis: images whose SSH names come from a byte-identical server binary / the same package version
 and name count / neither (unverifiable). Hybrid: images offering a hybrid post-quantum SSH key exchange.
+
+\section{Colluding Package Database}
+\label{app:collusion}
+
+CD1 and CD2 edit the image's package database together with the SBOM, so the two agree; they run on the
+\nCollBases{} OpenWrt bases (\nCollCases{} cases) and are scored apart from the tool comparison of RQ2/RQ3.
+Before S8--S11, the rules raised any alert in \nCollBefore{} cases (CD1 \nCdOneBefore{} of \nCdOneCases{},
+only \REV unowned-ELF findings; CD2 \nCdTwoBefore{} of \nCdTwoCases, \REV version strings). With S8--S11, \nCollAfter{} cases are
+detected with the right class and subject (CD1 \nCdOneAfter, CD2 \nCdTwoAfter); a CD2 miss is a raised version
+that is still below the rebuilt feed (S11 matches ABI-versioned names through the package's provides). On the unmodified bases (\nCollExecutables{} code files, \nCollDigests{} file
+digests) the new rules confirmed findings on \nCollControlFlagged{} base: its Wi-Fi board package lists the board
+file under \texttt{/rootfs-overlay/}, while the image holds it under \texttt{/lib/firmware} (S9, a packaging
+path, not an extraction error).
+The feed index moves after a release: \nCollOlder{} of \nCollInstalled{} installed packages (\nCollOlderPct\%)
+are older than the version it lists now, so S11 reports only versions \emph{ahead} of the index.

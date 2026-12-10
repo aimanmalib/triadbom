@@ -1,0 +1,1909 @@
+{
+  "schema": "triadbom.rq2-collusion/1",
+  "tool": {
+    "name": "triadbom",
+    "version": "0.1.0"
+  },
+  "config": "c68d2065c6133d34",
+  "seed": 20261210,
+  "samples": 4,
+  "new_rules": [
+    "S8",
+    "S9",
+    "S10",
+    "S11"
+  ],
+  "cases": 136,
+  "bases": 17,
+  "per_operator": {
+    "CD1": {
+      "text": "colluding database: hide a package from the SBOM and the package database",
+      "label": "S8",
+      "cases": 68,
+      "before_alerted": 61,
+      "after_detected": 68,
+      "after_confirmed": 68,
+      "fp": 0
+    },
+    "CD2": {
+      "text": "colluding database: declare a later upstream version in the SBOM and the package database",
+      "label": "S11",
+      "cases": 68,
+      "before_alerted": 2,
+      "after_detected": 66,
+      "after_confirmed": 66,
+      "fp": 0
+    }
+  },
+  "before_alerted": 63,
+  "after_detected": 134,
+  "control": {
+    "bases": 17,
+    "bases_with_confirmed_new_rule_finding": 1
+  },
+  "per_base": [
+    {
+      "base": "openwrt-25.12.6-ath79-generic-8dev_carambola2",
+      "integrity": {
+        "kind": "apk",
+        "executables": 248,
+        "unowned": 0,
+        "packages_with_missing_files": 0,
+        "digests_checked": 824,
+        "digests_skipped": 209,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 11087,
+        "equal": 111,
+        "older": 44,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-ath79-generic-8dev_carambola2",
+        "findings": {
+          "C1": 4
+        },
+        "confirmed": {},
+        "new_rule_subjects": []
+      }
+    },
+    {
+      "base": "openwrt-25.12.6-ramips-mt7621-adslr_g7",
+      "integrity": {
+        "kind": "apk",
+        "executables": 257,
+        "unowned": 0,
+        "packages_with_missing_files": 0,
+        "digests_checked": 835,
+        "digests_skipped": 201,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 11009,
+        "equal": 110,
+        "older": 44,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-ramips-mt7621-adslr_g7",
+        "findings": {
+          "C1": 4
+        },
+        "confirmed": {},
+        "new_rule_subjects": []
+      }
+    },
+    {
+      "base": "openwrt-25.12.6-ramips-mt76x8-7links_wlr-1230",
+      "integrity": {
+        "kind": "apk",
+        "executables": 233,
+        "unowned": 0,
+        "packages_with_missing_files": 0,
+        "digests_checked": 782,
+        "digests_skipped": 200,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 10996,
+        "equal": 103,
+        "older": 43,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-ramips-mt76x8-7links_wlr-1230",
+        "findings": {
+          "C1": 4
+        },
+        "confirmed": {},
+        "new_rule_subjects": []
+      }
+    },
+    {
+      "base": "openwrt-25.12.6-mediatek-filogic-abt_asr3000",
+      "integrity": {
+        "kind": "apk",
+        "executables": 252,
+        "unowned": 0,
+        "packages_with_missing_files": 0,
+        "digests_checked": 841,
+        "digests_skipped": 204,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 11093,
+        "equal": 113,
+        "older": 46,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-mediatek-filogic-abt_asr3000",
+        "findings": {
+          "C1": 4
+        },
+        "confirmed": {},
+        "new_rule_subjects": []
+      }
+    },
+    {
+      "base": "openwrt-25.12.6-ipq40xx-generic-8dev_habanero-dvk",
+      "integrity": {
+        "kind": "apk",
+        "executables": 251,
+        "unowned": 0,
+        "packages_with_missing_files": 0,
+        "digests_checked": 829,
+        "digests_skipped": 208,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 11176,
+        "equal": 111,
+        "older": 45,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-ipq40xx-generic-8dev_habanero-dvk",
+        "findings": {
+          "C1": 4
+        },
+        "confirmed": {},
+        "new_rule_subjects": []
+      }
+    },
+    {
+      "base": "openwrt-25.12.6-qualcommax-ipq807x-aliyun_ap8220",
+      "integrity": {
+        "kind": "apk",
+        "executables": 281,
+        "unowned": 0,
+        "packages_with_missing_files": 1,
+        "digests_checked": 902,
+        "digests_skipped": 230,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 11171,
+        "equal": 136,
+        "older": 44,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-qualcommax-ipq807x-aliyun_ap8220",
+        "findings": {
+          "S9": 1,
+          "C1": 4
+        },
+        "confirmed": {
+          "S9": 1
+        },
+        "new_rule_subjects": [
+          [
+            "S9",
+            "ipq-wifi-aliyun_ap8220"
+          ]
+        ]
+      }
+    },
+    {
+      "base": "openwrt-25.12.6-mvebu-cortexa9-buffalo_ls220de",
+      "integrity": {
+        "kind": "apk",
+        "executables": 244,
+        "unowned": 0,
+        "packages_with_missing_files": 0,
+        "digests_checked": 767,
+        "digests_skipped": 217,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 11086,
+        "equal": 105,
+        "older": 39,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-mvebu-cortexa9-buffalo_ls220de",
+        "findings": {
+          "C1": 4
+        },
+        "confirmed": {},
+        "new_rule_subjects": []
+      }
+    },
+    {
+      "base": "openwrt-25.12.6-bcm53xx-generic-asus_rt-ac3100",
+      "integrity": {
+        "kind": "apk",
+        "executables": 258,
+        "unowned": 0,
+        "packages_with_missing_files": 0,
+        "digests_checked": 804,
+        "digests_skipped": 210,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 11055,
+        "equal": 99,
+        "older": 47,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-bcm53xx-generic-asus_rt-ac3100",
+        "findings": {
+          "C1": 4
+        },
+        "confirmed": {},
+        "new_rule_subjects": []
+      }
+    },
+    {
+      "base": "openwrt-25.12.6-lantiq-xrx200-arcadyan_vgv7510kw22-nor",
+      "integrity": {
+        "kind": "apk",
+        "executables": 285,
+        "unowned": 0,
+        "packages_with_missing_files": 0,
+        "digests_checked": 893,
+        "digests_skipped": 212,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 11014,
+        "equal": 135,
+        "older": 46,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-lantiq-xrx200-arcadyan_vgv7510kw22-nor",
+        "findings": {
+          "C1": 4
+        },
+        "confirmed": {},
+        "new_rule_subjects": []
+      }
+    },
+    {
+      "base": "openwrt-25.12.6-realtek-rtl838x-allnet_all-sg8208m",
+      "integrity": {
+        "kind": "apk",
+        "executables": 186,
+        "unowned": 0,
+        "packages_with_missing_files": 0,
+        "digests_checked": 633,
+        "digests_skipped": 191,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 10592,
+        "equal": 71,
+        "older": 36,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-realtek-rtl838x-allnet_all-sg8208m",
+        "findings": {
+          "C1": 4
+        },
+        "confirmed": {},
+        "new_rule_subjects": []
+      }
+    },
+    {
+      "base": "openwrt-25.12.6-x86-64-generic",
+      "integrity": {
+        "kind": "apk",
+        "executables": 247,
+        "unowned": 0,
+        "packages_with_missing_files": 0,
+        "digests_checked": 899,
+        "digests_skipped": 225,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 11205,
+        "equal": 144,
+        "older": 38,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-x86-64-generic",
+        "findings": {
+          "C1": 4
+        },
+        "confirmed": {},
+        "new_rule_subjects": []
+      }
+    },
+    {
+      "base": "openwrt-25.12.6-bcm27xx-bcm2711-rpi-4",
+      "integrity": {
+        "kind": "apk",
+        "executables": 280,
+        "unowned": 0,
+        "packages_with_missing_files": 0,
+        "digests_checked": 918,
+        "digests_skipped": 239,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 11173,
+        "equal": 133,
+        "older": 44,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-bcm27xx-bcm2711-rpi-4",
+        "findings": {
+          "C1": 4
+        },
+        "confirmed": {},
+        "new_rule_subjects": []
+      }
+    },
+    {
+      "base": "openwrt-25.12.6-ath79-generic-asus_rp-ac66",
+      "integrity": {
+        "kind": "apk",
+        "executables": 241,
+        "unowned": 0,
+        "packages_with_missing_files": 0,
+        "digests_checked": 807,
+        "digests_skipped": 201,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 11087,
+        "equal": 105,
+        "older": 45,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-ath79-generic-asus_rp-ac66",
+        "findings": {
+          "C1": 4
+        },
+        "confirmed": {},
+        "new_rule_subjects": []
+      }
+    },
+    {
+      "base": "openwrt-25.12.6-ramips-mt7621-asus_rt-ax54",
+      "integrity": {
+        "kind": "apk",
+        "executables": 260,
+        "unowned": 0,
+        "packages_with_missing_files": 0,
+        "digests_checked": 844,
+        "digests_skipped": 202,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 11009,
+        "equal": 111,
+        "older": 44,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-ramips-mt7621-asus_rt-ax54",
+        "findings": {
+          "C1": 4
+        },
+        "confirmed": {},
+        "new_rule_subjects": []
+      }
+    },
+    {
+      "base": "openwrt-25.12.6-ramips-mt76x8-comfast_cf-wr758ac-v1",
+      "integrity": {
+        "kind": "apk",
+        "executables": 231,
+        "unowned": 0,
+        "packages_with_missing_files": 0,
+        "digests_checked": 775,
+        "digests_skipped": 200,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 10996,
+        "equal": 100,
+        "older": 43,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-ramips-mt76x8-comfast_cf-wr758ac-v1",
+        "findings": {
+          "C1": 4
+        },
+        "confirmed": {},
+        "new_rule_subjects": []
+      }
+    },
+    {
+      "base": "openwrt-25.12.6-mediatek-filogic-asus_rt-ax57m",
+      "integrity": {
+        "kind": "apk",
+        "executables": 252,
+        "unowned": 0,
+        "packages_with_missing_files": 0,
+        "digests_checked": 841,
+        "digests_skipped": 204,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 11093,
+        "equal": 113,
+        "older": 46,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-mediatek-filogic-asus_rt-ax57m",
+        "findings": {
+          "C1": 4
+        },
+        "confirmed": {},
+        "new_rule_subjects": []
+      }
+    },
+    {
+      "base": "openwrt-25.12.6-ipq40xx-generic-aruba_ap-365",
+      "integrity": {
+        "kind": "apk",
+        "executables": 252,
+        "unowned": 0,
+        "packages_with_missing_files": 0,
+        "digests_checked": 833,
+        "digests_skipped": 208,
+        "packages_with_digest_mismatch": 0,
+        "digest_reason": ""
+      },
+      "publisher": {
+        "packages": 11176,
+        "equal": 113,
+        "older": 45,
+        "ahead": 0,
+        "unordered": 0,
+        "unlisted": 0
+      },
+      "control": {
+        "base": "openwrt-25.12.6-ipq40xx-generic-aruba_ap-365",
+        "findings": {
+          "C1": 4
+        },
+        "confirmed": {},
+        "new_rule_subjects": []
+      }
+    }
+  ],
+  "case_rows": [
+    [
+      "openwrt-25.12.6-ath79-generic-8dev_carambola2",
+      "CD1",
+      0,
+      "/lib/modules/6.12.112/phy-ar7100-usb.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ath79-generic-8dev_carambola2",
+      "CD1",
+      1,
+      "/lib/modules/6.12.112/nf_log_syslog.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ath79-generic-8dev_carambola2",
+      "CD1",
+      2,
+      "/lib/modules/6.12.112/nf_flow_table_inet.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ath79-generic-8dev_carambola2",
+      "CD1",
+      3,
+      "/usr/lib/ucode/html.so",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ath79-generic-8dev_carambola2",
+      "CD2",
+      0,
+      "libubus20251202",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ath79-generic-8dev_carambola2",
+      "CD2",
+      1,
+      "ucode-mod-uloop",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ath79-generic-8dev_carambola2",
+      "CD2",
+      2,
+      "uhttpd",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ath79-generic-8dev_carambola2",
+      "CD2",
+      3,
+      "kmod-nft-core",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt7621-adslr_g7",
+      "CD1",
+      0,
+      "/usr/libexec/cgi-io",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt7621-adslr_g7",
+      "CD1",
+      1,
+      "/bin/uclient-fetch",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt7621-adslr_g7",
+      "CD1",
+      2,
+      "/etc/init.d/ucitrack",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt7621-adslr_g7",
+      "CD1",
+      3,
+      "/usr/bin/jshn",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt7621-adslr_g7",
+      "CD2",
+      0,
+      "kmod-lib-crc-ccitt",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt7621-adslr_g7",
+      "CD2",
+      1,
+      "luci-theme-bootstrap",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt7621-adslr_g7",
+      "CD2",
+      2,
+      "kmod-crypto-ctr",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt7621-adslr_g7",
+      "CD2",
+      3,
+      "kmod-mac80211",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt76x8-7links_wlr-1230",
+      "CD1",
+      0,
+      "/lib/modules/6.12.112/sha3_generic.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt76x8-7links_wlr-1230",
+      "CD1",
+      1,
+      "/usr/lib/libnftnl.so.11.7.0",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt76x8-7links_wlr-1230",
+      "CD1",
+      2,
+      "/lib/modules/6.12.112/pppoe.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt76x8-7links_wlr-1230",
+      "CD1",
+      3,
+      "/sbin/mtd",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt76x8-7links_wlr-1230",
+      "CD2",
+      0,
+      "kmod-crypto-cmac",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt76x8-7links_wlr-1230",
+      "CD2",
+      1,
+      "libudebug",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt76x8-7links_wlr-1230",
+      "CD2",
+      2,
+      "ppp",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt76x8-7links_wlr-1230",
+      "CD2",
+      3,
+      "kmod-crypto-null",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mediatek-filogic-abt_asr3000",
+      "CD1",
+      0,
+      "/lib/modules/6.12.112/mt7915e.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mediatek-filogic-abt_asr3000",
+      "CD1",
+      1,
+      "/lib/libgcc_s.so.1",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mediatek-filogic-abt_asr3000",
+      "CD1",
+      2,
+      "/etc/uci-defaults/50_luci-mod-admin-full",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mediatek-filogic-abt_asr3000",
+      "CD1",
+      3,
+      "/usr/lib/ucode/log.so",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mediatek-filogic-abt_asr3000",
+      "CD2",
+      0,
+      "ca-bundle",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mediatek-filogic-abt_asr3000",
+      "CD2",
+      1,
+      "kmod-mt76-core",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mediatek-filogic-abt_asr3000",
+      "CD2",
+      2,
+      "px5g-mbedtls",
+      false,
+      false,
+      null,
+      []
+    ],
+    [
+      "openwrt-25.12.6-mediatek-filogic-abt_asr3000",
+      "CD2",
+      3,
+      "kmod-lib-crc-ccitt",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ipq40xx-generic-8dev_habanero-dvk",
+      "CD1",
+      0,
+      "/usr/lib/libnftnl.so.11.7.0",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ipq40xx-generic-8dev_habanero-dvk",
+      "CD1",
+      1,
+      "/lib/modules/6.12.112/slhc.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ipq40xx-generic-8dev_habanero-dvk",
+      "CD1",
+      2,
+      "/usr/lib/pppd/2.5.2/pppoe.so",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ipq40xx-generic-8dev_habanero-dvk",
+      "CD1",
+      3,
+      "/usr/lib/libudebug.so",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ipq40xx-generic-8dev_habanero-dvk",
+      "CD2",
+      0,
+      "kmod-crypto-seqiv",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ipq40xx-generic-8dev_habanero-dvk",
+      "CD2",
+      1,
+      "odhcpd-ipv6only",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ipq40xx-generic-8dev_habanero-dvk",
+      "CD2",
+      2,
+      "dropbear",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ipq40xx-generic-8dev_habanero-dvk",
+      "CD2",
+      3,
+      "luci-lib-uqr",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-qualcommax-ipq807x-aliyun_ap8220",
+      "CD1",
+      0,
+      "/lib/modules/6.12.112/nf_flow_table.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-qualcommax-ipq807x-aliyun_ap8220",
+      "CD1",
+      1,
+      "/lib/modules/6.12.112/cmac.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-qualcommax-ipq807x-aliyun_ap8220",
+      "CD1",
+      2,
+      "/lib/modules/6.12.112/aquantia.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-qualcommax-ipq807x-aliyun_ap8220",
+      "CD1",
+      3,
+      "/bin/board_detect",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-qualcommax-ipq807x-aliyun_ap8220",
+      "CD2",
+      0,
+      "uhttpd",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-qualcommax-ipq807x-aliyun_ap8220",
+      "CD2",
+      1,
+      "procd-ujail",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-qualcommax-ipq807x-aliyun_ap8220",
+      "CD2",
+      2,
+      "liblucihttp0",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-qualcommax-ipq807x-aliyun_ap8220",
+      "CD2",
+      3,
+      "jsonfilter",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mvebu-cortexa9-buffalo_ls220de",
+      "CD1",
+      0,
+      "/etc/uci-defaults/95-luci-app-attendedsysupgrade-housekeeping",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mvebu-cortexa9-buffalo_ls220de",
+      "CD1",
+      1,
+      "/usr/lib/libsmartcols.so.1.1.0",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mvebu-cortexa9-buffalo_ls220de",
+      "CD1",
+      2,
+      "/usr/bin/jsonfilter",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mvebu-cortexa9-buffalo_ls220de",
+      "CD1",
+      3,
+      "/etc/init.d/log",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mvebu-cortexa9-buffalo_ls220de",
+      "CD2",
+      0,
+      "zlib",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mvebu-cortexa9-buffalo_ls220de",
+      "CD2",
+      1,
+      "rpcd-mod-rrdns",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mvebu-cortexa9-buffalo_ls220de",
+      "CD2",
+      2,
+      "luci-app-firewall",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mvebu-cortexa9-buffalo_ls220de",
+      "CD2",
+      3,
+      "luci-base",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-bcm53xx-generic-asus_rt-ac3100",
+      "CD1",
+      0,
+      "/usr/lib/libjansson.so.4.14.0",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-bcm53xx-generic-asus_rt-ac3100",
+      "CD1",
+      1,
+      "/lib/libubox.so.20260213",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-bcm53xx-generic-asus_rt-ac3100",
+      "CD1",
+      2,
+      "/usr/sbin/wpad",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-bcm53xx-generic-asus_rt-ac3100",
+      "CD1",
+      3,
+      "/lib/modules/6.12.112/brcmutil.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-bcm53xx-generic-asus_rt-ac3100",
+      "CD2",
+      0,
+      "luci",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-bcm53xx-generic-asus_rt-ac3100",
+      "CD2",
+      1,
+      "luci-mod-admin-full",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-bcm53xx-generic-asus_rt-ac3100",
+      "CD2",
+      2,
+      "libjson-c5",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-bcm53xx-generic-asus_rt-ac3100",
+      "CD2",
+      3,
+      "luci-theme-bootstrap",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-lantiq-xrx200-arcadyan_vgv7510kw22-nor",
+      "CD1",
+      0,
+      "/lib/modules/6.12.112/pppoatm.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-lantiq-xrx200-arcadyan_vgv7510kw22-nor",
+      "CD1",
+      1,
+      "/usr/bin/usign",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-lantiq-xrx200-arcadyan_vgv7510kw22-nor",
+      "CD1",
+      2,
+      "/lib/modules/6.12.112/pppox.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-lantiq-xrx200-arcadyan_vgv7510kw22-nor",
+      "CD1",
+      3,
+      "/etc/init.d/uhttpd",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-lantiq-xrx200-arcadyan_vgv7510kw22-nor",
+      "CD2",
+      0,
+      "ppp-mod-pppoe",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-lantiq-xrx200-arcadyan_vgv7510kw22-nor",
+      "CD2",
+      1,
+      "ucode",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-lantiq-xrx200-arcadyan_vgv7510kw22-nor",
+      "CD2",
+      2,
+      "kmod-nfnetlink",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-lantiq-xrx200-arcadyan_vgv7510kw22-nor",
+      "CD2",
+      3,
+      "iw",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-realtek-rtl838x-allnet_all-sg8208m",
+      "CD1",
+      0,
+      "/etc/init.d/ucitrack",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-realtek-rtl838x-allnet_all-sg8208m",
+      "CD1",
+      1,
+      "/lib/libuci.so.20250120",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-realtek-rtl838x-allnet_all-sg8208m",
+      "CD1",
+      2,
+      "/bin/busybox",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-realtek-rtl838x-allnet_all-sg8208m",
+      "CD1",
+      3,
+      "/usr/lib/ucode/ubus.so",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-realtek-rtl838x-allnet_all-sg8208m",
+      "CD2",
+      0,
+      "libnl-tiny1",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-realtek-rtl838x-allnet_all-sg8208m",
+      "CD2",
+      1,
+      "kmod-nf-reject6",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-realtek-rtl838x-allnet_all-sg8208m",
+      "CD2",
+      2,
+      "luci-mod-system",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-realtek-rtl838x-allnet_all-sg8208m",
+      "CD2",
+      3,
+      "luci-theme-bootstrap",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-x86-64-generic",
+      "CD1",
+      0,
+      "/usr/bin/getrandom",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-x86-64-generic",
+      "CD1",
+      1,
+      "/usr/libexec/package-manager-call",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-x86-64-generic",
+      "CD1",
+      2,
+      "/usr/bin/luci-bwc",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-x86-64-generic",
+      "CD1",
+      3,
+      "/lib/modules/6.12.112/button-hotplug.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-x86-64-generic",
+      "CD2",
+      0,
+      "usign",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-x86-64-generic",
+      "CD2",
+      1,
+      "apk-mbedtls",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-x86-64-generic",
+      "CD2",
+      2,
+      "rpcd-mod-ucode",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-x86-64-generic",
+      "CD2",
+      3,
+      "kmod-button-hotplug",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-bcm27xx-bcm2711-rpi-4",
+      "CD1",
+      0,
+      "/etc/init.d/rpcd",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-bcm27xx-bcm2711-rpi-4",
+      "CD1",
+      1,
+      "/usr/lib/libnftables.so.1.1.0",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-bcm27xx-bcm2711-rpi-4",
+      "CD1",
+      2,
+      "/sbin/ubusd",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-bcm27xx-bcm2711-rpi-4",
+      "CD1",
+      3,
+      "/usr/bin/dtmerge",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-bcm27xx-bcm2711-rpi-4",
+      "CD2",
+      0,
+      "brcmfmac-nvram-43455-sdio",
+      false,
+      false,
+      null,
+      []
+    ],
+    [
+      "openwrt-25.12.6-bcm27xx-bcm2711-rpi-4",
+      "CD2",
+      1,
+      "libnftnl11",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-bcm27xx-bcm2711-rpi-4",
+      "CD2",
+      2,
+      "kmod-nf-flow",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-bcm27xx-bcm2711-rpi-4",
+      "CD2",
+      3,
+      "libnl-tiny1",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ath79-generic-asus_rp-ac66",
+      "CD1",
+      0,
+      "/usr/lib/ucode/ubus.so",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ath79-generic-asus_rp-ac66",
+      "CD1",
+      1,
+      "/usr/lib/ucode/rtnl.so",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ath79-generic-asus_rp-ac66",
+      "CD1",
+      2,
+      "/usr/bin/fwtool",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ath79-generic-asus_rp-ac66",
+      "CD1",
+      3,
+      "/etc/uci-defaults/50_luci-mod-admin-full",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ath79-generic-asus_rp-ac66",
+      "CD2",
+      0,
+      "kmod-pppoe",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ath79-generic-asus_rp-ac66",
+      "CD2",
+      1,
+      "libjson-c5",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ath79-generic-asus_rp-ac66",
+      "CD2",
+      2,
+      "rpcd-mod-luci",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ath79-generic-asus_rp-ac66",
+      "CD2",
+      3,
+      "uboot-envtools",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt7621-asus_rt-ax54",
+      "CD1",
+      0,
+      "/lib/modules/6.12.112/libcrc32c.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt7621-asus_rt-ax54",
+      "CD1",
+      1,
+      "/lib/libblobmsg_json.so.20260213",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt7621-asus_rt-ax54",
+      "CD1",
+      2,
+      "/lib/modules/6.12.112/md5.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt7621-asus_rt-ax54",
+      "CD1",
+      3,
+      "/usr/lib/ucode/math.so",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt7621-asus_rt-ax54",
+      "CD2",
+      0,
+      "wpad-basic-mbedtls",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt7621-asus_rt-ax54",
+      "CD2",
+      1,
+      "libc",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt7621-asus_rt-ax54",
+      "CD2",
+      2,
+      "base-files",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt7621-asus_rt-ax54",
+      "CD2",
+      3,
+      "ucode-mod-uloop",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt76x8-comfast_cf-wr758ac-v1",
+      "CD1",
+      0,
+      "/lib/firmware/mt7662_rom_patch.bin",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt76x8-comfast_cf-wr758ac-v1",
+      "CD1",
+      1,
+      "/etc/init.d/dropbear",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt76x8-comfast_cf-wr758ac-v1",
+      "CD1",
+      2,
+      "/usr/lib/libjansson.so.4.14.0",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt76x8-comfast_cf-wr758ac-v1",
+      "CD1",
+      3,
+      "/usr/lib/ucode/lucihttp.so",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt76x8-comfast_cf-wr758ac-v1",
+      "CD2",
+      0,
+      "kmod-leds-gpio",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt76x8-comfast_cf-wr758ac-v1",
+      "CD2",
+      1,
+      "luci-light",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt76x8-comfast_cf-wr758ac-v1",
+      "CD2",
+      2,
+      "kmod-nft-nat",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ramips-mt76x8-comfast_cf-wr758ac-v1",
+      "CD2",
+      3,
+      "libiwinfo20230701",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mediatek-filogic-asus_rt-ax57m",
+      "CD1",
+      0,
+      "/lib/modules/6.12.112/authenc.ko",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mediatek-filogic-asus_rt-ax57m",
+      "CD1",
+      1,
+      "/usr/lib/ucode/rtnl.so",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mediatek-filogic-asus_rt-ax57m",
+      "CD1",
+      2,
+      "/etc/uci-defaults/30_luci-theme-bootstrap",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mediatek-filogic-asus_rt-ax57m",
+      "CD1",
+      3,
+      "/usr/lib/rpcd/file.so",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mediatek-filogic-asus_rt-ax57m",
+      "CD2",
+      0,
+      "libiwinfo-data",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mediatek-filogic-asus_rt-ax57m",
+      "CD2",
+      1,
+      "kernel",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mediatek-filogic-asus_rt-ax57m",
+      "CD2",
+      2,
+      "kmod-crypto-sha3",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-mediatek-filogic-asus_rt-ax57m",
+      "CD2",
+      3,
+      "luci-lib-uqr",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ipq40xx-generic-aruba_ap-365",
+      "CD1",
+      0,
+      "/bin/ubus",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ipq40xx-generic-aruba_ap-365",
+      "CD1",
+      1,
+      "/usr/lib/ucode/nl80211.so",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ipq40xx-generic-aruba_ap-365",
+      "CD1",
+      2,
+      "/usr/lib/ucode/ubus.so",
+      true,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ipq40xx-generic-aruba_ap-365",
+      "CD1",
+      3,
+      "/etc/uci-defaults/95-luci-app-attendedsysupgrade-housekeeping",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ipq40xx-generic-aruba_ap-365",
+      "CD2",
+      0,
+      "rpcd-mod-luci",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ipq40xx-generic-aruba_ap-365",
+      "CD2",
+      1,
+      "fstools",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ipq40xx-generic-aruba_ap-365",
+      "CD2",
+      2,
+      "kmod-usb-dwc3",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ],
+    [
+      "openwrt-25.12.6-ipq40xx-generic-aruba_ap-365",
+      "CD2",
+      3,
+      "kmod-nft-core",
+      false,
+      true,
+      "CONFIRMED",
+      []
+    ]
+  ]
+}

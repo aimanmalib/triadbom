@@ -491,3 +491,22 @@ Short record of project-level decisions. Each entry states the decision, the rea
   pages, the body stays at five). Images whose stored SSH-name count differs from the reference stay unverifiable
   instead of being guessed.
 - Undo: revert the commit; no other result file depends on it.
+
+## D34. Evidence the package database cannot hide, and a colluding-database benchmark
+
+- Context: every S rule trusted the package database inside the image, so a vendor who edits it to agree with
+  a wrong SBOM passed them. OpenWrt 25.12.6 uses apk-tools 3, whose installed database records a digest for each
+  file: SHA-256 cut to 160 bits under the "Q1" prefix that apk-tools 2 used for SHA-1 (measured on a reference
+  image: every non-configuration file matched). opkg (24.10) records no per-file digest.
+- Decision: rules S8-S11 run once per image (`triadbom/rules/sbom_db.py`, settings in `data/rules.json`
+  `integrity`): S8 code no package owns, S9 listed file absent, S10 digest mismatch (configuration files and
+  symlinks skipped; opkg = UNVERIFIABLE with the reason), all CONFIRMED. S11 compares installed versions with
+  the publisher's feed index of the release and target, pinned by SHA-256. Measured: release feeds are rebuilt
+  after the release, so on unmodified images many packages are older than the feed or renamed by an ABI bump.
+  S11 therefore confirms only versions later than every listed version (the "already patched" claim) and counts
+  the rest. The feed index signature is not verified.
+- Benchmark: two operators edit the SBOM and the database together (CD1 hide a package, CD2 declare a later
+  version). They live in `data/collusion.json`, run by `bench/run_collusion.py`, and are kept apart from the
+  18 comparison operators so RQ3 still compares every tool on identical cases; `results/rq2_bench.json` carries
+  their summary (`collusion`) and the names of all 20 operators. `results/FROZEN` is rewritten.
+- Undo: revert the commit; the 18-operator results do not change.

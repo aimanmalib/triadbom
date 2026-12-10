@@ -8,6 +8,13 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- Package-database checks S8-S11 (`triadbom/rules/sbom_db.py`): code files no installed package owns, listed
+  files absent from the image, file digests that differ from the apk database (opkg: `UNVERIFIABLE`, it records
+  none), and installed versions later than the publisher's feed index (`scan --package-index`; OpenWrt indexes
+  pinned in `corpus/openwrt-index.lock.json` by `corpus/fetch_index.py`).
+- Colluding-database operators CD1/CD2 (`data/collusion.json`, `bench/run_collusion.py`): the SBOM and the
+  image's package database are edited together; `results/rq2_collusion.json` reports detection before and after
+  S8-S11 and the new rules on the unmodified bases. Paper Appendix D.
 - Post-quantum readiness view: algorithm and certificate key classes in `data/algorithms.json`,
   `experiments/rq1_pqc.py` re-evaluates the corpus from stored evidence into `results/rq1_pqc.json`, and the paper
   reports it in Sec. 5 and Appendix C.
