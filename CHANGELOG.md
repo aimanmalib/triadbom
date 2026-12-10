@@ -6,6 +6,12 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Post-quantum readiness view: algorithm and certificate key classes in `data/algorithms.json`,
+  `experiments/rq1_pqc.py` re-evaluates the corpus from stored evidence into `results/rq1_pqc.json`, and the paper
+  reports it in Sec. 5 and Appendix C.
+
 ## [0.1.0] - 2026-12-09
 
 First release, submitted to the SafeIoT Hackathon 2026, Track 2.

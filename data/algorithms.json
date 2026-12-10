@@ -630,5 +630,50 @@
       ]
     }
   ],
-  "_comment_static_bundles": "Libraries compiled into another program (no soname). A hash descriptor stores its OID as native words padded to 16 entries and followed by the OID length; the prime table is native words. Searched as 32- and 64-bit words in both byte orders. A marker alone is NEEDS-REVIEW; a version string of the library is CONFIRMED."
+  "_comment_static_bundles": "Libraries compiled into another program (no soname). A hash descriptor stores its OID as native words padded to 16 entries and followed by the OID length; the prime table is native words. Searched as 32- and 64-bit words in both byte orders. A marker alone is NEEDS-REVIEW; a version string of the library is CONFIRMED.",
+  "_comment_pqc": "Post-quantum readiness classes (paper Sec. 5, CBOM as a migration inventory). Shor's algorithm breaks RSA, finite-field and elliptic-curve public-key schemes (quantum-vulnerable); Grover's search only weakens symmetric ciphers, MACs and hashes (symmetric-or-hash). Every algorithm id and every certificate key type must have a class. hybrid_ssh_kex lists SSH key-exchange names that pair a classical curve with a post-quantum KEM.",
+  "pqc": {
+    "classes": {
+      "md5": "symmetric-or-hash",
+      "sha1": "symmetric-or-hash",
+      "sha256": "symmetric-or-hash",
+      "sha512": "symmetric-or-hash",
+      "aes": "symmetric-or-hash",
+      "des": "symmetric-or-hash",
+      "3des": "symmetric-or-hash",
+      "rc4": "symmetric-or-hash",
+      "chacha20": "symmetric-or-hash",
+      "hmac": "symmetric-or-hash",
+      "rsa": "quantum-vulnerable",
+      "dsa": "quantum-vulnerable",
+      "ecdsa": "quantum-vulnerable",
+      "ed25519": "quantum-vulnerable",
+      "dh": "quantum-vulnerable",
+      "ecdh": "quantum-vulnerable",
+      "x25519": "quantum-vulnerable",
+      "mlkem": "post-quantum"
+    },
+    "key_types": {
+      "RSA": "quantum-vulnerable",
+      "EC": "quantum-vulnerable",
+      "DSA": "quantum-vulnerable",
+      "Ed25519": "quantum-vulnerable",
+      "Ed448": "quantum-vulnerable",
+      "DH": "quantum-vulnerable",
+      "X25519": "quantum-vulnerable",
+      "X448": "quantum-vulnerable",
+      "ML-DSA": "post-quantum",
+      "ML-KEM": "post-quantum",
+      "SLH-DSA": "post-quantum"
+    },
+    "hybrid_ssh_kex": [
+      "sntrup761x25519-sha512",
+      "mlkem768x25519-sha256"
+    ],
+    "reference_packages": {
+      "ssh": "dropbear",
+      "ca": "ca-bundle"
+    },
+    "_comment_reference": "Packages whose version links a corpus image to a reference root filesystem: the SSH server that advertises key-exchange names and the CA certificate bundle."
+  }
 }

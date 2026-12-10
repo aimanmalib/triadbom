@@ -251,11 +251,40 @@ def collect(results: Path, root: Path | None = None) -> dict[str, str]:
     n["sc v1 x1"] = _int(static["v1_x1_confirmed_corpus"])
     n["sc v1 x1 word"] = _word(n["sc v1 x1"])
 
+    n.update(pqc_numbers(_load(results, "rq1_pqc.json")))
+
     n["harness s"] = _num(harness["quick_seconds"])
     n["harness rc"] = str(harness["rc"])
     n["harness devices"] = _int(len(harness["devices"]))
     archer = harness["devices"][0]
     n["harness archer findings"] = _int(archer["findings"])
+    return n
+
+
+def pqc_numbers(pqc: dict) -> dict[str, str]:
+    """Post-quantum readiness (results/rq1_pqc.json): running text plus one appendix row per release."""
+    n = {"pqc images": _int(pqc["images"]), "pqc hybrid": _int(pqc["ssh_hybrid_kex_images"]),
+         "pqc classical": _int(pqc["ssh_classical_only_images"]),
+         "pqc unverifiable": _int(pqc["ssh_unverifiable_images"]),
+         "pqc vulnerable ssh": _int(pqc["images_with_quantum_vulnerable_ssh_name"]),
+         "pqc ca pq": _int(pqc["ca_post_quantum_images"]),
+         "pqc ca vulnerable": _int(pqc["ca_quantum_vulnerable_anchor_images"]),
+         "pqc same binary": _int(pqc["ssh_basis"].get("same-binary", 0)),
+         "pqc same package": _int(pqc["ssh_basis"].get("same-package", 0)),
+         "pqc references": _word(_int(len(pqc["references"])))}
+    for name, count in pqc["ssh_hybrid_kex_by_name"].items():
+        n[f"pqc kex {re.match(r'[a-z]+', name).group(0)}"] = _int(count)
+    for i, ref in enumerate(pqc["references"]):
+        rel = pqc["by_release"].get(ref["release"], {})
+        kinds: dict[str, int] = {}
+        for key_type, count in ref["ca_by_key_type"].items():
+            kinds[key_type.split("-")[0]] = kinds.get(key_type.split("-")[0], 0) + count
+        cells = [ref["release"], _int(rel.get("images", 0)),
+                 "/".join(_int(rel.get(k, 0)) for k in ("same_binary", "same_package", "unverifiable")),
+                 _int(rel.get("hybrid", 0)), _int(len(ref["ssh_names"])),
+                 " / ".join(f"{k} {_int(v)}" for k, v in sorted(kinds.items())),
+                 _int(ref["ca_by_class"].get("post-quantum", 0))]
+        n[f"pqc row {NUMBER_WORDS[i + 1]}"] = " & ".join(cells) + r" \\"
     return n
 
 

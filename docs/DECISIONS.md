@@ -473,3 +473,21 @@ Short record of project-level decisions. Each entry states the decision, the rea
 - Kept with a reason: the README video duration matches the video it links until the final upload replaces both;
   the rendered video is not re-rendered for wording that the paper and README already state precisely.
 - Undo: revert the commit; `paper/main.pdf` and the form text come back with it.
+
+## D33. Post-quantum readiness from stored evidence and two reference root filesystems
+
+- Context: a CBOM is meant to be a migration inventory, so the audit should say which images still depend on
+  quantum-vulnerable public-key schemes and which already offer a hybrid key exchange. The stored per-image
+  records (`evidence/openwrt`) keep counts and package versions, not algorithm names; the static-crypto rows keep
+  the SHA-256 of each image's SSH server binary.
+- Decision: classes live in `data/algorithms.json` (`pqc`: quantum-vulnerable, symmetric-or-hash, post-quantum;
+  hybrid SSH key-exchange names). Names come from two root filesystems that the scanner had already unpacked
+  (one per release, both in the corpus); their names are stored in `evidence/pqc/openwrt-references.json` and
+  `experiments/rq1_pqc.py` re-evaluates all images without downloading anything. Each image is linked by the
+  strongest basis available: byte-identical server binary, else same package version with the same stored count,
+  else unverifiable with the reason. Every label is NEEDS-REVIEW, because an advertised name or a trusted CA anchor
+  shows capability, not a negotiated session.
+- Consequence: `results/rq1_pqc.json`; one paragraph in the evaluation and Appendix C (the PDF grows to seven
+  pages, the body stays at five). Images whose stored SSH-name count differs from the reference stay unverifiable
+  instead of being guessed.
+- Undo: revert the commit; no other result file depends on it.

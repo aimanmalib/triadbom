@@ -1,0 +1,130 @@
+[
+ {
+  "algorithm_count": 15,
+  "algorithms": {
+   "quantum-vulnerable": [
+    "dh",
+    "ecdh",
+    "ecdsa",
+    "ed25519",
+    "rsa",
+    "x25519"
+   ],
+   "symmetric-or-hash": [
+    "3des",
+    "aes",
+    "chacha20",
+    "des",
+    "hmac",
+    "md5",
+    "sha1",
+    "sha256",
+    "sha512"
+   ]
+  },
+  "ca_by_class": {
+   "quantum-vulnerable": 150
+  },
+  "ca_by_key_type": {
+   "EC-256": 4,
+   "EC-384": 39,
+   "RSA-2048": 42,
+   "RSA-4096": 65
+  },
+  "certificates": 150,
+  "corpus_image": [
+   "24.10.4",
+   "ath79/generic",
+   "tplink_tl-wdr7500-v3"
+  ],
+  "hybrid_ssh_kex": [],
+  "package_db_sha256": "d8e15cd6154c5dfee8e5a47ef13fa55544ab88f17112e9cfcf32157be7c806fb",
+  "packages": {
+   "ca": "20250419-r1",
+   "ssh": "2024.86-r1"
+  },
+  "release": "24.10.4",
+  "ssh_count": 10,
+  "ssh_hosts": {
+   "/usr/sbin/dropbear": "7512316d87ff5c6c3e3f9ccc4f0c4384a52adcdc9d57289fb56c31bae9ebb90b"
+  },
+  "ssh_names": [
+   "aes128-ctr",
+   "aes256-ctr",
+   "chacha20-poly1305@openssh.com",
+   "curve25519-sha256",
+   "curve25519-sha256@libssh.org",
+   "diffie-hellman-group14-sha256",
+   "hmac-sha2-256",
+   "rsa-sha2-256",
+   "ssh-ed25519",
+   "ssh-rsa"
+  ]
+ },
+ {
+  "algorithm_count": 15,
+  "algorithms": {
+   "quantum-vulnerable": [
+    "dh",
+    "ecdh",
+    "ecdsa",
+    "ed25519",
+    "rsa",
+    "x25519"
+   ],
+   "symmetric-or-hash": [
+    "3des",
+    "aes",
+    "chacha20",
+    "des",
+    "hmac",
+    "md5",
+    "sha1",
+    "sha256",
+    "sha512"
+   ]
+  },
+  "ca_by_class": {
+   "quantum-vulnerable": 121
+  },
+  "ca_by_key_type": {
+   "EC-256": 3,
+   "EC-384": 37,
+   "EC-521": 1,
+   "RSA-2048": 21,
+   "RSA-4096": 59
+  },
+  "certificates": 121,
+  "corpus_image": [
+   "25.12.6",
+   "ath79/generic",
+   "tplink_tl-wdr7500-v3"
+  ],
+  "hybrid_ssh_kex": [
+   "sntrup761x25519-sha512"
+  ],
+  "package_db_sha256": "44892d666418ce6001d1dc15abe1a5262a8b9180979efe16b4c049402cd29c2f",
+  "packages": {
+   "ca": "20260816-r1",
+   "ssh": "2025.89-r3"
+  },
+  "release": "25.12.6",
+  "ssh_count": 11,
+  "ssh_hosts": {
+   "/usr/sbin/dropbear": "298bc18dfc20f30f14ae5509a19fdcb8c958990452f3fb291b05d061011998fd"
+  },
+  "ssh_names": [
+   "aes128-ctr",
+   "aes256-ctr",
+   "chacha20-poly1305@openssh.com",
+   "curve25519-sha256",
+   "curve25519-sha256@libssh.org",
+   "diffie-hellman-group14-sha256",
+   "hmac-sha2-256",
+   "rsa-sha2-256",
+   "sntrup761x25519-sha512",
+   "ssh-ed25519",
+   "ssh-rsa"
+  ]
+ }
+]

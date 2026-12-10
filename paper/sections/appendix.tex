@@ -59,3 +59,22 @@ E4 & A1 & inject an undeclared \texttt{.tflite} model \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+\section{Post-Quantum Readiness}
+\label{app:pqc}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrcrrlr@{}}
+\toprule
+Release & Images & Basis & Hybrid & SSH names & CA anchors & PQ \\
+\midrule
+\nPqcRowOne
+\nPqcRowTwo
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Basis: images whose SSH names come from a byte-identical server binary / the same package version
+and name count / neither (unverifiable). Hybrid: images offering a hybrid post-quantum SSH key exchange.

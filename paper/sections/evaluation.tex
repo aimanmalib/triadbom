@@ -46,6 +46,14 @@ disappear in \nRcNew{} (\nRcNewCThree). No model evidence was found in any route
 \nSFiveDistinct{} distinct declared CPEs in NVD gave \nSFiveFindings{} vulnerable-component findings, all
 \REV because OpenWrt backports fixes.
 
+\paragraph{Post-quantum readiness.} Read as a migration inventory (App.~\ref{app:pqc}), the evidence shows
+the SSH server of all \nPqcVulnerableSsh{} images offering the quantum-vulnerable \texttt{ssh-rsa} host key and
+every image trusting only RSA and EC CA anchors (\nPqcCaPq{} post-quantum). The hybrid key exchange
+\texttt{sntrup761x25519-sha512} is compiled in for \nPqcHybrid{} images, absent in \nPqcClassical{}, and
+unverifiable in \nPqcUnverifiable{} whose record keeps fewer SSH names than the reference;
+\nPqcKexMlkem{} images offer \texttt{mlkem768x25519-sha256}. Names come from \nPqcReferences{} retained reference root file
+systems (\nPqcSameBinary{} images share the server binary byte for byte), so all labels are \REV.
+
 \paragraph{Voice PE findings.} In each of the \nVpeReleases{} releases, \tool located \nVpeModels{} embedded
 TFLite models inside the application image and matched all \nVpeMatched{} byte for byte to declared model files,
 so the AI-BOM identity claims hold (no A1 or X3). The model manifests carry no licence, training data, intended
