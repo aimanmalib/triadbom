@@ -5,11 +5,11 @@
 <p align="center"><a href="https://github.com/aimanmalib/triadbom/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/triadbom/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/license-MIT-1f4e79" alt="License: MIT"> <img src="https://img.shields.io/badge/python-3.11%2B-1f4e79" alt="Python 3.11+"> <img src="https://img.shields.io/badge/CycloneDX-1.6-1f4e79" alt="CycloneDX 1.6"></p>
 
 <p align="center"><b>Check whether a firmware's SBOM, CBOM and AI-BOM tell the truth.</b> · <i>Semak sama ada SBOM, CBOM dan AI-BOM sesuatu firmware bercakap benar.</i><br>
-<a href="safeiot/4_analysis_output/triadbom/example/openwrt-25.12.6-archer-c7-v5/report.md">▶︎ Demo report</a> · <a href="paper/main.pdf">Paper (PDF)</a> · <a href="#run-in-3-commands-for-judges">Run in 3 commands</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+<a href="https://youtu.be/l64v-J3BdzU">▶︎ demo video (4:33)</a> · <a href="safeiot/4_analysis_output/triadbom/example/openwrt-25.12.6-archer-c7-v5/report.md">Demo report</a> · <a href="paper/main.pdf">Paper (PDF)</a> · <a href="#run-in-3-commands-for-judges">Run in 3 commands</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · Sasa Teguh</p>
 
 <!-- hero:start -->
-Across 152 OpenWrt 25.12.6 images, 87.5% contain packages their official SBOM omits. On 1,051 labelled cases TriadBOM reaches macro F1 1.00; five existing tools and two scripted baselines together reach recall 0.69.
+On 152 OpenWrt 25.12.6 images, 133 (87.5%) contain packages their official SBOM omits, almost all because one SBOM covers many devices. TriadBOM detects all 1,051 seeded errors; five existing tools and two scripted baselines together reach recall 0.69.
 <!-- hero:end -->
 
 <p align="center"><img src="docs/images/report-desktop.png" width="640" alt="TriadBOM HTML report for an OpenWrt Archer C7 v5 image: summary of confirmed and needs-review findings by layer"> <img src="docs/images/report-mobile.png" width="180" alt="The Voice PE report on a phone: CBOM and AI-BOM findings with evidence offsets"></p>

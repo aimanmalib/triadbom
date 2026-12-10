@@ -55,6 +55,20 @@ class ReadmeNumbersTests(unittest.TestCase):
         for sentence in re.split(r"(?<=[.;])\s+", self.gen.hero(self.v)):
             self.assertLessEqual(len(sentence.split()), 40, sentence)
 
+    def test_hero_reports_counts_not_headline_f1(self):
+        hero = self.gen.hero(self.v)
+        self.assertNotRegex(hero, r"(?i)macro F1|(7|seven) existing tools")
+        self.assertIn(f"{self.v['s1 images']} ({self.v['s1 images pct']}%)", hero)
+        self.assertIn(f"{self.v['rq3 tools word']} existing tools and {self.v['rq3 scripts word']} scripted", hero)
+        self.assertLessEqual(len(hero.split()), self.gen.HERO_MAX_WORDS, hero)
+
+    def test_hero_claims_every_case_only_when_all_detected(self):
+        v = dict(self.v, **{"rq2 detected": "1,050", "rq2 cases": "1,051"})
+        self.assertNotIn("detects all", self.gen.hero(v))
+        self.assertIn("detects 1,050 of 1,051", self.gen.hero(v))
+        v = dict(self.v, **{"s1 granularity": "1", "s1 confirmed": "10"})
+        self.assertNotIn("one SBOM per target", self.gen.hero(v))
+
     def test_missing_block_is_an_error(self):
         with self.assertRaises(SystemExit):
             self.gen.apply("no markers here", {"hero": "x"})
