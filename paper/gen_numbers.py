@@ -253,6 +253,7 @@ def collect(results: Path, root: Path | None = None) -> dict[str, str]:
 
     n.update(pqc_numbers(_load(results, "rq1_pqc.json")))
     n.update(collusion_numbers(_load(results, "rq2_collusion.json")))
+    n.update(domain_numbers(_load(results, "rq5_domains.json")))
     n.update(heldout_numbers(_load(results, "rq2_heldout.json"), _load(results, "manual_sample.json")))
     first = _load(results, "manual_sample_pass1.json")
     n["ho manual first agree"] = _int(first["agree"])
@@ -290,6 +291,26 @@ def pqc_numbers(pqc: dict) -> dict[str, str]:
                  " / ".join(f"{k} {_int(v)}" for k, v in sorted(kinds.items())),
                  _int(ref["ca_by_class"].get("post-quantum", 0))]
         n[f"pqc row {NUMBER_WORDS[i + 1]}"] = " & ".join(cells) + r" \\"
+    return n
+
+
+DOMAIN_FORMATS = {"squashfs": "squashfs", "esp32-app": "ESP32 app", "esp8266-app": "ESP8266 app",
+                  "micropython-romfs": "ROMFS", "unknown": "unknown"}
+
+
+def domain_numbers(dom: dict) -> dict[str, str]:
+    """IoT domains (results/rq5_domains.json): running text plus one appendix row per image."""
+    t = dom["totals"]
+    n = {f"dom {k.replace('_', ' ')}": _int(v) for k, v in t.items()}
+    for key in ("images", "device classes", "unverifiable", "releases", "projects", "edge ai families",
+                "edge ai families with embedded models"):
+        n[f"dom {key} word"] = _word(n[f"dom {key}"])
+    for i, r in enumerate(dom["images"]):
+        ev = r["evidence"]
+        label = r"\UNV" if r["label"] == "UNVERIFIABLE" else "unpacked"
+        cells = [r["name"], r["class_label"], DOMAIN_FORMATS.get(r["format"], r["format"]), label,
+                 _int(ev["elf_files"]), _int(ev["algorithms"]), _int(ev["models"])]
+        n[f"dom row {NUMBER_WORDS[i + 1]}"] = " & ".join(cells) + r" \\"
     return n
 
 

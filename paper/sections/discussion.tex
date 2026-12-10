@@ -1,8 +1,8 @@
 \section{Discussion}
 \label{sec:disc}
 
-\paragraph{Limits of the evidence.} \tool sees what the image contains. Encrypted or vendor-packed images yield
-\UNV with the payload's entropy; we do not bypass encryption. Stripped binaries remove symbols, so algorithm and
+\paragraph{Limits of the evidence.} \tool sees what the image contains. Images in a format no unpacker reads yield \UNV
+with the reason (\nDomUnverifiable{} of \nDomImages{} non-router images, App.~\ref{app:domains}); we do not bypass encryption. Stripped binaries remove symbols, so algorithm and
 kernel evidence falls back to constant tables and becomes \REV.
 Package names are a convention: our normalisation handles OpenWrt's origin field and ABI suffixes, and other
 distributions need their own mapping. Components that run in the cloud, and models downloaded at run time, are

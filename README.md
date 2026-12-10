@@ -35,6 +35,7 @@ All figures are generated from [`results/`](results/) by `docs/gen_readme.py`, t
 | Declared versions without the packaging release (S3a) | 16,826 |
 | Library dependencies the SBOM does not record (S4) | 41,927 |
 | Voice PE wake-word models bound to their declared files | 5 of 5 |
+| Other IoT device classes (cameras, smart plugs, LoRa node, edge-AI cameras, voice satellite) | 9 public images in 7 classes: 7 unpacked, 2 `UNVERIFIABLE` with a reason; 22 embedded AI models; 0 of 7 releases publish an SBOM, CBOM or AI-BOM |
 | Image-side findings re-derived by a second tool (Syft, openssl) | 21,575 of 21,575 agree |
 | Held-out run, rules frozen at tag `rules-frozen-1` | 938 of 938 seeded errors detected on 19 unseen images (OpenWrt 23.05.6, Voice PE 26.5.0); recall 1.000 (95% CI 0.996 to 1.000), precision 1.000 |
 | Real findings on unseen images re-derived with grep, sed, jq, openssl | 30 of 30 agree (seeded sample; first pass 22, its disagreements were faults of our check commands) |
@@ -195,7 +196,9 @@ Entries: public repositories found on 2026-12-09 by GitHub search ('safeiot', 'S
 ## Limitations
 
 - TriadBOM sees what the image contains. Encrypted or vendor-packed images are reported as `UNVERIFIABLE`
-  with the payload's entropy; we do not bypass encryption.
+  with the reason; we do not bypass encryption. The non-router images (cameras, plugs, a LoRa node, edge-AI
+  cameras) in [`results/rq5_domains.json`](results/rq5_domains.json) include such cases: an ESP8266 plug image
+  and a Himax vision-sensor image that carries an ML runtime but no model.
 - Stripped binaries lose symbols, so algorithm evidence falls back to constant tables and is labelled
   `NEEDS-REVIEW`. A symbol or constant shows that code is present, not that it is used.
 - The S1 to S7 rules take the package database inside the image (`apk` or `opkg`) as evidence of what is

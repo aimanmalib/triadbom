@@ -538,3 +538,24 @@ Short record of project-level decisions. Each entry states the decision, the rea
 - The GitHub API allows 60 unauthenticated requests an hour per IP address; `GITHUB_TOKEN`, when set, is sent to
   `api.github.com` only, as an unredirected header.
 - Undo: revert the commit; development results do not change.
+
+## D36. IoT domains beyond routers (RQ5)
+
+- Nine public images from seven other device classes (IP camera, smart plugs, LoRa node, vision sensor,
+  AI camera, edge-AI cameras, voice satellite), each from the project's or vendor's GitHub release, pinned by
+  SHA-256 in `corpus/domains.lock.json` (GitHub's asset digest when it publishes one; otherwise the digest of
+  the first download, marked `first-download`). Archive members are read in memory; images are deleted after
+  the scan, and `results/rq5_domains.json` is re-derived from `evidence/domains/` offline.
+- Sources whose `robots.txt` disallows automated access or returns 403 were not used (an industrial gateway
+  vendor behind a browser challenge, a LoRaWAN gateway OS mirror, an energy gateway mirror, an edge-AI
+  vendor's firmware CDN). No industrial gateway is therefore in the set.
+- Two unpackers were added, each small and format-specific: MicroPython ROMFS (OpenMV keeps its built-in
+  TFLite models there; names are checked before anything is written) and recognition of ESP8266 images, which
+  share the ESP32 magic byte but have no build descriptor. ESP8266 images stay `UNVERIFIABLE` with that reason
+  instead of the misleading `esp32_segments_truncated`.
+- Only two of the four edge-AI families ship TFLite models inside the image (OpenMV, ESPHome). The Himax WE2
+  image carries the TFLite Micro runtime without a model; SenseCAP Watcher's speech models are in a separate
+  ESP-SR partition that TriadBOM does not parse. Both are reported as measured.
+- "Published BOM" means a release asset whose name matches the pattern in `corpus/domains.json`; documents
+  published elsewhere by a vendor would not be counted.
+- Undo: revert the commits; no earlier result changes.

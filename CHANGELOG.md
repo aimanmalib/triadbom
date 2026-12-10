@@ -8,6 +8,11 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- IoT domain corpus (`corpus/domains.json`, `corpus/domains.lock.json`, `corpus/fetch_domains.py`): public images
+  of other device classes (IP camera, smart plugs, LoRa node, vision sensor, edge-AI cameras, voice satellite),
+  pinned by SHA-256; `results/rq5_domains.json` is re-derived offline from `evidence/domains/`. Paper App. E.
+- MicroPython ROMFS reader (`triadbom/unpack/romfs.py`) and recognition of ESP8266 images, which are now
+  `UNVERIFIABLE` with the reason `esp8266_no_build_descriptor`.
 - Held-out evaluation (`bench/run_heldout.py`, `data/heldout.json`, `corpus/heldout.lock.json`): the rules were
   frozen at tag `rules-frozen-1`, then one run with a new seed on OpenWrt 23.05.6 devices and a Voice PE release
   that development never used; `results/rq2_heldout.json` gives Wilson 95% intervals and lists every miss and

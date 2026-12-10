@@ -63,6 +63,10 @@ def numbers_table(v: dict[str, str]) -> str:
         ("Library dependencies the SBOM does not record (S4)", v["s4 confirmed"]),
         ("Voice PE wake-word models bound to their declared files",
          f"{v['vpe matched']} of {v['vpe models']}"),
+        ("Other IoT device classes (cameras, smart plugs, LoRa node, edge-AI cameras, voice satellite)",
+         f"{v['dom images']} public images in {v['dom device classes']} classes: {v['dom unpacked']} unpacked, "
+         f"{v['dom unverifiable']} `UNVERIFIABLE` with a reason; {v['dom embedded models']} embedded AI models; "
+         f"{v['dom releases with published bom']} of {v['dom releases']} releases publish an SBOM, CBOM or AI-BOM"),
         ("Image-side findings re-derived by a second tool (Syft, openssl)",
          f"{v['val agree']} of {v['val checked']} agree"),
         (f"Held-out run, rules frozen at tag `{v['ho tag']}`", f"{v['ho detected']} of {v['ho cases']} seeded errors "

@@ -1,7 +1,7 @@
 {
   "schema": "triadbom.paper-check/1",
   "pdf": "main.pdf",
-  "sha256": "264ee84c53b5cfdc907a0c3c174a95d48a1df998b031b09b3c5788804411780d",
+  "sha256": "bdc56a5d92b03221364ad771fb0e5c44ba73c5c9d295a86715b89d480ed8e082",
   "total_pages": 7,
   "body_pages": 5,
   "limits": {
@@ -16,6 +16,6 @@
   "fonts_embedded": true,
   "fonts_not_embedded": [],
   "tbd": 0,
-  "words": 5288,
+  "words": 5572,
   "ok": true
 }

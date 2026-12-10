@@ -96,3 +96,41 @@ file under \texttt{/rootfs-overlay/}, while the image holds it under \texttt{/li
 path, not an extraction error).
 The feed index moves after a release: \nCollOlder{} of \nCollInstalled{} installed packages (\nCollOlderPct\%)
 are older than the version it lists now, so S11 reports only versions \emph{ahead} of the index.
+
+\section{IoT Domains}
+\label{app:domains}
+
+To see how far the extractors reach beyond routers, we ran \tool on \nDomImagesWord{} public images of
+\nDomDeviceClassesWord{} other device classes from the GitHub releases of \nDomProjectsWord{} projects, pinned by SHA-256;
+the only additions were a MicroPython ROMFS reader and recognition of ESP8266 images. None of the
+\nDomReleasesWord{} releases publishes an SBOM, CBOM or AI-BOM asset, so every finding is an undeclared item.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llllrrr@{}}
+\toprule
+Image & Class & Format & Label & ELF & Alg. & Models \\
+\midrule
+\nDomRowOne
+\nDomRowTwo
+\nDomRowThree
+\nDomRowFour
+\nDomRowFive
+\nDomRowSix
+\nDomRowSeven
+\nDomRowEight
+\nDomRowNine
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent \tool unpacked \nDomUnpacked{} images. The \nDomUnverifiableWord{} \UNV images are an ESP8266 plug
+image, which has no build descriptor or file system to bind claims to, and a Himax WE2 vision-sensor image in a
+format no unpacker reads; it carries the TensorFlow Lite Micro runtime but no model, so there is no AI-BOM
+claim to check against it. All \nDomEmbeddedModels{} models found (OpenMV ROMFS images and the S3-Box-3
+wake-word image) are undeclared (A1): \nDomEdgeAiFamiliesWithEmbeddedModelsWord{} of the \nDomEdgeAiFamiliesWord{}
+edge-AI families ship TFLite models inside the image, and SenseCAP Watcher keeps its speech models in a separate
+ESP-SR partition that \tool does not parse. ESP32 application images give a build descriptor and algorithm names
+but no package list, so SBOM claims about them can be checked only against version strings.
+
